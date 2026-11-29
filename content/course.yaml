@@ -153,6 +153,14 @@ formulas:
     tex: "\\hat p = p, \\qquad \\hat x = -\\dfrac{\\hbar}{i}\\,\\dfrac{\\partial}{\\partial p}"
     label: "Operatorene i impulsrommet. $\\Phi(p, t)$ følger Schrödingerlikningen med samme $\\hat H$."
     section: "Tidsutvikling, måling og impulsrommet"
+  - id: schrodinger-impulsrommet
+    tex: "i\\hbar\\,\\dfrac{\\partial\\Phi}{\\partial t} = \\Bigl[\\dfrac{p^2}{2m} + V\\Bigl(-\\dfrac{\\hbar}{i}\\dfrac{\\partial}{\\partial p}\\Bigr)\\Bigr]\\Phi"
+    label: "Schrödingerlikningen i impulsrommet."
+    section: "Tidsutvikling, måling og impulsrommet"
+  - id: fri-partikkel-impulsrommet
+    tex: "\\Phi(p, t) = \\Phi(p, 0)\\,e^{-ip^2t/2m\\hbar}"
+    label: "En fri partikkel i impulsrommet. $|\\Phi(p, t)|^2$ endrer seg ikke med tida."
+    section: "Tidsutvikling, måling og impulsrommet"
   - id: skalarprodukt-dirac
     tex: "\\begin{aligned} \\langle a|b\\rangle &= \\langle b|a\\rangle^*, \\\\[2pt] c\\,|a\\rangle &\\;\\leftrightarrow\\; c^*\\langle a| \\end{aligned}"
     label: "Skalarproduktet i Diracnotasjon, og den duale vektoren til $c\\,|a\\rangle$."
@@ -389,7 +397,7 @@ symbols:
   - { tex: "P_n", meaning: "Sannsynligheten for å måle $f_n$", section: "Postulatene, måling og impulsrommet", formula: sannsynlighet-degenerert, note: "Ikke projeksjonsoperatoren $\\hat P_n$." }
   - { tex: "\\hat x,\\ \\hat p", meaning: "Posisjons- og impulsoperatoren", section: "Postulatene, måling og impulsrommet", formula: impulsrom-operatorer, note: "$[\\hat x, \\hat p] = i\\hbar$. I posisjonsrommet er $\\hat p = (\\hbar/i)\\,\\partial/\\partial x$, i impulsrommet $\\hat x = -(\\hbar/i)\\,\\partial/\\partial p$." }
   - { tex: "\\Delta x,\\allowbreak\\ \\Delta p", meaning: "Uskarpheten i posisjon og impuls", section: "Postulatene, måling og impulsrommet", note: "$(\\Delta x)^2 = \\langle x^2\\rangle - \\langle x\\rangle^2$. Produktet er minst $\\hbar/2$, og grunntilstanden i oscillatoren når grensen." }
-  - { tex: "\\psi_p(x)", meaning: "Impulsegenfunksjonen, en plan bølge med impuls $p$", section: "Postulatene, måling og impulsrommet", formula: impuls-egenfunksjoner, note: "Deltafunksjonsnormert: $\\int\\psi_{p'}^*\\psi_p\\,dx = \\delta(p - p')$." }
+  - { tex: "\\psi_p(x)", meaning: "Impulsegenfunksjonen, en planbølge med impuls $p$", section: "Postulatene, måling og impulsrommet", formula: impuls-egenfunksjoner, note: "Deltafunksjonsnormert: $\\int\\psi_{p'}^*\\psi_p\\,dx = \\delta(p - p')$." }
   - { tex: "\\Phi(p, t)", meaning: "Bølgefunksjonen i impulsrommet", section: "Postulatene, måling og impulsrommet", term: "Impulsrommet", formula: impulsrom-bolgefunksjon, id: phi, note: "$|\\Phi|^2$ er sannsynlighetstettheten for impulsen. Eksamensoppgaver skriver også $\\phi(p)$." }
   - { tex: "\\delta(x),\\allowbreak\\ \\delta_{nn'}", meaning: "Deltafunksjonen og Kronecker-deltaet", section: "Postulatene, måling og impulsrommet", formula: delta-normering, note: "$\\delta(x - x')$ er null unntatt i $x = x'$. $\\delta_{nn'}$ er 1 for $n = n'$ og ellers 0." }
   # ── Diracnotasjon ──
@@ -513,14 +521,14 @@ glossary:
     definition: "Formuleringen der $\\Phi(p, t)$ er bølgefunksjonen. Der er $\\hat p = p$ og $\\hat x = -(\\hbar/i)\\,\\partial/\\partial p$."
     section: "Tidsutvikling, måling og impulsrommet"
   - term: "Ehrenfests teorem"
-    definition: "Forventningsverdiene følger likninger med samme form som Newtons: $d\\langle x \\rangle/dt = \\langle p \\rangle/m$ og $d\\langle p \\rangle/dt = -\\langle V'(x) \\rangle$."
+    definition: "Likningene $d\\langle x \\rangle/dt = \\langle p \\rangle/m$ og $d\\langle p \\rangle/dt = -\\langle V'(x) \\rangle$. De har samme form som Newtons, men kraften er midlet over bølgepakken."
     section: "Tidsutvikling, måling og impulsrommet"
   - term: "Egenrom"
     definition: "Alle egenfunksjoner som hører til samme egenverdi $f_n$. Dimensjonen er degenerasjonsgraden $g_n$."
-    section: "Tidsutvikling, måling og impulsrommet"
+    section: "Diracnotasjon og representasjoner"
   - term: "Kompatible observable"
     definition: "Observable med kommuterende operatorer. De har et fullstendig sett felles egenfunksjoner og kan ha skarpe verdier samtidig. Ved degenerasjon er ikke hver egenfunksjon av den ene en egenfunksjon av den andre."
-    section: "Tidsutvikling, måling og impulsrommet"
+    section: "Dreieimpuls"
   - term: "Deltafunksjonsnormering"
     definition: "Normering av egenfunksjoner med kontinuerlig spektrum: $\\int \\psi_{f'}^*\\psi_f\\,d\\tau = \\delta(f - f')$ i stedet for $\\delta_{nn'}$."
     section: "Tidsutvikling, måling og impulsrommet"

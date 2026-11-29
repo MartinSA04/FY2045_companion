@@ -1,641 +1,774 @@
 ---
 order: 2
 title: "Tidsutvikling, måling og impulsrommet"
-summary: "Hvordan forventningsverdier endrer seg med tida og Ehrenfests teorem, hva en måling gjør med en degenerert egenverdi, og hvordan impulsegenfunksjonene gir en likeverdig formulering av kvantemekanikken i impulsrommet."
+summary: "Når en forventningsverdi endrer seg med tida, hvorfor ⟨x⟩ følger Newton bare i noen brønner, hva en måling gjør når flere tilstander har samme egenverdi, og hvordan den samme tilstanden beskrives med impulsene den har i seg."
 importance: core
-updated: 2026-09-27
+updated: 2026-11-29
 ---
 
-Postulatene sier hvordan tilstanden utvikler seg og hva en måling kan gi.
-Modulen bruker dem på tre ting: tidsutviklingen til en forventningsverdi, en
-måling der egenverdien er degenerert, og utviklingskoeffisientene når
-spekteret er kontinuerlig. Det siste fører til impulsrommet, der
-$\Phi(p, t)$ er bølgefunksjonen.
+En bølgepakke slippes i ro et stykke ut fra midten av en harmonisk brønn, og en klassisk kule
+slippes fra det samme stedet i den samme brønnen. Snittet av posisjonen, $\langle x\rangle$, svinger
+fram og tilbake i takt med kula, og de holder takten så lenge du ser på. Gjør du det samme i en
+brønn der $V$ vokser som $x^4$, svinger $\langle x\rangle$ kortere ut for hver gang. Etter fem
+svingninger står $\langle x\rangle$ stille midt i brønnen, mens kula fortsatt svinger like langt ut
+som da den ble sluppet.
 
 <LearningGoals>
 
-- Utlede $d\langle F \rangle/dt$ fra Schrödingerlikningen og avgjøre når en størrelse er en <Term name="Bevegelseskonstant">bevegelseskonstant</Term>.
-- Bruke <Term name="Ehrenfests teorem">Ehrenfests teorem</Term> og forklare når $\langle x \rangle$ følger den klassiske banen eksakt.
+- Bruke ${d\langle F\rangle/dt = (i/\hbar)\langle[\hat H, \hat F]\rangle + \langle\partial\hat F/\partial t\rangle}$ til å finne ut om en størrelse er en <Term name="Bevegelseskonstant">bevegelseskonstant</Term>.
+- Utlede <Term name="Ehrenfests teorem">Ehrenfests teorem</Term> og forklare når $\langle x\rangle$ følger den klassiske banen.
 - Finne sannsynligheten for en degenerert egenverdi og tilstanden rett etter målingen.
-- Normere impulsegenfunksjonene med deltafunksjonen og tolke $|\Phi(p, t)|^2\,dp$.
-- Sette opp Schrödingerlikningen i <Term name="Impulsrommet">impulsrommet</Term>, med $\hat p = p$ og $\hat x = -(\hbar/i)\,\partial/\partial p$.
+- Normere impulsegenfunksjonene med deltafunksjonen og finne sannsynligheter for impulsen fra $\Phi(p, t)$.
+- Regne i <Term name="Impulsrommet">impulsrommet</Term>, med ${\hat p = p}$ og ${\hat x = -(\hbar/i)\,\partial/\partial p}$.
 
 </LearningGoals>
 
-## Tidsutvikling av forventningsverdier
+<ExamText>
 
-Forventningsverdien $\langle F \rangle = \int \Psi^* \hat F\, \Psi\, d\tau$
-avhenger av tida fordi $\Psi$ gjør det, og eventuelt fordi $\hat F$ gjør
-det. Deriver under integraltegnet. Produktregelen gir tre ledd,
+En forventningsverdi endrer seg bare når operatoren ikke kommuterer med $\hat H$, eller når den
+avhenger av tida selv. Ehrenfests teorem gir $\langle x\rangle$ og $\langle p\rangle$ likninger med
+samme form som Newtons, men med kraften midlet over bølgepakken, så $\langle x\rangle$ følger den
+klassiske banen bare når kraften er lineær. En måling av en degenerert egenverdi beholder delen av
+$\Psi$ i det målte nivået. $\Phi(p, t)$ er den samme tilstanden skrevet med impulsene, og
+$|\Phi|^2$ er sannsynlighetstettheten for impulsen.
+
+</ExamText>
+
+## Tidsutviklingen til forventningsverdier
+
+<ExamText>
+
+$\langle F\rangle$ endrer seg fordi $\Psi$ gjør det, etter Schrödingerlikningen, og fordi $\hat F$
+kan avhenge av tida. Derivert med produktregelen får $d\langle F\rangle/dt$ ett ledd der $\hat H$
+virker på $\Psi$ og ett med motsatt fortegn der $\hat H$ virker på $\Psi^*$. $\hat H$ er hermitesk og kan
+flyttes over til $\hat F\Psi$, så bare kommutatoren $[\hat H, \hat F]$ blir igjen. I en egentilstand av
+$\hat H$ gir $\hat H$ tallet $E_n$ fra begge sider, så forventningsverdien av kommutatoren er null. For en fri partikkel kommuterer $\hat p$ med $\hat p^2/2m$, og
+$\langle p\rangle$ er konstant.
+
+</ExamText>
+
+I en stasjonær tilstand $\psi_ne^{-iE_nt/\hbar}$ faller tidsfaktoren bort mellom $\Psi^*$ og $\Psi$, så
+tettheten og forventningsverdien av hver observabel står stille. I superposisjonen av de to laveste
+nivåene i boksen svinger tettheten, og $\langle x\rangle$ svinger med den. Hvilke forventningsverdier som endrer seg,
+og hvor fort, følger av Schrödingerlikningen.
+
+Forventningsverdien er
 
 $$
-\frac{d}{dt}\langle F \rangle = \int \Bigl[(\partial_t\Psi^*)\,\hat F\,\Psi \allowbreak + \Psi^*\,(\partial_t\hat F)\,\Psi \allowbreak + \Psi^*\,\hat F\,\partial_t\Psi\Bigr]\,d\tau.
+\langle F\rangle = \int\Psi^*\,\hat F\,\Psi\,d\tau ,
 $$
 
-Schrödingerlikningen gir $\partial\Psi/\partial t = \hat H\Psi/i\hbar$ og
-$\partial\Psi^*/\partial t = -(\hat H\Psi)^*/i\hbar$. Første og siste ledd
-blir da
+og den endrer seg av to grunner. Tilstanden $\Psi$ endrer seg, og operatoren $\hat F$ kan avhenge
+av tida selv, som når et ytre felt øker med tida. Schrödingerlikningen ${i\hbar\,\partial\Psi/\partial t = \hat H\Psi}$
+sier hvordan $\Psi$ endrer seg: ${\partial\Psi/\partial t = \hat H\Psi/i\hbar}$. $\Psi^*$ endrer seg
+med den komplekskonjugerte, ${\partial\Psi^*/\partial t = -(\hat H\Psi)^*/i\hbar}$, altså med motsatt
+fortegn. Derivert med produktregelen får $d\langle F\rangle/dt$ derfor ett ledd der $\hat H$ virker på
+$\Psi$ til høyre for $\hat F$, og ett med motsatt fortegn der $\hat H$ virker på $\Psi^*$ til venstre.
+Fordi $\hat H$ er hermitesk, kan den flyttes fra $\Psi^*$ over på $\hat F\Psi$, så den står rett foran $\hat F$. Da er det ene
+leddet $\Psi^*\hat F\hat H\Psi$ og det andre $\Psi^*\hat H\hat F\Psi$, og bare forskjellen mellom dem
+blir igjen:
 
-$$
-\begin{aligned}
-&\frac{i}{\hbar}\int \bigl[(\hat H\Psi)^*\,\hat F\,\Psi - \Psi^*\,\hat F\,\hat H\,\Psi\bigr]\,d\tau \\
-&= \frac{i}{\hbar}\int \Psi^*\,(\hat H\hat F - \hat F\hat H)\,\Psi\, d\tau,
-\end{aligned}
-$$
+<Formula tex={"\\frac{d}{dt}\\langle F\\rangle = \\frac{i}{\\hbar}\\,\\bigl\\langle[\\hat H, \\hat F]\\bigr\\rangle + \\Bigl\\langle\\frac{\\partial\\hat F}{\\partial t}\\Bigr\\rangle , \\allowbreak\\qquad [\\hat H, \\hat F] = \\hat H\\hat F - \\hat F\\hat H"} caption={"Ehrenfests generaliserte teorem: tidsutviklingen til forventningsverdien av en observabel $F$."} />
 
-ettersom $\hat H$ er hermitesk: $\int (\hat H\Psi)^*\,\chi\, d\tau = \int
-\Psi^*\,\hat H\chi\, d\tau$ for enhver $\chi$, her $\chi = \hat F\Psi$.
+Formelen stemmer med det du vet om stasjonære tilstander. Er $\Psi$ en egenfunksjon av $\hat H$
+med egenverdi $E_n$, gir $\hat H$ tallet $E_n$ både når den virker til høyre og når den flyttes over
+til venstre. Da er ${\langle[\hat H, \hat F]\rangle = E_n\langle F\rangle - E_n\langle F\rangle = 0}$, og
+alle forventningsverdier står stille, uansett hva $F$ er.
 
-<Formula tex={"\\dfrac{d}{dt}\\langle F \\rangle = \\dfrac{i}{\\hbar}\\,\\bigl\\langle [\\hat H, \\hat F] \\bigr\\rangle + \\Bigl\\langle \\dfrac{\\partial \\hat F}{\\partial t} \\Bigr\\rangle"} caption={"Tidsutviklingen til forventningsverdien av $F$, også kalt Ehrenfests generaliserte teorem."} />
-
-Vanligvis avhenger ikke $\hat F$ av tida, og da står kommutatorleddet igjen
-alene. Kommuterer en
-slik operator med $\hat H$, er $\langle F \rangle$ konstant i enhver
-tilstand, og $F$ er en
-<Term name="Bevegelseskonstant">bevegelseskonstant</Term>. Energien selv er
-det første eksempelet: $[\hat H, \hat H] = 0$, så $\langle E \rangle$ er
-konstant så lenge $\hat H$ ikke avhenger av tida. For en fri partikkel
-kommuterer $\hat p$ med $\hat H = \hat p^2/2m$, så $\langle p \rangle$ er
-konstant, som impulsen til en fri klassisk partikkel.
+Formelen sier også noe om alle tilstander. Kommuterer $\hat F$ med $\hat H$, og avhenger
+$\hat F$ ikke av tida, er ${d\langle F\rangle/dt = 0}$ i enhver tilstand, også i superposisjoner der
+tettheten svinger. $F$ er da en <Term name="Bevegelseskonstant">bevegelseskonstant</Term>. $\hat H$
+kommuterer med seg selv, så energien er alltid en bevegelseskonstant når $\hat H$ ikke avhenger av
+tida. For en fri partikkel er ${\hat H = \hat p^2/2m}$, som kommuterer med $\hat p$, så
+$\langle p\rangle$ står stille i hver tilstand. I en brønn kommuterer ikke $\hat p$ med $V(x)$, og
+$\langle p\rangle$ endrer seg.
 
 <Callout title="Bevegelseskonstant">
-
-Kommuterer en tidsuavhengig operator $\hat F$ med $\hat H$, er
-$\langle F\rangle$ konstant i enhver tilstand.
-
+En tidsuavhengig $\hat F$ som kommuterer med $\hat H$, gir en $\langle F\rangle$ som står stille i enhver tilstand. I en stasjonær tilstand står alle forventningsverdier stille.
 </Callout>
 
-### Ehrenfests teorem
-
-For en partikkel i et potensial, $\hat H = \hat p^2/2m + V(x)$, gir formelen
-for $d\langle F\rangle/dt$ med $\hat F = \hat x$ og $\hat F = \hat p$ to bevegelseslikninger for
-forventningsverdiene. Den første kommutatoren følger av
-$[\hat x, \hat p] = i\hbar$, den andre av $\hat p = (\hbar/i)\,\partial/\partial x$.
-
-<Derivation title="Kommutatorene">
-
-$V(x)$ kommuterer med $\hat x$, så
-
-$$
-\begin{aligned}
-[\hat H, \hat x] &= \frac{1}{2m}[\hat p^2, \hat x] \\
-&= \frac{1}{2m}\bigl(\hat p\,[\hat p, \hat x] + [\hat p, \hat x]\,\hat p\bigr) \\
-&= -\frac{i\hbar}{m}\,\hat p.
-\end{aligned}
-$$
-
-$\hat p$ kommuterer med $\hat p^2$, og med $\hat p = (\hbar/i)\,\partial/\partial x$ er
-
-$$
-\begin{aligned}
-[V, \hat p]\,\Psi &= V\,\frac{\hbar}{i}\frac{\partial\Psi}{\partial x} - \frac{\hbar}{i}\frac{\partial}{\partial x}(V\Psi) \\
-&= i\hbar\,V'(x)\,\Psi.
-\end{aligned}
-$$
-
-Med $\hat F = \hat x$ blir $d\langle x \rangle/dt = (i/\hbar)(-i\hbar/m)\langle p \rangle = \langle p \rangle/m$.
-Med $\hat F = \hat p$ blir $d\langle p \rangle/dt = (i/\hbar)\,i\hbar\,\langle V' \rangle = -\langle V' \rangle$.
-
-</Derivation>
-
-<Statement kind="theorem" name="Ehrenfests teorem" id="ehrenfest-likningene">
-
-For $\hat H = \hat p^2/2m + V(x)$ er
-
-$$
-\frac{d\langle x \rangle}{dt} = \frac{\langle p \rangle}{m}, \qquad \frac{d\langle p \rangle}{dt} = -\bigl\langle V'(x) \bigr\rangle.
-$$
-
-Bevegelseslikningene for forventningsverdiene av posisjon, impuls og kraft
-har samme form som Newtons likninger $dx/dt = p/m$ og $dp/dt = -V'(x)$.
-
-</Statement>
-
-Det ser ut som om $\langle x \rangle$ følger den klassiske banen, men
-høyresiden i den andre likningen er forventningsverdien av kraften,
-$\langle F(x) \rangle$, og ikke kraften i middelposisjonen,
-$F(\langle x \rangle)$. Rekkeutvikle kraften om $\langle x \rangle$,
-$F(x) = F(\langle x \rangle) + (x - \langle x \rangle)\,F'(\langle x \rangle) + \tfrac12 (x - \langle x \rangle)^2 F''(\langle x \rangle) + \dots$,
-og ta forventningsverdien. Det lineære leddet faller bort, ettersom
-$\langle x - \langle x \rangle \rangle = 0$, og
-$\langle (x - \langle x \rangle)^2 \rangle = (\Delta x)^2$:
-
-$$
-\langle F(x) \rangle = F(\langle x \rangle) + \tfrac12\,(\Delta x)^2\,F''(\langle x \rangle) + \dots
-$$
-
-Korreksjonen vokser med bredden $\Delta x$ på bølgepakken og med krumningen
-$F''$ til kraften, og den kan sløyfes når
-$\tfrac12(\Delta x)^2\,|F''| \ll |F|$. For en makroskopisk partikkel er $\Delta x$
-forsvinnende liten, og klassisk mekanikk gjelder. Det samme gjelder en
-mikroskopisk partikkel i et potensial som varierer langsomt over
-$\Delta x$, slik som i en akselerator. I et lineært eller kvadratisk
-potensial er $F'' = 0$, så der følger $\langle x \rangle$ den klassiske
-banen eksakt, uansett hvor bred pakken er. I et $x^4$-potensial er
-$F'' \neq 0$, og $\langle x \rangle$ skiller lag med den klassiske banen,
-raskere jo bredere pakken er.
-
-<Callout title="Klassisk bane">
-
-$\langle x \rangle$ følger den klassiske banen eksakt i et lineært eller
-kvadratisk potensial, der $F'' = 0$. Ellers avviker kraften i
-Ehrenfests teorem fra $F(\langle x \rangle)$ med omtrent
-$\tfrac12(\Delta x)^2F''$.
-
-</Callout>
-
-<Simulation
-  src="/sims/ehrenfest.js"
-  title="Bølgepakke og klassisk partikkel"
-  caption="En bølgepakke og en klassisk partikkel som starter i ro på samme sted, i et harmonisk potensial eller et $x^4$-potensial. Den fylte prikken er $\langle x \rangle$ for pakken, ringen er den klassiske partikkelen."
-  height={300}
-/>
-
-<Example label="Eksamensoppgave" title="Utled tidsutviklingen av en forventningsverdi">
+<Example label="Eksamensoppgave" title="Utled tidsutviklingen til en forventningsverdi">
 <ExamRef id="2022-des" task="4" />
 
 Derive the equation
 
 $$
-\frac{d}{dt}\langle F\rangle = \frac{i}{\hbar}\langle[\hat H, \hat F]\rangle + \left\langle\frac{\partial \hat F}{\partial t}\right\rangle
+\frac{d}{dt}\langle F\rangle = \frac{i}{\hbar}\,\langle[\hat H, \hat F]\rangle + \Bigl\langle\frac{\partial\hat F}{\partial t}\Bigr\rangle \tag{7}
 $$
 
-using the general definition of an expectation value in the state
-$|\psi\rangle$,
+using the general definition of an expectation value in the state $|\psi\rangle$,
 
 $$
-\langle F\rangle = \langle\psi|\hat F|\psi\rangle.
+\langle F\rangle = \langle\psi|\hat F|\psi\rangle. \tag{8}
 $$
 
-You are free to use any formulation of quantum mechanics. Hint: Use the
-product rule.
+You are free to use any formulation of quantum mechanics. Hint: Use the product rule.
 
 <Solution>
-Skriv $\langle F\rangle = \int \Psi^* \hat F \Psi\,d\tau$ og deriver med produktregelen.
-Schrödingerlikningen gir $\partial\Psi/\partial t = \hat H\Psi/(i\hbar)$ og
-$\partial\Psi^*/\partial t = -(\hat H\Psi)^*/(i\hbar)$. Sett inn:
+
+$\langle\psi|\hat F|\psi\rangle$ er forventningsverdien, som integral ${\langle F\rangle = \int\Psi^*\hat F\Psi\,d\tau}$.
+Deriver med produktregelen:
 
 $$
-\frac{d}{dt}\langle F\rangle = -\frac{1}{i\hbar}\int (\hat H\Psi)^* \hat F\Psi\,d\tau \allowbreak + \frac{1}{i\hbar}\int \Psi^* \hat F\hat H\Psi\,d\tau \allowbreak + \left\langle\frac{\partial\hat F}{\partial t}\right\rangle.
+\frac{d\langle F\rangle}{dt} = \int\frac{\partial\Psi^*}{\partial t}\,\hat F\Psi\,d\tau \allowbreak + \int\Psi^*\,\frac{\partial\hat F}{\partial t}\,\Psi\,d\tau \allowbreak + \int\Psi^*\hat F\,\frac{\partial\Psi}{\partial t}\,d\tau .
 $$
 
-Siden $\hat H$ er hermitesk, kan den flyttes over på $\hat F\Psi$ i det første
-integralet: $\int (\hat H\Psi)^*\hat F\Psi\,d\tau = \int \Psi^*\hat H\hat F\Psi\,d\tau$.
-De to første leddene blir da $\frac{1}{i\hbar}\langle \hat F\hat H - \hat H\hat F\rangle = \frac{i}{\hbar}\langle[\hat H, \hat F]\rangle$.
+Schrödingerlikningen gir ${\partial\Psi/\partial t = \hat H\Psi/i\hbar}$ og
+${\partial\Psi^*/\partial t = -(\hat H\Psi)^*/i\hbar}$. Det midterste leddet er
+$\langle\partial\hat F/\partial t\rangle$. De to andre blir
 
-<Answer>$\dfrac{d}{dt}\langle F\rangle = \dfrac{i}{\hbar}\langle[\hat H,\hat F]\rangle + \left\langle\dfrac{\partial\hat F}{\partial t}\right\rangle$, med hermitesiteten til $\hat H$ som det avgjørende steget.</Answer>
+$$
+\frac{1}{i\hbar}\Bigl[\int\Psi^*\hat F\hat H\Psi\,d\tau - \int(\hat H\Psi)^*\,\hat F\Psi\,d\tau\Bigr] .
+$$
+
+$\hat H$ er hermitesk, ${\int(\hat H\Psi)^*\chi\,d\tau = \int\Psi^*\hat H\chi\,d\tau}$. Med ${\chi = \hat F\Psi}$
+blir det siste integralet $\int\Psi^*\hat H\hat F\Psi\,d\tau$, og
+
+$$
+\frac{d\langle F\rangle}{dt} = \frac{1}{i\hbar}\,\langle\hat F\hat H - \hat H\hat F\rangle + \Bigl\langle\frac{\partial\hat F}{\partial t}\Bigr\rangle \allowbreak = \frac{i}{\hbar}\,\langle[\hat H, \hat F]\rangle + \Bigl\langle\frac{\partial\hat F}{\partial t}\Bigr\rangle ,
+$$
+
+fordi ${1/i = -i}$ snur rekkefølgen i kommutatoren.
+
+<Answer>${d\langle F\rangle/dt = (i/\hbar)\langle[\hat H, \hat F]\rangle + \langle\partial\hat F/\partial t\rangle}$. Produktregelen og Schrödingerlikningen gir ett ledd med $\hat H$ på hver side av $\hat F$, og fordi $\hat H$ er hermitesk, er forskjellen en kommutator.</Answer>
+
 </Solution>
 </Example>
 
-## Måling av en degenerert egenverdi
+<Quiz
+  question={"For hvilket potensial er $\\langle p\\rangle$ en bevegelseskonstant i enhver tilstand?"}
+  options={[
+    "${V = 0}$",
+    "${V = -F_0x}$, en jevn kraft $F_0$",
+    "${V = \\tfrac12kx^2}$",
+    "${V \\propto x^4}$",
+  ]}
+  answer={0}
+  explanation={"$\\hat p$ kommuterer med $\\hat p^2/2m$, men ikke med en $V(x)$ som endrer seg med $x$, så bare ${V = 0}$ gir ${d\\langle p\\rangle/dt = 0}$ i enhver tilstand. Den jevne kraften er den fristende feilen. $V$ er en rett linje, men $\\hat p$ deriverer produktet $V\\Psi$ og gir et ledd med ${V' = -F_0}$, så $\\langle p\\rangle$ vokser jevnt, som impulsen til en kule som faller."}
+/>
 
-Målepostulatet sier at systemet rett etter en måling som ga $f_n$, står i en
-egentilstand med egenverdi $f_n$. Er egenverdien ikke-degenerert, finnes
-bare én slik tilstand, $\psi_n$. I en uendelig dyp todimensjonal brønn med like sider har
-derimot $\psi_{12}$ og $\psi_{21}$, med $(n_x, n_y) = (1, 2)$ og $(2, 1)$,
-samme energi, og enhver kombinasjon
-$a\,\psi_{12} + b\,\psi_{21}$ er en egenfunksjon med den energien. En
-energimåling kan ikke skille dem, og postulatet sier ikke hvilken
-kombinasjon systemet står i etterpå. Generelt er egenverdien $f_n$
-<Term name="Degenerasjon">degenerert</Term> når likningen
-$\hat F\psi = f_n\psi$ har flere lineært uavhengige løsninger $\psi_{ni}$.
-Antallet $g_n$ er degenerasjonsgraden, og i brønnen er den 2 for energien
-til $\psi_{12}$.
+## Ehrenfests teorem
 
-Utvikle tilstanden i det ortonormerte egenfunksjonssettet,
-$\Psi = \sum_n \sum_{i=1}^{g_n} c_{ni}\,\psi_{ni}$ med
-$c_{ni} = \int \psi_{ni}^*\,\Psi\,d\tau$. Forventningsverdien er på den ene
-siden $\sum_n P_n f_n$, med $P_n$ som sannsynligheten for å måle $f_n$. På
-den andre siden gir forventningsverdipostulatet
-$\int\Psi^*\hat F\Psi\,d\tau = \sum_n \bigl(\sum_i |c_{ni}|^2\bigr) f_n$.
-For en funksjon $G$ er operatorfunksjonen $G(\hat F)$ operatoren med de
-samme egenfunksjonene som $\hat F$ og egenverdiene $G(f_n)$. Med
-$G(\hat F)$ i stedet for $\hat F$ gir det samme regnestykket
-$\sum_n P_n\,G(f_n) = \sum_n \bigl(\sum_i |c_{ni}|^2\bigr) G(f_n)$
-for enhver $G$. Velg $G(f_n) = 1$ for én bestemt egenverdi og $G = 0$ for
-alle de andre. Da står bare ledd $n$ igjen på hver side, og
-$P_n = \sum_i |c_{ni}|^2$, sannsynligheten for hele
-<Term name="Egenrom">egenrommet</Term>. Delen av $\Psi$ i egenrommet,
-$\Psi_n = \sum_i c_{ni}\,\psi_{ni}$, er delen som er forenlig med $f_n$.
-Kvadratnormen er
-$\lVert\Psi_n\rVert^2 = \int|\Psi_n|^2\,d\tau = \sum_i |c_{ni}|^2$, så
-$P_n = \lVert\Psi_n\rVert^2$.
+<ExamText>
 
-<Formula tex={"P_n = \\sum_{i=1}^{g_n} |c_{ni}|^2 = \\lVert \\Psi_n \\rVert^2"} caption={"Sannsynligheten for måleutfallet $f_n$ når egenverdien er degenerert."} />
+$\hat x$ kommuterer med $V(x)$, så bare den kinetiske energien endrer $\langle x\rangle$, og
+${[\hat p^2, \hat x] = -2i\hbar\hat p}$. $\hat p$ kommuterer med $\hat p^2$, så bare $V$ endrer
+$\langle p\rangle$, og ${[V, \hat p] = i\hbar V'}$. Kraften i likningen er midlet over pakken, og
+${\langle F(x)\rangle = F(\langle x\rangle) + \tfrac12(\Delta x)^2F''(\langle x\rangle) + \cdots}$, der $\Delta x$ er
+bredden til pakken. I x⁴-brønnen vokser kraften raskere enn avstanden, så $\langle F\rangle$ er sterkere
+enn $F(\langle x\rangle)$. Perioden avhenger av utslaget, så delene av pakken kommer ut av takt, og
+pakken flyter ut.
 
-<Statement kind="principle" name="Målepostulatet for en degenerert egenverdi" id="maling-degenerert">
+</ExamText>
 
-Rett etter en måling som ga $f_n$, står systemet i den normerte tilstanden
-$\Psi_n / \lVert \Psi_n \rVert$.
+Simuleringen under viser brønnene fra starten. Pakken følger Schrödingerlikningen, og kula følger
+Newtons andre lov i den samme brønnen. Kula er sluppet fra stedet ${\langle x\rangle}$ hadde ved
+start, med impulsen null, som er $\langle p\rangle$ ved start.
+
+<Simulation
+  src="/sims/pakke-og-kule.js"
+  title="Bølgepakke og kule"
+  height={340}
+  caption="En bølgepakke og en klassisk kule sluppet i ro fra samme sted, i en harmonisk brønn og i en brønn med $V \propto x^4$. Det fylte området er $|\Psi(x, t)|^2$, med sin egen høyde. Den hele pila er kraften pakken får i snitt, den stiplede kraften på en kule som står i $\langle x\rangle$. Enheter med ${\hbar = m = 1}$."
+/>
+
+I den harmoniske brønnen står trekanten rett under kula hele tida, og de to pilene er like lange.
+Sett bredden til 1,2. Pakken puster, den blir smalere og bredere to ganger per svingning, men
+$\langle x\rangle$ følger kula like nøyaktig. Sett bredden tilbake til 0,6 og velg «x⁴». For hver
+svingning snur trekanten nærmere midten, mens kula snur på samme sted. Pakken flyter ut over brønnen.
+Den hele pila, kraften $\langle F\rangle$ pakken får i snitt, er lengre enn den stiplede, kraften
+$F(\langle x\rangle)$ på en kule som står i $\langle x\rangle$.
+
+Forskjellen kommer fra kraften. Bruk formelen for $d\langle F\rangle/dt$ på posisjonen og impulsen,
+med ${\hat H = \hat p^2/2m + V(x)}$. $\hat x$ og $V(x)$ ganger begge med en funksjon av $x$, så de
+kommuterer, og bare den kinetiske energien kan endre $\langle x\rangle$. $\hat p$ kommuterer med
+$\hat p^2$, så bare $V$ kan endre $\langle p\rangle$. Kommutatorene er
+${[\hat p^2/2m, \hat x] = -i\hbar\hat p/m}$ og ${[V(x), \hat p] = i\hbar V'(x)}$, og med dem gir formelen for
+$d\langle F\rangle/dt$ Ehrenfests teorem:
+
+<Statement kind="theorem" name="Ehrenfests teorem" id="ehrenfest-likningene">
+
+For en partikkel med ${\hat H = \hat p^2/2m + V(x)}$ er
+
+$$
+\frac{d\langle x\rangle}{dt} = \frac{\langle p\rangle}{m}, \allowbreak\qquad \frac{d\langle p\rangle}{dt} = -\langle V'(x)\rangle .
+$$
 
 </Statement>
 
-At målingen fjerner delen av $\Psi$ som ikke er forenlig med $f_n$, kalles
-<Term name="Kollaps">kollapsen</Term>. Vektene innenfor egenrommet
-arves fra tilstanden før målingen, så målingen plukker ikke en vilkårlig
-egentilstand med riktig egenverdi.
+<Derivation title="Kommutatorene">
 
-<Example title="måling på en isotrop harmonisk oscillator">
-
-En tredimensjonal isotrop oscillator har ortonormerte egenfunksjoner
-$\psi_{n_x n_y n_z}$ og energier $E_N = \hbar\omega(N + \tfrac32)$ med
-$N = n_x + n_y + n_z$. Ved $t = 0$ prepareres den i
+La ${[V, \hat p]}$ virke på en funksjon $f$:
 
 $$
-\Psi = \sqrt{0{,}4}\,\psi_{000} \allowbreak + \sqrt{0{,}1}\,(\psi_{100} + \psi_{010} + \psi_{001}) \allowbreak + \sqrt{0{,}1}\,(\psi_{200} + i\,\psi_{020} + \psi_{011}).
+[V, \hat p]\,f = V\,\frac{\hbar}{i}\frac{df}{dx} - \frac{\hbar}{i}\frac{d}{dx}(Vf) \allowbreak = -\frac{\hbar}{i}\,V'f = i\hbar\,V'f ,
 $$
 
-Hvilke energier kan en måling gi, med hvilke sannsynligheter, og hvilken
-tilstand står systemet i rett etter en måling som ga $E_2$?
+så ${(i/\hbar)\langle[V, \hat p]\rangle = (i/\hbar)(i\hbar)\langle V'\rangle = -\langle V'\rangle}$.
 
-<Solution>
+Med ${V = x}$ er ${V' = 1}$, så ${[\hat x, \hat p] = i\hbar}$ og ${[\hat p, \hat x] = -i\hbar}$. Da er
 
-De tre delene $\Psi_0$, $\Psi_1$ og $\Psi_2$ har $N = 0$, $1$ og $2$, så
-mulige måleverdier er $E_0 = \tfrac32\hbar\omega$,
-$E_1 = \tfrac52\hbar\omega$ og $E_2 = \tfrac72\hbar\omega$.
-Sannsynlighetene er kvadratnormene: $P_0 = 0{,}4$,
-$P_1 = 3 \cdot 0{,}1 = 0{,}3$ og $P_2 = 3 \cdot 0{,}1 = 0{,}3$, siden
-$|i|^2 = 1$. Summen er 1, så $\Psi$ er normert. Måles $E_2$, står systemet i
-$\Psi_2/\lVert\Psi_2\rVert$.
+$$
+[\hat p^2, \hat x] = \hat p\,[\hat p, \hat x] + [\hat p, \hat x]\,\hat p \allowbreak = -2i\hbar\,\hat p ,
+$$
 
-<Answer>$P_0 = 0{,}4$, $P_1 = 0{,}3$, $P_2 = 0{,}3$; etter målingen er tilstanden $(\psi_{200} + i\,\psi_{020} + \psi_{011})/\sqrt{3}$</Answer>
+så ${(i/\hbar)\langle[\hat p^2/2m, \hat x]\rangle = (i/\hbar)(-2i\hbar/2m)\langle p\rangle = \langle p\rangle/m}$.
 
-</Solution>
+</Derivation>
 
-</Example>
+Likningene har samme form som Newtons, ${dx/dt = p/m}$ og ${dp/dt = F(x)}$ med ${F = -V'}$. Her er
+$F$ kraften, ikke observabelen i formelen for $d\langle F\rangle/dt$. Men høyre side av den andre
+likningen er $\langle F(x)\rangle$, kraften midlet over hele pakken, og ikke kraften
+$F(\langle x\rangle)$ på stedet $\langle x\rangle$. $\langle x\rangle$ følger kula bare når de to er like.
+Bredden til pakken er $\Delta x$, med ${(\Delta x)^2 = \langle(x - \langle x\rangle)^2\rangle}$, og bredden du
+stiller i simuleringen, er $\Delta x$ ved start. Utviklet rundt $\langle x\rangle$ er
 
-Tilstanden etter målingen er altså en egenfunksjon av $\hat F$, men
-egenrommet har mange, og hvilken du får, avhenger av tilstanden før. Skal
-tilstanden fastlegges uansett hva den var før, må du i tillegg måle en
-observabel $A$ der $\hat A$ kommuterer med $\hat F$ og har ulike egenverdier
-innenfor egenrommet. Er $\hat F\psi = f_n\psi$, er
-$\hat F(\hat A\psi) = \hat A\hat F\psi = f_n\,\hat A\psi$, så $\hat A$ fører
-ingen funksjon ut av egenrommet, og innenfor egenrommet kan du velge
-egenfunksjonene til $\hat A$. To operatorer som kommuterer, har derfor et
-fullstendig sett felles egenfunksjoner, og størrelsene kan ha skarpe verdier
-samtidig; slike observable kalles
-<Term name="Kompatible observable">kompatible</Term>. Settet er felles, men
-ved degenerasjon er ikke hver egenfunksjon av den ene en egenfunksjon av den
-andre. For en fri partikkel kommuterer $\hat p$ med $\hat H$, men
-$\cos kx$ er en energiegenfunksjon uten skarp impuls, ettersom den er
-summen av $e^{ikx}$ og $e^{-ikx}$. I hydrogen er $E$, $L^2$ og $L_z$
-kompatible med felles egenfunksjoner $\psi_{nlm}$: en energimåling
-fastlegger $n$, en måling av $L^2$ deretter $l$, og en måling av $L_z$ til
-slutt $m$.
+$$
+\langle F(x)\rangle = F(\langle x\rangle) \allowbreak + \tfrac12(\Delta x)^2\,F''(\langle x\rangle) + \cdots ,
+$$
 
-<Callout title="Kompatible observable">
+der leddet med $F'$ faller bort fordi ${\langle x - \langle x\rangle\rangle = 0}$. I den harmoniske
+brønnen er ${F = -m\omega^2x}$ lineær, ${F'' = 0}$, og ${\langle F\rangle = F(\langle x\rangle)}$ for
+enhver pakke. Da følger $\langle x\rangle$ og $\langle p\rangle$ nøyaktig de samme likningene som
+kula, med de samme startverdiene, og de følger den samme banen. Det samme gjelder en jevn kraft,
+som tyngden.
 
-To kommuterende operatorer har et fullstendig sett felles egenfunksjoner.
-Ved degenerasjon er likevel ikke hver egenfunksjon av den ene en
-egenfunksjon av den andre.
+I x⁴-brønnen er ${F \propto -x^3}$. Den delen av pakken som er lenger ute enn $\langle x\rangle$, blir
+skjøvet hardere inn mot midten enn en kule i $\langle x\rangle$, og delen som er nærmere midten, svakere.
+Kraften vokser mye raskere enn avstanden fra midten, så det den ytre delen får ekstra, er mer enn det
+den indre delen mangler, og ${\langle F\rangle}$ blir sterkere
+enn $F(\langle x\rangle)$. Delene av pakken svinger i tillegg med ulik periode, fordi perioden i denne
+brønnen avhenger av hvor langt ut de svinger, og pakken flyter ut. Når delene er på ulike steder i
+svingningen, ligger snittet av dem nærmere midten. Sett bredden til 0,3 og velg «x⁴». Den smale pakken følger kula
+lenger, fordi leddet med $(\Delta x)^2$ er lite så lenge pakken er smal.
 
+For en kule eller en planet er pakken mye smalere enn avstandene der kraften endrer seg merkbart,
+og den holder seg smal fordi massen er stor. Da er ${\langle F\rangle = F(\langle x\rangle)}$
+med svært god tilnærming, og Newtons lover gjelder for $\langle x\rangle$.
+
+<Callout title="Når $\langle x\rangle$ følger den klassiske banen">
+${\langle F(x)\rangle = F(\langle x\rangle)}$ bare når kraften er lineær over pakken, som i den harmoniske brønnen og for en jevn kraft. Da følger $\langle x\rangle$ den klassiske banen eksakt, ellers bare så lenge pakken er smal.
 </Callout>
 
-Kommuterer operatorene ikke, finnes det ikke et
-fullstendig sett felles egenfunksjoner. For $\hat x$ og $\hat p$ finnes ingen i
-det hele tatt, ettersom en felles egenfunksjon $\psi$ ville gitt
-$(\hat x\hat p - \hat p\hat x)\psi = 0$, mens kommutatoren gir $i\hbar\psi$. En
-måling av den ene ødelegger en skarp verdi for den andre.
+## Måling av en degenerert egenverdi
 
-<Example label="Eksamensoppgave" title="Måling i en todimensjonal brønn">
-<ExamRef id="2024-des" task="1 i" />
+<ExamText>
 
-The energy levels of a 2D infinite well are
+Egenverdien $f_n$ er <Term name="Degenerasjon">degenerert</Term> når flere lineært uavhengige
+egenfunksjoner $\psi_{ni}$ hører til den, $g_n$ stykker. Da er hver kombinasjon av dem også en
+egenfunksjon med $f_n$, og postulat D sier ikke alene hvilken tilstand målingen gir. Målingen gir bare
+verdien, som alle kombinasjonene har, så den endrer ikke kombinasjonen. Sannsynligheten er summen av
+$|c_{ni}|^2$ over egenfunksjonene med $f_n$, fordi alle gir den samme verdien.
 
-$$
-\begin{aligned}
-E_{n_x, n_y} &= \frac{\hbar^2\pi^2}{2mL^2}\left(n_x^2 + n_y^2\right) \\
-&= \epsilon\left(n_x^2 + n_y^2\right),
-\end{aligned}
-$$
+</ExamText>
 
-where $L$ is the width of the square well and $n_x$ and $n_y$ are positive
-integer values ($n_x, n_y = 1, 2, 3, \ldots$). The original wave function is
-composed as
+En partikkel i en todimensjonal harmonisk brønn, ${V = \tfrac12m\omega^2(x^2 + y^2)}$, beveger seg
+som to uavhengige oscillatorer, én langs $x$ og én langs $y$. Egenfunksjonene er produkter,
+${\psi_{n_xn_y} = \psi_{n_x}(x)\,\psi_{n_y}(y)}$, med energiene
 
 $$
-\Psi = \frac{1}{\sqrt{2}}\psi_{11} + \frac{1}{\sqrt{5}}(\psi_{12} + i\psi_{21}) \allowbreak + \frac{1}{\sqrt{10}}\psi_{22}
+E = \hbar\omega\,(n_x + n_y + 1) .
 $$
 
-in terms of the eigenstates referring to the combinations of the quantum
-numbers $n_x$ and $n_y$.
+Det laveste nivået, $\hbar\omega$, har én egenfunksjon, $\psi_{00}$. Nivået $2\hbar\omega$ har to:
+$\psi_{10}$, med to topper langs $x$, og $\psi_{01}$, med to topper langs $y$. En egenverdi med
+flere lineært uavhengige egenfunksjoner er <Term name="Degenerasjon">degenerert</Term>, og antallet
+$g_n$ er degenerasjonsgraden. Her er ${g = 2}$ for $2\hbar\omega$ og ${g = 3}$ for $3\hbar\omega$.
 
-<Quiz
-  question={"Which one of the following option holds true after the measurement?"}
-  options={[
-    "Probability for measuring $E = 5\\epsilon$ is 0.2.",
-    "For $E = 5\\epsilon$, the wave function becomes $\\Psi = \\frac{1}{\\sqrt{2}}(\\psi_{12} + i\\psi_{21})$.",
-    "For $E = 9\\epsilon$, the wave function becomes $\\Psi = \\psi_{22}$.",
-    "The three lowest possible total energies are $E = 2\\epsilon$, $E = 4\\epsilon$, and $E = 5\\epsilon$.",
-    "It is not possible to measure $E = 5\\epsilon$."
-  ]}
-  answer={1}
-  explanation={"Energiene i superposisjonen er $2\\epsilon$ for $\\psi_{11}$, $5\\epsilon$ for både $\\psi_{12}$ og $\\psi_{21}$, og $8\\epsilon$ for $\\psi_{22}$. Nivået $5\\epsilon$ er degenerert, så sannsynligheten er summen $\\tfrac15 + \\tfrac15 = 0{,}4$, ikke 0,2. Måles $5\\epsilon$, er den nye tilstanden projeksjonen på det degenererte rommet, $\\frac{1}{\\sqrt5}{(\\psi_{12} + i\\psi_{21})}$, normert på nytt: $\\frac{1}{\\sqrt2}{(\\psi_{12} + i\\psi_{21})}$. Energien $9\\epsilon$ finnes ikke, og de tre laveste nivåene er $2\\epsilon$, $5\\epsilon$ og $8\\epsilon$."}
+Hver kombinasjon ${a\psi_{10} + b\psi_{01}}$ er også en egenfunksjon med energien $2\hbar\omega$,
+fordi $\hat H$ er lineær og gir $2\hbar\omega$ på begge leddene. Postulat D sier at systemet rett
+etter målingen er i egentilstanden som hører til den målte verdien. For $2\hbar\omega$ finnes det
+uendelig mange slike tilstander, og postulatet sier ikke hvilken.
+
+Simuleringen viser brønnen ovenfra. Tilstanden er halvt i $\hbar\omega$ og halvt i $2\hbar\omega$,
+og knappene «Langs x», «På skrå» og «Rundt» under figuren velger hvilken kombinasjon av $\psi_{10}$ og
+$\psi_{01}$ den har i $2\hbar\omega$.
+
+<Simulation
+  src="/sims/oscillator-2d.js"
+  title="Todimensjonal oscillator"
+  height={480}
+  caption="En partikkel i brønnen ${V = \tfrac12m\omega^2(x^2 + y^2)}$ sett ovenfra. Fargen er $|\Psi(x, y, t)|^2$, tydeligere der tettheten er større, og sirklene er der $V$ er konstant. Nivåene står med egenfunksjonene sine; en egenfunksjon tilstanden ikke har noen del i, er svak. Tilstanden er ${\tfrac{1}{\sqrt2}\psi_{00} + \tfrac{1}{\sqrt2}(a\psi_{10} + b\psi_{01})}$, med ${(a, b) = (1, 0)}$ langs $x$, ${(1, 1)/\sqrt2}$ på skrå og ${(1, i)/\sqrt2}$ rundt."
 />
 
+Med «På skrå» svinger tettheten fram og tilbake langs diagonalen. Trykk «Mål energien». Målingen
+gir $\hbar\omega$ eller $2\hbar\omega$, hver med sannsynlighet $\tfrac12$. Gir den $\hbar\omega$, blir
+tettheten en rund flekk midt i brønnen. Gir den $2\hbar\omega$, blir tettheten to topper langs
+diagonalen, og de står stille. Tilstanden er ikke $\psi_{10}$ eller $\psi_{01}$, men den samme
+kombinasjonen ${(\psi_{10} + \psi_{01})/\sqrt2}$ som var der før målingen. Trykk «Forbered på nytt»
+og mål til du har sett begge verdiene. Velg så «Rundt». Nå går tettheten i ring, og etter
+$2\hbar\omega$ står det igjen en ring som ikke rører seg.
+
+En måling som gir $2\hbar\omega$, sier bare at energien er $2\hbar\omega$. Alle kombinasjonene i nivået gir den samme verdien, så
+ingenting i målingen skiller dem, og målingen endrer ikke kombinasjonen. Den fjerner delen av $\Psi$
+i de andre nivåene og beholder resten slik den var.
+
+Det samme gjelder enhver observabel $F$ med en degenerert egenverdi $f_n$. Skriv tilstanden før
+målingen med en ortonormert basis av egenfunksjoner $\psi_{ni}$ av $\hat F$, der ${i = 1, \dots, g_n}$
+teller egenfunksjonene med egenverdien $f_n$:
+
+$$
+\Psi = \sum_n\Psi_n, \allowbreak\qquad \Psi_n = \sum_{i=1}^{g_n}c_{ni}\,\psi_{ni}, \allowbreak\qquad c_{ni} = \int\psi_{ni}^*\,\Psi\,d\tau .
+$$
+
+$\Psi_n$ er delen av $\Psi$ med egenverdien $f_n$. Alle $\psi_{ni}$ i denne delen gir den samme verdien
+$f_n$, så sannsynlighetene deres legges sammen:
+
+<Formula tex={"P_n = \\sum_{i=1}^{g_n}|c_{ni}|^2 = \\lVert\\Psi_n\\rVert^2"} caption={"Sannsynligheten for å måle en degenerert egenverdi $f_n$ med degenerasjonsgrad $g_n$. $\\lVert\\Psi_n\\rVert$ er normen til delen av $\\Psi$ med egenverdien $f_n$."} />
+
+<Derivation title="Sannsynligheten fra postulat C">
+
+Sett ${\Psi = \sum_{n,i}c_{ni}\psi_{ni}}$ inn i forventningsverdien. $\hat F$ er hermitesk og gir $f_n$
+på hver $\psi_{ni}$:
+
+$$
+\langle F\rangle = \int(\hat F\Psi)^*\,\Psi\,d\tau \allowbreak = \sum_{n,i}c_{ni}^*\,f_n\int\psi_{ni}^*\,\Psi\,d\tau \allowbreak = \sum_n\Bigl(\sum_{i=1}^{g_n}|c_{ni}|^2\Bigr)f_n .
+$$
+
+Snittet av måleverdiene er også $\sum_nP_nf_n$. Begge uttrykkene gjelder for enhver $\Psi$, så
+${P_n = \sum_i|c_{ni}|^2}$.
+
+</Derivation>
+
+Rett etter målingen er $\Psi_n$ alt som er igjen, delt på normen sin så tilstanden er normert:
+
+<Statement kind="principle" name="Postulat D(ii) for en degenerert egenverdi" id="maling-degenerert">
+
+Rett etter at egenverdien $f_n$ er målt, er systemet i den normerte tilstanden
+
+$$
+\frac{\Psi_n}{\lVert\Psi_n\rVert} = \frac{\sum_{i=1}^{g_n}c_{ni}\psi_{ni}}{\bigl\lVert\sum_{i=1}^{g_n}c_{ni}\psi_{ni}\bigr\rVert} .
+$$
+
+</Statement>
+
+Når $f_n$ har én egenfunksjon, er ${\Psi_n/\lVert\Psi_n\rVert}$ den egenfunksjonen, gange en fase, og
+postulatet er det samme som for en ikke-degenerert egenverdi. Den delen av $\Psi$ som ikke er forenlig
+med $f_n$, fjernes. Dette er <Term name="Kollaps">kollapsen</Term> av bølgefunksjonen.
+
+<Callout title="Hva målingen beholder">
+Målingen skiller ikke mellom egenfunksjonene med den målte egenverdien, så forholdene og fasene mellom $c_{ni}$ er de samme etter målingen som før.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Energimåling i en todimensjonal oscillator">
+<ExamRef id="2025-des" task="1 l" />
+
+The energy eigenvalues of a two-dimensional isotropic harmonic oscillator are
+
+$$
+E_{n_x, n_y} = \hbar\omega\,(n_x + n_y + 1) = \epsilon\,(n_x + n_y + 1), \tag{10}
+$$
+
+with $n_x, n_y = 0, 1, 2, \dots$ and $\epsilon = \hbar\omega$. The quantum state is
+
+$$
+\Psi = \frac{1}{\sqrt2}\,\psi_{0,0} + \frac{1}{\sqrt5}\left(\psi_{0,1} + i\psi_{1,0}\right) + \frac{1}{\sqrt{10}}\,\psi_{1,1}, \tag{11}
+$$
+
+where $\psi_{n_x, n_y}$ are orthonormal energy eigenstates.
+
+<Quiz
+  question={"Which one of the following statements is correct?"}
+  options={[
+    "For $E = 2\\epsilon$, the correct form of the resulting wavefunction is $\\Psi = \\frac{1}{2}(\\psi_{0,1} + i\\psi_{1,0})$.",
+    "For $E = 3\\epsilon$, the post-measurement wavefunction is $\\Psi = \\frac{1}{\\sqrt{10}}\\psi_{1,1}$.",
+    "The three lowest possible total energies are $E = 0$, $E = \\epsilon$, and $E = 2\\epsilon$.",
+    "It is not possible to measure $E = 2\\epsilon$.",
+    "Probability for measuring $E = 2\\epsilon$ is 0.4.",
+  ]}
+  answer={4}
+  explanation={"$\\psi_{0,1}$ og $\\psi_{1,0}$ har begge ${E = 2\\epsilon}$, så ${P(2\\epsilon) = \\tfrac15 + \\tfrac15 = 0{,}4}$ (E). Tilstanden etter målingen er ${(\\psi_{0,1} + i\\psi_{1,0})/\\sqrt2}$, normert med ${\\lVert\\Psi_n\\rVert = \\sqrt{2/5}}$, ikke med faktoren $\\tfrac12$ i A. Etter $3\\epsilon$ er tilstanden $\\psi_{1,1}$ med koeffisient 1, så B er ikke normert. De laveste energiene i tilstanden er $\\epsilon$, $2\\epsilon$ og $3\\epsilon$, aldri 0 (C), og $2\\epsilon$ kan måles (D)."}
+/>
 </Example>
 
 ## Impulsegenfunksjonene
 
-Egenverdilikningen $\hat p_x\psi = p\,\psi$ med
-$\hat p_x = (\hbar/i)\,d/dx$ har løsningene $\psi_p(x) = A\,e^{ipx/\hbar}$,
-plane bølger, for alle reelle $p$. En kompleks $p$ ville gitt en løsning som
-vokser uten grense i den ene retningen. Spekteret er altså kontinuerlig. Men
-$|\psi_p|^2 = |A|^2$ er konstant, så $\int |\psi_p|^2\,dx$ divergerer, og
-egenfunksjonene kan ikke normeres til 1. I stedet velges $A$ slik at
+<ExamText>
 
-<Formula tex={"\\int_{-\\infty}^{\\infty} \\psi_{p'}^*(x)\\,\\psi_p(x)\\,dx = \\delta(p - p')"} caption={"Deltafunksjonsnormering. Motstykket til $\\int \\psi_{n'}^*\\psi_n\\,dx = \\delta_{nn'}$ for et diskret spektrum."} />
+${\hat p\psi = p\psi}$ med ${\hat p = (\hbar/i)\,d/dx}$ gir planbølgen ${\psi_p = Ae^{ipx/\hbar}}$, med
+reell $p$ så den ikke vokser over alle grenser. $|\psi_p|^2$ er den samme overalt, så partikkelen
+kan være hvor som helst, og $\int|\psi_p|^2\,dx$ er uendelig. Integralet
+${\int e^{iyx}\,dx = 2\pi\,\delta(y)}$ gir ${A = 1/\sqrt{2\pi\hbar}}$. En fysisk tilstand er en sum av
+mange planbølger.
 
-Integralframstillingen er $\delta(y) = (2\pi)^{-1}\int e^{iyx}\,dx$. Med
-$y = (p - p')/\hbar$ er
-$\int e^{i(p - p')x/\hbar}\,dx = 2\pi\,\delta\bigl((p - p')/\hbar\bigr) = 2\pi\hbar\,\delta(p - p')$,
-ettersom $\delta(u/\hbar) = \hbar\,\delta(u)$. Venstresiden blir
-$2\pi\hbar\,|A|^2\,\delta(p - p')$, så $A = (2\pi\hbar)^{-1/2}$
-(<FormulaRef id="impuls-egenfunksjoner" />).
+</ExamText>
 
-Posisjonsoperatoren har også et kontinuerlig spektrum.
-$\hat x\,\psi_y = y\,\psi_y$ har løsningen $\psi_y(x) = \delta(x - y)$, som
-er null overalt unntatt i $x = y$, og den er deltafunksjonsnormert på samme
-måte. Verken $\psi_p$ eller $\psi_y$ kan normeres til 1, så ingen av dem er en
-fysisk tilstand. De er idealiseringer: en posisjonsmåling som ga $x'$,
-etterlater en smal topp rundt $x'$, og $\delta(x - x')$ er grensen når
-toppen blir uendelig smal.
-
-<Compare>
-
-<CompareCol title="Diskret spektrum">
-
-- $\hat F\psi_n = f_n\,\psi_n$
-- $\int \psi_{n'}^*\psi_n\,d\tau = \delta_{nn'}$
-- $\Psi = \sum_n c_n\,\psi_n$ med $c_n = \int \psi_n^*\,\Psi\,d\tau$
-- $P_n = |c_n|^2$ er sannsynligheten for $f_n$
-
-</CompareCol>
-
-<CompareCol title="Kontinuerlig spektrum">
-
-- $\hat F\psi_f = f\,\psi_f$
-- $\int \psi_{f'}^*\psi_f\,d\tau = \delta(f - f')$
-- $\Psi = \int c(f)\,\psi_f\,df$ med $c(f) = \int \psi_f^*\,\Psi\,d\tau$
-- $|c(f)|^2\,df$ er sannsynligheten for et resultat i $(f, f + df)$
-
-</CompareCol>
-
-</Compare>
-
-## Sannsynlighetstettheten i impulsrommet
-
-Med impulsegenfunksjonene som basis er utviklingen av $\Psi$ et
-fourierintegral, $\Psi(x, t) = \int \Phi(p, t)\,\psi_p(x)\,dp$, og
-koeffisienten finner du ved å projisere på $\psi_p$.
-
-<Formula tex={"\\Phi(p, t) = \\int_{-\\infty}^{\\infty} \\psi_p^*(x)\\, \\Psi(x, t)\\, dx"} caption={"Bølgefunksjonen i impulsrommet er fouriertransformen av $\\Psi$."} />
-
-Tolkningen av $\Phi$ følger av å regne ut $\langle p_x\rangle$ på to måter.
-Måles $p_x$ mange ganger på et ensemble i tilstanden $\Psi$, er
-$\langle p_x \rangle = \int P(p, t)\,p\,dp$, der $P(p, t)\,dp$ er
-sannsynligheten for et resultat i $[p, p + dp]$. Forventningsverdipostulatet
-gir samtidig
+Energien i en brønn har bare bestemte verdier. Impulsen til en fri partikkel kan ha hvilken som
+helst verdi, og spekteret av $\hat p$ er kontinuerlig. Egenverdilikningen er
 
 $$
-\begin{aligned}
-\langle p_x \rangle &= \int (\hat p_x\Psi)^*\,\Psi\,dx \\
-&= \int dp\,\Phi^*(p, t)\,p \int \psi_p^*(x)\,\Psi(x, t)\,dx \\
-&= \int p\,|\Phi(p, t)|^2\,dp.
-\end{aligned}
+\hat p\,\psi = \frac{\hbar}{i}\frac{d\psi}{dx} = p\,\psi \allowbreak\quad\Rightarrow\quad \psi_p(x) = A\,e^{ipx/\hbar} ,
 $$
 
-Her er den hermiteske $\hat p_x$ flyttet over på den venstre faktoren,
-utviklingen av $\Psi$ satt inn, $\hat p_x\psi_p = p\,\psi_p$ brukt og
-rekkefølgen på integralene byttet. Det samme regnestykket med
-$G(\hat p_x)$ i stedet for $\hat p_x$ gir
-$\int P(p, t)\,G(p)\,dp = \int G(p)\,|\Phi(p, t)|^2\,dp$ for enhver $G$,
-ettersom $G(\hat p_x)\psi_p = G(p)\,\psi_p$. Velg $G = 1$ i et lite
-intervall $[p, p + dp]$ og $G = 0$ ellers. Da er venstresiden
-$P(p, t)\,dp$ og høyresiden $|\Phi(p, t)|^2\,dp$, så
-$P(p, t) = |\Phi(p, t)|^2$.
+en planbølge med bølgelengde ${\lambda = h/p}$. $p$ må være reell. Med en imaginær del ville
+$\psi_p$ vokse over alle grenser på den ene siden.
+
+Tettheten ${|\psi_p|^2 = |A|^2}$ er den samme overalt. En partikkel med helt bestemt impuls kan være
+hvor som helst med lik sannsynlighet, og $\int|\psi_p|^2\,dx$ er uendelig. Ingen fysisk tilstand er
+derfor en ren planbølge. En tone med én eksakt frekvens er det samme for lyd: den må ha lydt i all
+tid og fortsette for alltid, mens enhver virkelig lyd som starter og stopper, har et bånd av
+frekvenser i seg. Tida for lyden svarer til $x$ for planbølgen, og frekvensen til $p$. Planbølgene er
+byggeklosser. En fysisk tilstand er en sum av mange av dem, slik en
+lyd er en sum av toner.
+
+Byggeklossene trenger likevel en normering. For egenfunksjoner med diskret spektrum er
+${\int\psi_{n'}^*\psi_n\,dx = \delta_{nn'}}$. Det kontinuerlige motstykket er deltafunksjonen:
+
+<Formula tex={"\\int_{-\\infty}^{\\infty}\\psi_{p'}^*(x)\\,\\psi_p(x)\\,dx = \\delta(p - p') , \\allowbreak\\qquad \\psi_p(x) = \\frac{1}{\\sqrt{2\\pi\\hbar}}\\,e^{ipx/\\hbar}"} caption={"Impulsegenfunksjonene med deltafunksjonsnormering. Integralet er null for $p \\neq p'$ og uendelig for $p = p'$."} />
+
+Konstanten $A$ kommer fra integralet
+
+$$
+\int_{-\infty}^{\infty}e^{iyx}\,dx = 2\pi\,\delta(y) .
+$$
+
+For ${y \neq 0}$ svinger $e^{iyx}$ og bidragene opphever hverandre, og for ${y = 0}$ er integralet
+uendelig. Over et endelig intervall er ${\int_{-L}^{L}e^{iyx}\,dx = 2\sin(yL)/y}$, en topp rundt ${y = 0}$
+med areal $2\pi$ for enhver $L$, og toppen blir smalere og høyere når $L$ vokser. Med ${y = (p - p')/\hbar}$ er
+
+$$
+\int\psi_{p'}^*\psi_p\,dx = |A|^2\int e^{i(p - p')x/\hbar}\,dx \allowbreak = |A|^2\,2\pi\hbar\,\delta(p - p') ,
+$$
+
+fordi ${\delta((p - p')/\hbar) = \hbar\,\delta(p - p')}$. Derfor er ${|A| = 1/\sqrt{2\pi\hbar}}$, og $A$
+velges reell og positiv. Egenfunksjonene til $\hat x$ normeres på samme måte:
+${\psi_{x'}(x) = \delta(x - x')}$ gir ${\int\psi_{x''}^*\psi_{x'}\,dx = \delta(x' - x'')}$.
+
+<Callout title="Deltafunksjonsnormering">
+En planbølge kan ikke normeres til 1 og er ingen fysisk tilstand. Impulsegenfunksjonene ${\psi_p = e^{ipx/\hbar}/\sqrt{2\pi\hbar}}$ normeres til ${\delta(p - p')}$.
+</Callout>
+
+## Bølgefunksjonen i impulsrommet
+
+<ExamText>
+
+Enhver $\Psi$ er en sum av planbølger, ${\Psi(x, t) = \int\Phi(p, t)\,\psi_p(x)\,dp}$, og $\Phi$ er
+motstykket til $c_n$. $\Phi$ og $\Psi$ bestemmer hverandre. Postulat C gir
+${\langle p\rangle = \int p\,|\Phi|^2\,dp}$, et vektet snitt, så $|\Phi|^2$ er sannsynlighetstettheten for
+impulsen, det kontinuerlige motstykket til $|c_n|^2$, og ${\int|\Phi|^2\,dp = 1}$.
+
+</ExamText>
+
+En tilstand i boksen er en sum ${\sum_nc_n\psi_n}$ av egenfunksjonene til $\hat H$. På samme måte er
+enhver tilstand en sum av egenfunksjonene til $\hat p$. Når spekteret er kontinuerlig, blir summen et
+integral og koeffisienten $c_n$ en funksjon $\Phi(p, t)$:
+
+$$
+\Psi(x, t) = \int_{-\infty}^{\infty}\Phi(p, t)\,\psi_p(x)\,dp .
+$$
+
+Koeffisientene finnes som før, ved å gange med $\psi_p^*$ og integrere. Deltafunksjonen plukker ut
+den ene impulsen:
+
+<Formula tex={"\\Phi(p, t) = \\int_{-\\infty}^{\\infty}\\psi_p^*(x)\\,\\Psi(x, t)\\,dx"} caption={"Bølgefunksjonen i impulsrommet, motstykket til ${c_n = \\int\\psi_n^*\\Psi\\,d\\tau}$."} />
+
+Integralet er fouriertransformen av $\Psi$, og $\Psi$ er den omvendte transformen av $\Phi$. Den ene
+bestemmer den andre, så $\Phi$ og $\Psi$ beskriver den samme tilstanden. Simuleringen under viser én pakke på
+begge måter.
+
+<Simulation
+  src="/sims/impulsrommet.js"
+  title="Posisjon og impuls"
+  height={380}
+  caption="Én fri bølgepakke, øverst i posisjon og nederst i impuls. Den tynne linja er realdelen av $\Psi$, med egen skala. Enheter med ${\hbar = m = 1}$."
+/>
+
+Gjør pakken smalere. $|\Phi|^2$ blir bredere, fordi en smal pakke trenger mange impulser for å bygge
+seg opp på ett sted og bli borte ellers. Et kort klapp har et bredt bånd av frekvenser, og en lang tone
+har et smalt. Øk så $\langle p\rangle$. $|\Phi|^2$ flytter seg mot høyre, og bølgene i realdelen blir
+kortere, fordi en planbølge med impuls $p$ har bølgelengden ${h/p}$.
+
+Forventningsverdien av impulsen viser hva $|\Phi|^2$ betyr. Snittet av impulsene er ${\langle p\rangle = \int\Psi^*\hat p\,\Psi\,dx}$.
+Skrevet med $\Phi$ gir $\hat p$ tallet $p$ på hver planbølge, og integralet over $x$ plukker ut
+$\Phi(p)$, så
+
+$$
+\langle p\rangle = \int_{-\infty}^{\infty}p\,|\Phi(p, t)|^2\,dp .
+$$
+
+Integralet er et vektet snitt med vekten $|\Phi|^2$, slik ${\langle x\rangle = \int x|\Psi|^2\,dx}$ er et
+vektet snitt med vekten $|\Psi|^2$. På samme måte er ${\langle F(p)\rangle = \int F(p)\,|\Phi|^2\,dp}$ for
+enhver funksjon av $p$, så $|\Phi|^2$ er
+sannsynlighetstettheten for impulsen.
+
+<Derivation title="Snittet av impulsene skrevet med Φ">
+
+Sett ${\Psi = \int\Phi(p)\psi_p\,dp}$ inn til venstre i integralet, og bruk at $\hat p$ er hermitesk og
+${\hat p\psi_p = p\psi_p}$:
+
+$$
+\langle p\rangle = \int(\hat p\Psi)^*\,\Psi\,dx \allowbreak = \int dp\,\Phi^*(p)\,p\int\psi_p^*\,\Psi\,dx \allowbreak = \int p\,|\Phi(p)|^2\,dp .
+$$
+
+Det innerste integralet er $\Phi(p)$ etter formelen over.
+
+</Derivation>
 
 <Statement kind="principle" name="Sannsynlighetstettheten i impulsrommet" id="sannsynlighet-impulsrommet">
 
-Er systemet i tilstanden $\Psi(x, t)$, er sannsynligheten for å måle $p_x$ i
-$(p, p + dp)$ lik $|\Phi(p, t)|^2\,dp$. $|\Phi|^2$ er
-sannsynlighetstettheten i impulsrommet, slik $|\Psi|^2$ er det i
-posisjonsrommet.
+Er systemet i tilstanden $\Psi(x, t)$, er sannsynligheten for at en måling av impulsen gir en verdi
+mellom $p$ og ${p + dp}$, lik
+
+$$
+|\Phi(p, t)|^2\,dp = \Bigl|\int_{-\infty}^{\infty}\psi_p^*(x)\,\Psi(x, t)\,dx\Bigr|^2dp .
+$$
 
 </Statement>
 
-<Video
-  id="https://www.youtube.com/watch?v=MBnnXbOM5S4"
-  title="The more general uncertainty principle, regarding Fourier transforms"
-  channel="3Blue1Brown"
-  duration="18:06"
-  caption="En funksjon og fouriertransformen kan ikke begge være smale, så en smal $\Psi$ gir en bred $\Phi$. Videoen viser sammenhengen med dopplerradar før den kommer til kvantepartikler som bølger."
-  number={1}
-/>
+Sannsynlighetene for alle impulser summerer seg til 1, så ${\int|\Phi|^2\,dp = 1}$ når $\Psi$ er
+normert. En diskret måleverdi har sannsynligheten $|c_n|^2$. En kontinuerlig måleverdi har en tetthet,
+og bare et intervall $dp$ har en sannsynlighet.
 
-<Example label="Eksamensoppgave" title="En bølgefunksjon gitt i impulsrommet">
+<Callout title="Smal i $x$, bred i $p$">
+En pakke som er smal i posisjon, har en bred fordeling av impulser, og en pakke med smal impulsfordeling er bred i posisjon.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Normering og ⟨p²⟩ i impulsrommet">
 <ExamRef id="2024-des" task="1 h" />
 
-Consider a particle in one dimension represented by the wave function in
-momentum space
+Consider a particle in one dimension represented by the wave function in momentum space
 
 $$
-\phi(p) = \begin{cases} C, & \text{for } 0 \le p \le p_0, \\ 0, & \text{otherwise.} \end{cases}
+\phi(p) = \begin{cases} C, & \text{for } 0 \le p \le p_0, \\ 0, & \text{otherwise.} \end{cases} \tag{4}
 $$
 
 <Quiz
   question={"Which one of the following options holds true?"}
   options={[
-    "$C = \\dfrac{1}{\\sqrt{p_0}}$, $\\langle p^2\\rangle = \\dfrac{p_0^2}{3}$.",
-    "$C = \\dfrac{1}{p_0}$, $\\langle p^2\\rangle = \\dfrac{p_0^2}{4}$.",
-    "$C = \\dfrac{\\sqrt{2}}{p_0}$, $\\langle p^2\\rangle = \\dfrac{p_0^2}{3}$.",
-    "$C = \\dfrac{1}{\\sqrt{2p_0}}$, $\\langle p^2\\rangle = \\dfrac{p_0^2}{6}$.",
-    "$C = \\dfrac{\\sqrt{3}}{p_0}$, $\\langle p^2\\rangle = \\dfrac{p_0^2}{5}$."
+    "$C = 1/\\sqrt{p_0}$, $\\langle p^2\\rangle = p_0^2/3$.",
+    "$C = 1/p_0$, $\\langle p^2\\rangle = p_0^2/4$.",
+    "$C = \\sqrt2/p_0$, $\\langle p^2\\rangle = p_0^2/3$.",
+    "$C = 1/\\sqrt{2p_0}$, $\\langle p^2\\rangle = p_0^2/6$.",
+    "$C = \\sqrt3/p_0$, $\\langle p^2\\rangle = p_0^2/5$.",
   ]}
   answer={0}
-  explanation={"$|\\phi(p)|^2$ er sannsynlighetstettheten i impulsrommet, så $\\int_0^{p_0} C^2\\,dp = C^2 p_0 = 1$ gir $C = 1/\\sqrt{p_0}$. Forventningsverdien av en funksjon av $p$ er integralet av funksjonen mot tettheten: $\\langle p^2\\rangle = \\int_0^{p_0} p^2\\,|\\phi(p)|^2\\,dp = (1/p_0)(p_0^3/3) = p_0^2/3$."}
+  explanation={"Normeringen er ${\\int|\\phi|^2\\,dp = C^2p_0 = 1}$, så ${C = 1/\\sqrt{p_0}}$. $|\\phi|^2$ er sannsynlighetstettheten for impulsen, så ${\\langle p^2\\rangle = \\int_0^{p_0}p^2\\,C^2\\,dp = p_0^2/3}$ (A). B og C normerer $\\phi$ og ikke $|\\phi|^2$."}
 />
-
 </Example>
 
 ## Kvantemekanikk i impulsrommet
 
-$\Phi(p, t)$ kan brukes som bølgefunksjon i en egen formulering av teorien,
-der postulat C får formen $\langle F \rangle = \int \Phi^*\hat F\,\Phi\,dp$.
-Da gjenstår det å finne operatorene. For en observabel som bare avhenger av $p$, er
-$\langle F(p) \rangle = \int |\Phi|^2\,F(p)\,dp$ fordi $|\Phi|^2$ er
-sannsynlighetstettheten. Skrevet som
+<ExamText>
+
+I impulsrommet er $\Phi(p, t)$ bølgefunksjonen. $\hat p$ gir $p$ på hver planbølge, så den ganger
+med $p$. $\Phi$ er bygd av $e^{-ipx/\hbar}$, og $-(\hbar/i)\,\partial/\partial p$ henter $x$ ned fra den,
+så $\hat x$ deriverer. Et potensial blir $V(\hat x)$ med denne $\hat x$ satt inn, og Schrödingerlikningen
+for $\Phi$ har den samme $\hat H$.
+
+</ExamText>
+
+Med $\Phi(p, t)$ som bølgefunksjon har ${\langle F(p)\rangle = \int\Phi^*F(p)\,\Phi\,dp}$ samme form som
+i posisjonsrommet, så impulsoperatoren ganger med $p$, slik posisjonsoperatoren ganger med $x$ i
+posisjonsrommet.
+
+Posisjonsoperatoren finnes ved å se hva ${x\Psi}$ blir i impulsrommet. $\Phi$ er bygd av
+${\psi_p^* = e^{-ipx/\hbar}/\sqrt{2\pi\hbar}}$, og en derivasjon med hensyn på $p$ henter $x$ ned fra
+eksponenten:
 
 $$
-\langle F(p) \rangle = \int \Phi^*\,F(p)\,\Phi\,dp
+x\,e^{-ipx/\hbar} = -\frac{\hbar}{i}\frac{\partial}{\partial p}\,e^{-ipx/\hbar} \allowbreak\quad\Rightarrow\quad \int\psi_p^*\,x\,\Psi\,dx \allowbreak = -\frac{\hbar}{i}\frac{\partial}{\partial p}\int\psi_p^*\,\Psi\,dx \allowbreak = -\frac{\hbar}{i}\frac{\partial\Phi}{\partial p} .
 $$
 
-har integralet samme form som $\int \Psi^* \hat F\,\Psi\,dx$, så $\hat p = p$, ren multiplikasjon, slik $\hat x = x$ er det i
-posisjonsrommet. Den kinetiske energien $\hat p^2/2m$ blir dermed
-multiplikasjon med $p^2/2m$.
+Fortegnet er motsatt av fortegnet i ${\hat p = (\hbar/i)\,\partial/\partial x}$, fordi $\Phi$ er bygd av den
+komplekskonjugerte planbølgen. Et potensial ${V(x) = \sum_nv_nx^n}$ blir operatoren
+${V(\hat x) = \sum_nv_n\hat x^n}$, med $\hat x$ satt inn for $x$.
 
-Posisjonen krever et regnestykke. Start i posisjonsrommet, med
-$\langle x^n \rangle = \int (x^n\Psi)^*\,\Psi\,dx$, og sett inn utviklingen
-av $\Psi$. Identiteten
-$x\,e^{ipx/\hbar} = (\hbar/i)\,\partial_p\,e^{ipx/\hbar}$ gir
-$x^n\psi_p = \bigl((\hbar/i)\,\partial/\partial p\bigr)^n\psi_p$.
-Konjugeringen snur fortegnet på $i$, og $p$-derivasjonen kan tas utenfor
-$x$-integralet, som er $\Phi(p, t)$:
+<Formula tex={"\\hat p = p, \\allowbreak\\qquad \\hat x = -\\frac{\\hbar}{i}\\frac{\\partial}{\\partial p} = i\\hbar\\frac{\\partial}{\\partial p}"} caption={"Operatorene i impulsrommet. ${\\langle x\\rangle = \\int\\Phi^*\\hat x\\,\\Phi\\,dp}$."} />
 
-$$
-\langle x^n \rangle = \int \Phi^*(p, t)\Bigl(-\frac{\hbar}{i}\frac{\partial}{\partial p}\Bigr)^n \Phi(p, t)\,dp.
-$$
+<Derivation title="⟨xⁿ⟩ skrevet med Φ">
 
-Sammenliknet med $\langle F \rangle = \int\Phi^*\hat F\Phi\,dp$ er da
-$\hat x = -(\hbar/i)\,\partial/\partial p$. Et potensial
-$V(x) = \sum_n v_n x^n$ blir operatorfunksjonen
-$\hat V = \sum_n v_n\,\hat x^{\,n}$, altså $V$ med $\hat x$ satt inn.
-Kommutatoren er den samme som før, $[\hat x, \hat p] = i\hbar$.
-
-$\Phi$ inneholder all informasjon om systemet, for $\Psi$ og $\Phi$ er et
-fourierpar og bestemmer hverandre. $\Phi$ følger sin egen Schrödingerlikning.
-
-<Derivation title="Schrödingerlikningen for Φ">
-
-Deriver $\Phi = \int\psi_p^*\,\Psi\,dx$ med hensyn på tida og sett inn
-Schrödingerlikningen for $\Psi$:
+Sett ${\Psi = \int\Phi(p)\psi_p\,dp}$ inn i ${\langle x^n\rangle = \int(x^n\Psi)^*\,\Psi\,dx}$, og bruk
+${x^n\psi_p = (\tfrac{\hbar}{i}\partial_p)^n\psi_p}$, altså ${x^n\psi_p^* = (-\tfrac{\hbar}{i}\partial_p)^n\psi_p^*}$:
 
 $$
-i\hbar\,\partial_t\Phi = \int \psi_p^*\,i\hbar\,\partial_t\Psi\,dx = \int \psi_p^*\,\hat H\Psi\,dx.
+\langle x^n\rangle = \int dp\,\Phi^*(p)\Bigl(-\frac{\hbar}{i}\frac{\partial}{\partial p}\Bigr)^n\int\psi_p^*\,\Psi\,dx \allowbreak = \int\Phi^*\Bigl(-\frac{\hbar}{i}\frac{\partial}{\partial p}\Bigr)^n\Phi\,dp .
 $$
 
-Flytt den hermiteske $\hat p^2/2m$ over på $\psi_p^*$. Den gir tallet
-$p^2/2m$, og leddet blir $(p^2/2m)\,\Phi$. I potensialleddet er
-$x\,\psi_p^* = -(\hbar/i)\,\partial_p\psi_p^*$, identiteten over konjugert, så
-hver potens $x^n$ blir $\bigl(-(\hbar/i)\,\partial_p\bigr)^n$. Den kan tas
-utenfor $x$-integralet:
-$\int \psi_p^*\,V(x)\,\Psi\,dx = V\bigl(-\tfrac{\hbar}{i}\partial_p\bigr)\Phi$.
+Dette gjelder for hver potens av $x$, og dermed for $\langle V(x)\rangle$.
 
 </Derivation>
 
-<Formula tex={"i\\hbar\\,\\frac{\\partial\\Phi}{\\partial t} = \\Bigl[\\frac{p^2}{2m} + V\\Bigl(-\\frac{\\hbar}{i}\\frac{\\partial}{\\partial p}\\Bigr)\\Bigr]\\Phi"} caption={"Schrödingerlikningen i impulsrommet: samme likning, med operatorene fra impulsrommet satt inn i $\\hat H$."} />
+Schrödingerlikningen for $\Phi$ har den samme Hamiltonoperatoren, skrevet med operatorene i
+impulsrommet:
+
+$$
+i\hbar\,\frac{\partial\Phi}{\partial t} = \Bigl[\frac{p^2}{2m} + V\Bigl(-\frac{\hbar}{i}\frac{\partial}{\partial p}\Bigr)\Bigr]\Phi .
+$$
+
+<Derivation title="Schrödingerlikningen i impulsrommet">
+
+Gang Schrödingerlikningen for $\Psi$ med $\psi_p^*$ og integrer. $\hat H$ er hermitesk, så den kan
+virke på $\psi_p$ i stedet:
+
+$$
+i\hbar\,\frac{\partial\Phi}{\partial t} = \int\psi_p^*\,\hat H\Psi\,dx \allowbreak = \int(\hat H\psi_p)^*\,\Psi\,dx .
+$$
+
+${\hat p^2\psi_p = p^2\psi_p}$, og ${(x^n\psi_p)^* = (-\tfrac{\hbar}{i}\partial_p)^n\psi_p^*}$. Derivasjonen med
+hensyn på $p$ kan tas utenfor integralet over $x$, og det som står igjen, er
+${[p^2/2m + V(-\tfrac{\hbar}{i}\partial_p)]\,\Phi}$.
+
+</Derivation>
 
 <Table
-  columns={["Posisjonsrommet", "Impulsrommet"]}
+  columns={["", "Posisjon", "Impuls"]}
   rows={[
-    ["$\\Psi(x, t)$", "$\\Phi(p, t)$"],
-    ["$\\hat x = x$", "$\\hat x = -\\dfrac{\\hbar}{i}\\dfrac{\\partial}{\\partial p}$"],
-    ["$\\hat p = \\dfrac{\\hbar}{i}\\dfrac{\\partial}{\\partial x}$", "$\\hat p = p$"],
-    ["$i\\hbar\\,\\partial_t\\Psi = \\hat H\\Psi$", "$i\\hbar\\,\\partial_t\\Phi = \\hat H\\Phi$"],
+    ["Bølgefunksjon", "$\\Psi(x, t)$", "$\\Phi(p, t)$"],
+    ["$\\hat x$", "$x$", "$-\\dfrac{\\hbar}{i}\\dfrac{\\partial}{\\partial p}$"],
+    ["$\\hat p$", "$\\dfrac{\\hbar}{i}\\dfrac{\\partial}{\\partial x}$", "$p$"],
+    ["Likning", "$i\\hbar\\,\\partial_t\\Psi = \\hat H\\Psi$", "$i\\hbar\\,\\partial_t\\Phi = \\hat H\\Phi$"],
   ]}
-  rowHeader={false}
-  caption="De to formuleringene i én dimensjon, begge med $\hat H = \hat p^2/2m + V(\hat x)$. I tre dimensjoner gjelder erstatningene for hver komponent."
+  caption="De to formuleringene, med samme ${\hat H = \hat p^2/2m + V(\hat x)}$."
 />
 
-De to formuleringene gir de samme sannsynlighetene og forventningsverdiene.
-Posisjonsrommet er som regel enklest fordi $\hat H$ er kvadratisk i $p$ og mer
-innfløkt i $x$. Unntakene er en fri partikkel og et lineært potensial, der
-likningen i impulsrommet er enklest (for det lineære potensialet blir den av
-første orden i $p$), og den harmoniske oscillatoren, der de to likningene har
-samme form.
+Den kinetiske energien er en multiplikasjon i impulsrommet og en derivasjon i posisjonsrommet.
+Potensialet er en multiplikasjon i posisjonsrommet og en derivasjon i impulsrommet. Uten potensial,
+for en fri partikkel, er impulsrommet derfor enklest.
 
-<Derivation title="Fri partikkel i impulsrommet">
+<Callout title="Hvor operatorene er enkle">
+I impulsrommet ganger $\hat p$ med $p$, og $\hat x$ deriverer med hensyn på $p$, med motsatt fortegn av $\hat p$ i posisjonsrommet. Kinetisk energi er enkel i impulsrommet, potensialet i posisjonsrommet.
+</Callout>
 
-Likningen er $i\hbar\,\partial_t\Phi = (p^2/2m)\,\Phi$ med løsningen
-$\Phi(p, t) = \Phi(p, 0)\,e^{-ip^2t/2m\hbar}$. Da er
-$|\Phi(p, t)|^2 = |\Phi(p, 0)|^2$: fordelingen av impuls endrer seg ikke,
-og alle observable som bare avhenger av $p$, har konstante
-forventningsverdier. Forventningsverdien av posisjonen endrer seg derimot.
-Settes løsningen inn i
-$\langle x \rangle = \int\Phi^*\,(-\tfrac{\hbar}{i}\partial_p)\,\Phi\,dp$,
-virker $\partial_p$ også på fasen, og det leddet gir
-$\langle x \rangle_t = \langle x \rangle_0 + \langle p \rangle\,t/m$,
-Newtons første lov for forventningsverdiene.
+<Example title="Grunntilstanden i oscillatoren i impulsrommet">
 
-</Derivation>
-
-<Example title="grunntilstanden til den harmoniske oscillatoren i impulsrommet">
-
-Finn $\Phi(p, t)$ for grunntilstanden
-$\psi_0(x) = (m\omega/\pi\hbar)^{1/4}\,e^{-m\omega x^2/2\hbar}$ med energi
-$E_0 = \tfrac12\hbar\omega$.
+Finn $\Phi(p, t)$ for grunntilstanden i den harmoniske oscillatoren,
+${\psi_0(x) = (m\omega/\pi\hbar)^{1/4}e^{-m\omega x^2/2\hbar}}$ med ${E_0 = \tfrac12\hbar\omega}$.
 
 <Solution>
 
-Tidsavhengigheten er $\Psi_0(x, t) = \psi_0(x)\,e^{-i\omega t/2}$, og
-fouriertransformen er
+Tidsfaktoren er ${e^{-iE_0t/\hbar} = e^{-i\omega t/2}}$. Transformen er
 
 $$
-\begin{aligned}
-\Phi(p, t) &= \frac{e^{-i\omega t/2}}{\sqrt{2\pi\hbar}}\Bigl(\frac{m\omega}{\pi\hbar}\Bigr)^{1/4} I(p), \\
-I(p) &= \int_{-\infty}^{\infty} e^{-m\omega x^2/2\hbar - ipx/\hbar}\,dx.
-\end{aligned}
+\Phi(p, t) = \frac{1}{\sqrt{2\pi\hbar}}\Bigl(\frac{m\omega}{\pi\hbar}\Bigr)^{1/4}e^{-i\omega t/2}\int_{-\infty}^{\infty}\exp\Bigl(-\frac{m\omega x^2}{2\hbar} - \frac{ipx}{\hbar}\Bigr)dx .
 $$
 
 Fullfør kvadratet i eksponenten:
 
 $$
-\begin{aligned}
-&-\frac{m\omega}{2\hbar}\Bigl(x^2 + \frac{2ipx}{m\omega}\Bigr) \\
-&= -\frac{m\omega}{2\hbar}\Bigl(x + \frac{ip}{m\omega}\Bigr)^2 - \frac{p^2}{2m\omega\hbar}.
-\end{aligned}
+-\frac{m\omega x^2}{2\hbar} - \frac{ipx}{\hbar} \allowbreak = -\frac{m\omega}{2\hbar}\Bigl(x + \frac{ip}{m\omega}\Bigr)^2 - \frac{p^2}{2m\omega\hbar} .
 $$
 
-Det siste leddet kan settes utenfor integralet, og resten er gaussisk,
-$\int e^{-a(x+b)^2}dx = \sqrt{\pi/a}$ med $a = m\omega/2\hbar$, så
-$I(p) = \sqrt{2\pi\hbar/m\omega}\,e^{-p^2/2m\omega\hbar}$. Samlet:
+Gaussintegralet ${\int e^{-a(x + b)^2}\,dx = \sqrt{\pi/a}}$ med ${a = m\omega/2\hbar}$ gir $\sqrt{2\pi\hbar/m\omega}$,
+og
 
 $$
-\Phi(p, t) = (\pi\hbar m\omega)^{-1/4}\, e^{-p^2/2m\omega\hbar} \allowbreak \times e^{-i\omega t/2}.
+\Phi(p, t) = \Bigl(\frac{1}{\pi m\omega\hbar}\Bigr)^{1/4}\exp\Bigl(-\frac{p^2}{2m\omega\hbar}\Bigr)\,e^{-i\omega t/2} .
 $$
 
-$|\Phi|^2$ er en gaussisk fordeling i $p$ med $\Delta p = \sqrt{m\omega\hbar/2}$.
-Sammen med $\Delta x = \sqrt{\hbar/2m\omega}$ fra $|\psi_0|^2$ gir det
-$\Delta x\,\Delta p = \hbar/2$, minst mulig.
+$\Phi$ er en gaussfunksjon i $p$, med samme form som $\psi_0$ i $x$. Bredden er
+${\Delta p = \sqrt{m\omega\hbar/2}}$, mens ${\Delta x = \sqrt{\hbar/2m\omega}}$. En brattere brønn,
+større $\omega$, gir en smalere $\psi_0$ og en bredere $\Phi$.
 
-<Answer>$\Phi(p, t) = (\pi\hbar m\omega)^{-1/4}\, e^{-p^2/2m\omega\hbar}\, e^{-i\omega t/2}$, en gaussisk pakke med $\Delta p = \sqrt{m\omega\hbar/2}$</Answer>
+<Answer>${\Phi(p, t) = (\pi m\omega\hbar)^{-1/4}\,e^{-p^2/2m\omega\hbar}\,e^{-i\omega t/2}}$, en gaussfunksjon med ${\Delta p = \sqrt{m\omega\hbar/2}}$.</Answer>
 
 </Solution>
-
 </Example>
 
-## Sjekk deg selv
+## Den frie partikkelen
+
+<ExamText>
+
+Med ${V = 0}$ er Schrödingerlikningen i impulsrommet ${i\hbar\,\partial_t\Phi = (p^2/2m)\Phi}$, uten
+derivasjon med hensyn på $p$, så hver impuls utvikler seg for seg med en tidsfaktor med
+absoluttverdi 1. Alle forventningsverdier av funksjoner av $p$ er konstante. $\hat x$ deriverer
+fasen $p^2t/2m\hbar$ og gir ${\langle x\rangle_t = \langle x\rangle_0 + \langle p\rangle t/m}$, Newtons første
+lov. Pakken blir bredere fordi hver del beveger seg med farten $p/m$, og delene med stor impuls løper
+foran.
+
+</ExamText>
+
+For en fri partikkel er ${V = 0}$, og Schrödingerlikningen i impulsrommet er
+
+$$
+i\hbar\,\frac{\partial\Phi}{\partial t} = \frac{p^2}{2m}\,\Phi .
+$$
+
+Likningen har ingen derivasjon med hensyn på $p$, så hver impuls utvikler seg for seg, med sin egen
+tidsfaktor:
+
+<Formula tex={"\\Phi(p, t) = \\Phi(p, 0)\\,e^{-ip^2t/2m\\hbar}"} caption={"Bølgefunksjonen i impulsrommet for en fri partikkel. $\\Phi(p, 0)$ er transformen av starttilstanden."} />
+
+Tidsfaktoren har absoluttverdi 1, så ${|\Phi(p, t)|^2 = |\Phi(p, 0)|^2}$. Uten kraft endrer ingen
+impuls seg, og sannsynligheten for å måle hver impuls er den samme til alle tider. Sett bredden til
+1,5 og trykk «Spill av» i simuleringen «Posisjon og impuls». $|\Phi|^2$ nederst står helt stille. Trekanten øverst flytter seg
+like langt i hvert tidsintervall, og pakken blir bredere og lavere. Bølgene i realdelen blir kortere
+foran i pakken enn bak.
+
+Hver del av pakken med impuls $p$ beveger seg med farten ${p/m}$. Delene med stor impuls løper foran,
+delene med liten impuls blir hengende etter, og pakken blir bredere selv om fordelingen av impulser
+ikke endrer seg. Gjør pakken smal og spill av igjen. Den smale pakken har en bred $|\Phi|^2$, farten
+varierer mer fra del til del, og pakken blir bredere mye fortere.
+
+Snittet av posisjonen følger av ${\hat x = -(\hbar/i)\,\partial/\partial p}$. Tidsfaktoren har en fase
+som avhenger av $p$, og derivasjonen henter ned ${pt/m}$ fra den:
+
+$$
+\langle x\rangle_t = \langle x\rangle_0 + \frac{\langle p\rangle}{m}\,t .
+$$
+
+Dette er Newtons første lov for $\langle x\rangle$, og det samme som Ehrenfests teorem gir uten kraft:
+${d\langle p\rangle/dt = 0}$ og ${d\langle x\rangle/dt = \langle p\rangle/m}$.
+
+<Derivation title="⟨x⟩ for den frie partikkelen">
+
+Med ${\Phi(p, t) = \Phi(p, 0)\,e^{-ip^2t/2m\hbar}}$ er
+
+$$
+-\frac{\hbar}{i}\frac{\partial\Phi}{\partial p} = e^{-ip^2t/2m\hbar}\Bigl[-\frac{\hbar}{i}\frac{\partial\Phi(p, 0)}{\partial p} + \frac{pt}{m}\,\Phi(p, 0)\Bigr] ,
+$$
+
+og ganget med ${\Phi^*(p, t) = \Phi^*(p, 0)\,e^{ip^2t/2m\hbar}}$ faller fasene bort:
+
+$$
+\langle x\rangle_t = \int\Phi^*(p, 0)\Bigl(-\frac{\hbar}{i}\frac{\partial}{\partial p}\Bigr)\Phi(p, 0)\,dp \allowbreak + \frac{t}{m}\int p\,|\Phi(p, 0)|^2\,dp \allowbreak = \langle x\rangle_0 + \frac{\langle p\rangle t}{m} .
+$$
+
+</Derivation>
+
+<Callout title="Fri partikkel">
+For en fri partikkel står $|\Phi(p, t)|^2$ stille. Pakken flytter seg med farten ${\langle p\rangle/m}$ og blir bredere, fortere jo smalere den var.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Bølgepakken i impulsrommet">
+<ExamRef id="2022-des" task="1 g" />
+
+A particle is described by a wave-packet
+
+$$
+\Psi(x, t) = \langle x|\Psi\rangle = \int_{-\infty}^{\infty}\phi(k)\,e^{i[kx - \omega(k)t]}\,dk, \tag{3}
+$$
+
+where $\omega(k) = \hbar k^2/(2m)$, and $m$ is the mass of the particle. The coefficients $\phi(k)$
+have a distribution
+
+$$
+\phi(k) = \sqrt{\frac{1}{2\sigma\pi^{3/2}}}\;e^{-(k - k_0)^2/(2\sigma^2)}, \tag{4}
+$$
+
+where the constant $\sigma$ is real and larger than 0. The distribution has a large and narrow peak
+at $k = k_0$, with a finite width.
 
 <Quiz
-  question={"Et hydrogenatom er i tilstanden $\\Psi = \\tfrac12(\\psi_{100} + \\psi_{200} + \\psi_{210} + \\psi_{211})$, der $\\psi_{nlm}$ er ortonormerte energiegentilstander. En energimåling gir $E_2$. Hva er sannsynligheten for det, og hvilken tilstand står atomet i etterpå?"}
+  question={"What is momentum-space wavefunction $\\Phi(p, t) = \\langle p|\\Psi\\rangle$ corresponding to the wave-packet in Eqs. (3) and (4)? The following might be useful: $\\psi_p(x) = \\langle x|p\\rangle = (2\\pi\\hbar)^{-1/2}e^{ipx/\\hbar}$."}
   options={[
-    "$3/4$, og én av $\\psi_{200}$, $\\psi_{210}$ eller $\\psi_{211}$, tilfeldig valgt",
-    "$3/4$, og tilstanden $\\tfrac12(\\psi_{200} + \\psi_{210} + \\psi_{211})$",
-    "$3/4$, og tilstanden $(\\psi_{200} + \\psi_{210} + \\psi_{211})/\\sqrt{3}$",
-    "$1/4$, og tilstanden $\\psi_{200}$"
+    "$\\Phi(p, t) = \\phi(p)$",
+    "$\\Phi(p, t) = \\sqrt{\\frac{2\\pi}{\\hbar}}\\,\\phi(p/\\hbar)\\,e^{-ip^2t/(2m\\hbar)}$",
+    "$\\Phi(p, t) = \\phi(p/\\hbar)\\,e^{-ip^2t/(2m\\hbar)}$",
+    "$\\Phi(p, t) = \\phi(p/\\hbar)$",
+    "$\\Phi(p, t) = \\sqrt{2\\pi\\hbar}\\,\\phi(p/\\hbar)\\,e^{-ip^2t/(2m\\hbar)}$",
   ]}
-  answer={2}
-  explanation={"$E_2$ har tre ledd med $|c|^2 = 1/4$ hver, så $P_2 = 3/4$. Målingen fjerner $\\psi_{100}$ og beholder resten med samme innbyrdes vekter, normert på nytt: delen $\\tfrac12(\\psi_{200} + \\psi_{210} + \\psi_{211})$ har norm $\\sqrt{3}/2$, og delt på den blir tilstanden $(\\psi_{200} + \\psi_{210} + \\psi_{211})/\\sqrt{3}$."}
+  answer={1}
+  explanation={"Bruk ${\\Phi = \\int\\psi_p^*\\Psi\\,dx}$ og gjør $x$-integralet først: ${\\int e^{i(k - p/\\hbar)x}\\,dx = 2\\pi\\,\\delta(k - p/\\hbar)}$. Da plukker deltafunksjonen ut ${k = p/\\hbar}$, og ${\\Phi = (2\\pi\\hbar)^{-1/2}\\,2\\pi\\,\\phi(p/\\hbar)\\,e^{-i\\omega(p/\\hbar)t} = \\sqrt{2\\pi/\\hbar}\\,\\phi(p/\\hbar)\\,e^{-ip^2t/2m\\hbar}}$ (B). Tidsfaktoren er den fra den frie partikkelen, så A og D mangler den, og C og E har feil faktor foran. Formen på $\\phi(k)$ spiller ingen rolle. $\\langle p|\\Psi\\rangle$ er skrivemåten med kets for $\\Phi(p, t)$, og $\\langle x|\\Psi\\rangle$ for $\\Psi(x, t)$."}
 />
-
-<Quiz
-  question={"En partikkel har bølgefunksjonen $\\Phi(p) = C\\,p$ for $0 \\le p \\le p_0$ og $\\Phi(p) = 0$ ellers, med $C$ reell og positiv. Hva er $\\langle p \\rangle$?"}
-  options={[
-    "$p_0/2$",
-    "$2p_0/3$",
-    "$3p_0/4$",
-    "$\\sqrt{3/5}\\,p_0$"
-  ]}
-  answer={2}
-  explanation={"$|\\Phi|^2 = C^2p^2$ er sannsynlighetstettheten for impulsen. Normeringen $\\int_0^{p_0} C^2p^2\\,dp = C^2p_0^3/3 = 1$ gir $C^2 = 3/p_0^3$, og $\\langle p \\rangle = \\int_0^{p_0} p\\,C^2p^2\\,dp = (3/p_0^3)(p_0^4/4) = 3p_0/4$. Tettheten er størst ved store $p$, så $\\langle p \\rangle$ ligger over midtpunktet $p_0/2$. Vektes $p$ med $\\Phi$ i stedet for $|\\Phi|^2$, blir svaret $2p_0/3$, og $\\sqrt{3/5}\\,p_0$ er $\\sqrt{\\langle p^2 \\rangle}$."}
-/>
-
-<SelfCheck question={"Vis at $[\\hat x, \\hat p] = i\\hbar$ også med operatorene i impulsrommet."}>
-
-La operatorene virke på en vilkårlig $\Phi(p)$:
-$\hat x\hat p\,\Phi = -\tfrac{\hbar}{i}\,\partial_p(p\,\Phi) = -\tfrac{\hbar}{i}\,\Phi - \tfrac{\hbar}{i}\,p\,\partial_p\Phi$,
-mens $\hat p\hat x\,\Phi = -\tfrac{\hbar}{i}\,p\,\partial_p\Phi$.
-Differansen er $-\tfrac{\hbar}{i}\,\Phi = i\hbar\,\Phi$.
-
-</SelfCheck>
+</Example>
 
 <KeyTakeaways>
 
-- $d\langle F \rangle/dt = (i/\hbar)\langle[\hat H, \hat F]\rangle + \langle \partial\hat F/\partial t \rangle$. En tidsuavhengig operator som kommuterer med $\hat H$, gir en bevegelseskonstant.
-- Ehrenfests teorem: $d\langle x \rangle/dt = \langle p \rangle/m$ og $d\langle p \rangle/dt = -\langle V'(x) \rangle$. $\langle x \rangle$ følger den klassiske banen eksakt bare når $F'' = 0$, altså i lineære og kvadratiske potensialer.
-- Degenerert egenverdi: $P_n = \sum_i |c_{ni}|^2 = \lVert\Psi_n\rVert^2$, og målingen etterlater $\Psi_n/\lVert\Psi_n\rVert$, en egenfunksjon av $\hat F$ som arver vektene fra tilstanden før. En måling av en kompatibel observabel med ulike egenverdier i egenrommet fastlegger tilstanden.
-- Impulsegenfunksjonene $\psi_p = (2\pi\hbar)^{-1/2}e^{ipx/\hbar}$ er deltafunksjonsnormerte: $\int\psi_{p'}^*\psi_p\,dx = \delta(p - p')$.
-- $\Phi(p, t) = \int\psi_p^*\,\Psi\,dx$, og $|\Phi(p, t)|^2\,dp$ er sannsynligheten for å måle impuls i $(p, p + dp)$.
-- I impulsrommet er $\hat p = p$ og $\hat x = -(\hbar/i)\,\partial/\partial p$, og $\Phi$ følger Schrödingerlikningen med samme $\hat H$.
+- ${d\langle F\rangle/dt = (i/\hbar)\langle[\hat H, \hat F]\rangle + \langle\partial\hat F/\partial t\rangle}$. En tidsuavhengig $\hat F$ som kommuterer med $\hat H$, er en bevegelseskonstant, og i en stasjonær tilstand står alle forventningsverdier stille.
+- Ehrenfests teorem, ${d\langle x\rangle/dt = \langle p\rangle/m}$ og ${d\langle p\rangle/dt = -\langle V'(x)\rangle}$, har Newtons form med kraften midlet over pakken. $\langle x\rangle$ følger den klassiske banen eksakt bare når kraften er lineær.
+- En degenerert egenverdi $f_n$ måles med sannsynligheten ${\sum_i|c_{ni}|^2}$, og rett etterpå er tilstanden delen av $\Psi$ i nivået, normert.
+- Impulsegenfunksjonene ${e^{ipx/\hbar}/\sqrt{2\pi\hbar}}$ er deltafunksjonsnormerte og ingen fysiske tilstander.
+- ${\Phi(p, t) = \int\psi_p^*\Psi\,dx}$ er den samme tilstanden skrevet med impulsene, og $|\Phi|^2\,dp$ er sannsynligheten for impulsen i $dp$.
+- I impulsrommet er ${\hat p = p}$ og ${\hat x = -(\hbar/i)\,\partial/\partial p}$. For en fri partikkel står $|\Phi|^2$ stille, og pakken flytter seg med ${\langle p\rangle/m}$ og blir bredere.
 
 </KeyTakeaways>
