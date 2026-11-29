@@ -20,7 +20,7 @@ maintainer), **rewritten** (approved and committed).
 
 | Module | Status | Notes |
 |---|---|---|
-| 01 Repetisjon og postulater | to rewrite |  |
+| 01 Repetisjon og postulater | rewritten | Approved after round 2 (2026-11-29). Opens on an electron in a 1 nm box; two sims («Partikkel i en boks», «Tjue like bokser»); the history (blackbody radiation, the photoelectric effect, Compton, Bohr) is cut as prerequisite from TFY4215, with its course.yaml entries, and the Bohr entries moved to «Dreieimpuls». Exam text in every section. |
 | 02 Tidsutvikling, måling og impulsrommet | to rewrite |  |
 | 03 Diracnotasjon og representasjoner | to rewrite |  |
 | 04 Harmonisk oscillator | to rewrite |  |

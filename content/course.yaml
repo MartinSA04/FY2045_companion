@@ -92,29 +92,13 @@ examArchive:
 # Hvilke formler som står på årets vedlegg til eksamen er ikke verifisert, så
 # ingen rader gjør onSheet-krav.
 formulas:
-  - id: planck-stralingslov
-    tex: "u(\\nu, T) = \\dfrac{8\\pi\\nu^2}{c^3}\\,\\dfrac{h\\nu}{e^{h\\nu/k_BT} - 1}"
-    label: "Plancks strålingslov: spektral energitetthet i et hulrom med temperatur $T$."
-    section: "Repetisjon og postulater"
-  - id: fotoelektrisk-likning
-    tex: "E_{\\text{kin}} = h\\nu - W"
-    label: "Einsteins fotoelektriske likning. $W$ er frigjøringsarbeidet for metallet."
-    section: "Repetisjon og postulater"
-  - id: foton-energi-impuls
-    tex: "E_\\gamma = h\\nu, \\qquad p_\\gamma = \\dfrac{E_\\gamma}{c} = \\dfrac{h}{\\lambda}"
-    label: "Fotonets energi og impuls."
-    section: "Repetisjon og postulater"
-  - id: compton-relasjonen
-    tex: "\\lambda' - \\lambda = \\dfrac{h}{m_e c}\\,(1 - \\cos\\theta)"
-    label: "Compton-relasjonen for spredning av et foton på et fritt elektron."
-    section: "Repetisjon og postulater"
   - id: bohr-energier
     tex: "E_n = -\\dfrac{hcR_\\infty}{n^2} \\approx -\\dfrac{13{,}6\\ \\text{eV}}{n^2}"
     label: "Energinivåene i hydrogen, $n = 1, 2, 3, \\dots$"
-    section: "Repetisjon og postulater"
+    section: "Dreieimpuls"
   - id: de-broglie-relasjonene
-    tex: "\\lambda = \\dfrac{h}{p}, \\qquad \\nu = \\dfrac{E}{h}"
-    label: "de Broglie-relasjonene: bølgelengde og frekvens for en partikkel."
+    tex: "\\lambda = \\dfrac{h}{p}"
+    label: "de Broglie-bølgelengden til en partikkel med impuls $p$."
     section: "Repetisjon og postulater"
 
   - id: schrodingerlikningen
@@ -124,6 +108,22 @@ formulas:
   - id: forventningsverdi
     tex: "\\langle F \\rangle_\\Psi = \\int \\Psi^* \\hat F\\, \\Psi\\, d\\tau"
     label: "Forventningsverdien av observabelen $F$ i tilstanden $\\Psi$."
+    section: "Repetisjon og postulater"
+  - id: boks-energier
+    tex: "E_n = \\dfrac{n^2\\pi^2\\hbar^2}{2mL^2}, \\allowbreak\\qquad \\psi_n(x) = \\sqrt{\\dfrac{2}{L}}\\,\\sin\\dfrac{n\\pi x}{L}"
+    label: "Nivåene og de stasjonære tilstandene i en boks med bredde $L$, $n = 1, 2, 3, \\dots$"
+    section: "Repetisjon og postulater"
+  - id: boks-tidsutvikling
+    tex: "\\Psi(x, t) = \\sum_n c_n\\psi_n(x)\\,e^{-iE_nt/\\hbar}, \\allowbreak\\qquad c_n = \\int\\psi_n^*(x)\\,\\Psi(x, 0)\\,dx"
+    label: "Tidsutviklingen av en starttilstand $\\Psi(x, 0)$, skrevet med de stasjonære tilstandene."
+    section: "Repetisjon og postulater"
+  - id: tetthet-to-nivaer
+    tex: "|\\Psi|^2 = c_1^2\\psi_1^2 + c_2^2\\psi_2^2 \\allowbreak + 2c_1c_2\\,\\psi_1\\psi_2\\cos\\dfrac{(E_2 - E_1)\\,t}{\\hbar}"
+    label: "Tettheten i en superposisjon av to stasjonære tilstander, med reelle $c_1$, $c_2$, $\\psi_1$ og $\\psi_2$."
+    section: "Repetisjon og postulater"
+  - id: impulsoperatoren
+    tex: "\\hat p = \\dfrac{\\hbar}{i}\\dfrac{\\partial}{\\partial x} = -i\\hbar\\dfrac{\\partial}{\\partial x}"
+    label: "Impulsoperatoren i posisjonsrommet."
     section: "Repetisjon og postulater"
   - id: sannsynlighet-degenerert
     tex: "P_n = \\sum_{i=1}^{g_n} |c_{ni}|^2"
@@ -370,21 +370,16 @@ formulas:
 # Én rad per betydning. Der en bokstav betyr to ting (m, n, α, θ, F, a), sier
 # notatet hvilken den andre er.
 symbols:
-  # ── Lyskvantene og Bohr-modellen ──
-  - { tex: "\\nu", meaning: "Frekvensen", unit: "Hz", section: "Lyskvantene og Bohr-modellen", formula: foton-energi-impuls, note: "Fotonet har energien $h\\nu$. For en partikkel er $\\nu = E/h$." }
-  - { tex: "\\lambda", meaning: "Bølgelengden", unit: "m", section: "Lyskvantene og Bohr-modellen", term: "de Broglie-bølgelengde", formula: de-broglie-relasjonene, note: "For en partikkel med impuls $p$ er $\\lambda = h/p$." }
-  - { tex: "W", meaning: "Frigjøringsarbeidet for metallet", unit: "eV", section: "Lyskvantene og Bohr-modellen", term: "Frigjøringsarbeid", formula: fotoelektrisk-likning }
-  - { tex: "\\theta", meaning: "Spredningsvinkelen i Compton-relasjonen", section: "Lyskvantene og Bohr-modellen", formula: compton-relasjonen, note: "Ikke polarvinkelen $\\theta$ i kulekoordinater." }
-  - { tex: "\\lambda_C", meaning: "Comptonbølgelengden, $h/m_ec$", unit: "pm", section: "Lyskvantene og Bohr-modellen", term: "Comptonbølgelengde", formula: compton-relasjonen, note: "$2{,}43$ pm for elektronet." }
-  - { tex: "u(\\nu, T)", meaning: "Spektral energitetthet i et hulrom med temperatur $T$", unit: "J·s/m³", section: "Lyskvantene og Bohr-modellen", formula: planck-stralingslov, note: "Ikke $u(r) = rR(r)$ i radiallikningen." }
-  - { tex: "R_\\infty", meaning: "Rydbergkonstanten", unit: "m⁻¹", section: "Lyskvantene og Bohr-modellen", formula: bohr-energier, note: "I Balmers formel $1/\\lambda = R_\\infty(1/n^2 - 1/m^2)$ er $n$ og $m$ heltall med $m > n$." }
   # ── Postulatene, måling og impulsrommet ──
+  - { tex: "\\lambda", meaning: "Bølgelengden", unit: "m", section: "Postulatene, måling og impulsrommet", term: "de Broglie-bølgelengde", formula: de-broglie-relasjonene, note: "For en partikkel med impuls $p$ er $\\lambda = h/p$." }
   - { tex: "\\Psi(x, t)", meaning: "Bølgefunksjonen som funksjon av posisjon og tid", section: "Postulatene, måling og impulsrommet", term: "Bølgefunksjon", formula: schrodingerlikningen, id: bolgefunksjonen, note: "$|\\Psi|^2$ er sannsynlighetstettheten. $\\Psi$ selv kan ikke måles." }
   - { tex: "\\psi(x),\\allowbreak\\ \\psi_n(x)", meaning: "Bølgefunksjonen når tida ikke er skrevet ut, og egenfunksjonen med indeks $n$", section: "Postulatene, måling og impulsrommet", formula: komponenter-tre-basiser, note: "$\\psi(x) = \\langle x|\\psi\\rangle$ og $\\psi_n(x) = \\langle x|n\\rangle$." }
+  - { tex: "L", meaning: "Bredden på boksen", unit: "m", section: "Postulatene, måling og impulsrommet", formula: boks-energier, id: bredde, note: "Ikke banedreieimpulsen $\\vec L$." }
+  - { tex: "E_n", meaning: "Nivåene i en boks med bredde $L$, $n^2\\pi^2\\hbar^2/2mL^2$", unit: "J", section: "Postulatene, måling og impulsrommet", formula: boks-energier, id: boks-nivaer, note: "$0{,}38$ eV for $n = 1$ når et elektron er i en boks som er 1 nm bred." }
   - { tex: "m", meaning: "Massen til partikkelen", unit: "kg", section: "Postulatene, måling og impulsrommet", id: masse, note: "Ikke kvantetallet $m$ til $J_z$. I oscillatorens matriseelementer $\\langle n'|\\hat x|n\\rangle$ er nivåene $n'$ og $n$." }
   - { tex: "F,\\ \\hat F", meaning: "En observabel og operatoren som svarer til den", section: "Postulatene, måling og impulsrommet", term: "Observabel", formula: forventningsverdi, note: "Ved Ehrenfests teorem er $F(x) = -V'(x)$ kraften." }
   - { tex: "f_n", meaning: "Egenverdiene til $\\hat F$, de mulige måleverdiene", section: "Postulatene, måling og impulsrommet", term: "Spektrum", formula: spektralrepresentasjon, note: "Skrives $f$ uten indeks når spekteret er kontinuerlig." }
-  - { tex: "c_n", meaning: "Utviklingskoeffisienten, $c_n = \\langle n|\\psi\\rangle$", section: "Postulatene, måling og impulsrommet", formula: komponenter-tre-basiser, note: "$|c_n|^2$ er sannsynligheten for $f_n$. Ved degenerasjon $c_{ni}$ med $i = 1, \\dots, g_n$." }
+  - { tex: "c_n", meaning: "Utviklingskoeffisienten, $c_n = \\int\\psi_n^*\\Psi\\,d\\tau = \\langle n|\\psi\\rangle$", section: "Postulatene, måling og impulsrommet", formula: komponenter-tre-basiser, note: "$|c_n|^2$ er sannsynligheten for $f_n$. Ved degenerasjon $c_{ni}$ med $i = 1, \\dots, g_n$." }
   - { tex: "\\langle F\\rangle", meaning: "Forventningsverdien av $F$", section: "Postulatene, måling og impulsrommet", term: "Forventningsverdi", formula: forventningsverdi, note: "I Diracnotasjon $\\langle\\Psi|\\hat F|\\Psi\\rangle$." }
   - { tex: "d\\tau", meaning: "Volumelementet i integralet over alle koordinatene", section: "Postulatene, måling og impulsrommet", formula: forventningsverdi, note: "$dx$ i én dimensjon." }
   - { tex: "\\hat H", meaning: "Hamiltonoperatoren", section: "Postulatene, måling og impulsrommet", formula: schrodingerlikningen, note: "$\\hat p^2/2m + V$. Ikke Hermitepolynomet $H_n$." }
@@ -425,12 +420,13 @@ symbols:
   - { tex: "\\varepsilon_{ijk}", meaning: "Levi-Civita-symbolet", section: "Dreieimpuls og hydrogen", formula: dreieimpuls-kommutatorer, note: "$+1$ for $xyz$ og sykliske permutasjoner, $-1$ for de andre og $0$ når to indekser er like. Ikke $\\varepsilon_0$." }
   - { tex: "\\vec L,\\allowbreak\\ L_z,\\allowbreak\\ L^2", meaning: "Banedreieimpulsen $\\vec r \\times \\vec p$", unit: "J·s", section: "Dreieimpuls og hydrogen", term: "Banedreieimpuls", formula: banedreieimpuls-kulekoordinater, note: "Uten hatt, som $\\vec J$. Eksamensoppgaver skriver $\\hat{\\mathbf L}$." }
   - { tex: "l", meaning: "Kvantetallet til $L^2$, med egenverdien $\\hbar^2 l(l+1)$", section: "Dreieimpuls og hydrogen", formula: kuleflatefunksjoner, note: "$l = 0, 1, 2, \\dots$, bare heltall. Eksamensoppgaver skriver også $\\ell$." }
-  - { tex: "r,\\allowbreak\\ \\theta,\\allowbreak\\ \\varphi", meaning: "Kulekoordinatene: avstanden fra origo, polarvinkelen og asimutvinkelen", section: "Dreieimpuls og hydrogen", formula: banedreieimpuls-kulekoordinater, note: "Ikke spredningsvinkelen $\\theta$ i Compton-relasjonen eller fasen $\\theta$ til $\\alpha$." }
+  - { tex: "r,\\allowbreak\\ \\theta,\\allowbreak\\ \\varphi", meaning: "Kulekoordinatene: avstanden fra origo, polarvinkelen og asimutvinkelen", section: "Dreieimpuls og hydrogen", formula: banedreieimpuls-kulekoordinater, note: "Ikke fasen $\\theta$ til $\\alpha$." }
   - { tex: "Y_{lm}", meaning: "Kuleflatefunksjonene", section: "Dreieimpuls og hydrogen", term: "Kuleflatefunksjoner", formula: kuleflatefunksjoner, note: "$Y_{lm} = \\Theta_{lm}(\\theta)\\,e^{im\\varphi}$." }
   - { tex: "R(r),\\allowbreak\\ u(r)", meaning: "Radialfunksjonen og $u(r) = rR(r)$", section: "Dreieimpuls og hydrogen", term: "Radiallikningen", formula: radiallikningen, note: "Ikke Rydbergkonstanten $R_\\infty$ eller energitettheten $u(\\nu, T)$." }
   - { tex: "\\kappa", meaning: "Hvor raskt en bunden tilstand avtar langt ute, $\\sqrt{-2mE}/\\hbar$", unit: "m⁻¹", section: "Dreieimpuls og hydrogen", note: "$u \\propto e^{-\\kappa r}$ når $E < 0$." }
   - { tex: "n", meaning: "Hovedkvantetallet, som nummererer energinivåene i hydrogen", section: "Dreieimpuls og hydrogen", formula: bohr-energier, id: n-hydrogen, note: "$n = 1, 2, 3, \\dots$ og $l = 0, \\dots, n - 1$. Ikke nivået $n$ i oscillatoren, som starter på 0." }
   - { tex: "E_n", meaning: "Energinivåene i hydrogen", unit: "eV", section: "Dreieimpuls og hydrogen", formula: bohr-energier, note: "$-13{,}6\\ \\text{eV}/n^2$, med $n^2$ tilstander per nivå uten spinn." }
+  - { tex: "R_\\infty", meaning: "Rydbergkonstanten", unit: "m⁻¹", section: "Dreieimpuls og hydrogen", formula: bohr-energier, note: "I Balmers formel $1/\\lambda = R_\\infty(1/n^2 - 1/m^2)$ er $n$ og $m$ heltall med $m > n$." }
   # ── Spinn ──
   - { tex: "\\vec S,\\allowbreak\\ S_x,\\allowbreak\\ S_y,\\allowbreak\\ S_z", meaning: "Spinnet og komponentene av det", unit: "J·s", section: "Spinn", term: "Spinn", formula: paulimatrisene, note: "Uten hatt, som $\\vec J$. Eksamensoppgaver skriver $\\hat S_z$." }
   - { tex: "s", meaning: "Spinnkvantetallet, med egenverdien $\\hbar^2 s(s+1)$ for $S^2$", section: "Spinn", term: "Spinn", note: "$s = \\tfrac12$ for elektronet, protonet og nøytronet. Kvantetallet til $S_z$ er $m$, hos noen $m_s$." }
@@ -476,39 +472,33 @@ symbols:
 
 # ── Begreper ─────────────────────────────────────────────────────────────────
 glossary:
-  - term: "Foton"
-    definition: "Lyskvantet. Har energi $E = h\\nu$ og impuls $p = h/\\lambda$."
-    section: "Repetisjon og postulater"
-  - term: "Frigjøringsarbeid"
-    definition: "Energien $W$ som må til for å løsrive de løsest bundne elektronene fra et metall."
-    section: "Repetisjon og postulater"
-  - term: "Comptonbølgelengde"
-    definition: "$\\lambda_C = h/m_ec = 2{,}43$ pm for elektronet. Setter skalaen for Compton-forskyvningen."
-    section: "Repetisjon og postulater"
   - term: "Stasjonær tilstand"
-    definition: "Tilstand med skarp energi. Et atom i en stasjonær tilstand stråler ikke."
-    section: "Repetisjon og postulater"
-  - term: "Bølge-partikkel-dualitet"
-    definition: "Lys og materie har både bølge- og partikkelegenskaper. Bølgen bestemmer sannsynlighetsfordelingen, partikkelen viser seg i hver enkelt deteksjon."
+    definition: "Tilstand $\\psi_n e^{-iE_nt/\\hbar}$ med skarp energi $E_n$, der $\\hat H\\psi_n = E_n\\psi_n$. Bare fasen dreier, så sannsynlighetstettheten står stille."
     section: "Repetisjon og postulater"
   - term: "de Broglie-bølgelengde"
     definition: "Bølgelengden $\\lambda = h/p$ knyttet til en partikkel med impuls $p$."
     section: "Repetisjon og postulater"
   - term: "Bølgefunksjon"
-    definition: "Funksjonen $\\Psi$ som beskriver tilstanden til et system. $|\\Psi|^2$ gir sannsynlighetsfordelingen; $\\Psi$ selv kan ikke måles."
+    definition: "Funksjonen $\\Psi$ som beskriver tilstanden til et system så fullstendig som mulig. $|\\Psi|^2$ er sannsynlighetstettheten for posisjonen, og Schrödingerlikningen bestemmer $\\Psi$ ved senere tider."
     section: "Repetisjon og postulater"
   - term: "Bohrradius"
     definition: "$a_0 = 4\\pi\\varepsilon_0\\hbar^2/m_ee^2 = 0{,}529$ Å. Lengdeskalaen for hydrogenatomet."
-    section: "Repetisjon og postulater"
+    section: "Dreieimpuls"
   - term: "Finstrukturkonstanten"
     definition: "$\\alpha = e^2/4\\pi\\varepsilon_0\\hbar c \\approx 1/137$. Dimensjonsløs; angir styrken på den elektromagnetiske vekselvirkningen."
-    section: "Repetisjon og postulater"
+    section: "Dreieimpuls"
 
   - term: "Observabel"
     definition: "Målbar fysisk størrelse. Representeres i teorien av en lineær, hermitesk operator."
     section: "Repetisjon og postulater"
   - term: "Forventningsverdi"
-    definition: "Gjennomsnittet måleverdiene nærmer seg når observabelen måles mange ganger på et ensemble preparert i samme tilstand."
+    definition: "Snittet måleverdiene nærmer seg når observabelen måles mange ganger på kopier preparert i samme tilstand, $\\langle F\\rangle = \\int\\Psi^*\\hat F\\Psi\\,d\\tau$. Trenger ikke være en mulig måleverdi."
+    section: "Repetisjon og postulater"
+  - term: "Egenverdilikning"
+    definition: "Likningen $\\hat F\\psi_n = f_n\\psi_n$: operatoren gir et tall ganger den samme funksjonen. Tallet $f_n$ er en egenverdi og $\\psi_n$ egenfunksjonen som hører til."
+    section: "Repetisjon og postulater"
+  - term: "Superposisjon"
+    definition: "En sum av tilstander, som $c_1\\psi_1 + c_2\\psi_2$. Schrödingerlikningen er lineær, så en sum av løsninger er også en løsning."
     section: "Repetisjon og postulater"
   - term: "Degenerasjon"
     definition: "At en egenverdi har flere lineært uavhengige egenfunksjoner. Antallet $g_n$ er degenerasjonsgraden."

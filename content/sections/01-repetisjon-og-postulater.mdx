@@ -1,283 +1,676 @@
 ---
 order: 1
 title: "Repetisjon og postulater"
-summary: "Kvantehypotesene og bølgefunksjonen i kort repetisjon, deretter kvantemekanikkens fire postulater: operatorer, Schrödingerlikningen, forventningsverdier og hva en måling kan gi."
+summary: "Når kvantemekanikk trengs, og de fire postulatene vist på et elektron i en boks: bølgefunksjonen, operatorene, hva en måling gir og forventningsverdien."
 importance: core
-updated: 2026-09-27
+updated: 2026-11-29
 ---
-
-FY2045 bygger videre på TFY4215. Modulen repeterer først hvordan
-kvantehypotesene ble tvunget fram, og hva dobbeltspaltforsøket sier om
-bølgefunksjonen. Deretter samles teorien i de fire postulatene.
 
 <LearningGoals>
 
-- Gjengi hvilke antakelser Planck, Einstein og Compton måtte innføre om lyset, og hvilke målinger som tvang dem fram.
-- Skille de to ideene fra Bohr-modellen som overlever, fra antakelsene som er forkastet.
-- Formulere de fire postulatene og bruke målepostulatet på en superposisjon av egentilstander.
+- Avgjøre ut fra de Broglie-bølgelengden om et system trenger kvantemekanikk.
+- Forklare hvorfor tettheten står stille i en stasjonær tilstand og svinger i en superposisjon, og finne perioden.
+- Finne koeffisientene $c_n$ for en starttilstand i boksen og skrive opp $\Psi(x, t)$.
+- Si hvilke verdier en måling kan gi, med hvilken sannsynlighet, og hva tilstanden er rett etterpå.
+- Konstruere impulsoperatoren og forklare hvorfor operatoren til en observabel er hermitesk.
+- Regne ut en forventningsverdi og skille den fra en måleverdi.
 
 </LearningGoals>
 
-## Lyskvantene
+<ExamText>
 
-I 1900 fant Planck en formel som traff det målte spekteret fra et sort legeme
-ved alle temperaturer (<FormulaRef id="planck-stralingslov" />), med én ny
-konstant, $h$. For å utlede den måtte han anta at energi utveksles mellom
-stråling og materie i kvanter $h\nu$. Selv kalte han antakelsen en
-fortvilelseshandling.
+Kvantemekanikken bygger på fire postulater, om bølgefunksjonen (B), operatorene (A), målingen (D) og
+forventningsverdien (C). Her brukes de på et elektron i en boks, en uendelig dyp brønn.
 
-Einstein tok i 1905 et steg Planck aldri godtok: kvantiseringen ligger i selve
-lyset, som består av <Term name="Foton">fotoner</Term> med energi $h\nu$.
-Fotonhypotesen forklarer den fotoelektriske effekten. Fotonets energi går med til
-<Term name="Frigjøringsarbeid">frigjøringsarbeidet</Term> $W$ og til kinetisk
-energi for elektronet, <FormulaRef id="fotoelektrisk-likning" />, og økt
-intensitet betyr bare flere fotoner. I 1917 ga Einstein fotonet også impulsen
-$p = E/c = h/\lambda$.
+</ExamText>
 
-Avgjørelsen kom med Compton i 1923. Røntgen spredt på grafitt kom ut med lengre
-bølgelengde, og forskjellen vokste med spredningsvinkelen $\theta$. Klassisk
-skal elektronene svinge med feltet som driver dem og stråle med uendret
-frekvens, slik en antenne gjør. Behandles prosessen i stedet som et
-relativistisk støt mellom ett foton og et fritt elektron i ro, følger målingene
-nøyaktig. Fotonet gir fra seg energi til elektronet i støtet, så bølgelengden
-blir lengre.
+Et elektron er stengt inne i en boks som er 1 nm bred, og tilstanden er en superposisjon av de to
+laveste energinivåene. Mål energien, og svaret blir enten 0,38 eV eller 1,50 eV, aldri noe imellom.
+Gjør det samme med mange bokser som er preparert helt likt, og omtrent halvparten gir hver av
+verdiene. Snittet blir 0,94 eV, en energi ingen av boksene ga. Lar du boksen være i fred, svinger
+sannsynlighetstettheten fram og tilbake mellom venstre og høyre side av boksen. Alle tre
+observasjonene følger av fire postulater som kvantemekanikken bygger på.
 
-<Formula tex={"\\lambda' - \\lambda = \\dfrac{h}{m_e c}\\,(1 - \\cos\\theta)"} caption={"Compton-relasjonen for et foton spredt på et fritt elektron i ro."} />
+## Når trengs kvantemekanikk
 
-Forskyvningen settes av
-<Term name="Comptonbølgelengde">comptonbølgelengden</Term>
-$\lambda_C = h/m_ec = 2{,}43$ pm og er uavhengig av $\lambda$. Den er null
-rett forover og størst, $2\lambda_C$, ved tilbakespredning, $\theta = 180^\circ$.
-Legg merke til at $\lambda'$ selv måles med
-braggspredning i en krystall, altså med bølgeegenskapene til røntgenstrålingen,
-mens støtet forklares med fotonet.
+<ExamText>
 
-<Statement kind="principle" name="Bølge-partikkel-dualitet">
+En bølge bøyer av rundt det den møter når bølgelengden er like stor som hindringen eller større, og
+går i rette linjer når den er mye mindre. Lyd bøyer av rundt en dør, lys gjør det ikke. For en
+partikkel er bølgelengden ${\lambda = h/p = h/mv}$, så bølgeoppførselen viser seg for lette, langsomme
+partikler i små systemer.
 
-Lys har både bølgeegenskaper, beskrevet av $\lambda$ og $\nu = c/\lambda$, og
-partikkelegenskaper, som fotoner med energi $h\nu$ og impuls $h/\lambda$.
-Interferens og diffraksjon viser bølgeegenskapene, fotoelektrisk effekt og
-comptonspredning partikkelegenskapene.
+</ExamText>
 
-</Statement>
+Du hører en samtale gjennom en åpen dør uten å se de som snakker, fordi lyden bøyer av rundt
+dørkarmen. Lyset fra rommet gjør ikke det, og døra kaster en skarp skygge. Lyd og lys har svært
+ulik bølgelengde. Lyden av en stemme har bølgelengder rundt 1 m, omtrent like mye som døråpningen er
+bred, mens synlig lys har rundt 0,5 µm. En bølge bøyer av rundt det den møter, når bølgelengden er
+like stor som hindringen eller større. Er bølgelengden mye mindre, går bølgen i rette linjer, som en
+stråle av partikler.
 
-## Bohr og materiebølgene
+Materie har også en bølgelengde, <Term name="de Broglie-bølgelengde">de
+Broglie-bølgelengden</Term> ${\lambda = h/p}$. En syklist på 75 kg i 5 m/s har
+${\lambda \approx 2 \cdot 10^{-36}}$ m, langt under størrelsen på noe syklisten møter, så klassisk
+mekanikk er nok. Elektronet i boksen er annerledes. I det laveste nivået er bølgefunksjonen en halv
+bølgelengde fra vegg til vegg, så ${\lambda = 2L = 2}$ nm, mer enn hele boksen. Elektronet må
+beskrives med kvantemekanikk.
 
-Atomene i en varm gass stråler på skarpe, diskrete bølgelengder, og Balmer fant
-systemet i hydrogenlinjene alt i 1885: generalisert er
-$1/\lambda = R_\infty(1/n^2 - 1/m^2)$ med heltall $m > n$. Med Rutherfords
-atomkjerne fra 1911 som utgangspunkt forklarte Bohr linjene i 1913.
-
-Bohr antok at atomet bare kan eksistere i et diskret sett
-<Term name="Stasjonær tilstand">stasjonære tilstander</Term>, hver med skarp
-energi, og at det ikke stråler i en slik tilstand. Strålingen kommer i
-kvantesprang mellom tilstandene, med $h\nu = \Delta E$. Disse to ideene står
-fortsatt. For hydrogen svarer linjene til nivåene
-<FormulaRef id="bohr-energier" />.
-
-For å beregne nivåene antok Bohr i tillegg at elektronet går i sirkelbane etter
-Newtons lover, med dreieimpuls kvantisert som $L = n\hbar$. Modellen ga riktig
-$1/n^2$-avhengighet uten nye parametre, og som biprodukt to størrelser,
-<Term name="Bohrradius">bohrradien</Term>
-$a_0 = 0{,}529$ Å og
-<Term name="Finstrukturkonstanten">finstrukturkonstanten</Term>
-$\alpha \approx 1/137$.
-
-<Compare>
-
-<CompareCol title="Overlever">
-
-- Stasjonære tilstander med diskrete energier.
-- Kvantesprang med $h\nu = \Delta E$.
-
-</CompareCol>
-
-<CompareCol title="Forkastet">
-
-- Klassiske baner $r(t)$ for elektronet.
-- $L = n\hbar$; grunntilstanden har $L = 0$.
-- Modellen feiler for alle atomer med mer enn ett elektron.
-
-</CompareCol>
-
-</Compare>
-
-<Callout type="warning" title="Riktig energi, gal modell">
-
-Bohr-modellen treffer hydrogennivåene eksakt, men elektronet går ikke i
-sirkelbane rundt kjernen. De stasjonære tilstandene forklares av partiklenes
-bølgenatur, og et elektron i et atom har ingen bane.
-
-</Callout>
-
-de Broglie snudde i 1923
-<Term name="Bølge-partikkel-dualitet">dualiteten</Term> rundt: også partikler
-har bølgenatur, med <FormulaRef id="de-broglie-relasjonene" />. Kravet om at sirkelbanen rommer et
-helt antall bølgelengder, $2\pi r = n\lambda = nh/p$, gjenskaper
-$L = pr = n\hbar$. Davisson og Germer og G. P. Thomson bekreftet hypotesen i
-1927 med elektrondiffraksjon på krystaller, og da hadde Schrödinger alt
-funnet bølgelikningen. Den gir hydrogennivåene uten elektronbaner og gjelder
-også for atomer med flere elektroner, der Bohr-modellen feiler.
-
-## Dobbeltspalten og bølgefunksjonen
-
-Send elektroner én og én mot en dobbeltspalte. Hvert elektron registreres i ett
-punkt på skjermen, men fordelingen av mange treff er et interferensmønster, det
-samme som for lys. Fordelingen av treffene beskrives, som lyset hos Young og
-Fresnel, med en abstrakt <Term name="Bølgefunksjon">bølgefunksjon</Term>: bak spaltene er
-$\Psi_{12} = \Psi_1 + \Psi_2$, og $|\Psi_{12}|^2$ gjengir fordelingen. For lys
-viste bølgefunksjonen seg å være det elektriske feltet. For partikler finnes
-ikke noe tilsvarende: $\Psi$ lar seg ikke måle, og teorien gir bare
-sannsynligheten for hvor ett enkelt elektron havner. <Sidenote>Radioaktive kjerner viser det samme:
-fordelingen av levetider er skarpt bestemt, men ingen måling kan si når én
-bestemt kjerne henfaller.</Sidenote>
-
-Overvåker du spaltene, går hvert elektron gjennom én av dem, men da forsvinner
-interferensmønsteret. Mønsteret finnes bare i eksperimenter der spørsmålet om
-vei ikke kan besvares. Noen spørsmål som er rimelige klassisk, har ikke svar i
-kvantefysikken.
-
-## Postulatene
-
-Alt dette samles i fire postulater, med samme rolle i kvantemekanikken som
-Newtons lover har i klassisk mekanikk.
-
-<Statement kind="principle" name="Postulat A: operatorpostulatet" id="postulat-a">
-
-Til enhver målbar fysisk størrelse, en
-<Term name="Observabel">observabel</Term> $F$, svarer det i teorien en lineær,
-hermitesk operator $\hat F$.
-
-</Statement>
-
-I posisjonsromformuleringen er oppskriften: skriv den klassiske størrelsen ved
-posisjon og impuls, og erstatt impulsen med operatoren
-$\hat p_x = (\hbar/i)\,\partial/\partial x$.
+Farten avgjør om relativitetsteorien også trengs. Fra ${p = h/\lambda}$ blir farten
+${v = h/m\lambda}$, omtrent én promille av lysfarten, så elektronet er langt fra relativistisk.
+Tabellen samler de to kravene.
 
 <Table
-  columns={["Observabel", "Operator"]}
+  columns={["", "$\\lambda \\ll L$", "$\\lambda \\gtrsim L$"]}
   rows={[
-    ["$x$", "$\\hat x = x$"],
-    ["$p_x$", "$\\hat p_x = \\dfrac{\\hbar}{i}\\dfrac{\\partial}{\\partial x}$"],
-    ["$K = \\dfrac{p^2}{2m}$", "$\\hat K = -\\dfrac{\\hbar^2}{2m}\\nabla^2$"],
-    ["$E = \\dfrac{p^2}{2m} + V(\\vec r)$", "$\\hat H = -\\dfrac{\\hbar^2}{2m}\\nabla^2 + V(\\vec r)$"],
+    ["$v \\ll c$", "Klassisk mekanikk", "Kvante\u00ADmekanikk"],
+    ["$v$ nær $c$", "Relativitets\u00ADteori", "Kvante\u00ADfeltteori"],
   ]}
-  caption="Observabler og operatorer i posisjonsromformuleringen."
+  caption="Teorien som trengs, ut fra de Broglie-bølgelengden $\lambda$, størrelsen $L$ på systemet og farten $v$."
 />
+
+Elektronet i boksen hører hjemme i ruta for kvantemekanikk, der Schrödingerlikningen gjelder.
+
+<Callout title="Når kvantemekanikk trengs">
+Kvantemekanikk trengs når de Broglie-bølgelengden ${\lambda = h/p}$ er like stor som systemet eller større. Schrödingerlikningen gjelder når farten samtidig er mye mindre enn $c$.
+</Callout>
+
+<SelfCheck question={"Nøytroner med kinetisk energi 0,025 eV sendes mot en krystall der atomene står 0,3 nm fra hverandre. Trengs kvantemekanikk for å beskrive hvordan nøytronene spres?"}>
+
+Ja. Impulsen er ${p = \sqrt{2mE}}$. Med ${m = 1{,}67 \cdot 10^{-27}}$ kg og
+${E = 0{,}025}$ eV ${= 4{,}0 \cdot 10^{-21}}$ J blir
+
+$$
+\lambda = \frac{h}{\sqrt{2mE}} = 0{,}18\ \text{nm},
+$$
+
+like stor som avstanden mellom atomene. Nøytronene bøyer av i krystallen som en bølge, og farten,
+omtrent 2 km/s, er langt under $c$.
+
+</SelfCheck>
+
+## Bølgefunksjonen
+
+<ExamText>
+
+$|\Psi(x, t)|^2\,dx$ er sannsynligheten for å finne partikkelen mellom $x$ og ${x + dx}$, og den
+totale sannsynligheten er 1. Schrödingerlikningen er av første orden i tida, så $\Psi$ nå bestemmer
+$\Psi$ ved alle senere tider. I boksen er ${V = 0}$ mellom veggene og uendelig utenfor, så ${\Psi = 0}$
+ved veggene.
+
+</ExamText>
+
+Tilstanden til elektronet er <Term name="Bølgefunksjon">bølgefunksjonen</Term> $\Psi(x, t)$, og
+$|\Psi(x, t)|^2\,dx$ er sannsynligheten for å finne elektronet mellom $x$ og ${x + dx}$ hvis du måler
+posisjonen ved tiden $t$. Elektronet er et sted, så sannsynlighetene summerer seg til 1:
+
+$$
+\int |\Psi(x, t)|^2\,dx = 1 .
+$$
+
+En bølgefunksjon som oppfyller dette, er normert.
+
+Bølgefunksjonen endrer seg etter Schrödingerlikningen, ${i\hbar\,\partial\Psi/\partial t = \hat H\Psi}$.
+Likningen er av første orden i tida, så kjenner du $\Psi$ nå, er $\Psi$ bestemt ved alle senere
+tider. Ingenting i utviklingen er tilfeldig. Operatoren $\hat H$ er Hamiltonoperatoren, som
+vanligvis er den totale energien. For en partikkel med masse $m$ i potensialet $V(x)$ er
+
+$$
+\hat H = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V(x) .
+$$
+
+Boksen er en uendelig dyp brønn: ${V = 0}$ mellom veggene og uendelig utenfor. Elektronet kan ikke
+være der potensialet er uendelig, så ${\Psi = 0}$ utenfor boksen og ved begge veggene.
 
 <Statement kind="principle" name="Postulat B: bølgefunksjonspostulatet" id="postulat-b">
 
-Tilstanden til et system er fullstendig beskrevet av bølgefunksjonen
-$\Psi(q_1, \dots, q_n, t)$. Tidsutviklingen er bestemt av Schrödingerlikningen.
+Tilstanden til et system er beskrevet så fullstendig som mulig av bølgefunksjonen
+$\Psi(q_1, \dots, q_n, t)$, der $q_1, \dots, q_n$ er koordinatene til systemet. Hvordan
+bølgefunksjonen, og dermed tilstanden, endrer seg med tida, er bestemt av Schrödingerlikningen
+
+$$
+i\hbar\,\frac{\partial\Psi}{\partial t} = \hat H\,\Psi ,
+$$
+
+der $\hat H$ er Hamiltonoperatoren til systemet.
 
 </Statement>
 
-<Formula tex={"i\\hbar\\,\\dfrac{\\partial\\Psi}{\\partial t} = \\hat H\\,\\Psi"} caption={"Schrödingerlikningen: kvantemekanikkens bevegelseslikning."} />
+«Så fullstendig som mulig» betyr at det ikke finnes mer å vite om systemet enn det som står i
+$\Psi$.
 
-Er $\Psi$ kjent ved ett tidspunkt, er den bestemt for alle senere. Likningen er
-lineær og homogen, så enhver superposisjon av løsninger er selv en løsning. Og
-mer informasjon om systemet enn den som ligger i $\Psi$, finnes ikke.
+## Stasjonære tilstander
 
-<Statement kind="principle" name="Postulat C: forventningsverdipostulatet" id="postulat-c">
+<ExamText>
 
-Måles observabelen $F$ mange ganger på et ensemble preparert i tilstanden
-$\Psi$, nærmer gjennomsnittet av måleverdiene seg
-<Term name="Forventningsverdi">forventningsverdien</Term>
-<FormulaRef id="forventningsverdi" />.
+En stasjonær tilstand har formen $\psi_n(x)e^{-iE_nt/\hbar}$, der ${\hat H\psi_n = E_n\psi_n}$, og
+tidsfaktoren har absoluttverdi 1. I boksen passer et helt antall halve bølgelengder mellom veggene,
+${\lambda_n = 2L/n}$, så ${p_n = h/\lambda_n}$, og ${E_n = p_n^2/2m}$ vokser som $n^2$.
 
-</Statement>
+</ExamText>
 
-Med $F = G(x)$ for en vilkårlig funksjon $G$ gir postulatet
-$\langle G \rangle = \int G(x)\,|\Psi|^2\,d\tau$. Velg $G = 1$ i et lite område
-med volum $d\tau$ og $G = 0$ ellers. Da er gjennomsnittet av $G$ lik
-sannsynligheten for å finne partikkelen i området, så $|\Psi|^2\,d\tau$ er
-denne sannsynligheten og $|\Psi|^2$ er sannsynlighetstettheten i
-posisjonsrommet. Borns tolkning, at $|\Psi|^2$ gir fordelingen av treffene
-bak dobbeltspalten, ligger altså inne i postulatet.
+De enkleste løsningene av Schrödingerlikningen har en fast form $\psi_n(x)$ ganget med en faktor
+som bare avhenger av tida:
 
-<Callout title="Sannsynlighetstettheten">
+$$
+\Psi_n(x, t) = \psi_n(x)\,e^{-iE_nt/\hbar} .
+$$
 
-$|\Psi|^2\,d\tau$ er sannsynligheten for å finne partikkelen i volumet
-$d\tau$, så $|\Psi|^2$ er sannsynlighetstettheten i posisjonsrommet.
+Satt inn i Schrödingerlikningen gir de den tidsuavhengige Schrödingerlikningen
+${\hat H\psi_n = E_n\psi_n}$ for formen.
 
+I boksen er formen en sinus som er null ved begge veggene, som en gitarstreng som er festet i begge
+ender. Da passer et helt antall halve bølgelengder mellom veggene, ${\lambda_n = 2L/n}$ med
+${n = 1, 2, 3, \dots}$. Sinusen er summen av to bølger som går hver sin vei med denne bølgelengden, så
+impulsen har størrelsen ${p_n = h/\lambda_n = nh/2L}$. Inne i boksen er energien bare kinetisk,
+${E_n = p_n^2/2m}$, og med ${h = 2\pi\hbar}$ blir nivåene og formene
+
+<Formula tex={"E_n = \\frac{n^2\\pi^2\\hbar^2}{2mL^2}, \\allowbreak\\qquad \\psi_n(x) = \\sqrt{\\frac{2}{L}}\\,\\sin\\frac{n\\pi x}{L}"} caption={"Nivåene og de stasjonære tilstandene i en boks med bredde $L$, $n = 1, 2, 3, \\dots$"} />
+
+Faktoren $\sqrt{2/L}$ normerer $\psi_n$. Sammenligningen med gitarstrengen holder ikke for
+energien. Frekvensen til en streng går som $1/\lambda$, mens energien til elektronet går som
+$1/\lambda^2$, så nivåene sprer seg oppover som $n^2$. For elektronet i boksen på 1 nm er
+${E_1 = 0{,}376}$ eV og ${E_2 = 4E_1 = 1{,}504}$ eV, de to energiene fra starten.
+
+<Derivation title="Separasjon av variabler i boksen">
+
+Sett ${\Psi(x, t) = \psi(x)\,\phi(t)}$ inn i Schrödingerlikningen og del på $\psi\phi$:
+
+$$
+i\hbar\,\frac{1}{\phi}\frac{d\phi}{dt} = -\frac{\hbar^2}{2m}\frac{1}{\psi}\frac{d^2\psi}{dx^2} + V(x) .
+$$
+
+Venstre side avhenger bare av $t$ og høyre side bare av $x$, så begge er lik den samme konstanten,
+som kalles $E$. Den venstre gir ${\phi(t) = e^{-iEt/\hbar}}$, og den høyre gir den tidsuavhengige
+Schrödingerlikningen ${\hat H\psi = E\psi}$. Inne i boksen er ${V = 0}$:
+
+$$
+-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} = E\psi \allowbreak \;\Rightarrow\; \psi(x) = C_1\sin kx + C_2\cos kx, \allowbreak\qquad k = \frac{\sqrt{2mE}}{\hbar} .
+$$
+
+Hvis ${\psi(0) = 0}$, er ${C_2 = 0}$. Hvis i tillegg ${\psi(L) = C_1\sin kL = 0}$ med $C_1 \neq 0$, er
+${kL = n\pi}$. Dette betyr at
+
+$$
+k_n = \frac{n\pi}{L} \allowbreak \;\Rightarrow\; E_n = \frac{\hbar^2k_n^2}{2m} = \frac{n^2\pi^2\hbar^2}{2mL^2}, \allowbreak\qquad n = 1, 2, 3, \dots
+$$
+
+${n = 0}$ gir ${\psi = 0}$, og negative $n$ gir de samme funksjonene med motsatt fortegn. Normeringen
+${\int_0^L |C_1|^2\sin^2 k_nx\,dx = |C_1|^2 L/2 = 1}$ gir ${C_1 = \sqrt{2/L}}$ når $C_1$ velges reell.
+
+</Derivation>
+
+Tidsfaktoren $e^{-iE_nt/\hbar}$ er et komplekst tall med absoluttverdi 1. Tegnet i det komplekse
+planet er den en viser med lengde 1 som går med klokka med vinkelfarten $E_n/\hbar$. Når du regner
+ut tettheten, forsvinner viseren,
+
+$$
+|\Psi_n(x, t)|^2 = |\psi_n(x)|^2\,|e^{-iE_nt/\hbar}|^2 \allowbreak = |\psi_n(x)|^2 ,
+$$
+
+så tettheten står stille. Derfor heter $\Psi_n$ en
+<Term name="Stasjonær tilstand">stasjonær tilstand</Term>. Tilstanden endrer seg likevel med tida,
+men bare tidsfaktoren dreier. En faktor med absoluttverdi 1 foran hele $\Psi$ endrer heller ingen
+sannsynlighet.
+
+Simuleringen under viser elektronet i boksen med tettheten $|\Psi|^2$. Ved energiaksen står
+nivåene med en skisse av $\psi_n$, og de to laveste har hver sin viser. Sett $|c_2|^2$ til 0. Da er
+elektronet i $\psi_1$. Tettheten er én pukkel som står stille, og bare viseren på $E_1$ går rundt.
+Sett $|c_2|^2$ til 1, og tettheten er to pukler som står stille, mens viseren på $E_2$ går fire
+ganger så fort som den på $E_1$ gjorde, fordi ${E_2 = 4E_1}$.
+
+<Simulation
+  src="/sims/boks.js"
+  title="Partikkel i en boks"
+  height={420}
+  caption="Et elektron i en boks som er 1 nm bred, i tilstanden $c_1\psi_1e^{-iE_1t/\hbar} + c_2\psi_2e^{-iE_2t/\hbar}$ med reelle $c_1$ og $c_2$. Viseren på hvert av de to laveste nivåene er $c_ne^{-iE_nt/\hbar}$ i det komplekse planet, med den reelle aksen mot høyre, og kurven ved siden av er $\psi_n$."
+/>
+
+<Callout title="Stasjonær tilstand">
+I en stasjonær tilstand dreier bare tidsfaktoren $e^{-iE_nt/\hbar}$, og den faller bort i tettheten, så $|\psi_n|^2$ står stille.
 </Callout>
+
+## Superposisjoner
+
+<ExamText>
+
+Schrödingerlikningen er lineær, så en sum av stasjonære tilstander er en løsning, og hver del har
+sin egen fase. $\psi_1$ er positiv i hele boksen og $\psi_2$ skifter fortegn på midten, så når fasene
+er like, legges delene sammen til venstre, og tettheten ligger der. Fasene er like igjen etter
+${T = h/(E_2 - E_1)}$. Formelen for $c_n$ følger av at $\psi_n$ er ortonormerte, og $\psi_n$ er
+fullstendige fordi de er sinusene i en fourierrekke på $[0, L]$.
+
+</ExamText>
+
+Schrödingerlikningen er lineær, så en sum av løsninger er også en løsning. En slik sum heter en
+<Term name="Superposisjon">superposisjon</Term>. En superposisjon av de to laveste nivåene er
+
+$$
+\Psi(x, t) = c_1\psi_1(x)\,e^{-iE_1t/\hbar} \allowbreak + c_2\psi_2(x)\,e^{-iE_2t/\hbar} ,
+$$
+
+der $c_1$ og $c_2$ er konstanter. Hver del har sin egen viser, og viserne går ulikt fort.
+
+Sett $|c_2|^2$ til 0,5 i simuleringen. Nå står ikke tettheten stille lenger. Den svinger fra venstre
+side av boksen til høyre side og tilbake, og $\langle x\rangle$ følger med.
+
+Viserne forklarer hvorfor. $\psi_1$ er positiv i hele boksen, mens $\psi_2$ er positiv i venstre halvdel
+og negativ i høyre, som skissene ved nivåene viser. Når de to viserne peker samme vei, har delene
+samme fase. Da legges de sammen til venstre, der begge er positive, og trekker fra hverandre til
+høyre, så tettheten ligger til venstre. Peker viserne motsatt vei, trekker delene fra hverandre til
+venstre og legges sammen til høyre, så tettheten ligger til høyre.
+
+Viserne går med vinkelfartene $E_1/\hbar$ og $E_2/\hbar$, så vinkelen mellom dem vokser med
+vinkelfarten ${(E_2 - E_1)/\hbar}$. Viserne peker samme vei igjen etter én periode
+
+$$
+T = \frac{2\pi\hbar}{E_2 - E_1} = \frac{h}{E_2 - E_1} .
+$$
+
+For elektronet i boksen er ${E_2 - E_1 = 1{,}13}$ eV, og ${T = 3{,}7}$ fs. Følg med på tida i
+simuleringen. Tettheten er tilbake på venstre side ved 3,7 fs, 7,3 fs og så videre.
+
+Regnet ut med reelle $c_1$ og $c_2$ er tettheten
+
+<Formula tex={"|\\Psi(x, t)|^2 = c_1^2\\psi_1^2 + c_2^2\\psi_2^2 \\allowbreak + 2c_1c_2\\,\\psi_1\\psi_2\\cos\\frac{(E_2 - E_1)\\,t}{\\hbar}"} caption={"Tettheten i en superposisjon av to stasjonære tilstander, med reelle $c_1$, $c_2$, $\\psi_1$ og $\\psi_2$."} />
+
+De to første leddene står stille. Det siste leddet flytter tettheten. $\psi_1\psi_2$ er positiv til
+venstre og negativ til høyre, og cosinusen skifter fortegn hver halve periode. Bare forskjellen
+${E_2 - E_1}$ kommer inn, så en tetthet som endrer seg med tida, krever minst to nivåer med ulik
+energi.
+
+Det samme skjer når du stemmer en gitar. To strenger som er litt ustemt i forhold til hverandre,
+gir en lyd som blir sterkere og svakere, og svevningene går langsommere jo nærmere tonene kommer
+hverandre. De to tonene svarer til de to nivåene, lydstyrken til tettheten og svevefrekvensen til
+${(E_2 - E_1)/h}$. Men du hører svevningene på ett sted, mens tettheten i boksen svinger ulikt på
+ulike steder. Den øker til venstre mens den avtar til høyre, fordi $\psi_2$ skifter fortegn midt i
+boksen.
+
+<Callout title="Tettheten i en superposisjon">
+En superposisjon av to nivåer med ulik energi har en tetthet som svinger med vinkelfarten ${(E_2 - E_1)/\hbar}$, fordi viserne til de to delene går ulikt fort.
+</Callout>
+
+Superposisjonen over er ett eksempel. Enhver starttilstand $\Psi(x, 0)$ i boksen kan skrives som en
+sum av $\psi_n$, fordi $\psi_n$ er sinusene i en fourierrekke på intervallet $[0, L]$. Settet av
+$\psi_n$ er derfor fullstendig, og tilstanden ved senere tider er
+$\sum_n c_n\psi_n(x)\,e^{-iE_nt/\hbar}$, der hver del har sin egen viser. Koeffisientene finner du
+fra starttilstanden. Funksjonene $\psi_n$ er ortonormerte,
+
+$$
+\int_0^L \psi_m^*(x)\,\psi_n(x)\,dx = \delta_{mn} ,
+$$
+
+så ganger du ${\Psi(x, 0) = \sum_n c_n\psi_n(x)}$ med $\psi_m^*$ og integrerer, blir bare leddet med
+${n = m}$ igjen. Det gir oppskriften for hvordan en starttilstand i boksen utvikler seg:
+
+<Formula tex={"\\Psi(x, t) = \\sum_{n=1}^\\infty c_n\\psi_n(x)\\,e^{-iE_nt/\\hbar}, \\allowbreak\\qquad c_n = \\int_0^L \\psi_n^*(x)\\,\\Psi(x, 0)\\,dx"} caption={"Tidsutviklingen av en starttilstand $\\Psi(x, 0)$ i boksen. Hver del får sin egen tidsfaktor."} />
+
+Normeringen av $\Psi$ gir ${\sum_n |c_n|^2 = 1}$, fordi ortonormaliteten fjerner alle kryssleddene i
+$\int|\Psi|^2\,dx$.
+
+<Quiz
+  question={"Boksen gjøres dobbelt så bred, 2 nm, og elektronet er igjen i en superposisjon av de to laveste nivåene. Hvor lang tid tar det før tettheten er tilbake der den var?"}
+  options={["1,8 fs", "3,7 fs", "7,3 fs", "14,7 fs"]}
+  answer={3}
+  explanation={"Nivåene går som $1/L^2$, så $E_2 - E_1$ blir fire ganger mindre og $T = h/(E_2 - E_1)$ fire ganger lengre: $4 \\cdot 3{,}67$ fs $= 14{,}7$ fs. 7,3 fs ville vært svaret hvis energiene gikk som $1/L$, slik frekvensene til en gitarstreng gjør."}
+/>
+
+## Måling
+
+<ExamText>
+
+${\hat H\psi_n = E_n\psi_n}$ er en egenverdilikning, så nivåene $E_n$ er egenverdiene til $\hat H$ og
+$\psi_n$ egenfunksjonene. Etter en energimåling utvikler tilstanden seg som
+$\psi_ne^{-iE_nt/\hbar}$, så en ny måling gir den samme verdien. Like preparerte kopier har samme
+$\Psi$, og $\Psi$ er alt som kan vites, så ingenting avgjør på forhånd hvilken kopi som gir hva.
+Snittet av mange målinger ligger mellom nivåene, ved $\langle E\rangle$. En presis posisjonsmåling
+etterlater en smal spiss der partikkelen ble funnet. Spissen er ingen stasjonær tilstand og har
+mange nivåer i seg.
+
+</ExamText>
+
+Simuleringen under viser tjue kopier av boksen, alle preparert i den samme superposisjonen av de to
+laveste nivåene. Tettheten svinger i takt i alle tjue, fordi de har samme $\Psi$. Trykk «Mål
+energien».
+
+<Simulation
+  src="/sims/bokser.js"
+  title="Tjue like bokser"
+  height={400}
+  caption="Tjue kopier av boksen i «Partikkel i en boks», preparert i den samme tilstanden ${c_1\psi_1 + c_2\psi_2}$. Hver kopi viser sin siste måleverdi. Under kopiene står måleverdiene fra den siste energimålingen, én kloss per kopi, med snittet som stiplet linje og forventningsverdien $\langle E\rangle$ for tilstanden før målingen som trekant. Nivåene står like langt fra hverandre langs aksen, spissene er kuttet i toppen, og etter en posisjonsmåling går tida omtrent tretti ganger saktere."
+/>
+
+Hver kopi gir $E_1$ eller $E_2$, aldri noe imellom, og under kopiene havner én kloss på nivået den
+fikk. Samtidig slutter tettheten i hver kopi å svinge. En kopi som ga $E_1$, har nå én pukkel, og
+en kopi som ga $E_2$, har to. Kopien er i den stasjonære tilstanden til nivået den ga. Denne
+overgangen kalles <Term name="Kollaps">kollaps</Term> av bølgefunksjonen, og videre utvikler kopien
+seg som $\psi_ne^{-iE_nt/\hbar}$. Trykk «Mål energien» en gang til. Ingen kopi bytter verdi.
+
+Den stiplede linja er snittet av måleverdiene. Den ligger mellom $E_1$ og $E_2$, der ingen kopi
+havner, og nær trekanten, som er forventningsverdien $\langle E\rangle$.
+
+Hvilken kopi som ga hvilken verdi, er tilfeldig. Alle tjue hadde samme $\Psi$, og etter postulat B
+finnes det ikke mer å vite enn $\Psi$, så ingenting i kopiene avgjorde svaret på forhånd. Teorien
+forutsier andelene. Sett $|c_2|^2$ til 0,2 og mål energien noen ganger, med «Forbered på nytt»
+imellom. $E_2$ kommer i omtrent hver femte kopi. Sannsynligheten for å måle $E_n$ er $|c_n|^2$.
+
+Trykk så «Forbered på nytt» og «Mål posisjonen». Hver kopi blir funnet på ett sted, merket med en
+prikk på gulvet, og prikkene samler seg der tettheten var stor. Rett etter målingen er tettheten en
+smal spiss rundt prikken. Spissen står ikke stille. Den flyter ut og fyller snart hele boksen, så
+den er ingen stasjonær tilstand. Trykk «Mål energien». Nå havner måleverdiene på mange nivåer, også
+langt over $E_2$, selv om kopiene ble preparert med bare $E_1$ og $E_2$ i seg.
+
+Måleverdiene og tilstandene etter målingen står allerede i den tidsuavhengige Schrödingerlikningen
+${\hat H\psi_n = E_n\psi_n}$. En likning av denne formen, der en operator virker på en funksjon og
+gir et tall ganger den samme funksjonen, er en
+<Term name="Egenverdilikning">egenverdilikning</Term>. Tallet $E_n$ er en egenverdi av $\hat H$, og
+$\psi_n$ er egenfunksjonen som hører til. En tilstand som er en egenfunksjon av en operator, kalles
+også en egentilstand av operatoren. Måleverdiene var egenverdiene, og tilstanden etter målingen var
+egenfunksjonen. Målepostulatet sier det samme for enhver
+<Term name="Observabel">observabel</Term> $F$ og operatoren $\hat F$ som hører til den, slik
+$\hat H$ hører til energien.
 
 <Statement kind="principle" name="Postulat D: målepostulatet" id="postulat-d">
 
-(i) En presis måling av $F$ kan bare gi én av egenverdiene $f_n$ til
-$\hat F$. (ii) Rett etter en måling som ga $f_n$, er systemet i en egentilstand
-av $\hat F$ med egenverdi $f_n$.
+(i) En presis måling av en observabel $F$ kan bare gi en av egenverdiene $f_n$ til den lineære
+operatoren $\hat F$ som hører til $F$.
+
+(ii) Rett etter at egenverdien $f_n$ er målt, er systemet i en egentilstand av $\hat F$, nemlig
+egentilstanden $\psi_n$ som hører til den målte egenverdien $f_n$.
 
 </Statement>
 
-En måling endrer altså som regel tilstanden. Er den normerte tilstanden før
-målingen en superposisjon $\Psi = \sum_n c_n \psi_n$ av ortonormerte
-egentilstander, er $c_n = \int \psi_n^*\,\Psi\,d\tau$. Hører hver egenverdi
-$f_n$ til bare én egentilstand, er sannsynligheten for å måle $f_n$ lik
-$|c_n|^2$. Sannsynlighetene stemmer med postulat C, som gir
-$\langle F\rangle = \sum_n |c_n|^2 f_n$. Etter målingen står systemet i
-$\psi_n$, så en ny måling rett etterpå gir samme verdi igjen. Forventningsverdien er et gjennomsnitt over mange målinger
-og er som regel ingen av egenverdiene, så ingen enkeltmåling gir den.
+Hvilke egenverdier som kan komme, og sannsynligheten for hver, avhenger av tilstanden før målingen.
+Skrevet som ${\Psi = \sum_n c_n\psi_n}$ med egenfunksjonene til $\hat F$ er sannsynligheten for $f_n$
+lik $|c_n|^2$, slik den var for energien.
 
-<Callout title="Sannsynligheten for et måleutfall">
-
-Hører egenverdien $f_n$ til bare én egentilstand $\psi_n$, gir en måling på
-den normerte tilstanden $\sum_n c_n\psi_n$ verdien $f_n$ med sannsynlighet
-$|c_n|^2$, og etterpå står systemet i $\psi_n$.
-
+<Callout title="Sannsynligheten for en måleverdi">
+Sannsynligheten for å måle $f_n$ er $|c_n|^2$, der $c_n$ er koeffisienten foran egenfunksjonen $\psi_n$ i tilstanden. Hvilken kopi som gir hvilken verdi, er tilfeldig.
 </Callout>
 
-Måler du i stedet posisjonen og finner $x'$, er partikkelen rett etterpå
-skarpt lokalisert rundt $x'$. En helt presis posisjonsmåling ville gitt
-posisjonsegenfunksjonen $\delta(x - x')$. Den kan ikke normeres, så den er en
-idealisering og ingen fysisk tilstand, og den er heller ingen
-energiegentilstand.
+<Example label="Eksamensoppgave" title="Før og etter en energimåling">
+<ExamRef id="2024-des" task="1 f" />
 
-<Example label="Eksamensoppgave" title="Normering og forventningsverdi">
-<ExamRef id="2023-des" task="1 c–d" />
-
-c) A particle is in a state described by
+The system is initially prepared in the state
 
 $$
-|\psi\rangle = A\big[|1\rangle - |2\rangle + \sqrt{3}\,|3\rangle\big], \qquad (1)
+\Psi(x, t) = C_1\psi_1(x)e^{-iE_1t/\hbar} \allowbreak + C_2\psi_2(x)e^{-iE_2t/\hbar}
 $$
 
-where $|n\rangle$ are orthonormal energy eigenstates.
+where $\psi_1(x)$ and $\psi_2(x)$ are orthonormal eigenstates of the system and $C_1 \neq C_2$
+(both constants are real).
 
 <Quiz
-  question={"What is the normalization constant $A$ when chosen real and positive?"}
+  question={"Which one of the following options holds true?"}
   options={[
-    "$A = \\frac{1}{\\sqrt{5}}$",
-    "$A = 1$",
-    "$A = 5$",
-    "$A = \\frac{1}{5}$",
-    "$A = \\frac{1}{3}$"
+    "The probability density oscillates as a function of time before measurement.",
+    "The probability density is 1.",
+    "The probability density is $|\\psi_1(x)|^2 + |\\psi_2(x)|^2$.",
+    "After measuring $E_1$, $\\Psi(x, t) = \\psi_1(x)$.",
+    "The ratio of the probabilities for measuring $E_1$ or $E_2$ is $C_1/C_2$.",
   ]}
   answer={0}
-  explanation={"Basisen er ortonormert, så $\\langle\\psi|\\psi\\rangle$ er summen av absoluttkvadratene til koeffisientene: $\\langle\\psi|\\psi\\rangle = |A|^2{(1 + 1 + 3)} = 5|A|^2 = 1$, altså $A = 1/\\sqrt{5}$."}
+  explanation={"Tettheten har kryssleddet $2C_1C_2\\,\\psi_1\\psi_2\\cos((E_2 - E_1)t/\\hbar)$, som svinger med tida før en måling (A). Det er integralet av tettheten som er 1, ikke tettheten selv (B), og C mangler både vektene $C_1^2$ og $C_2^2$ og kryssleddet. Rett etter målingen er tilstanden $\\psi_1(x)$, men deretter utvikler den seg som $\\psi_1(x)e^{-iE_1t/\\hbar}$. $\\psi_1(x)$ uten tidsfaktor løser ikke Schrödingerlikningen ved senere tider, så D er feil. Sannsynlighetene er $C_1^2$ og $C_2^2$, så forholdet er $(C_1/C_2)^2$ (E)."}
 />
+</Example>
 
-d) The energy eigenvalue of the state $|n\rangle$ is
+## Operatorer
+
+<ExamText>
+
+Måleverdiene er egenverdier og må være reelle, og en hermitesk operator har bare reelle
+egenverdier: ${\int f^*(\hat Fg)\,d\tau = \int(\hat Ff)^*g\,d\tau}$ med ${f = g = \psi_n}$ gir
+${f_n = f_n^*}$. Impulsoperatoren må gi ${p = h/\lambda = \hbar k}$ for bølgen $e^{ikx}$ for hver $k$,
+og en derivasjon henter $k$ ned fra eksponenten. Egenfunksjonen til $\hat x$ med egenverdi $x'$ er
+${\delta(x - x')}$, den ideelle smale spissen, og koeffisientene ${c_n = \psi_n(x')}$ blir ikke
+mindre når $n$ vokser.
+
+</ExamText>
+
+Energien hadde operatoren $\hat H$. Postulat A gir hver observabel en operator. Posisjonsoperatoren
+er enklest. Den ganger bølgefunksjonen med $x$. Impulsoperatoren kan du lese ut av bølger med
+én bestemt bølgelengde. Bølgen $e^{ikx}$ har bølgelengde ${\lambda = 2\pi/k}$, så de Broglie gir
+impulsen ${p = h/\lambda = \hbar k}$. Operatoren må gi $\hbar k$ ganger bølgen for hver $k$, med det
+samme uttrykket. Å gange med et tall virker bare for én $k$, men en derivasjon henter $k$ ned fra
+eksponenten, og $\hbar/i$ foran gjør $ik$ til $\hbar k$:
 
 $$
-E_n = \epsilon n^2, \qquad (2)
+\frac{\hbar}{i}\frac{d}{dx}\,e^{ikx} = \frac{\hbar}{i}\,ik\,e^{ikx} = \hbar k\,e^{ikx} .
 $$
 
-where $n = 1, 2, 3, \ldots$.
+Derfor er
+
+$$
+\hat p = \frac{\hbar}{i}\frac{\partial}{\partial x} = -i\hbar\frac{\partial}{\partial x} .
+$$
+
+Energien er kinetisk pluss potensiell, ${\hat H = \hat p^2/2m + V(\hat x)}$, og det gir den samme
+Hamiltonoperatoren som står i Schrödingerlikningen.
+
+Måleverdiene er reelle tall, og etter postulat D er de egenverdier. Postulat A krever derfor at
+operatoren er <Term name="Hermitesk operator">hermitesk</Term>, fordi en hermitesk operator bare har
+reelle egenverdier. At $\hat F$ er hermitesk, ${\hat F^\dagger = \hat F}$, betyr i integralform at
+
+$$
+\int f^*\,(\hat Fg)\,d\tau = \int (\hat Ff)^*\,g\,d\tau
+$$
+
+for alle funksjoner $f$ og $g$. Sett ${f = g = \psi_n}$, en normert egenfunksjon med egenverdi $f_n$.
+Da er venstre side $f_n$ og høyre side $f_n^*$, så
+
+$$
+f_n = \int\psi_n^*\,(\hat F\psi_n)\,d\tau \allowbreak = \int(\hat F\psi_n)^*\,\psi_n\,d\tau \allowbreak = f_n^* ,
+$$
+
+og $f_n$ er reell.
+
+<Derivation title="Hvorfor impulsoperatoren har en $i$">
+
+Sett $f$ og $g$ til to funksjoner som er null ved veggene, og integrer delvis:
+
+$$
+\int_0^L f^*\,\frac{dg}{dx}\,dx = \Bigl[f^*g\Bigr]_0^L - \int_0^L \frac{df^*}{dx}\,g\,dx \allowbreak = -\int_0^L \Bigl(\frac{df}{dx}\Bigr)^*g\,dx .
+$$
+
+$d/dx$ alene skifter fortegn når den flyttes over til $f$, og er derfor ikke hermitesk. Faktoren
+$\hbar/i$ skifter også fortegn når den komplekskonjugeres, ${(\hbar/i)^* = -\hbar/i}$, så de to
+fortegnene opphever hverandre:
+
+$$
+\int_0^L f^*\,\Bigl(\frac{\hbar}{i}\frac{dg}{dx}\Bigr)\,dx \allowbreak = \int_0^L \Bigl(\frac{\hbar}{i}\frac{df}{dx}\Bigr)^*g\,dx .
+$$
+
+</Derivation>
+
+<Statement kind="principle" name="Postulat A: operatorpostulatet" id="postulat-a">
+
+Til hver fysisk observabel $F$ svarer det en lineær operator $\hat F$. I posisjonsrommet er
+
+$$
+x \;\to\; \hat x = x, \allowbreak\qquad p \;\to\; \hat p = \frac{\hbar}{i}\frac{\partial}{\partial x} = -i\hbar\frac{\partial}{\partial x} .
+$$
+
+Observabler er reelle størrelser, så $\hat F$ må være hermitesk, ${\hat F^\dagger = \hat F}$.
+
+</Statement>
+
+Posisjonsmålingen i simuleringen «Tjue like bokser» følger også postulat D. En egenfunksjon av
+$\hat x$ med egenverdi $x'$ må oppfylle ${x\,\psi(x) = x'\,\psi(x)}$ for alle $x$, så den er null
+overalt unntatt i ${x = x'}$. Funksjonen som gjør det, er deltafunksjonen ${\delta(x - x')}$. En
+presis posisjonsmåling som gir $x'$, etterlater altså tilstanden ${\delta(x - x')}$. Simuleringen
+tegner en smal spiss i stedet, fordi en virkelig måling har en viss oppløsning.
+
+${\delta(x - x')}$ er ingen stasjonær tilstand. Skrevet som en sum av $\psi_n$ har den koeffisientene
+
+$$
+c_n = \int_0^L \psi_n(x)\,\delta(x - x')\,dx \allowbreak = \psi_n(x') \allowbreak = \sqrt{\frac{2}{L}}\,\sin\frac{n\pi x'}{L} ,
+$$
+
+og de blir ikke mindre når $n$ vokser. En energimåling rett etter posisjonsmålingen kan derfor gi
+svært høye nivåer. Den smale spissen i simuleringen har også høye nivåer i seg, men bare opp til
+omtrent der halve bølgelengden til $\psi_n$ er like liten som spissen er bred.
+
+<Callout title="Etter en posisjonsmåling">
+En presis posisjonsmåling etterlater ${\delta(x - x')}$, der koeffisientene ${c_n = \psi_n(x')}$ ikke blir mindre når $n$ vokser. En energimåling rett etterpå kan gi svært høye nivåer.
+</Callout>
 
 <Quiz
-  question={"What is the energy expectation value of the state $|\\psi\\rangle$ in Eq. (1)?"}
-  options={[
-    "$\\langle E\\rangle = 14\\epsilon$",
-    "$\\langle E\\rangle = \\frac{14}{25}\\epsilon$",
-    "$\\langle E\\rangle = \\frac{14}{5}\\epsilon$",
-    "$\\langle E\\rangle = 32\\epsilon$",
-    "$\\langle E\\rangle = \\frac{32}{5}\\epsilon$"
-  ]}
-  answer={4}
-  explanation={"Energien $E_n$ måles med sannsynlighet $|c_n|^2$, så $\\langle E\\rangle = \\sum_n |c_n|^2 E_n = \\tfrac{1}{5}{(1\\cdot\\epsilon + 1\\cdot 4\\epsilon + 3\\cdot 9\\epsilon)} = \\tfrac{32}{5}\\epsilon$. Ingen enkeltmåling gir $\\tfrac{32}{5}\\epsilon$: hver måling gir $\\epsilon$, $4\\epsilon$ eller $9\\epsilon$, og $\\tfrac{32}{5}\\epsilon$ er gjennomsnittet. $32\\epsilon$ er summen uten normeringen $|A|^2 = \\tfrac15$."}
+  question={"En presis posisjonsmåling finner elektronet midt i boksen, $x' = L/2$. Hvilke energier kan en energimåling rett etterpå gi?"}
+  options={["Bare $E_1$", "Bare $E_n$ med odde $n$", "Bare $E_n$ med like $n$", "Alle $E_n$"]}
+  answer={1}
+  explanation={"$c_n = \\psi_n(L/2) = \\sqrt{2/L}\\,\\sin(n\\pi/2)$, som er null for like $n$: $\\psi_2, \\psi_4, \\dots$ har et nullpunkt midt i boksen. De odde nivåene har $c_n = \\pm\\sqrt{2/L}$, og de blir ikke mindre med $n$, så det kommer også høye nivåer, ikke bare $E_1$. «Alle $E_n$» glemmer nullpunktene."}
 />
 
+<Example label="Eksamensoppgave" title="Hermiteske operatorer og tetthet som endrer seg">
+<ExamRef id="2024-aug-kont" task="2 a, c" />
+
+Give a short answer (maximum 2-3 sentences) to only two of the three questions below. If three
+answers are given, the first two will be graded. You may use simple equations in your answers.
+
+a) Why do physical observables have to be represented by Hermitian operators?
+
+c) How can probability densities be time-dependent even for time-independent Hamiltonians?
+
+<Solution>
+
+a) Måleverdiene til en observabel er egenverdiene til operatoren, og de er reelle tall. En
+hermitesk operator har bare reelle egenverdier. For en normert egenfunksjon $\psi_n$ er
+
+$$
+f_n = \int\psi_n^*(\hat F\psi_n)\,d\tau \allowbreak = \int(\hat F\psi_n)^*\psi_n\,d\tau \allowbreak = f_n^* .
+$$
+
+c) I en superposisjon av stasjonære tilstander med ulik energi har hver del sin egen tidsfaktor
+$e^{-iE_nt/\hbar}$. Tettheten $|\Psi|^2$ får da et kryssledd med ${\cos((E_2 - E_1)t/\hbar)}$, som
+avhenger av tida selv om $\hat H$ ikke gjør det.
+
+<Answer>a) Måleverdiene er egenverdiene til operatoren, og en hermitesk operator har reelle egenverdier. c) Kryssleddet mellom stasjonære tilstander med ulik energi svinger med ${(E_2 - E_1)/\hbar}$.</Answer>
+
+</Solution>
+</Example>
+
+## Forventningsverdien
+
+<ExamText>
+
+Når $f_n$ kommer med sannsynlighet $|c_n|^2$, er snittet $\sum_n|c_n|^2f_n$. Ortonormaliteten gjør
+dette snittet lik $\int\Psi^*\hat F\Psi\,d\tau$. For posisjonen er
+${\int\Psi^*\hat x\Psi\,dx = \int x|\Psi|^2\,dx}$, det vanlige vektede snittet. I en stasjonær tilstand
+i boksen er ${\langle x\rangle = L/2}$, fordi $|\psi_n|^2$ er symmetrisk om midten, og
+${\langle p\rangle = 0}$, fordi $\psi_n$ er reell og null ved veggene. I en superposisjon svinger
+$\langle x\rangle$ med tettheten.
+
+</ExamText>
+
+I simuleringen «Tjue like bokser» havnet snittet av måleverdiene nær $\langle E\rangle$. Snittet
+over mange kopier kan regnes ut fra tilstanden alene. Når $E_n$ kommer med sannsynlighet $|c_n|^2$,
+er snittet
+
+<Formula tex={"\\langle E\\rangle = \\sum_n |c_n|^2 E_n"} caption={"Forventningsverdien av energien i tilstanden $\\sum_n c_n\\psi_n e^{-iE_nt/\\hbar}$."} />
+
+For superposisjonen fra starten er ${|c_1|^2 = |c_2|^2 = \tfrac12}$, og
+${\langle E\rangle = \tfrac12(0{,}38\ \text{eV} + 1{,}50\ \text{eV}) = 0{,}94}$ eV, snittet fra
+starten. Ingen enkelt måling gir 0,94 eV, fordi 0,94 eV ikke er en egenverdi av $\hat H$.
+
+Det samme snittet kan skrives som et integral over bølgefunksjonen. Sett inn
+${\Psi = \sum_n c_n\psi_ne^{-iE_nt/\hbar}}$ og la $\hat H$ virke, så hver $\psi_n$ blir $E_n\psi_n$.
+Ortonormaliteten fjerner da alle kryssleddene:
+
+$$
+\int\Psi^*\,\hat H\,\Psi\,dx = \sum_{m,n} c_m^*c_n\,E_n\,e^{i(E_m - E_n)t/\hbar}\int\psi_m^*\psi_n\,dx \allowbreak = \sum_n |c_n|^2E_n .
+$$
+
+Posisjonen gir den samme formen. Elektronet blir funnet mellom $x$ og ${x + dx}$ med sannsynlighet
+$|\Psi|^2\,dx$, så snittet av posisjonene er det vektede snittet
+
+$$
+\langle x\rangle = \int x\,|\Psi|^2\,dx = \int\Psi^*\,\hat x\,\Psi\,dx .
+$$
+
+Begge snittene er et integral av $\Psi^*$ ganger operatoren ganger $\Psi$. Postulat C sier at
+snittet har denne formen for enhver observabel.
+
+<Statement kind="principle" name="Postulat C: forventningsverdipostulatet" id="postulat-c">
+
+Når en observabel $F$ måles mange ganger på et system som før hver måling er preparert i tilstanden
+$\Psi(q_1, \dots, q_n, t)$, nærmer snittet av måleverdiene seg
+<Term name="Forventningsverdi">forventningsverdien</Term>
+
+$$
+\langle F\rangle = \int \Psi^*\,\hat F\,\Psi\,d\tau ,
+$$
+
+der ${d\tau = dq_1\,dq_2\cdots dq_n}$ og integralet går over hele området til hver variabel. $\Psi$ er
+normert, ${\int|\Psi|^2\,d\tau = 1}$.
+
+</Statement>
+
+<Callout title="Forventningsverdi og måleverdi">
+Forventningsverdien trenger ikke være en mulig måleverdi. Ingen måling på superposisjonen fra starten gir ${\langle E\rangle = 0{,}94}$ eV.
+</Callout>
+
+I en stasjonær tilstand i boksen er $|\psi_n|^2$ symmetrisk om midten, så ${\langle x\rangle = L/2}$. I
+superposisjonen svinger $\langle x\rangle$, som trekanten i simuleringen «Partikkel i en boks» viser.
+Bare kryssleddet i tettheten bidrar til svingningen, og med
+${\int_0^L x\,\psi_1\psi_2\,dx = -16L/9\pi^2}$ (to delvise integrasjoner) blir
+
+$$
+\langle x\rangle = \frac{L}{2} - \frac{32L}{9\pi^2}\,c_1c_2\cos\frac{(E_2 - E_1)\,t}{\hbar} .
+$$
+
+For ${c_1 = c_2 = 1/\sqrt2}$ svinger $\langle x\rangle$ $0{,}18L$ til hver side av midten. Ved
+${t = 0}$, når viserne peker samme vei, er $\langle x\rangle$ til venstre for midten.
+
+Impulsen har snitt null i hver stasjonær tilstand i boksen. Med $\psi_n$ reell er
+
+$$
+\langle p\rangle = \frac{\hbar}{i}\int_0^L \psi_n\,\frac{d\psi_n}{dx}\,dx \allowbreak = \frac{\hbar}{i}\Bigl[\tfrac12\psi_n^2\Bigr]_0^L = 0 ,
+$$
+
+fordi $\psi_n$ er null ved begge veggene. Det stemmer med at sinusen er summen av to like store
+bølger som går hver sin vei.
+
+<Example title="Starttilstand formet som en parabel">
+
+Et elektron i boksen starter i tilstanden ${\Psi(x, 0) = Ax(L - x)}$ for $0 \le x \le L$. Finn $A$ og
+koeffisientene $c_n$. Hva er sannsynlighetene for å måle $E_1$ og $E_2$, og hva er
+$\langle E\rangle$?
+
+<Solution>
+
+Normeringen gir
+
+$$
+1 = A^2\int_0^L x^2(L - x)^2\,dx = A^2\,\frac{L^5}{30} \allowbreak \;\Rightarrow\; A = \sqrt{\frac{30}{L^5}} .
+$$
+
+Koeffisientene er, etter to delvise integrasjoner,
+
+$$
+c_n = \int_0^L \sqrt{\frac{2}{L}}\,\sin\frac{n\pi x}{L}\;Ax(L - x)\,dx \allowbreak = \sqrt{\frac{2}{L}}\,A\,\frac{2L^3}{(n\pi)^3}\,\bigl(1 - (-1)^n\bigr) ,
+$$
+
+som er $8\sqrt{15}/(n\pi)^3$ for odde $n$ og null for like $n$. Parabelen er symmetrisk om midten av
+boksen, mens $\psi_2, \psi_4, \dots$ er antisymmetriske om midten, så de like koeffisientene må være
+null. Sannsynlighetene er
+
+$$
+P_1 = |c_1|^2 = \frac{960}{\pi^6} = 0{,}9986, \allowbreak\qquad P_2 = 0 .
+$$
+
+Forventningsverdien regnes enklest direkte. ${\hat H\Psi = -\frac{\hbar^2}{2m}\,A\,(-2)}$ inne i
+boksen, så
+
+$$
+\langle E\rangle = \frac{\hbar^2}{m}\,A^2\int_0^L x(L - x)\,dx \allowbreak = \frac{\hbar^2}{m}\,\frac{30}{L^5}\,\frac{L^3}{6} \allowbreak = \frac{5\hbar^2}{mL^2} \allowbreak = \frac{10}{\pi^2}\,E_1 = 1{,}013\,E_1 .
+$$
+
+Parabelen ligner mye på $\psi_1$, så nesten alle målinger gir $E_1$. De få som gir $E_3, E_5, \dots$
+løfter snittet litt over $E_1$.
+
+<Answer>${A = \sqrt{30/L^5}}$, ${c_n = 8\sqrt{15}/(n\pi)^3}$ for odde $n$ og 0 for like, ${P_1 = 0{,}9986}$, ${P_2 = 0}$, ${\langle E\rangle = 10E_1/\pi^2 = 1{,}013\,E_1}$.</Answer>
+
+</Solution>
 </Example>
 
 <Example label="Eksamensoppgave" title="Hvilken påstand er feil?">
@@ -286,68 +679,33 @@ where $n = 1, 2, 3, \ldots$.
 The system is initially prepared in the normalized state
 
 $$
-\Psi(x, t) = \frac{1}{\sqrt{2}}\Big(\psi_1(x)e^{-iE_1 t/\hbar} \allowbreak + \psi_2(x)e^{-iE_2 t/\hbar}\Big),
+\Psi(x, t) = \frac{1}{\sqrt2}\left(\psi_1(x)e^{-iE_1t/\hbar} + \psi_2(x)e^{-iE_2t/\hbar}\right),
 $$
 
-where $\psi_1(x)$ and $\psi_2(x)$ are orthonormal energy eigenstates of the
-Hamiltonian.
+where $\psi_1(x)$ and $\psi_2(x)$ are orthonormal energy eigenstates of the Hamiltonian.
 
 <Quiz
   question={"Which of the following statements is <b>wrong</b>?"}
   options={[
-    "The probability density $|\\Psi(x,t)|^2$ contains interference terms that oscillate with angular frequency $(E_2 - E_1)/\\hbar$.",
+    "The probability density $|\\Psi(x, t)|^2$ contains interference terms that oscillate with angular frequency $(E_2 - E_1)/\\hbar$.",
     "The probabilities for measuring $E_1$ and $E_2$ are equal.",
     "Upon measuring the energy and obtaining $E_1$, the post-measurement state collapses to $\\psi_1(x)$ (up to an overall phase).",
-    "The expectation value of the Hamiltonian in this state is $\\frac{1}{2}(E_1 + E_2)$.",
-    "The ratio of probabilities for measuring $E_1$ to $E_2$ is $E_1/E_2$."
+    "The expectation value of the Hamiltonian in this state is $\\frac12(E_1 + E_2)$.",
+    "The ratio of probabilities for measuring $E_1$ to $E_2$ is $E_1/E_2$.",
   ]}
   answer={4}
-  explanation={"Begge koeffisientene er $1/\\sqrt{2}$, så sannsynligheten for hver energi er $\\tfrac12$, og $\\langle H\\rangle = \\tfrac12 E_1 + \\tfrac12 E_2$. Forholdet mellom sannsynlighetene er derfor 1, ikke $E_1/E_2$. Energien selv inngår ikke i sannsynligheten, bare koeffisienten. Kryssleddet i $|\\Psi|^2$ svinger som $\\cos({(E_2 - E_1)t/\\hbar})$, og kollapsen til $\\psi_1$ er målepostulatet."}
+  explanation={"A stemmer: kryssleddet har ${\\cos((E_2 - E_1)t/\\hbar)}$. B stemmer, siden ${|c_1|^2 = |c_2|^2 = \\tfrac12}$. C er postulat D: rett etter målingen er tilstanden $\\psi_1(x)$, og en faktor med absoluttverdi 1 foran hele tilstanden endrer ingen sannsynlighet. D stemmer: ${\\langle E\\rangle = \\tfrac12E_1 + \\tfrac12E_2}$. E er feil, fordi forholdet mellom sannsynlighetene er ${|c_1|^2/|c_2|^2 = 1}$, uansett hva energiene er."}
 />
-
 </Example>
-
-## Sjekk deg selv
-
-<Quiz
-  question={"Røntgen med bølgelengde $\\lambda = 71{,}0$ pm spres på grafitt og registreres ved spredningsvinkelen $\\theta = 90^\\circ$. Hvilken bølgelengde har den spredte strålingen?"}
-  options={[
-    "$71{,}0$ pm",
-    "$73{,}4$ pm",
-    "$75{,}9$ pm",
-    "$68{,}6$ pm"
-  ]}
-  answer={1}
-  explanation={"Compton-relasjonen gir $\\lambda' - \\lambda = \\lambda_C(1 - \\cos 90^\\circ) = \\lambda_C = 2{,}43$ pm, så $\\lambda' = 73{,}4$ pm. Fotonet gir fra seg energi til elektronet, så bølgelengden blir lengre, aldri kortere. $75{,}9$ pm hører til tilbakespredning, der $1 - \\cos 180^\\circ = 2$, og uendret bølgelengde er det klassiske svaret som målingene motsier."}
-/>
-
-<Quiz
-  question={"Et system er i tilstanden $\\Psi = \\tfrac{1}{\\sqrt{2}}\\psi_1 + \\tfrac12\\psi_2 + \\tfrac12\\psi_3$, der $\\psi_n$ er ortonormerte energiegentilstander. Hva er sannsynligheten for at en energimåling gir $E_1$?"}
-  options={[
-    "$1/\\sqrt{2}$",
-    "$1/2$",
-    "$1/4$",
-    "$1/3$"
-  ]}
-  answer={1}
-  explanation={"Sannsynligheten er $|c_1|^2 = (1/\\sqrt{2})^2 = 1/2$, og de tre sannsynlighetene $\\tfrac12 + \\tfrac14 + \\tfrac14$ summerer til 1. Koeffisienten $1/\\sqrt{2}$ selv er ikke en sannsynlighet, og de tre leddene er ikke like sannsynlige bare fordi de er tre."}
-/>
-
-<SelfCheck question={"En presis posisjonsmåling ga $x'$, og tilstanden rett etterpå idealiseres som $\\delta(x - x')$. Hvilke energier kan en energimåling rett etterpå gi?"}>
-
-Alle energiene $E_n$ der $\psi_n(x') \neq 0$. Koeffisientene er
-$c_n = \int \psi_n^*(x)\,\delta(x - x')\,dx = \psi_n^*(x')$, så hver
-egentilstand som ikke er null i $x'$, er med. Posisjonsmålingen har
-fjernet all informasjon om energien.
-
-</SelfCheck>
 
 <KeyTakeaways>
 
-- Fotonet har $E = h\nu$ og $p = h/\lambda$, og Compton-forskyvningen $\lambda_C(1 - \cos\theta)$ bekreftet fotonhypotesen.
-- Fra Bohr-modellen overlever stasjonære tilstander og kvantesprang; banene og $L = n\hbar$ er forkastet.
-- de Broglie-relasjonene $\lambda = h/p$ og $\nu = E/h$ gjelder lys og materie. $|\Psi|^2$ gir sannsynlighetsfordelingen, og $\Psi$ kan ikke måles.
-- Postulatene: observabel $\leftrightarrow$ lineær, hermitesk operator, $\Psi$ beskriver tilstanden fullstendig og følger Schrödingerlikningen, og $\langle F \rangle = \int \Psi^* \hat F\, \Psi\, d\tau$ er gjennomsnittet over mange målinger.
-- En måling gir alltid en egenverdi og etterlater systemet i en egentilstand med den verdien. I den normerte superposisjonen $\sum_n c_n\psi_n$, med én egentilstand per egenverdi, er sannsynligheten for $f_n$ lik $|c_n|^2$.
+- Kvantemekanikk trengs når de Broglie-bølgelengden ${\lambda = h/p}$ er like stor som systemet eller større. Schrödingerlikningen gjelder når farten samtidig er mye mindre enn $c$.
+- Bølgefunksjonen $\Psi$ inneholder alt som kan vites om systemet, og Schrödingerlikningen bestemmer den ved senere tider (postulat B).
+- I en stasjonær tilstand $\psi_ne^{-iE_nt/\hbar}$ dreier bare tidsfaktoren, og tettheten står stille. I en superposisjon av to nivåer med ulik energi svinger tettheten med vinkelfarten ${(E_2 - E_1)/\hbar}$.
+- I boksen er ${E_n = n^2\pi^2\hbar^2/2mL^2}$, og en starttilstand utvikler seg som $\sum_n c_n\psi_ne^{-iE_nt/\hbar}$ med ${c_n = \int\psi_n^*\Psi(x, 0)\,dx}$.
+- Hver observabel har en lineær, hermitesk operator, med ${\hat x = x}$ og ${\hat p = (\hbar/i)\,\partial/\partial x}$ (postulat A).
+- En måling gir en egenverdi $f_n$ med sannsynlighet $|c_n|^2$, og rett etterpå er tilstanden egenfunksjonen $\psi_n$ (postulat D).
+- Forventningsverdien ${\langle F\rangle = \int\Psi^*\hat F\Psi\,d\tau}$ er snittet over mange like preparerte kopier og trenger ikke være en mulig måleverdi (postulat C).
 
 </KeyTakeaways>
