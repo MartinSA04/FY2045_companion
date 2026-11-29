@@ -1,669 +1,834 @@
 ---
 order: 3
 title: "Diracnotasjon og representasjoner"
-summary: "Tilstanden som en vektor i Hilbertrommet: bra, ket og skalarprodukt, fullstendighetsrelasjonen, adjungerte og hermiteske operatorer, postulatene i generell form, og hvordan posisjons- og impulsrepresentasjonen kommer ut ved å projisere på egenvektorene til x og p."
+summary: "En tilstand er en vektor, og bølgefunksjonene er komponentene til vektoren i en basis: bra og ket, fullstendighetsrelasjonen, adjungerte og hermiteske operatorer, postulatene i generell form og overgangen mellom posisjon og impuls."
 importance: core
-updated: 2026-09-27
+updated: 2026-11-29
 ---
 
-Bølgefunksjonen $\psi(x)$ og impulsbølgefunksjonen $\Phi(p)$ beskriver samme
-tilstand. I den generelle formuleringen er tilstanden en vektor $|\psi\rangle$
-i et Hilbertrom, og $\psi(x)$ og $\Phi(p)$ er komponentene til den samme
-vektoren i to ulike basiser. Notasjonen er Diracs. Den gjør regningene
-kortere, og den dekker også systemer som ikke har noen bølgefunksjon, slik
-som spinn.
+Et elektron i en boks som er 1 nm bred, er i tilstanden ${\Psi = (\psi_1 + \psi_2)/\sqrt2}$, en
+superposisjon av de to laveste nivåene. I denne tilstanden ligger elektronet mest i venstre halvdel,
+og en posisjonsmåling finner det i venstre halvdel 92 ganger av 100. Tilstanden kan skrives på tre måter: som
+bølgefunksjonen $\Psi(x)$ over boksen, som bølgefunksjonen i impulsrommet, $\Phi(p)$, og som de to
+tallene ${c_1 = c_2 = 1/\sqrt2}$ for nivåene. To funksjoner og et par tall ser ut som tre ulike
+ting. Likevel inneholder hver av dem hele tilstanden. Fra de to tallene kan du tegne $\Psi(x)$ og
+regne ut $\Phi(p)$, og fra $\Psi(x)$ får du de to tallene tilbake. De tre er komponentene til én
+og samme vektor, skrevet i tre ulike baser.
 
 <LearningGoals>
 
-- Regne med <Term name="Bra og ket">bra- og ketvektorer</Term>: skalarprodukt, dual vektor og <Term name="Adjungert operator">adjungert operator</Term>.
-- Bruke <Term name="Fullstendighetsrelasjonen">fullstendighetsrelasjonen</Term> $\sum_n |n\rangle\langle n| = \mathbb{1}$ til å bytte basis og skrive om uttrykk.
-- Tolke $\psi(x) = \langle x|\psi\rangle$, $\Phi(p) = \langle p|\psi\rangle$ og $c_n = \langle n|\psi\rangle$ som komponenter av samme <Term name="Tilstandsvektor">tilstandsvektor</Term>.
-- Skrive postulatene i generell form og utlede <Term name="Posisjonsrepresentasjonen">posisjonsrepresentasjonen</Term> og impulsrepresentasjonen fra dem.
+- Skrive en tilstand som en vektor i en basis og finne komponentene med skalarproduktet.
+- Finne bra-vektoren og normeringen til en tilstand som er gitt med kets.
+- Bruke fullstendighetsrelasjonen til å skrive et uttrykk i en annen basis.
+- Finne den adjungerte til en operator og avgjøre om den er hermitesk.
+- Skrive postulatene i generell form og vise at posisjonsbasisen gir bølgemekanikken tilbake.
+- Utlede ${\langle x|p\rangle}$ og gå mellom bølgefunksjonen i posisjon og i impuls.
 
 </LearningGoals>
 
-## Tilstandsvektorer
+<ExamText>
 
-Det minste tilfellet er et tonivåsystem, der en måling bare kan gi to
-utfall, for eksempel spinn ½. Med to ortonormerte basisvektorer
-$|1\rangle$ og $|2\rangle$ er en tilstand
-$|\psi\rangle = c_1|1\rangle + c_2|2\rangle$, altså kolonnen
-$(c_1, c_2)^T$ med komplekse tall. Lengden kvadrert må være positiv for
-alle tilstander, men for $(1, i)$ er $c_1^2 + c_2^2 = 1 + i^2 = 0$. Lengden
-kvadrert er derfor $|c_1|^2 + |c_2|^2$, og for å få den som et produkt
-skriver du tilstanden også som raden
-$\langle\psi| = (c_1^*, c_2^*)$ med konjugerte elementer. For en annen
-tilstand $|\varphi\rangle = (d_1, d_2)^T$ er produktet av raden
-$\langle\varphi|$ og kolonnen $|\psi\rangle$ skalarproduktet
+En tilstand er en vektor $|\Psi\rangle$, og en bølgefunksjon er komponentene til vektoren i en
+basis: ${\Psi(x) = \langle x|\Psi\rangle}$, ${\Phi(p) = \langle p|\Psi\rangle}$ og
+${c_n = \langle n|\Psi\rangle}$. Bra-vektoren har de komplekskonjugerte komponentene.
+Fullstendighetsrelasjonen ${\sum_k|k\rangle\langle k| = \mathbb{1}}$ bytter basis. Postulatene får
+en form som ikke velger basis, og i posisjonsbasisen gir de bølgemekanikken tilbake.
+
+</ExamText>
+
+## Tilstanden som en vektor
+
+<ExamText>
+
+De to laveste nivåene i boksen er ortonormerte og spenner ut et plan med to vinkelrette akser, og en
+tilstand med reelle komponenter i planet er en pil med lengde 1. Komponentene er projeksjonene av
+pila på aksene. Bølgefunksjonen er basisfunksjonene ganget med komponentene og lagt sammen. Pila og
+den motsatte pila er samme tilstand, fordi en felles faktor $-1$ ikke endrer noen sannsynlighet. Med
+alle nivåene har tilstandsvektoren én akse per nivå, så rommet har uendelig mange dimensjoner.
+
+</ExamText>
+
+Begynn med de to laveste nivåene i boksen. Hver superposisjon av dem er ${c_1\psi_1 + c_2\psi_2}$,
+og når $c_1$ og $c_2$ er reelle, er tilstanden gitt av de to tallene. To tall peker ut en pil i et
+plan. Tegn $\psi_1$ som en enhetsvektor langs den ene aksen og $\psi_2$ som en enhetsvektor langs
+den andre. Da er tilstanden pila
 
 $$
-\langle\varphi|\psi\rangle = d_1^*c_1 + d_2^*c_2 .
+|\Psi\rangle = c_1\,|1\rangle + c_2\,|2\rangle ,
 $$
 
-Byttes $\varphi$ og $\psi$ om, blir hvert ledd konjugert, så
-$\langle\varphi|\psi\rangle = \langle\psi|\varphi\rangle^*$. Ganges en ket med
-tallet $c$, blir hvert element i raden ganget med $c^*$, så den duale
-vektoren til $c\,|a\rangle$ er $c^*\langle a|$. Skalarproduktet er altså
-lineært i keten og antilineært i braen.
+der $|1\rangle$ er vektoren for tilstanden $\psi_1$ og $|2\rangle$ vektoren for $\psi_2$. De to
+bølgefunksjonene er ortonormerte, så aksene står vinkelrett på hverandre, og normeringen
+${c_1^2 + c_2^2 = 1}$ sier at pila har lengde 1.
 
-Det samme gjelder i alle dimensjoner. Tilstanden til et system er en vektor
-$|\psi\rangle$ i et komplekst, lineært vektorrom $\mathcal H$ med
-skalarprodukt, kalt et <Term name="Hilbertrom">Hilbertrom</Term>.
-Dimensjonen er endelig for spinn og uendelig for en partikkel på en linje.
-Vektoren avhenger av tida, $|\psi, t\rangle$, men tida skrives bare ut når
-den trengs. Til hver vektor $|a\rangle$ hører en dual vektor $\langle a|$ i
-det duale rommet $\mathcal H^*$, og produktet av en dual vektor og en vektor
-er skalarproduktet $\langle a|b\rangle$, et komplekst tall. Dirac kalte
-$\langle a|$ en bra og $|b\rangle$ en ket, fordi de sammen gir en «bracket».
+<Simulation
+  src="/sims/tilstandspil.js"
+  title="Tilstanden som en pil"
+  host="dom"
+  height={440}
+  caption="Superposisjoner av de to laveste nivåene i en boks, med reelle komponenter, tegnet som piler med lengde 1 i planet utspent av $|1\rangle$ og $|2\rangle$, med ${|\pm\rangle = (|1\rangle \pm |2\rangle)/\sqrt2}$. De fargede aksene er basisen som er valgt, og de tykke stykkene langs dem er komponentene. I boksen er den hele kurven bølgefunksjonen $\Psi(x)$, og de stiplede kurvene er basisfunksjonene ganget med komponentene. $\hat H|\Psi\rangle$ er tegnet med lengden delt på $E_2$."
+/>
 
-<Formula tex={"\\langle a|b\\rangle = \\langle b|a\\rangle^*"} caption={"Skalarproduktet med bra og ket byttet om."} />
+Pila står på 45°, så begge komponentene er 0,71, og tilstanden er ${(|1\rangle + |2\rangle)/\sqrt2}$,
+tilstanden fra starten. Den hele kurven i boksen er bølgefunksjonen. Den er summen av de to
+stiplede kurvene $c_1\psi_1$ og $c_2\psi_2$, og den ligger mest i venstre halvdel. Dra spissen av
+pila ned på $|1\rangle$-aksen. Kurven blir $\psi_1$, med mest tetthet midt i boksen.
 
-<Callout title="Fra ket til bra">
+Aksene kan legges på andre måter. Velg «|+⟩ og |−⟩». Nå ligger aksene på skrå, langs
 
-Når en ket blir en bra, konjugeres koeffisientene. Den duale vektoren til
-$c\,|a\rangle$ er $c^*\langle a|$, og $\langle a|b\rangle = \langle b|a\rangle^*$.
+$$
+|\pm\rangle = \frac{1}{\sqrt2}\bigl(|1\rangle \pm |2\rangle\bigr) ,
+$$
+
+tilstanden der elektronet ligger mest i venstre halvdel ($+$) og tilstanden der det ligger mest i
+høyre halvdel ($-$). Pila er den samme, men komponentene er nye. Med pila på $|1\rangle$-aksen er de
+0,71 og 0,71, så $\psi_1$ er en superposisjon av $|+\rangle$ og $|-\rangle$ med like store
+komponenter. Dra pila tilbake til 45°. Da ligger den langs $|+\rangle$-aksen, og komponentene er 1
+og 0. Tilstanden fra starten er altså basisvektoren $|+\rangle$.
+
+En vanlig vektor $\vec A$ i planet oppfører seg på samme måte. Komponentene $A_x$ og $A_y$ avhenger av
+hvordan du legger aksene, men pila $\vec A$ er den samme. Tilstanden er pila, og $c_1$ og $c_2$ er
+komponentene i én basis. Sammenligningen holder ikke helt på to punkter: komponentene til en
+tilstand kan være komplekse, og boksen har langt flere enn to akser.
+
+Dra pila rundt til den peker motsatt vei av en pil du har sett på. Kurven skifter fortegn overalt,
+men $|\Psi|^2$ er den samme, så alle sannsynligheter er de samme. Pila og den motsatte pila er samme
+tilstand, fordi en felles faktor $-1$ ikke endrer noe som kan måles.
+
+Boksen har uendelig mange nivåer, og hvert nivå får sin egen akse. En tilstand er da
+
+$$
+|\Psi\rangle = \sum_n c_n\,|n\rangle ,
+$$
+
+med én komponent per nivå. Vektoren kalles en <Term name="Tilstandsvektor">tilstandsvektor</Term>
+eller en ket, og rommet den ligger i, er et komplekst vektorrom som kalles et
+<Term name="Hilbertrom">Hilbertrom</Term>. Antallet dimensjoner er antallet vektorer i en basis, to
+for planet i simuleringen og uendelig for boksen. Notasjonen $|\Psi\rangle$ viser ikke hvilken basis
+komponentene er gitt i. Derfor gjelder et resultat skrevet med kets i hver basis.
+
+<Callout title="Vektoren og komponentene">
+
+Tilstanden er vektoren $|\Psi\rangle$. Komponentene, og dermed bølgefunksjonen, avhenger av hvilken
+basis du skriver den i.
 
 </Callout>
 
-Reglene er de samme som for skalarproduktet $\int\psi_1^*\psi_2\,dx$ mellom
-to bølgefunksjoner, og det er ikke tilfeldig. En bølgefunksjon kan utvikles i
-energiegenfunksjoner, $\psi(x) = \sum_n c_n\,\psi_n(x)$, i plane bølger med
-$\Phi(p)$ som koeffisienter, og i deltafunksjoner,
-$\psi(x) = \int\psi(x')\,\delta(x - x')\,dx'$. Tabellen gir ketvektorene til
-disse basisfunksjonene. Verdiene $\psi(x')$ er altså komponentene til
-$|\psi\rangle$ langs $|x'\rangle$, én for hver $x'$, og
-$\int\psi_1^*\psi_2\,dx$ er summen $d_1^*c_1 + d_2^*c_2$ med et integral over
-$x$ i stedet for en sum over to komponenter.
+## Bra og skalarprodukt
 
-<Table
-  columns={["Bølgefunksjon", "Tilstandsvektor"]}
-  rows={[
-    ["$\\psi(x)$", "$|\\psi\\rangle$"],
-    ["$\\psi_n(x)$", "$|\\psi_n\\rangle = |n\\rangle = |E_n\\rangle$"],
-    ["$\\delta(x - x')$", "$|x'\\rangle$"],
-    ["$(2\\pi\\hbar)^{-1/2}\\,e^{ipx/\\hbar}$", "$|p\\rangle$"],
-  ]}
-  rowHeader={false}
-  caption="Bølgefunksjoner og de tilsvarende tilstandsvektorene. Funksjonen til venstre er komponentene til vektoren til høyre i posisjonsbasisen."
-/>
+<ExamText>
 
-Skalarproduktet $\langle a|b\rangle$ er sannsynlighetsamplituden for å finne
-systemet i tilstanden $|a\rangle$ når det er i tilstanden $|b\rangle$, slik
-$\int\psi_a^*\psi_b\,dx$ er det. Ifølge tabellen har $|x'\rangle$ bølgefunksjonen
-$\delta(x - x')$, så
-$\langle x'|\psi\rangle = \int\delta(x - x')\,\psi(x)\,dx = \psi(x')$.
-Bølgefunksjonen i $x'$ er altså amplituden for å finne partikkelen i $x'$ når
-tilstanden er $|\psi\rangle$.
+Lengden til en vektor med komplekse komponenter må bygge på ${|c_n|^2 = c_n^*c_n}$, ellers kan en
+tilstand som ${(|1\rangle - i|2\rangle)/\sqrt2}$ få lengde 0. Derfor konjugerer bra-vektoren. Med
+komponentene $a_n$ og $b_n$ er ${\langle a|b\rangle = \sum_n a_n^*b_n}$. Basisen er ortonormert,
+${\langle m|n\rangle = \delta_{mn}}$, så ${\langle m|\Psi\rangle = c_m}$, den samme formelen som
+${c_m = \int\psi_m^*\Psi\,dx}$. $\langle a|b\rangle$ er sannsynlighetsamplituden for å finne systemet i
+$|a\rangle$ når det er i $|b\rangle$, og $|\langle a|b\rangle|^2$ er sannsynligheten.
 
-<Statement kind="principle" name="Bølgefunksjonen som projeksjon" id="bolgefunksjon-projeksjon">
+</ExamText>
 
-$\psi(x) = \langle x|\psi\rangle$. Bølgefunksjonen er komponenten av
-tilstandsvektoren $|\psi\rangle$ langs basisvektoren $|x\rangle$. På samme
-måte er $\Phi(p) = \langle p|\psi\rangle$ komponenten langs $|p\rangle$, og
-$c_n = \langle n|\psi\rangle$ komponenten langs energiegenvektoren
-$|n\rangle$.
-
-</Statement>
-
-<Example label="Eksamensoppgave" title="Tolkningen av et skalarprodukt">
-<ExamRef id="2023-des" task="2 b" />
-
-What is the physical interpretation of a Dirac bra-ket $\langle a|b\rangle$?
-
-<Solution>
-$\langle a|b\rangle$ er sannsynlighetsamplituden for å finne systemet i
-tilstanden $|a\rangle$ når det er i tilstanden $|b\rangle$. Kvadratet
-$|\langle a|b\rangle|^2$ er sannsynligheten for det utfallet.
-
-<Answer>Amplituden for å finne $|a\rangle$ gitt $|b\rangle$; $|\langle a|b\rangle|^2$ er sannsynligheten.</Answer>
-</Solution>
-</Example>
-
-<Example label="Eksamensoppgave" title="Den duale vektoren">
-<ExamRef id="2024-aug-kont" task="1 d" />
-
-Consider the normalized state vector
+Pila i simuleringen har reelle komponenter, men tilstanden endrer seg med tida. En kvart periode
+senere, når tettheten er på vei fra venstre til høyre halvdel, er tilstanden
 
 $$
-|\psi\rangle = \frac{1}{3}\big[(1 + 2i)|1\rangle - 2i|2\rangle\big],
+|\Psi\rangle = \frac{1}{\sqrt2}\bigl(|1\rangle - i\,|2\rangle\bigr) ,
 $$
 
-where $|1\rangle$ and $|2\rangle$ are orthonormal basis vectors.
+bortsett fra en felles fase. Den andre komponenten er imaginær, og vektoren kan ikke tegnes som en
+pil i planet. Lengden må likevel være 1. Kvadrerer du komponentene slik de står, blir summen
+${\tfrac12 + \tfrac12(-i)^2 = 0}$, en vektor uten lengde. Lengden må bygge på absoluttkvadratene
+${|c_n|^2 = c_n^*c_n}$, som er reelle og positive, og da er summen ${\tfrac12 + \tfrac12 = 1}$.
+
+Derfor har hver ket $|\Psi\rangle$ en <Term name="Bra og ket">bra</Term> $\langle\Psi|$, den duale
+vektoren, med de komplekskonjugerte komponentene:
+
+$$
+|\Psi\rangle = \sum_n c_n\,|n\rangle \allowbreak \quad\Longleftrightarrow\quad \langle\Psi| = \sum_n c_n^*\,\langle n| .
+$$
+
+Tallet foran en ket blir altså konjugert når du går over til bra. Navnene kommer av det engelske
+«bracket», $\langle\text{bra}|\text{ket}\rangle$. En bra og en ket satt sammen, $\langle a|b\rangle$,
+er skalarproduktet, et komplekst tall.
+Med komponentene $a_n$ og $b_n$ er
+
+$$
+\langle a|b\rangle = \sum_n a_n^*\,b_n .
+$$
+
+Bytter du rekkefølgen, blir tallet komplekskonjugert. Lengden i kvadrat er
+${\langle\Psi|\Psi\rangle = \sum_n|c_n|^2}$, og en normert tilstand har ${\langle\Psi|\Psi\rangle = 1}$.
+For bølgefunksjoner er skalarproduktet integralet ${\int\psi_a^*\psi_b\,dx}$, med integralet over $x$
+i stedet for summen over komponentene.
+
+<Formula tex={"\\langle a|b\\rangle = \\langle b|a\\rangle^*, \\allowbreak\\qquad c\\,|a\\rangle \\;\\leftrightarrow\\; c^*\\langle a|"} caption={"Skalarproduktet skifter til den komplekskonjugerte når rekkefølgen byttes, og bra-vektoren til $c\\,|a\\rangle$ er $c^*\\langle a|$."} />
+
+Energiegenfunksjonene er ortonormerte, så basisvektorene har ${\langle m|n\rangle = \delta_{mn}}$.
+Skalarproduktet med en basisvektor plukker derfor ut én komponent:
+
+$$
+\langle m|\Psi\rangle = \sum_n c_n\,\langle m|n\rangle \allowbreak = c_m .
+$$
+
+Tallet $c_m$ er projeksjonen av pila på $|m\rangle$-aksen, slik de stiplede linjene i simuleringen «Tilstanden
+som en pil» viser. Koeffisientene $c_n$ i ${\Psi = \sum_n c_n\psi_n}$ er altså komponentene til
+$|\Psi\rangle$ langs $|n\rangle$, og ${c_n = \langle n|\Psi\rangle}$ er formelen
+${c_n = \int\psi_n^*\Psi\,dx}$ skrevet uten å velge $x$.
+
+Absoluttkvadratet $|c_n|^2$ er sannsynligheten for å måle $E_n$, altså for å finne systemet i
+tilstanden $|n\rangle$. Det samme gjelder for to vilkårlige tilstander. $|\langle a|b\rangle|^2$ er
+sannsynligheten for å finne systemet i $|a\rangle$ når det er i $|b\rangle$, og $\langle a|b\rangle$ er
+sannsynlighetsamplituden. Les $\langle a|b\rangle$ fra høyre mot venstre, fra $|b\rangle$ til $|a\rangle$.
+
+<Callout title="Bra-vektoren">
+
+Bra-vektoren har de komplekskonjugerte komponentene, så tallet foran en ket blir konjugert:
+$c\,|a\rangle$ har bra $c^*\langle a|$. Uten konjugasjonen ville ikke $\langle\Psi|\Psi\rangle$ vært en
+lengde.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Bra-vektor og normering">
+<ExamRef id="2025-des" task="1 b–c" />
+
+b) Consider the normalized state vector
+
+$$
+|\psi\rangle = A[(3i + 2)|1\rangle + 2i|2\rangle + |3\rangle],
+$$
+
+where $|1\rangle$, $|2\rangle$ and $|3\rangle$ are orthonormal basis vectors.
 
 <Quiz
-  question={"What is $\\langle\\psi|$, the dual vector of $|\\psi\\rangle?$"}
+  question={"What is $\\langle\\psi|$, the dual vector of $|\\psi\\rangle$?"}
   options={[
-    "$\\langle\\psi| = \\frac{1}{3}\\big[(1 + 2i)|1\\rangle - 2i|2\\rangle\\big]$",
-    "$\\langle\\psi| = \\frac{1}{3}\\big[\\langle 1| + \\langle 2|\\big]$",
-    "$\\langle\\psi| = \\frac{1}{3}\\big[(1 + 2i)\\langle 1| - 2i\\langle 2|\\big]$",
-    "$\\langle\\psi| = \\frac{1}{3}\\big[(1 - 2i)\\langle 1| + 2i\\langle 2|\\big]$",
-    "$\\langle\\psi| = \\frac{1}{3}\\big[(1 + 2i)\\langle 1| + 2i\\langle 2|\\big]$"
+    "$\\langle\\psi| = A\\bigl[(3i + 2)|1\\rangle + 2i|2\\rangle + |3\\rangle\\bigr]$",
+    "$\\langle\\psi| = A^*\\bigl[(\\langle 1| + \\langle 2| + \\langle 3|\\bigr]$",
+    "$\\langle\\psi| = A\\bigl[(3i + 2)\\langle 1| - 2i\\langle 2| + \\langle 3|\\bigr]$",
+    "$\\langle\\psi| = A^*\\bigl[(2 - 3i)\\langle 1| - 2i\\langle 2| + \\langle 3|\\bigr]$",
+    "$\\langle\\psi| = A^*\\bigl[(3i - 2)\\langle 1| - 2i\\langle 2| + \\langle 3|\\bigr]$",
   ]}
   answer={3}
-  explanation={"Når en ket blir en bra, komplekskonjugeres koeffisienten, så den duale vektoren til $c|a\\rangle$ er $c^*\\langle a|$. Med ${(1 + 2i)}^* = 1 - 2i$ og $(-2i)^* = 2i$ blir $\\langle\\psi| = {\\tfrac{1}{3}\\big[(1 - 2i)\\langle 1| + 2i\\langle 2|\\big]}$. Et svar med kets, eller med en koeffisient som ikke er konjugert, er feil."}
+  explanation={"Hvert tall foran en ket blir konjugert, også $A$: ${(3i + 2)^* = 2 - 3i}$ og ${(2i)^* = -2i}$, og hver ket blir en bra (D). C konjugerer bare det ene tallet og glemmer $A$. E skifter fortegn på realdelen, men konjugasjonen skifter fortegn på imaginærdelen."}
 />
 
+c) The wavefunction of a system is presented as
+
+$$
+|\psi\rangle = A[\sqrt{6}|\psi_1\rangle + i|\psi_2\rangle + 3|\psi_3\rangle], \qquad (2)
+$$
+
+where $|\psi_1\rangle$, $|\psi_2\rangle$ and $|\psi_3\rangle$ are orthonormal basis vectors.
+
+<Quiz
+  question={"What is $A$, that is the normalization constant, when chosen real and positive?"}
+  options={[
+    "$A = 1$",
+    "$A = \\frac{1}{4}$",
+    "$A = \\frac{1}{9}$",
+    "$A = \\frac{1}{16}$",
+    "$A = \\frac{1}{\\sqrt6}$",
+  ]}
+  answer={1}
+  explanation={"Lengden i kvadrat er summen av absoluttkvadratene: ${\\langle\\psi|\\psi\\rangle = A^2(6 + |i|^2 + 9) = 16A^2 = 1}$, så ${A = \\tfrac14}$ (B). D glemmer kvadratroten. Uten konjugasjonen ville ${i^2 = -1}$ gitt $14A^2$, og ingen av svarene."}
+/>
 </Example>
 
 ## Fullstendighet
 
-Velg en ortonormert basis $|k\rangle$, $\langle k|m\rangle = \delta_{km}$. En
-vilkårlig vektor er $|\psi\rangle = \sum_k c_k|k\rangle$, og multiplikasjon
-fra venstre med $\langle m|$ gir koeffisienten $c_m = \langle m|\psi\rangle$.
-Sett den inn igjen. Tallet $\langle k|\psi\rangle$ kan flyttes fritt, så
+<ExamText>
+
+Settes ${c_k = \langle k|\Psi\rangle}$ inn i ${|\Psi\rangle = \sum_k c_k|k\rangle}$, blir
+${|\Psi\rangle = \sum_k|k\rangle\langle k|\Psi\rangle}$ for hver $|\Psi\rangle$, så
+${\sum_k|k\rangle\langle k| = \mathbb{1}}$ når basisen er fullstendig. En basis som mangler en
+vektor, mister den delen av tilstanden. Det ytre produktet $|k\rangle\langle k|$ er en operator som
+projiserer på $|k\rangle$. For et elektron gjennom spalte A eller B er amplituden et produkt langs hver
+spalte, lagt sammen over spaltene, og det er fullstendighetsrelasjonen for de to spaltene. En
+kontinuerlig basis har ${\int dk\,|k\rangle\langle k| = \mathbb{1}}$ og
+${\langle k|k'\rangle = \delta(k - k')}$, og vektorene $|x\rangle$ og $|p\rangle$ er ikke normerbare
+tilstander.
+
+</ExamText>
+
+Komponentene bygger pila opp igjen. I simuleringen «Tilstanden som en pil» er pila summen av de to
+tykke stykkene langs aksene. Hvert stykke er en komponent ganger en basisvektor,
+${|n\rangle\langle n|\Psi\rangle}$, så
 
 $$
-\begin{aligned}
-|\psi\rangle &= \sum_k \langle k|\psi\rangle\,|k\rangle = \sum_k |k\rangle\langle k|\psi\rangle \\
-&= \Bigl(\sum_k |k\rangle\langle k|\Bigr)|\psi\rangle .
-\end{aligned}
+|\Psi\rangle = \sum_n |n\rangle\langle n|\Psi\rangle \allowbreak = \Bigl(\sum_n |n\rangle\langle n|\Bigr)\,|\Psi\rangle .
 $$
 
-Dette gjelder for enhver $|\psi\rangle$, så operatoren i parentesen er
-enhetsoperatoren.
+Dette gjelder for hver $|\Psi\rangle$. Uttrykket i parentesen endrer altså ingen vektor, og det er
+enhetsoperatoren $\mathbb{1}$. Likningen heter
+<Term name="Fullstendighetsrelasjonen">fullstendighetsrelasjonen</Term>:
 
-<Formula tex={"\\begin{aligned} \\sum_n |n\\rangle\\langle n| &= \\mathbb{1}, \\\\[2pt] \\int dx\\,|x\\rangle\\langle x| &= \\mathbb{1} \\end{aligned}"} caption={"Fullstendighetsrelasjonen for en diskret og for en kontinuerlig basis."} />
+<Formula tex={"\\sum_n |n\\rangle\\langle n| = \\mathbb{1}"} caption={"Fullstendighetsrelasjonen for en ortonormert, fullstendig basis $|n\\rangle$."} />
 
-I en kontinuerlig basis blir summen et integral, og
-$\langle x'|x\rangle = \delta(x - x')$ tar plassen til $\delta_{kk'}$. For
-impulsbasisen er $\langle p'|p\rangle = \delta(p - p')$ og
-$\int dp\,|p\rangle\langle p| = \mathbb{1}$.
+Relasjonen gjelder bare når basisen er fullstendig, altså når hver tilstand kan skrives som en sum
+av basisvektorene. For en tilstand i planet er $|1\rangle$ og $|2\rangle$ nok. En tilstand med en del
+langs $|3\rangle$ mister den delen hvis summen stopper ved $n = 2$, og for boksen trengs alle
+nivåene.
 
-Et produkt $|a\rangle\langle b|$ med ketvektoren til venstre er en operator,
-mens $\langle a|b\rangle$ er et tall. Leddet $|n\rangle\langle n|$ er
-<Term name="Projeksjonsoperator">projeksjonsoperatoren</Term> $\hat P_n$:
-$\hat P_n|\psi\rangle = \langle n|\psi\rangle\,|n\rangle = c_n|n\rangle$ er
-den delen av $|\psi\rangle$ som peker langs $|n\rangle$. Fullstendighet betyr
-at projeksjonene på alle basisvektorene til sammen gir vektoren tilbake. I
-tre basiser er
+En ket ganger en bra, $|n\rangle\langle n|$, er et <Term name="Ytre produkt">ytre produkt</Term>. Produktet er en
+operator. Satt foran $|\Psi\rangle$ gir den ${|n\rangle\,c_n}$, delen av pila langs $|n\rangle$, og derfor
+kalles den en <Term name="Projeksjonsoperator">projeksjonsoperator</Term>. Hvert tykke stykke i
+simuleringen er én slik projeksjon. To projeksjoner på samme akse etter hverandre gir det samme som
+én, ${(|n\rangle\langle n|)^2 = |n\rangle\langle n|n\rangle\langle n| = |n\rangle\langle n|}$, fordi
+${\langle n|n\rangle = 1}$.
 
-$$
-\begin{aligned}
-|\psi\rangle &= \sum_n \langle n|\psi\rangle\,|n\rangle \\
-&= \int dp\,\langle p|\psi\rangle\,|p\rangle \\
-&= \int dx'\,\langle x'|\psi\rangle\,|x'\rangle,
-\end{aligned}
-$$
-
-med komponentene $c_n$, $\Phi(p)$ og $\psi(x')$. Komponentene avhenger av
-basisen, vektoren gjør det ikke, slik en vanlig vektor
-$\vec A = \sum_i A_i\,\hat e_i = \sum_i A_i'\,\hat e_i'$ er den samme uansett
-hvilke akser den beskrives med.
-
-Hovedteknikken i notasjonen er å sette inn $\mathbb{1}$ mellom en bra og en
-ket. Da står uttrykket skrevet med komponenter i basisen du satte inn, så du
-velger den basisen du vil regne i. Normen gir det første eksempelet:
+Fullstendighetsrelasjonen brukes til å bytte basis. Sett $\mathbb{1}$ inn mellom en bra og en ket, så
+blir uttrykket skrevet med komponentene i basisen du satte inn. Komponenten langs $|+\rangle$, regnet
+ut fra komponentene langs $|1\rangle$ og $|2\rangle$, er
 
 $$
-\begin{aligned}
-\langle\psi|\psi\rangle &= \langle\psi|\mathbb{1}|\psi\rangle = \sum_n |\langle n|\psi\rangle|^2 \\
-&= \int |\psi(x)|^2\,dx = \int |\Phi(p)|^2\,dp .
-\end{aligned}
+\langle +|\Psi\rangle = \sum_n \langle +|n\rangle\langle n|\Psi\rangle \allowbreak = \frac{1}{\sqrt2}\,(c_1 + c_2) ,
 $$
 
-Sannsynlighetene summerer seg til 1 i hver basis, for de er kvadratene av
-komponentene til den samme enhetsvektoren.
+fordi ${\langle +|1\rangle = \langle +|2\rangle = 1/\sqrt2}$. Med pila på 45° er
+${c_1 = c_2 = 1/\sqrt2}$, og ${\langle +|\Psi\rangle = 1}$, som simuleringen viser.
 
-<Callout title="Fullstendighetsrelasjonen">
+<SelfCheck question={"Tilstanden er ${|\\Psi\\rangle = \\tfrac35\\,|1\\rangle + \\tfrac45\\,|2\\rangle}$. Hva er komponenten langs $|-\\rangle$?"}>
 
-$\sum_n |n\rangle\langle n| = \mathbb{1}$, eller
-$\int dx\,|x\rangle\langle x| = \mathbb{1}$, satt inn mellom en bra og en ket
-skriver uttrykket med komponenter i den basisen.
+Sett inn energibasisen: ${\langle -|\Psi\rangle = \langle -|1\rangle c_1 + \langle -|2\rangle c_2}$, med
+${\langle -|1\rangle = 1/\sqrt2}$ og ${\langle -|2\rangle = -1/\sqrt2}$. Da er
+
+$$
+\langle -|\Psi\rangle = \frac{1}{\sqrt2}\Bigl(\frac35 - \frac45\Bigr) \allowbreak = -\frac{1}{5\sqrt2} \allowbreak \approx -0{,}14 .
+$$
+
+Pila står 53° over $|1\rangle$-aksen, litt forbi $|+\rangle$, så projeksjonen på $|-\rangle$ er liten og
+negativ. Dra pila til komponentene 0,60 og 0,80 i simuleringen og velg «|+⟩ og |−⟩», så ser du det
+samme.
+
+</SelfCheck>
+
+Fullstendighetsrelasjonen har også en fysisk lesning. Et elektron går fra en kilde $s$ gjennom en av
+to spalter, A eller B, til et punkt $x$ på en skjerm. Amplituden for hele veien er amplituden fram
+til spalten ganger amplituden videre, lagt sammen over spaltene:
+
+$$
+\langle x|s\rangle = \langle x|\text{A}\rangle\langle \text{A}|s\rangle + \langle x|\text{B}\rangle\langle \text{B}|s\rangle .
+$$
+
+Summen er ${\langle x|\mathbb{1}|s\rangle}$ med $\mathbb{1}$ skrevet som en sum over spaltene. Amplitudene
+ganges langs en vei og legges sammen over veiene. Det er amplitudene som legges sammen, ikke
+sannsynlighetene, og det gir interferensmønsteret.
+
+En basis kan også ha en kontinuerlig indeks, som egenvektorene $|p\rangle$ til impulsoperatoren. Da
+blir summen et integral, og Kronecker-deltaet blir deltafunksjonen:
+
+$$
+\langle k|k'\rangle = \delta(k - k') , \allowbreak\qquad \int dk\,|k\rangle\langle k| = \mathbb{1} .
+$$
+
+Impulsegenfunksjonene har den samme
+<Term name="Deltafunksjonsnormering">deltafunksjonsnormeringen</Term>. En slik vektor har uendelig lengde, ${\langle p|p\rangle = \delta(0)}$, og
+er ikke en tilstand et system kan være i. Den er en byggekloss: hver normert tilstand er et integral
+over slike vektorer. Hilbertrommet består av tilstandene som kan normeres, i posisjonsbasisen
+funksjonene med endelig ${\int|\Psi|^2\,dx}$. Schwarz' ulikhet,
+${|\langle f|g\rangle|^2 \le \langle f|f\rangle\langle g|g\rangle}$, sier at skalarproduktet av to slike
+funksjoner da også er endelig.
+
+<Callout title="Bytte basis">
+
+Sett ${\sum_k|k\rangle\langle k| = \mathbb{1}}$ inn mellom en bra og en ket for å skrive uttrykket med
+komponentene i basisen $|k\rangle$.
 
 </Callout>
-
-Fordelingen i én basis bestemmer ikke fordelingen i en annen. Forskyves en
-bølgepakke med $x_0$, $\psi(x) \to \psi(x - x_0)$, får $\Phi(p)$ bare
-faktoren $e^{-ipx_0/\hbar}$, så $|\Phi(p)|^2$ er uendret. Gis pakken en
-ekstra impuls $p_0$, $\psi(x) \to e^{ip_0x/\hbar}\,\psi(x)$, er
-$|\psi(x)|^2$ uendret. Da finnes $x_0$ bare i fasen til $\Phi$ og $p_0$ bare
-i fasen til $\psi$.
-
-<Simulation
-  src="/sims/basis.js"
-  title="Én tilstand, tre basiser"
-  caption="En gaussisk pakke i en harmonisk oscillator, vist som komponentene $\langle x|\psi\rangle$, $\langle p|\psi\rangle$ og $\langle n|\psi\rangle$. Den fylte flaten er kvadratet av absoluttverdien, den tynne linja realdelen og prikken forventningsverdien."
-  height={360}
-/>
-
-En fysisk tilstand har endelig norm. I posisjonsbasisen betyr det
-$\int|\psi(x)|^2\,dx < \infty$, så for en partikkel i én dimensjon er
-Hilbertrommet de kvadratisk integrerbare funksjonene på et intervall,
-$L^2(a, b)$, med skalarproduktet $\langle f|g\rangle = \int f^*g\,dx$.
-Schwarz' ulikhet
-$|\langle f|g\rangle| \le \sqrt{\langle f|f\rangle}\,\sqrt{\langle g|g\rangle}$
-sikrer at integralet finnes. Basisvektorene $|x\rangle$ og $|p\rangle$ har
-ikke endelig norm, ettersom $\langle x|x\rangle = \delta(0)$ er uendelig.
-De hører ikke til rommet og er ingen fysiske tilstander, men de brukes som
-basis likevel, og det utvidede rommet kalles et rigget Hilbertrom.
-
-<Example label="Eksamensoppgave" title="Normering i posisjonsrommet">
-<ExamRef id="2024-aug-kont" task="3" />
-
-Show that if a state $|\psi\rangle$ is normalized, the corresponding position
-space wavefunction $\psi(x) = \langle x|\psi\rangle$ is also normalized.
-
-<Solution>
-Normert betyr $\langle\psi|\psi\rangle = 1$. Sett inn fullstendighetsrelasjonen
-for posisjonsbasisen, $\int dx\,|x\rangle\langle x| = 1$, mellom braen og keten:
-
-$$
-\begin{aligned}
-1 = \langle\psi|\psi\rangle &= \int dx\,\langle\psi|x\rangle\langle x|\psi\rangle \\
-&= \int dx\,\psi^*(x)\,\psi(x) \\
-&= \int dx\,|\psi(x)|^2,
-\end{aligned}
-$$
-
-siden $\langle\psi|x\rangle = \langle x|\psi\rangle^* = \psi^*(x)$.
-
-<Answer>$\int |\psi(x)|^2\,dx = \langle\psi|\psi\rangle = 1$.</Answer>
-</Solution>
-</Example>
 
 ## Operatorer
 
-En operator $\hat A$ avbilder Hilbertrommet på seg selv,
-$\hat A|a\rangle = |c\rangle$, og står til venstre for en ket. Den
-<Term name="Adjungert operator">adjungerte</Term> operatoren $\hat A^\dagger$
-er definert ved
+<ExamText>
 
-<Formula tex={"\\langle a|\\hat A^\\dagger|b\\rangle = \\langle b|\\hat A|a\\rangle^*"} caption={"Definisjonen av den adjungerte operatoren, for alle $|a\\rangle$ og $|b\\rangle$."} />
+En operator gjør en ket til en annen ket, og i en basis er den en matrise med elementene
+$\langle m|\hat A|n\rangle$. Den adjungerte er den konjugert transponerte matrisen, skrevet uten basis.
+Et produkt og et ytre produkt snur rekkefølgen. For en hermitesk operator gir definisjonen med
+${|b\rangle = |a\rangle}$ at ${\langle a|\hat A|a\rangle = \langle a|\hat A|a\rangle^*}$, og egenvektorer med
+ulike egenverdier er ortogonale, som for en symmetrisk matrise. Egenvektorene $|\alpha\rangle$ er
+retningene operatoren bare ganger med et tall, ${\hat A|\alpha\rangle = \lambda_\alpha|\alpha\rangle}$.
+Spektralrepresentasjonen følger av å la $\hat F$ virke på ${\sum_n|f_n\rangle\langle f_n|\Psi\rangle}$.
 
-Definisjonen sier hva braen til $|c\rangle = \hat A|a\rangle$ er. For alle
-$|b\rangle$ er
+</ExamText>
 
-$$
-\langle c|b\rangle = \langle b|c\rangle^* = \langle b|\hat A|a\rangle^* = \langle a|\hat A^\dagger|b\rangle ,
-$$
-
-så den duale vektoren til $\hat A|a\rangle$ er $\langle a|\hat A^\dagger$.
-Regnereglene er de samme som for adjungering av matriser:
-$(\hat A^\dagger)^\dagger = \hat A$, $(\alpha\hat A)^\dagger = \alpha^*\hat A^\dagger$
-og $(\hat A\hat B)^\dagger = \hat B^\dagger\hat A^\dagger$. Den adjungerte til
-et vilkårlig uttrykk finner du ved å konjugere tallene, adjungere
-operatorene, bytte bra og ket og snu rekkefølgen på faktorene. Tall og
-skalarprodukter kan flyttes fritt.
-
-<Callout title="Adjungering">
-
-Konjuger tallene, adjunger operatorene, bytt bra og ket og snu rekkefølgen.
-Den duale vektoren til $\hat A|a\rangle$ er $\langle a|\hat A^\dagger$.
-
-</Callout>
-
-Er $\hat A^\dagger = \hat A$, er operatoren
-<Term name="Hermitesk operator">hermitesk</Term>. Sett $|b\rangle = |a\rangle$
-i definisjonen $\langle a|\hat A^\dagger|b\rangle = \langle b|\hat A|a\rangle^*$. Da er
-$\langle a|\hat A|a\rangle = \langle a|\hat A|a\rangle^*$, så
-$\langle a|\hat A|a\rangle$ er reell for alle $|a\rangle$. Observable svarer
-til hermiteske operatorer fordi det omvendte også gjelder: en måleverdi er
-reell, så $\langle a|\hat F|a\rangle$ må være reell for alle $|a\rangle$, og
-det kravet gir $\hat F^\dagger = \hat F$.
-
-<Derivation title="Reelle forventningsverdier gir en hermitesk operator">
-
-Sett $|a\rangle = |b\rangle + c\,|d\rangle$. Da er
+En operator gjør en ket til en annen ket, ${\hat A|a\rangle = |c\rangle}$, slik en matrise gjør en
+vektor til en annen vektor. Hamiltonoperatoren er et eksempel du kjenner. Den ganger hver
+energiegenvektor med energien, ${\hat H|n\rangle = E_n|n\rangle}$, så på pila virker den slik:
 
 $$
-\langle a|\hat F|a\rangle = \langle b|\hat F|b\rangle + |c|^2\langle d|\hat F|d\rangle + c\,\langle b|\hat F|d\rangle + c^*\langle d|\hat F|b\rangle .
+\hat H|\Psi\rangle = E_1c_1\,|1\rangle + E_2c_2\,|2\rangle .
 $$
 
-De to første leddene er reelle, så $c\,\langle b|\hat F|d\rangle + c^*\langle d|\hat F|b\rangle$
-må være reell for $c = 1$ og for $c = i$. Med $X = \langle b|\hat F|d\rangle$ og
-$Y = \langle d|\hat F|b\rangle$ betyr $c = 1$ at $X + Y$ er reell, og $c = i$ at
-$X - Y$ er rent imaginær. Da er $Y = X^*$, altså
-$\langle d|\hat F|b\rangle = \langle b|\hat F|d\rangle^*$ for alle $|b\rangle$ og
-$|d\rangle$, og det er definisjonen av $\hat F^\dagger = \hat F$.
+Trykk «Vis Ĥ|Ψ⟩» i simuleringen «Tilstanden som en pil». Den oransje pila er $\hat H|\Psi\rangle$.
+Komponenten langs $|2\rangle$ blir ganget med ${E_2 = 4E_1}$, fire ganger så mye som komponenten langs
+$|1\rangle$, så den oransje pila heller mer mot $|2\rangle$-aksen enn $|\Psi\rangle$ gjør. Dra
+$|\Psi\rangle$ rundt. Den oransje pila er parallell med $|\Psi\rangle$ bare når $|\Psi\rangle$ ligger på
+$|1\rangle$-aksen eller $|2\rangle$-aksen. Det er egenvektorene, vektorene som operatoren bare
+ganger med et tall. $|+\rangle$ er ikke en egenvektor av $\hat H$, og derfor er ikke tilstanden fra starten
+stasjonær: tettheten svinger fra venstre til høyre.
+
+Likningen ${\hat A|\alpha\rangle = \lambda_\alpha|\alpha\rangle}$ er en egenverdilikning, og mengden av
+egenverdier $\lambda_\alpha$ er <Term name="Spektrum">spekteret</Term> til operatoren. Spekteret til
+$\hat H$ i boksen er $E_1, E_2, \dots$, spekteret til $\hat p$ er hele tallinja.
+
+I en basis er en operator en matrise. Tallet i rad $m$ og kolonne $n$ er matriseelementet
+$\langle m|\hat A|n\rangle$, komponenten langs $|m\rangle$ av vektoren $\hat A|n\rangle$. For $\hat H$ i
+energibasisen er matrisen diagonal, med $E_1, E_2, \dots$ på diagonalen.
+
+For en matrise med komplekse tall er den adjungerte den konjugert transponerte: speil matrisen om
+diagonalen og konjuger hvert tall. Diracnotasjonen skriver det samme uten å velge basis. Den
+<Term name="Adjungert operator">adjungerte operatoren</Term> $\hat A^\dagger$ er definert ved
+
+<Formula tex={"\\langle a|\\hat A^\\dagger|b\\rangle = \\langle b|\\hat A|a\\rangle^*"} caption={"Den adjungerte operatoren, for alle $|a\\rangle$ og $|b\\rangle$. Bra-vektoren til $\\hat A|a\\rangle$ er $\\langle a|\\hat A^\\dagger$."} />
+
+for alle $|a\rangle$ og $|b\rangle$. Med basisvektorer er dette
+${\langle m|\hat A^\dagger|n\rangle = \langle n|\hat A|m\rangle^*}$, speilingen og konjugasjonen.
+Definisjonen sier også hvilken bra som hører til $\hat A|a\rangle$. Skalarproduktet av $\hat A|a\rangle$
+med en vilkårlig $|b\rangle$ er ${\langle b|\hat A|a\rangle^* = \langle a|\hat A^\dagger|b\rangle}$, så
+bra-vektoren til $\hat A|a\rangle$ er $\langle a|\hat A^\dagger$.
+
+Tre regler følger av definisjonen:
+
+$$
+(\hat A^\dagger)^\dagger = \hat A , \allowbreak\qquad (\alpha\hat A)^\dagger = \alpha^*\hat A^\dagger , \allowbreak\qquad (\hat A\hat B)^\dagger = \hat B^\dagger\hat A^\dagger .
+$$
+
+Den siste snur rekkefølgen, som for transponerte matriser. Et ytre produkt snur også. Sett
+${\hat A = |c\rangle\langle d|}$ i definisjonen:
+${\langle a|\hat A^\dagger|b\rangle = (\langle b|c\rangle\langle d|a\rangle)^* = \langle a|d\rangle\langle c|b\rangle}$, så
+${(|c\rangle\langle d|)^\dagger = |d\rangle\langle c|}$.
+
+<Derivation title="De tre reglene">
+
+Bruk definisjonen to ganger:
+${\langle a|(\hat A^\dagger)^\dagger|b\rangle = \langle b|\hat A^\dagger|a\rangle^* = \langle a|\hat A|b\rangle}$, så
+${(\hat A^\dagger)^\dagger = \hat A}$. Et tall $\alpha$ foran $\hat A$ blir konjugert sammen med resten:
+${\langle b|\alpha\hat A|a\rangle^* = \alpha^*\langle a|\hat A^\dagger|b\rangle}$. For produktet er
+bra-vektoren til ${\hat B|a\rangle}$ lik ${\langle a|\hat B^\dagger}$, og bra-vektoren til
+${\hat A\hat B|a\rangle}$ får $\hat A^\dagger$ til høyre for den:
+
+$$
+\langle b|\hat A\hat B|a\rangle^* = \langle a|\hat B^\dagger\hat A^\dagger|b\rangle .
+$$
 
 </Derivation>
 
-Vektoren $|a\rangle$ er en egenvektor av $\hat A$ hvis
-$\hat A|a\rangle = \lambda_a|a\rangle$, og mengden av egenverdier er
-<Term name="Spektrum">spekteret</Term> til $\hat A$. For en hermitesk
-operator er egenverdiene reelle, ettersom
-$\lambda_a\langle a|a\rangle = \langle a|\hat A|a\rangle$ er reell og
-$\langle a|a\rangle$ er reell og positiv. Egenvektorene til en observabel antas å
-være et fullstendig sett, så de kan brukes som basis. Da gir
-fullstendighetsrelasjonen et uttrykk for operatoren selv. Med
-$\hat F|f\rangle = f|f\rangle$ og kontinuerlig spektrum er
+En operator med ${\hat A^\dagger = \hat A}$ er <Term name="Hermitesk operator">hermitesk</Term>. Sett
+${|b\rangle = |a\rangle}$ i definisjonen. Da er ${\langle a|\hat A|a\rangle = \langle a|\hat A|a\rangle^*}$,
+så forventningsverdien er reell i hver tilstand. For en normert egenvektor er
+${\langle\alpha|\hat A|\alpha\rangle = \lambda_\alpha}$, så egenverdien er også reell. Egenvektorer med
+ulike egenverdier er ortogonale, som for en symmetrisk matrise, og for en observabel antas
+egenvektorene å være fullstendige. Egenvektorene til en observabel er derfor en ortonormert basis.
+
+<Quiz
+  question={"Hvilken av operatorene er hermitesk?"}
+  options={[
+    "$|1\\rangle\\langle 2|$",
+    "$|1\\rangle\\langle 2| - |2\\rangle\\langle 1|$",
+    "$i\\,\\bigl(|1\\rangle\\langle 2| + |2\\rangle\\langle 1|\\bigr)$",
+    "$i\\,\\bigl(|1\\rangle\\langle 2| - |2\\rangle\\langle 1|\\bigr)$",
+  ]}
+  answer={3}
+  explanation={"Det ytre produktet snur, ${(|1\\rangle\\langle 2|)^\\dagger = |2\\rangle\\langle 1|}$, og $i$ blir $-i$. I D gir byttet ett minustegn og konjugasjonen ett til, så operatoren er sin egen adjungerte. A blir en annen operator, $|2\\rangle\\langle 1|$. B og C skifter fortegn, fordi bare ett av de to minustegnene er med. Det er den samme grunnen som gjør at impulsoperatoren trenger en $i$: $d/dx$ skifter fortegn når den flyttes over i skalarproduktet, og $i$ skifter fortegn tilbake."}
+/>
+
+I sin egen basis er en hermitesk operator enkel. Skriv $|\Psi\rangle$ med egenvektorene $|f_n\rangle$ til
+$\hat F$, og la operatoren virke. Hver komponent blir ganget med sin egenverdi:
 
 $$
-\begin{aligned}
-\hat F|\psi\rangle &= \hat F\int df\,|f\rangle\langle f|\psi\rangle \\
-&= \int df\,f\,|f\rangle\langle f|\psi\rangle ,
-\end{aligned}
+\hat F|\Psi\rangle = \sum_n \hat F|f_n\rangle\langle f_n|\Psi\rangle \allowbreak = \sum_n |f_n\rangle\,f_n\,\langle f_n|\Psi\rangle .
 $$
 
-og siden det gjelder for alle $|\psi\rangle$:
+Dette gjelder for hver $|\Psi\rangle$, så operatoren selv er summen nedenfor, som kalles
+<Term name="Spektralrepresentasjon">spektralrepresentasjonen</Term> av $\hat F$:
 
-<Formula tex={"\\begin{aligned} \\hat F &= \\int df\\,|f\\rangle f\\langle f| \\\\[2pt] \\hat F &= \\sum_n |f_n\\rangle f_n\\langle f_n| \\end{aligned}"} caption={"Spektralrepresentasjonen av en operator, for kontinuerlig (øverst) og diskret (nederst) spektrum."} />
+<Formula tex={"\\hat F = \\sum_n |f_n\\rangle\\,f_n\\,\\langle f_n|"} caption={"Spektralrepresentasjonen av en hermitesk operator med egenverdiene $f_n$. For et kontinuerlig spekter er den ${\\int df\\,|f\\rangle f\\langle f|}$."} />
 
-En funksjon $G(\hat F)$ av operatoren, som $\hat F^2$ med $G(f) = f^2$, har
-de samme egenvektorene med egenverdiene $G(f_n)$, så
-$G(\hat F) = \sum_n |f_n\rangle G(f_n)\langle f_n|$. Satt inn mellom
-$\langle\psi|$ og $|\psi\rangle$ gir $G(\hat F)$ forventningsverdien
+Les den som en oppskrift: projiser på hver egenvektor, gang med egenverdien og legg sammen. Det er
+det den oransje pila viser for $\hat H$, med de to komponentene ganget med $E_1$ og $E_2$. For et
+kontinuerlig spekter blir summen et integral.
 
-$$
-\langle G(F)\rangle = \sum_n G(f_n)\,|\langle f_n|\psi\rangle|^2
-$$
+<Callout title="Hermiteske operatorer">
 
-for enhver funksjon $G$. Forventningsverdien er også $\sum_n P_n\,G(f_n)$,
-der $P_n$ er sannsynligheten for $f_n$. Velg $G(f_m) = 1$ og $G(f_n) = 0$ for
-alle andre egenverdier. Er $f_m$ ikke-degenerert, står da $P_m$ på den ene
-siden og $|\langle f_m|\psi\rangle|^2$ på den andre, så
-$P_m = |\langle f_m|\psi\rangle|^2$, kvadratet av komponenten langs
-$|f_m\rangle$. Ved degenerasjon blir $P_m$ summen av slike kvadrater over
-egenrommet.
-
-<Callout title="Sannsynligheten for et utfall">
-
-Sannsynligheten for å måle en ikke-degenerert egenverdi $f_n$ er
-$|\langle f_n|\psi\rangle|^2$, kvadratet av komponenten langs egenvektoren
-$|f_n\rangle$.
+En hermitesk operator har reelle egenverdier og reelle forventningsverdier, og egenvektorene til en
+observabel er en ortonormert basis. I den basisen ganger operatoren hver komponent med egenverdien.
 
 </Callout>
 
-<Example title="regning i en diskret basis">
+## Postulatene i generell form
 
-Et system har to ortonormerte energiegenvektorer $|1\rangle$ og $|2\rangle$
-og står i tilstanden $|\psi\rangle = (|1\rangle + 2i\,|2\rangle)/\sqrt5$.
-Finn $\langle\psi|$, sannsynlighetene for $E_1$ og $E_2$ og
-forventningsverdien av $\hat A = |1\rangle\langle 2| + |2\rangle\langle 1|$.
-Er $\hat A$ hermitesk?
+<ExamText>
+
+Med kets velger ikke postulatene noen basis. Spektralrepresentasjonen satt inn i postulat C gir
+${\langle F\rangle = \sum_n f_n|\langle f_n|\Psi\rangle|^2}$, et vektet snitt av egenverdiene. Etter
+postulat D er egenverdiene måleverdiene, så $|\langle f_n|\Psi\rangle|^2$ er sannsynligheten for $f_n$, og
+fullstendighetsrelasjonen gir summen ${\langle\Psi|\Psi\rangle = 1}$.
+
+</ExamText>
+
+Postulatene ble skrevet med bølgefunksjoner, altså i posisjonsbasisen. Med kets får de en form som
+ikke velger basis.
+
+<Statement kind="principle" name="Postulatene i generell form" id="postulatene-generell-form">
+
+Postulat A. Hver observabel $F$ svarer til en lineær, hermitesk operator $\hat F$. Operatorene for en
+generalisert koordinat $q_n$ og den tilhørende impulsen $p_n$ oppfyller
+
+$$
+[\hat q_n, \hat p_n] = \hat q_n\hat p_n - \hat p_n\hat q_n \allowbreak = i\hbar .
+$$
+
+Postulat B. Tilstanden til et system er en tilstandsvektor $|\Psi, t\rangle$ med lengde 1,
+${\langle\Psi, t|\Psi, t\rangle = 1}$, som følger Schrödingerlikningen
+
+$$
+i\hbar\,\frac{\partial}{\partial t}|\Psi, t\rangle = \hat H\,|\Psi, t\rangle .
+$$
+
+Postulat C. Forventningsverdien av $F$ i tilstanden $|\Psi\rangle$ er
+${\langle F\rangle = \langle\Psi|\hat F|\Psi\rangle}$.
+
+Postulat D. En måling av $F$ gir en av egenverdiene $f_n$ til $\hat F$.
+
+</Statement>
+
+Postulat A gir ikke lenger $\hat p$ som en derivasjon. Kravet er kommutatoren, og den gjelder i hver
+basis. Derivasjonen kommer ut av kommutatoren når du skriver $\hat p$ i posisjonsbasisen.
+
+Postulat C sier heller ikke hvilken basis forventningsverdien skal regnes ut i. Sett inn
+spektralrepresentasjonen av $\hat F$:
+
+$$
+\langle F\rangle = \sum_n \langle\Psi|f_n\rangle\,f_n\,\langle f_n|\Psi\rangle \allowbreak = \sum_n f_n\,|\langle f_n|\Psi\rangle|^2 .
+$$
+
+Summen er et vektet snitt av egenverdiene. Etter postulat D er egenverdiene måleverdiene, så vektene
+$|\langle f_n|\Psi\rangle|^2$ er sannsynlighetene for dem. De summerer seg til
+${\langle\Psi|\Psi\rangle = 1}$, ved fullstendighetsrelasjonen. For en degenerert egenverdi legges
+vektene til alle egenvektorene med den egenverdien sammen. For energien i tilstanden fra starten er
+${\langle E\rangle = \tfrac12E_1 + \tfrac12E_2}$, snittet av de to nivåene og en energi ingen enkelt
+måling gir.
+
+<Callout title="Impulsoperatoren i generell form">
+
+I generell form er $\hat p$ bare gitt ved kommutatoren ${[\hat x, \hat p] = i\hbar}$. $\hat p$ blir en
+derivasjon først når du velger posisjonsbasisen.
+
+</Callout>
+
+## Posisjonsrepresentasjonen
+
+<ExamText>
+
+Egenvektorene $|x'\rangle$ til $\hat x$ er deltafunksjonsnormerte. Med celler av bredde $\Delta x$ har
+${|k\rangle}$ bølgefunksjonen ${1/\sqrt{\Delta x}}$ i cellen, så komponentene er omtrent
+${\Psi\sqrt{\Delta x}}$, så en eksakt posisjon trenger ${|x\rangle = |k\rangle/\sqrt{\Delta x}}$, og
+${\delta_{kk'}/\Delta x}$ blir ${\delta(x - x')}$. Med ${\int dx\,|x\rangle\langle x| = \mathbb{1}}$ blir
+skalarproduktet ${\int\psi_a^*\psi_b\,dx}$. Kommutatoren gir
+${(x'' - x')\langle x''|\hat p|x'\rangle = i\hbar\,\delta(x'' - x')}$, og bare den deriverte av
+deltafunksjonen gir en deltafunksjon når den ganges med ${x'' - x'}$. Da blir
+forventningsverdien og Schrödingerlikningen de samme som i bølgemekanikken.
+
+</ExamText>
+
+Å skrive kvantemekanikken med komponentene i én basis kalles en
+<Term name="Representasjon">representasjon</Term>. Posisjonsoperatoren har en egenvektor for hvert
+punkt, ${\hat x|x'\rangle = x'|x'\rangle}$, med $x'$ fra $-\infty$ til $\infty$. Komponenten av
+$|\Psi\rangle$ langs $|x'\rangle$ er bølgefunksjonen:
+
+$$
+\Psi(x') = \langle x'|\Psi\rangle .
+$$
+
+Du ser hvorfor $|x'\rangle$ er normert med en deltafunksjon og ikke med 1, ved å dele boksen i
+celler. La $|k\rangle$ være tilstanden der elektronet er jevnt fordelt i celle $k$, normert så
+${\langle k|k\rangle = 1}$. Cellene overlapper ikke, så ${\langle k|k'\rangle = \delta_{kk'}}$. Når
+cellen har bredden $\Delta x$, har $|k\rangle$ bølgefunksjonen ${1/\sqrt{\Delta x}}$ inni cellen og 0
+utenfor. Skalarproduktet med $|\Psi\rangle$ er da integralet over cellen,
+
+$$
+c_k = \langle k|\Psi\rangle = \int_\text{celle}\frac{\Psi(x)}{\sqrt{\Delta x}}\,dx \allowbreak \approx \frac{\Psi(x_k)\,\Delta x}{\sqrt{\Delta x}} \allowbreak = \Psi(x_k)\sqrt{\Delta x} ,
+$$
+
+der $x_k$ er midten av cellen.
+
+<Simulation
+  src="/sims/celler.js"
+  title="Fra celler til posisjoner"
+  host="dom"
+  height={360}
+  caption="Tilstanden ${(|1\rangle + |2\rangle)/\sqrt2}$ i en boks delt i like celler med bredde $\Delta x$, der $|k\rangle$ er elektronet jevnt fordelt i celle $k$. Øverst er komponentene ${c_k = \langle k|\Psi\rangle}$, nederst er de delt på $\sqrt{\Delta x}$ og tegnet på samme skala som bølgefunksjonen $\Psi(x)$."
+/>
+
+Simuleringen viser tilstanden $|+\rangle$ fra starten. Øverst står komponentene $c_k$. Gå fra 4 til
+16 celler. Hver komponent blir omtrent halvparten så stor, men det er fire ganger så mange av dem.
+Nederst er hver komponent delt på $\sqrt{\Delta x}$, og de søylene nærmer seg kurven $\Psi(x)$.
+
+Summen av kvadratene står øverst til høyre. Med én celle er den 0,41, fordi én celle bare ser
+snittet av $\Psi$ over hele boksen. Formen inni en celle er en del av tilstanden som cellene ikke har
+noen akse for. Med 16 celler er summen 0,99. Cellene blir en fullstendig basis først når de er
+uendelig smale.
+
+I den grensen går hver $c_k$ mot null, mens ${c_k/\sqrt{\Delta x}}$ går mot $\Psi(x)$. Skal komponenten
+langs en eksakt posisjon bli $\Psi(x)$, må basisvektoren derfor være
+${|x\rangle = |k\rangle/\sqrt{\Delta x}}$, og den har skalarproduktet
+
+$$
+\langle x|x'\rangle = \frac{\delta_{kk'}}{\Delta x} \;\longrightarrow\; \delta(x - x') .
+$$
+
+Skalarproduktet er null når $x$ og $x'$ ligger i ulike celler, og summen over cellene,
+${\sum_{k'}\Delta x\,\delta_{kk'}/\Delta x = 1}$, blir integralet 1 over $x'$. Summen
+${\sum_k|k\rangle\langle k| = \sum_k\Delta x\,|x\rangle\langle x|}$ blir på samme måte et integral.
+
+<Formula tex={"\\langle x''|x'\\rangle = \\delta(x'' - x'), \\allowbreak\\qquad \\int dx'\\,|x'\\rangle\\langle x'| = \\mathbb{1}"} caption={"Posisjonsbasisen er deltafunksjonsnormert og fullstendig."} />
+
+Nå kan bølgefunksjonen fra starten bygges av de to tallene. Sett fullstendighetsrelasjonen for
+energibasisen inn mellom $\langle x|$ og $|\Psi\rangle$:
+
+$$
+\Psi(x) = \langle x|\Psi\rangle \allowbreak = \sum_n \langle x|n\rangle\langle n|\Psi\rangle \allowbreak = \sum_n c_n\,\psi_n(x) ,
+$$
+
+med ${\psi_n(x) = \langle x|n\rangle}$, energiegenfunksjonene. For ${c_1 = c_2 = 1/\sqrt2}$ er dette
+${(\psi_1 + \psi_2)/\sqrt2}$, kurven i simuleringen «Tilstanden som en pil».
+
+Skalarproduktet kommer tilbake på samme måte, med fullstendighetsrelasjonen for posisjonsbasisen
+satt inn:
+
+$$
+\langle a|b\rangle = \int dx\,\langle a|x\rangle\langle x|b\rangle \allowbreak = \int dx\,\psi_a^*(x)\,\psi_b(x) ,
+$$
+
+fordi ${\langle a|x\rangle = \langle x|a\rangle^* = \psi_a^*(x)}$.
+
+<Example label="Eksamensoppgave" title="Normeringen i posisjonsbasisen">
+<ExamRef id="2024-aug-kont" task="3" />
+
+Show that if a state $|\psi\rangle$ is normalized, the corresponding position space wavefunction
+$\psi(x) = \langle x|\psi\rangle$ is also normalized.
 
 <Solution>
 
-Den duale vektoren har konjugerte koeffisienter,
+Tilstanden $|\psi\rangle$ er normert, så ${\langle\psi|\psi\rangle = 1}$. Posisjonsbasisen er fullstendig,
+${\int dx\,|x\rangle\langle x| = \mathbb{1}}$. Sett den inn mellom bra og ket:
 
 $$
-\langle\psi| = \frac{\langle 1| - 2i\,\langle 2|}{\sqrt5},
+1 = \langle\psi|\psi\rangle \allowbreak = \int dx\,\langle\psi|x\rangle\langle x|\psi\rangle \allowbreak = \int dx\,\langle x|\psi\rangle^*\langle x|\psi\rangle \allowbreak = \int dx\,|\psi(x)|^2 .
 $$
 
-og $\langle\psi|\psi\rangle = (1 + 4)/5 = 1$. Sannsynlighetene er
-$P_1 = |\langle 1|\psi\rangle|^2 = 1/5$ og
-$P_2 = |\langle 2|\psi\rangle|^2 = 4/5$.
-
-Adjungering bytter bra og ket: $(|1\rangle\langle 2|)^\dagger = |2\rangle\langle 1|$,
-så $\hat A^\dagger = |2\rangle\langle 1| + |1\rangle\langle 2| = \hat A$.
-Operatoren virker på tilstanden ved at hvert ledd plukker ut én komponent,
-
-$$
-\begin{aligned}
-\hat A|\psi\rangle &= |1\rangle\langle 2|\psi\rangle + |2\rangle\langle 1|\psi\rangle \\
-&= \frac{2i\,|1\rangle + |2\rangle}{\sqrt5},
-\end{aligned}
-$$
-
-og med $\langle\psi|$ fra venstre blir
-
-$$
-\begin{aligned}
-\langle\psi|\hat A|\psi\rangle &= \tfrac{1}{5}\bigl(\langle 1| - 2i\,\langle 2|\bigr) \\
-&\qquad\times\bigl(2i\,|1\rangle + |2\rangle\bigr) \\
-&= \tfrac{1}{5}\,(2i - 2i) = 0 .
-\end{aligned}
-$$
-
-I basisen $\{|1\rangle, |2\rangle\}$ er $\hat A$ matrisen med $A_{12} = A_{21} = 1$
-og null på diagonalen. Egenverdiene er $\pm 1$, med egenvektorene
-$(|1\rangle \pm |2\rangle)/\sqrt2$, og komponentene av $|\psi\rangle$ langs
-dem er $(1 \pm 2i)/\sqrt{10}$. En måling av $A$ gir altså $+1$ og $-1$ med
-sannsynlighet ½ hver, og ingen enkeltmåling gir forventningsverdien 0.
-
-<Answer>$\langle\psi| = (\langle 1| - 2i\,\langle 2|)/\sqrt5$, $P_1 = 1/5$, $P_2 = 4/5$, $\langle A\rangle = 0$ (utfallene $\pm 1$ like ofte), og $\hat A$ er hermitesk</Answer>
+<Answer>${\int|\psi(x)|^2\,dx = \langle\psi|\psi\rangle = 1}$, så $\psi(x)$ er normert.</Answer>
 
 </Solution>
-
 </Example>
 
-## Postulatene i generell form
+For operatorene trengs matriseelementene $\langle x''|\hat F|x'\rangle$. For $\hat x$ er de enkle:
+$|x'\rangle$ er en egenvektor, så ${\langle x''|\hat x|x'\rangle = x'\,\delta(x'' - x')}$, og en funksjon
+$F(\hat x)$ gir ${F(x')\,\delta(x'' - x')}$.
 
-Postulatene fra bølgemekanikken har samme innhold, med tilstandsvektoren i
-stedet for bølgefunksjonen.
-
-<Table
-  columns={["Bølgemekanikk", "Generell formulering"]}
-  rows={[
-    ["$\\Psi(x, t)$", "$|\\Psi, t\\rangle$, med $\\langle\\Psi, t|\\Psi, t\\rangle = 1$"],
-    ["$i\\hbar\\,\\partial_t\\Psi = \\hat H\\Psi$", "$i\\hbar\\,\\dfrac{d}{dt}|\\Psi, t\\rangle = \\hat H|\\Psi, t\\rangle$"],
-    ["$\\langle F\\rangle = \\int\\Psi^*\\hat F\\,\\Psi\\,d\\tau$", "$\\langle F\\rangle = \\langle\\Psi|\\hat F|\\Psi\\rangle$"],
-    ["Måling gir en egenverdi $f_n$", "Måling gir en egenverdi $f_n$"],
-  ]}
-  rowHeader={false}
-  caption="Postulat B, C og D i bølgemekanikken og i den generelle formuleringen."
-/>
-
-Postulat A, at en observabel $F$ svarer til en lineær, hermitesk operator
-$\hat F$, står likt i begge, men får ett tillegg. Operatorene for en
-generalisert koordinat og den tilhørende impulsen oppfyller $[\hat q_n, \hat p_n] = i\hbar$. I den generelle
-formuleringen er $\hat p$ definert av denne kommutatoren, og uttrykket
-$(\hbar/i)\,\partial/\partial x$ er det $\hat p$ blir i én bestemt basis.
-Ingen av postulatene forutsetter en bølgefunksjon, så de gjelder også for
-spinn. For spinn ½ er Hilbertrommet todimensjonalt.
-
-## Representasjoner
-
-Postulatene sier ikke hva $|x\rangle$ eller $\psi(x)$ er. En
-<Term name="Representasjon">representasjon</Term> er den generelle
-formuleringen projisert på én bestemt basis, og valget av basis avgjør
-hvordan tilstander og operatorer ser ut.
-
-### I posisjonsbasisen
-
-Posisjonsrepresentasjonen kommer ut når egenvektorene til $\hat x$ brukes
-som basis. Egenverdilikningen
-$\hat x|x'\rangle = x'|x'\rangle$ har kontinuerlige egenverdier
-$x' \in (-\infty, \infty)$, med $\langle x''|x'\rangle = \delta(x'' - x')$ og
-$\int dx'\,|x'\rangle\langle x'| = \mathbb{1}$, og komponentene
-$\langle x'|\psi\rangle = \psi(x')$ er bølgefunksjonen. Skalarprodukt og
-fullstendighet blir det de var:
-
-$$
-\begin{aligned}
-\langle\psi_1|\psi_2\rangle &= \int dx\,\langle\psi_1|x\rangle\langle x|\psi_2\rangle \\
-&= \int dx\,\psi_1^*(x)\,\psi_2(x), \\[4pt]
-\langle x''|x'\rangle &= \sum_n \langle x''|n\rangle\langle n|x'\rangle \\
-&= \sum_n \psi_n(x'')\,\psi_n^*(x') = \delta(x'' - x') .
-\end{aligned}
-$$
-
-For å skrive en forventningsverdi i posisjonsbasisen setter du inn to
-enhetsoperatorer:
-
-$$
-\langle\psi|\hat F|\psi\rangle = \int dx''\!\int dx'\,\psi^*(x'') \allowbreak \times\langle x''|\hat F|x'\rangle\,\psi(x') .
-$$
-
-Da trenger du matriseelementene $\langle x''|\hat F|x'\rangle$. For $\hat x$ er $\langle x''|\hat x|x'\rangle = x'\,\delta(x'' - x')$, og for
-enhver funksjon som kan rekkeutvikles,
-$\langle x''|F(\hat x)|x'\rangle = F(x')\,\delta(x'' - x')$. Impulsoperatoren
-er bare definert gjennom kommutatoren $[\hat x, \hat p] = i\hbar$, så den må
-hentes derfra.
-
-<Derivation title="Matriseelementet til impulsoperatoren">
-
-Ta matriseelementet av $[\hat x, \hat p] = i\hbar\,\mathbb{1}$ mellom
-$\langle x''|$ og $|x'\rangle$, og la $\hat x$ virke på bravektoren i det
-første leddet og på ketvektoren i det andre:
+For $\hat p$ er kommutatoren det eneste som er gitt. Ta matriseelementet av
+${\hat x\hat p - \hat p\hat x = i\hbar}$ mellom $\langle x''|$ og $|x'\rangle$. $\hat x$ er hermitesk, så
+den gir $x''$ når den virker mot venstre på $\langle x''|$, og $x'$ når den virker mot høyre på
+$|x'\rangle$:
 
 $$
 (x'' - x')\,\langle x''|\hat p|x'\rangle = i\hbar\,\delta(x'' - x') .
 $$
 
-Likningen bestemmer ikke matriseelementet helt. Et ledd
-$g(x')\,\delta(x'' - x')$ kan legges til, ettersom
-$(x'' - x')\,\delta(x'' - x') = 0$, og leddet svarer til å gi hver
-$|x'\rangle$ en egen fase. Delvis integrasjon gir identiteten
-$y\,\delta'(y) = -\delta(y)$, og med $y = x'' - x'$ er
-$(x'' - x')\,\delta'(x'' - x') = -\delta(x'' - x')$. Da er
-$(x'' - x')\,\tfrac{\hbar}{i}\,\partial\delta/\partial x'' = -\tfrac{\hbar}{i}\,\delta = i\hbar\,\delta$,
-så $\tfrac{\hbar}{i}\,\partial\delta/\partial x''$ løser likningen. Med fasene
-valgt slik at tilleggsleddet er null, er
+Faktoren ${x'' - x'}$ er null akkurat der deltafunksjonen på høyre side sitter. Matriseelementet må
+derfor være noe som, ganget med ${x'' - x'}$, blir en deltafunksjon. Den deriverte av
+deltafunksjonen gjør det, ${x\,\delta'(x) = -\delta(x)}$, og det gir
+
+<Formula tex={"\\langle x''|\\hat p|x'\\rangle = \\frac{\\hbar}{i}\\,\\frac{\\partial}{\\partial x''}\\,\\delta(x'' - x')"} caption={"Matriseelementet til impulsoperatoren i posisjonsbasisen, bestemt av ${[\\hat x, \\hat p] = i\\hbar}$."} />
+
+<Derivation title="Den deriverte av deltafunksjonen">
+
+Integrer ${x\,\delta'(x)}$ mot en glatt funksjon $f(x)$, og flytt den deriverte over med delvis
+integrasjon. Randleddene ved $\pm\infty$ er null, fordi $\delta$ er null der:
 
 $$
-\langle x''|\hat p|x'\rangle = \frac{\hbar}{i}\,\frac{\partial}{\partial x''}\,\delta(x'' - x') .
+\begin{aligned}
+\int x\,\delta'(x)\,f(x)\,dx &= -\int \delta(x)\,\frac{d}{dx}\bigl(x f(x)\bigr)\,dx \\
+&= -\int\delta(x)\,\bigl(f(x) + x f'(x)\bigr)\,dx = -f(0) .
+\end{aligned}
 $$
 
-Sett inn $\mathbb{1} = \int dx\,|x\rangle\langle x|$ mellom faktorene. Hver
-$\hat p$ gir da en derivasjon $(\hbar/i)\,\partial/\partial x''$, og hver
-$\hat x$ gir faktoren $x''$:
+Det er det samme som ${-\int\delta(x)f(x)\,dx}$, så ${x\,\delta'(x) = -\delta(x)}$. Med
+${\langle x''|\hat p|x'\rangle = (\hbar/i)\,\delta'(x'' - x')}$ blir venstre side
 
 $$
-\langle x''|F(\hat p, \hat x)|x'\rangle = F\Bigl(\frac{\hbar}{i}\frac{\partial}{\partial x''}, x''\Bigr) \allowbreak \times\delta(x'' - x') .
+(x'' - x')\,\frac{\hbar}{i}\,\delta'(x'' - x') = -\frac{\hbar}{i}\,\delta(x'' - x') \allowbreak = i\hbar\,\delta(x'' - x') .
 $$
+
+Et ledd ${g(x'')\,\delta(x'' - x')}$ med reell $g$ kan legges til matriseelementet uten å endre kommutatoren, fordi
+${(x'' - x')\,\delta(x'' - x') = 0}$. Et slikt ledd svarer til å gi hver $|x\rangle$ en annen fase, og
+fasene velges slik at leddet er null.
 
 </Derivation>
 
-Sett
-$\langle x''|\hat F|x'\rangle = F\bigl(\tfrac{\hbar}{i}\tfrac{\partial}{\partial x''}, x''\bigr)\,\delta(x'' - x')$
-inn i dobbeltintegralet for $\langle\psi|\hat F|\psi\rangle$. Deltafunksjonen
-tar det ene integralet, og
+Satt inn i forventningsverdien flytter den deriverte seg over på $\Psi$, og forventningsverdien blir
+den du kjenner:
 
 $$
-\langle\psi|\hat F|\psi\rangle = \int dx\,\psi^*(x)\,F\Bigl(\frac{\hbar}{i}\frac{\partial}{\partial x}, x\Bigr)\,\psi(x),
+\langle\Psi|\hat F|\Psi\rangle = \int dx\,\Psi^*(x)\,F\Bigl(\frac{\hbar}{i}\frac{\partial}{\partial x}, x\Bigr)\,\Psi(x) .
 $$
 
-som er postulat C i bølgemekanikken. Postulat B gir Schrödingerlikningen på
-samme måte. Multipliser $i\hbar\,\tfrac{d}{dt}|\Psi, t\rangle = \hat H|\Psi, t\rangle$
-med $\langle x|$ fra venstre og sett inn $\mathbb{1}$:
+<Derivation title="Forventningsverdien i posisjonsbasisen">
+
+Sett inn ${\int dx''\,|x''\rangle\langle x''|}$ til venstre for $\hat F$ og ${\int dx'\,|x'\rangle\langle x'|}$
+til høyre:
 
 $$
-\begin{aligned}
-i\hbar\,\partial_t\Psi(x, t) &= \int dx'\,\langle x|\hat H|x'\rangle\langle x'|\Psi, t\rangle \\
-&= H\Bigl(\frac{\hbar}{i}\frac{\partial}{\partial x}, x\Bigr)\Psi(x, t) .
-\end{aligned}
+\langle\Psi|\hat F|\Psi\rangle = \int dx''\!\int dx'\,\Psi^*(x'')\,\langle x''|\hat F|x'\rangle\,\Psi(x') .
 $$
 
-Med posisjonsegenvektorene som basis er den generelle formuleringen
-bølgemekanikk i posisjonsrommet.
-
-### I impulsbasisen
-
-Bruk i stedet egenvektorene til $\hat p$, $\hat p|p\rangle = p|p\rangle$,
-som basis. Komponentene $\langle p|\Psi\rangle = \Phi(p)$ er bølgefunksjonen
-i <Term name="Impulsrommet">impulsrommet</Term>, og sammenhengen med
-$\Psi(x)$ følger av fullstendighetsrelasjonen for $|p\rangle$:
+For ${\hat F = F(\hat p, \hat x)}$ er matriseelementet
+${F\bigl((\hbar/i)\,\partial/\partial x'', x''\bigr)\,\delta(x'' - x')}$. Derivasjonen virker på $x''$,
+så den kan stå utenfor integralet over $x'$, og deltafunksjonen setter ${x' = x''}$:
 
 $$
-\begin{aligned}
-\Psi(x) = \langle x|\Psi\rangle &= \int dp\,\langle x|p\rangle\langle p|\Psi\rangle \\
-&= \int dp\,\langle x|p\rangle\,\Phi(p) .
-\end{aligned}
+\int dx'\,F\Bigl(\frac{\hbar}{i}\frac{\partial}{\partial x''}, x''\Bigr)\,\delta(x'' - x')\,\Psi(x') = F\Bigl(\frac{\hbar}{i}\frac{\partial}{\partial x''}, x''\Bigr)\,\Psi(x'') .
 $$
 
-Overlappet $\langle x|p\rangle$ er egenfunksjonen til $\hat p$ i
-posisjonsrepresentasjonen, og overlappet kan regnes ut fra egenverdilikningen.
-
-<Derivation title="Overlappet mellom posisjons- og impulsbasisen">
-
-Multipliser $\hat p|p\rangle = p|p\rangle$ med $\langle x|$ fra venstre og
-sett inn posisjonsbasisen. Matriseelementet til $\hat p$ gjør integralet til
-en derivasjon:
-
-$$
-\begin{aligned}
-p\,\langle x|p\rangle &= \int dx'\,\langle x|\hat p|x'\rangle\langle x'|p\rangle \\
-&= \int dx'\,\frac{\hbar}{i}\frac{\partial}{\partial x}\delta(x - x')\,\langle x'|p\rangle \\
-&= \frac{\hbar}{i}\frac{\partial}{\partial x}\langle x|p\rangle .
-\end{aligned}
-$$
-
-Løsningen er $\langle x|p\rangle = C\,e^{ipx/\hbar}$, og konstanten velges så
-$\langle p'|p\rangle = \delta(p - p')$:
-
-$$
-\begin{aligned}
-\langle p'|p\rangle &= \int dx\,\langle p'|x\rangle\langle x|p\rangle \\
-&= |C|^2\int dx\,e^{i(p - p')x/\hbar} \\
-&= 2\pi\hbar\,|C|^2\,\delta(p - p') .
-\end{aligned}
-$$
-
-Siste likhet bruker $\int dx\,e^{ikx} = 2\pi\,\delta(k)$ og
-$\delta\bigl((p - p')/\hbar\bigr) = \hbar\,\delta(p - p')$. Kravet
-$\langle p'|p\rangle = \delta(p - p')$ gir $|C|^2 = 1/(2\pi\hbar)$, og med $C$
-reell og positiv er $C = (2\pi\hbar)^{-1/2}$.
+Det som er igjen, er integralet over $x''$ av $\Psi^*$ ganger dette.
 
 </Derivation>
 
-<Formula tex={"\\langle x|p\\rangle = \\dfrac{1}{\\sqrt{2\\pi\\hbar}}\\,e^{ipx/\\hbar}"} caption={"Overlappet mellom posisjons- og impulsbasisen."} />
+Det samme skjer med postulat B. Gang Schrödingerlikningen med $\langle x|$ fra venstre. Da blir
+$\langle x|\hat H|\Psi, t\rangle$ til $\hat H$ med ${\hat p = (\hbar/i)\,\partial/\partial x}$ virkende på
+$\Psi(x, t)$, og likningen er Schrödingerlikningen for bølgefunksjonen. Med posisjonsbasisen gir
+den generelle formuleringen bølgemekanikken tilbake.
 
-Satt inn i integralet for $\Psi(x)$ gir overlappet fourierintegralet
-$\Psi(x) = \int dp\,\Phi(p)\,e^{ipx/\hbar}/\sqrt{2\pi\hbar}$, den samme
-sammenhengen som i bølgemekanikken.
+<Callout title="Posisjonsrepresentasjonen">
 
-Projiseres Schrödingerlikningen på $\langle p|$ i stedet for $\langle x|$,
-kommer likningen for $\Phi(p, t)$ ut med $\hat p = p$ og
-$\hat x = -(\hbar/i)\,\partial/\partial p$, slik den var i impulsrommet. De
-to formuleringene er samme likning projisert på to basiser.
+I posisjonsbasisen er ${\Psi(x) = \langle x|\Psi\rangle}$, og kommutatoren gjør $\hat p$ til
+${(\hbar/i)\,\partial/\partial x}$.
 
-### I en diskret basis
+</Callout>
 
-Er basisen diskret og ortonormert, $|k\rangle$ med
-$\langle k|n\rangle = \delta_{kn}$, blir komponentene $a_k = \langle k|a\rangle$
-en kolonnematrise og $\langle a|$ radmatrisen med elementene $a_k^*$, som for
-tonivåsystemet. En operator blir matrisen
-$A_{kn} = \langle k|\hat A|n\rangle$. Komponentene til
-$\hat A|a\rangle$ er $\sum_n A_{kn}a_n$, og et produkt av operatorer blir et
-matriseprodukt. Schrödingerlikningen blir et sett koplede likninger,
-$i\hbar\,\dot\Psi_k = \sum_n H_{kn}\Psi_n$, og energiene til de stasjonære
-tilstandene er egenverdiene til matrisen, $\det(H - E\,\mathbb{1}) = 0$. Dette
-er <Term name="Matrisemekanikk">matrisemekanikken</Term>, som Heisenberg fant
-i 1925, noen måneder før Schrödinger fant bølgelikningen.
+## Impulsrepresentasjonen
 
-<Video
-  id="https://www.youtube.com/watch?v=c-Q5r3THR3M"
-  title="Heisenberg Made a Discovery in 1925. We Still Can't Explain It"
-  channel="PBS Space Time"
-  duration="27:15"
-  caption="Heisenbergs matrisemekanikk fra Helgoland i 1925, Schrödingers bølgemekanikk og hvordan de to viste seg å være samme teori."
-  number={1}
-/>
+<ExamText>
 
-## Sjekk deg selv
+Egenvektorene $|p\rangle$ til $\hat p$ gir bølgefunksjonen i impulsrommet,
+${\Phi(p) = \langle p|\Psi\rangle}$. Ganget med $\langle x|$ fra venstre blir ${\hat p|p\rangle = p|p\rangle}$
+en differensiallikning for $\langle x|p\rangle$, fordi $\hat p$ blir en derivasjon i posisjonsbasisen.
+Løsningen er eksponentialfunksjonen, og konstanten følger av ${\langle p'|p\rangle = \delta(p' - p)}$.
+Energibasisen satt inn gir både $\Psi(x)$ og $\Phi(p)$ fra $c_n$.
+
+</ExamText>
+
+Impulsoperatoren har egenvektorene ${\hat p|p\rangle = p|p\rangle}$, deltafunksjonsnormert som
+$|x\rangle$. Komponentene langs dem er bølgefunksjonen i <Term name="Impulsrommet">impulsrommet</Term>, så
+impulsrepresentasjonen er kvantemekanikken i impulsrommet:
+
+$$
+\Phi(p) = \langle p|\Psi\rangle .
+$$
+
+De to bølgefunksjonene henger sammen gjennom fullstendighetsrelasjonen for impulsbasisen:
+
+$$
+\Psi(x) = \langle x|\Psi\rangle \allowbreak = \int dp\,\langle x|p\rangle\langle p|\Psi\rangle \allowbreak = \int dp\,\langle x|p\rangle\,\Phi(p) .
+$$
+
+Formelen trenger $\langle x|p\rangle$, komponenten av en impulsegenvektor langs en posisjon. Den
+følger av egenverdilikningen. Gang ${\hat p|p\rangle = p|p\rangle}$ med $\langle x|$ fra venstre.
+Høyre side blir ${p\,\langle x|p\rangle}$. På venstre side gjør matriseelementet fra
+posisjonsrepresentasjonen $\hat p$ til en derivasjon:
+
+$$
+\langle x|\hat p|p\rangle = \int dx'\,\langle x|\hat p|x'\rangle\langle x'|p\rangle \allowbreak = \frac{\hbar}{i}\frac{\partial}{\partial x}\langle x|p\rangle .
+$$
+
+Altså er ${(\hbar/i)\,\partial\langle x|p\rangle/\partial x = p\,\langle x|p\rangle}$. Den deriverte er
+funksjonen selv ganget med $ip/\hbar$, så ${\langle x|p\rangle = A\,e^{ipx/\hbar}}$. Konstanten følger
+av deltafunksjonsnormeringen:
+
+$$
+\langle p'|p\rangle = \int dx\,\langle p'|x\rangle\langle x|p\rangle \allowbreak = |A|^2\int dx\,e^{i(p - p')x/\hbar} \allowbreak = |A|^2\,2\pi\hbar\,\delta(p - p') ,
+$$
+
+så ${|A|^2\,2\pi\hbar = 1}$. Med $A$ reell og positiv er
+
+<Formula tex={"\\langle x|p\\rangle = \\frac{1}{\\sqrt{2\\pi\\hbar}}\\,e^{ipx/\\hbar}"} caption={"Komponenten av impulsegenvektoren $|p\\rangle$ langs posisjonen $x$: impulsegenfunksjonen $\\psi_p(x)$."} />
+
+Komponenten er impulsegenfunksjonen $\psi_p(x)$, og formelen for $\Psi(x)$ over er overgangen mellom posisjon
+og impuls. Ingen av dem ble antatt. Begge kom ut av ${[\hat x, \hat p] = i\hbar}$ og
+fullstendighetsrelasjonen.
+
+Bølgefunksjonen i impulsrommet for tilstanden fra starten følger av den samme regelen. Sett inn
+energibasisen:
+
+$$
+\Phi(p) = \langle p|\Psi\rangle \allowbreak = \sum_n\langle p|n\rangle\langle n|\Psi\rangle \allowbreak = \frac{1}{\sqrt2}\bigl(\langle p|1\rangle + \langle p|2\rangle\bigr) ,
+$$
+
+der $\langle p|n\rangle$ er energiegenfunksjonen $\psi_n$ i impulsrommet. De to tallene $c_1$ og $c_2$
+gir altså både $\Psi(x)$ og $\Phi(p)$, og $\langle x|p\rangle$ går mellom de to funksjonene. Alle tre
+beskrivelsene er komponenter av den samme $|\Psi\rangle$.
+
+<Callout title="Fra posisjon til impuls">
+
+Overgangen mellom $\Psi(x)$ og $\Phi(p)$ er fullstendighetsrelasjonen for den andre basisen, med
+$\langle x|p\rangle$ som komponentene.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Impulsoperatoren i impulsbasisen">
+<ExamRef id="2024-aug-kont" task="1 i" />
+
+In the general formulation of quantum mechanics, the momentum representation is found by considering
+eigenstates of the momentum operator $\hat p$, defined by
+
+$$
+\hat p|p\rangle = p|p\rangle,
+$$
+
+where $p$ is an eigenvalue.
 
 <Quiz
-  question={"Et system står i $|\\psi\\rangle = (|1\\rangle + i\\,|2\\rangle)/\\sqrt2$, der $|n\\rangle$ er energiegenvektorene med bølgefunksjonene $\\psi_n(x)$. Hva er $\\langle x|\\psi\\rangle$?"}
+  question={"What is $\\langle p_2|\\hat p|p_1\\rangle$?"}
   options={[
-    "$\\bigl(\\psi_1(x) - i\\,\\psi_2(x)\\bigr)/\\sqrt2$",
-    "$\\bigl(\\psi_1(x) + i\\,\\psi_2(x)\\bigr)/\\sqrt2$",
-    "$\\bigl(\\psi_1^*(x) + i\\,\\psi_2^*(x)\\bigr)/\\sqrt2$",
-    "$\\bigl(|\\psi_1(x)|^2 + |\\psi_2(x)|^2\\bigr)/2$"
+    "$\\frac{\\hbar}{i}\\frac{\\partial}{\\partial p_1}\\delta(p_2 - p_1)$",
+    "$\\delta(p_2 - p_1)$",
+    "$0$",
+    "$-\\frac{\\hbar}{i}\\frac{\\partial}{\\partial x}\\delta(p_2 - p_1)$",
+    "$p_2\\delta(p_2 - p_1)$",
   ]}
-  answer={1}
-  explanation={"Sett inn $\\sum_n |n\\rangle\\langle n|$: $\\langle x|\\psi\\rangle = \\sum_n \\langle x|n\\rangle\\langle n|\\psi\\rangle$, med $\\langle x|n\\rangle = \\psi_n(x)$ og $\\langle n|\\psi\\rangle$ lik koeffisientene $1/\\sqrt2$ og $i/\\sqrt2$. Koeffisientene konjugeres bare når en ket blir en bra, og her står $|\\psi\\rangle$ som ket. $\\psi_n^*(x)$ er $\\langle n|x\\rangle$, med faktorene i feil rekkefølge, og det siste svaret er en sannsynlighetstetthet, ikke en amplitude."}
+  answer={4}
+  explanation={"$|p_1\\rangle$ er en egenvektor, så $\\hat p$ gir bare tallet $p_1$: ${\\langle p_2|\\hat p|p_1\\rangle = p_1\\langle p_2|p_1\\rangle = p_1\\,\\delta(p_2 - p_1)}$, og deltafunksjonen gjør ${p_1 = p_2}$ (E). A ligner matriseelementet i posisjonsbasisen, der $\\hat p$ ikke har egenvektorene som basis og blir en derivasjon."}
 />
+</Example>
 
-<Quiz
-  question={"Hva er den adjungerte til ketvektoren $c\\,|a\\rangle\\langle b|\\hat A|d\\rangle$?"}
-  options={[
-    "$c\\,\\langle a|\\langle b|\\hat A|d\\rangle$",
-    "$c^*\\langle a|\\hat A^\\dagger|b\\rangle\\langle d|$",
-    "$c^*\\langle d|\\hat A^\\dagger|b\\rangle\\langle a|$",
-    "$c^*\\langle d|\\hat A|b\\rangle\\langle a|$"
-  ]}
-  answer={2}
-  explanation={"Konjuger tallet, adjunger operatoren, bytt bra og ket og snu rekkefølgen. Skalarproduktet $\\langle b|\\hat A|d\\rangle$ er et tall og blir $\\langle b|\\hat A|d\\rangle^* = \\langle d|\\hat A^\\dagger|b\\rangle$, og ketvektoren $|a\\rangle$ blir bravektoren $\\langle a|$. Det første svaret konjugerer ingenting, det fjerde adjungerer ikke $\\hat A$, og det andre snur rekkefølgen som om $\\langle b|\\hat A|d\\rangle$ ikke var ett tall, så $\\langle a|$ havner inne i skalarproduktet."}
-/>
+<Example label="Eksamensoppgave" title="Tolkningen av ⟨p|ψ⟩">
+<ExamRef id="2025-des" task="2 c" />
 
-<SelfCheck question={"Vis at projeksjonsoperatoren $\\hat P_n = |n\\rangle\\langle n|$ er hermitesk, og at $\\hat P_n^2 = \\hat P_n$."}>
+What is the physical interpretation of a Dirac bra-ket $\langle p|\psi\rangle$? Give two alternative
+ways to describe it.
 
-Adjungering bytter bra og ket, så $(|n\rangle\langle n|)^\dagger = |n\rangle\langle n|$.
-Videre er $\hat P_n^2 = |n\rangle\langle n|n\rangle\langle n| = |n\rangle\langle n|$
-fordi $\langle n|n\rangle = 1$. Å projisere to ganger gir det samme som én
-gang. Er $\hat P_n|v\rangle = \lambda|v\rangle$, gir $\hat P_n^2 = \hat P_n$
-at $\lambda^2 = \lambda$, så egenverdiene til $\hat P_n$ er 0 og 1.
+<Solution>
 
-</SelfCheck>
+$\langle p|\psi\rangle$ er sannsynlighetsamplituden for å finne impulsen $p$ når systemet er i
+$|\psi\rangle$, så ${|\langle p|\psi\rangle|^2\,dp}$ er sannsynligheten for en impuls mellom $p$ og
+${p + dp}$. Det er også komponenten av $|\psi\rangle$ langs impulsegenvektoren $|p\rangle$, og som
+funksjon av $p$ er den bølgefunksjonen i impulsrommet.
+
+<Answer>Amplituden for å måle impulsen $p$, eller komponenten av $|\psi\rangle$ langs $|p\rangle$, altså ${\Phi(p) = \langle p|\psi\rangle}$.</Answer>
+
+</Solution>
+</Example>
 
 <KeyTakeaways>
 
-- Tilstanden er en vektor $|\psi\rangle$ i Hilbertrommet. $\langle a|b\rangle = \langle b|a\rangle^*$ er et tall, og den duale til $c\,|a\rangle$ er $c^*\langle a|$.
-- $\psi(x) = \langle x|\psi\rangle$, $\Phi(p) = \langle p|\psi\rangle$ og $c_n = \langle n|\psi\rangle$ er komponentene til samme vektor i tre basiser. $|\text{komponent}|^2$ er sannsynligheten, og summen er 1 i hver basis.
-- Fullstendighetsrelasjonen $\sum_n |n\rangle\langle n| = \mathbb{1}$, eller $\int dx\,|x\rangle\langle x| = \mathbb{1}$, settes inn mellom en bra og en ket for å skrive uttrykket i den basisen du vil regne i.
-- $\langle a|\hat A^\dagger|b\rangle = \langle b|\hat A|a\rangle^*$, $(\hat A\hat B)^\dagger = \hat B^\dagger\hat A^\dagger$, og en hermitesk operator har $\hat A^\dagger = \hat A$, reelle egenverdier og spektralrepresentasjonen $\hat F = \sum_n |f_n\rangle f_n\langle f_n|$.
-- Postulatene: $\langle F\rangle = \langle\Psi|\hat F|\Psi\rangle$, $i\hbar\,\tfrac{d}{dt}|\Psi, t\rangle = \hat H|\Psi, t\rangle$, og $[\hat q_n, \hat p_n] = i\hbar$ definerer impulsoperatoren.
-- Projisert på $|x\rangle$ gir postulatene bølgemekanikken, med $\langle x''|\hat p|x'\rangle = (\hbar/i)\,\partial_{x''}\delta(x'' - x')$. Projisert på $|p\rangle$ gir de impulsrommet, og $\langle x|p\rangle = (2\pi\hbar)^{-1/2}e^{ipx/\hbar}$ knytter dem sammen.
+- En tilstand er en vektor $|\Psi\rangle$, og bølgefunksjonene er komponentene til vektoren:
+  ${\Psi(x) = \langle x|\Psi\rangle}$, ${\Phi(p) = \langle p|\Psi\rangle}$ og ${c_n = \langle n|\Psi\rangle}$.
+- Bra-vektoren har de komplekskonjugerte komponentene: ${c\,|a\rangle \leftrightarrow c^*\langle a|}$ og
+  ${\langle a|b\rangle = \langle b|a\rangle^*}$.
+- Fullstendighetsrelasjonen ${\sum_k|k\rangle\langle k| = \mathbb{1}}$, eller
+  ${\int dk\,|k\rangle\langle k| = \mathbb{1}}$ for en deltafunksjonsnormert basis, bytter basis når den
+  settes inn mellom en bra og en ket.
+- ${\langle a|\hat A^\dagger|b\rangle = \langle b|\hat A|a\rangle^*}$. En hermitesk operator har reelle
+  egenverdier, og egenvektorene til en observabel er en basis der ${\hat F = \sum_n|f_n\rangle f_n\langle f_n|}$.
+- I generell form er $\hat p$ bare gitt ved ${[\hat x, \hat p] = i\hbar}$. I posisjonsbasisen blir den
+  ${(\hbar/i)\,\partial/\partial x}$, og ${\langle x|p\rangle = e^{ipx/\hbar}/\sqrt{2\pi\hbar}}$.
 
 </KeyTakeaways>

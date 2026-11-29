@@ -166,8 +166,8 @@ formulas:
     label: "Skalarproduktet i Diracnotasjon, og den duale vektoren til $c\\,|a\\rangle$."
     section: "Diracnotasjon og representasjoner"
   - id: komponenter-tre-basiser
-    tex: "\\begin{aligned} \\psi(x) &= \\langle x|\\psi\\rangle, \\\\[2pt] \\Phi(p) &= \\langle p|\\psi\\rangle, \\\\[2pt] c_n &= \\langle n|\\psi\\rangle \\end{aligned}"
-    label: "Bølgefunksjonene og utviklingskoeffisientene er komponentene til $|\\psi\\rangle$ i tre basiser."
+    tex: "\\begin{aligned} \\Psi(x) &= \\langle x|\\Psi\\rangle, \\\\[2pt] \\Phi(p) &= \\langle p|\\Psi\\rangle, \\\\[2pt] c_n &= \\langle n|\\Psi\\rangle \\end{aligned}"
+    label: "Bølgefunksjonene og koeffisientene $c_n$ er komponentene til $|\\Psi\\rangle$ i tre baser."
     section: "Diracnotasjon og representasjoner"
   - id: fullstendighetsrelasjonen
     tex: "\\begin{aligned} \\sum_n |n\\rangle\\langle n| &= \\mathbb{1}, \\\\[2pt] \\int dx\\,|x\\rangle\\langle x| &= \\mathbb{1} \\end{aligned}"
@@ -186,8 +186,12 @@ formulas:
     label: "Forventningsverdien i generell formulering. For en ikke-degenerert $f_n$ er $|\\langle f_n|\\Psi\\rangle|^2$ sannsynligheten for $f_n$."
     section: "Diracnotasjon og representasjoner"
   - id: schrodinger-generell
-    tex: "i\\hbar\\,\\dfrac{d}{dt}|\\Psi, t\\rangle = \\hat H\\,|\\Psi, t\\rangle"
-    label: "Schrödingerlikningen for tilstandsvektoren. Projisert på $\\langle x|$ gir den bølgelikningen."
+    tex: "i\\hbar\\,\\dfrac{\\partial}{\\partial t}|\\Psi, t\\rangle = \\hat H\\,|\\Psi, t\\rangle"
+    label: "Schrödingerlikningen for tilstandsvektoren. Ganget med $\\langle x|$ fra venstre gir den Schrödingerlikningen for $\\Psi(x, t)$."
+    section: "Diracnotasjon og representasjoner"
+  - id: posisjonsbasisen
+    tex: "\\langle x''|x'\\rangle = \\delta(x'' - x'), \\allowbreak\\qquad \\int dx'\\,|x'\\rangle\\langle x'| = \\mathbb{1}"
+    label: "Posisjonsbasisen er deltafunksjonsnormert og fullstendig."
     section: "Diracnotasjon og representasjoner"
   - id: impuls-matriseelement
     tex: "\\langle x''|\\hat p|x'\\rangle = \\dfrac{\\hbar}{i}\\,\\dfrac{\\partial}{\\partial x''}\\,\\delta(x'' - x')"
@@ -195,7 +199,7 @@ formulas:
     section: "Diracnotasjon og representasjoner"
   - id: overlapp-x-p
     tex: "\\langle x|p\\rangle = \\dfrac{1}{\\sqrt{2\\pi\\hbar}}\\,e^{ipx/\\hbar}"
-    label: "Overlappet mellom posisjons- og impulsbasisen. Gir $\\Psi(x) = \\int dp\\,\\langle x|p\\rangle\\,\\Phi(p)$."
+    label: "Komponenten av impulsegenvektoren $|p\\rangle$ langs posisjonen $x$, impulsegenfunksjonen $\\psi_p(x)$. Gir $\\Psi(x) = \\int dp\\,\\langle x|p\\rangle\\,\\Phi(p)$."
     section: "Diracnotasjon og representasjoner"
 
   - id: stigeoperatorene
@@ -381,7 +385,7 @@ symbols:
   # ── Postulatene, måling og impulsrommet ──
   - { tex: "\\lambda", meaning: "Bølgelengden", unit: "m", section: "Postulatene, måling og impulsrommet", term: "de Broglie-bølgelengde", formula: de-broglie-relasjonene, note: "For en partikkel med impuls $p$ er $\\lambda = h/p$." }
   - { tex: "\\Psi(x, t)", meaning: "Bølgefunksjonen som funksjon av posisjon og tid", section: "Postulatene, måling og impulsrommet", term: "Bølgefunksjon", formula: schrodingerlikningen, id: bolgefunksjonen, note: "$|\\Psi|^2$ er sannsynlighetstettheten. $\\Psi$ selv kan ikke måles." }
-  - { tex: "\\psi(x),\\allowbreak\\ \\psi_n(x)", meaning: "Bølgefunksjonen når tida ikke er skrevet ut, og egenfunksjonen med indeks $n$", section: "Postulatene, måling og impulsrommet", formula: komponenter-tre-basiser, note: "$\\psi(x) = \\langle x|\\psi\\rangle$ og $\\psi_n(x) = \\langle x|n\\rangle$." }
+  - { tex: "\\psi(x),\\allowbreak\\ \\psi_n(x)", meaning: "Bølgefunksjonen når tida ikke er skrevet ut, og egenfunksjonen med indeks $n$", section: "Postulatene, måling og impulsrommet", formula: komponenter-tre-basiser, note: "$\\psi_n(x) = \\langle x|n\\rangle$. Bølgefunksjonen til en tilstand $|\\Psi\\rangle$ er $\\Psi(x) = \\langle x|\\Psi\\rangle$." }
   - { tex: "L", meaning: "Bredden på boksen", unit: "m", section: "Postulatene, måling og impulsrommet", formula: boks-energier, id: bredde, note: "Ikke banedreieimpulsen $\\vec L$." }
   - { tex: "E_n", meaning: "Nivåene i en boks med bredde $L$, $n^2\\pi^2\\hbar^2/2mL^2$", unit: "J", section: "Postulatene, måling og impulsrommet", formula: boks-energier, id: boks-nivaer, note: "$0{,}38$ eV for $n = 1$ når et elektron er i en boks som er 1 nm bred." }
   - { tex: "m", meaning: "Massen til partikkelen", unit: "kg", section: "Postulatene, måling og impulsrommet", id: masse, note: "Ikke kvantetallet $m$ til $J_z$. I oscillatorens matriseelementer $\\langle n'|\\hat x|n\\rangle$ er nivåene $n'$ og $n$." }
@@ -401,11 +405,11 @@ symbols:
   - { tex: "\\Phi(p, t)", meaning: "Bølgefunksjonen i impulsrommet", section: "Postulatene, måling og impulsrommet", term: "Impulsrommet", formula: impulsrom-bolgefunksjon, id: phi, note: "$|\\Phi|^2$ er sannsynlighetstettheten for impulsen. Eksamensoppgaver skriver også $\\phi(p)$." }
   - { tex: "\\delta(x),\\allowbreak\\ \\delta_{nn'}", meaning: "Deltafunksjonen og Kronecker-deltaet", section: "Postulatene, måling og impulsrommet", formula: delta-normering, note: "$\\delta(x - x')$ er null unntatt i $x = x'$. $\\delta_{nn'}$ er 1 for $n = n'$ og ellers 0." }
   # ── Diracnotasjon ──
-  - { tex: "|\\psi\\rangle,\\allowbreak\\ |\\Psi, t\\rangle", meaning: "Tilstandsvektoren, uten og med tida skrevet ut", section: "Diracnotasjon", term: "Tilstandsvektor", formula: schrodinger-generell, id: ket }
-  - { tex: "\\langle a|", meaning: "Bravektoren, den duale vektoren til $|a\\rangle$", section: "Diracnotasjon", term: "Bra og ket", formula: skalarprodukt-dirac, note: "Den duale vektoren til $c\\,|a\\rangle$ er $c^*\\langle a|$." }
+  - { tex: "|\\Psi\\rangle,\\allowbreak\\ |\\Psi, t\\rangle", meaning: "Tilstandsvektoren, uten og med tida skrevet ut", section: "Diracnotasjon", term: "Tilstandsvektor", formula: schrodinger-generell, id: ket }
+  - { tex: "\\langle a|", meaning: "Bra-vektoren til $|a\\rangle$, med de komplekskonjugerte komponentene", section: "Diracnotasjon", term: "Bra og ket", formula: skalarprodukt-dirac, note: "Bra-vektoren til $c\\,|a\\rangle$ er $c^*\\langle a|$." }
   - { tex: "\\langle a|b\\rangle", meaning: "Skalarproduktet, et komplekst tall", section: "Diracnotasjon", formula: skalarprodukt-dirac, note: "Amplituden for å finne systemet i $|a\\rangle$ når det er i $|b\\rangle$. $|\\langle a|b\\rangle|^2$ er sannsynligheten." }
   - { tex: "|n\\rangle", meaning: "Energiegenvektoren med indeks $n$", section: "Diracnotasjon", formula: komponenter-tre-basiser, note: "$|n\\rangle = |\\psi_n\\rangle = |E_n\\rangle$." }
-  - { tex: "|x\\rangle,\\allowbreak\\ |p\\rangle", meaning: "Egenvektorene til $\\hat x$ og $\\hat p$", section: "Diracnotasjon", formula: overlapp-x-p, note: "Deltafunksjonsnormerte og ingen fysiske tilstander. $\\langle x|\\psi\\rangle = \\psi(x)$ og $\\langle p|\\psi\\rangle = \\Phi(p)$." }
+  - { tex: "|x\\rangle,\\allowbreak\\ |p\\rangle", meaning: "Egenvektorene til $\\hat x$ og $\\hat p$", section: "Diracnotasjon", formula: overlapp-x-p, note: "Deltafunksjonsnormerte og ingen fysiske tilstander. $\\langle x|\\Psi\\rangle = \\Psi(x)$ og $\\langle p|\\Psi\\rangle = \\Phi(p)$." }
   - { tex: "\\mathbb{1}", meaning: "Enhetsoperatoren", section: "Diracnotasjon", formula: fullstendighetsrelasjonen, note: "$\\sum_n |n\\rangle\\langle n| = \\mathbb{1}$ settes inn mellom en bra og en ket for å regne i basisen $|n\\rangle$." }
   - { tex: "\\hat A^\\dagger", meaning: "Den adjungerte operatoren til $\\hat A$", section: "Diracnotasjon", term: "Adjungert operator", formula: adjungert-operator, note: "Operatoren er hermitesk når $\\hat A^\\dagger = \\hat A$." }
   - { tex: "\\hat P_n", meaning: "Projeksjonsoperatoren $|n\\rangle\\langle n|$", section: "Diracnotasjon", term: "Projeksjonsoperator", note: "Ikke sannsynligheten $P_n$." }
@@ -525,7 +529,7 @@ glossary:
     section: "Tidsutvikling, måling og impulsrommet"
   - term: "Egenrom"
     definition: "Alle egenfunksjoner som hører til samme egenverdi $f_n$. Dimensjonen er degenerasjonsgraden $g_n$."
-    section: "Diracnotasjon og representasjoner"
+    section: "Tidsutvikling, måling og impulsrommet"
   - term: "Kompatible observable"
     definition: "Observable med kommuterende operatorer. De har et fullstendig sett felles egenfunksjoner og kan ha skarpe verdier samtidig. Ved degenerasjon er ikke hver egenfunksjon av den ene en egenfunksjon av den andre."
     section: "Dreieimpuls"
@@ -533,37 +537,40 @@ glossary:
     definition: "Normering av egenfunksjoner med kontinuerlig spektrum: $\\int \\psi_{f'}^*\\psi_f\\,d\\tau = \\delta(f - f')$ i stedet for $\\delta_{nn'}$."
     section: "Tidsutvikling, måling og impulsrommet"
   - term: "Tilstandsvektor"
-    definition: "Vektoren $|\\psi\\rangle$ i Hilbertrommet som beskriver tilstanden. Bølgefunksjonen $\\psi(x) = \\langle x|\\psi\\rangle$ er komponentene dens i posisjonsbasisen."
+    definition: "Vektoren $|\\Psi\\rangle$ i Hilbertrommet som beskriver tilstanden. Bølgefunksjonen $\\Psi(x) = \\langle x|\\Psi\\rangle$ er komponentene til vektoren i posisjonsbasisen."
     section: "Diracnotasjon og representasjoner"
   - term: "Hilbertrom"
-    definition: "Komplekst, lineært vektorrom med skalarprodukt, der tilstandsvektorene ligger. I posisjonsbasisen er komponentene $\\psi(x) = \\langle x|\\psi\\rangle$ kvadratisk integrerbare, så for én partikkel i én dimensjon er rommet $L^2$."
+    definition: "Komplekst, lineært vektorrom med skalarprodukt, der tilstandsvektorene ligger. I posisjonsbasisen er komponentene $\\Psi(x) = \\langle x|\\Psi\\rangle$ kvadratisk integrerbare, så for én partikkel i én dimensjon er rommet $L^2$."
     section: "Diracnotasjon og representasjoner"
   - term: "Bra og ket"
-    definition: "Ketvektoren $|a\\rangle$ er en tilstandsvektor, bravektoren $\\langle a|$ den duale vektoren. Sammen gir de skalarproduktet $\\langle a|b\\rangle$."
+    definition: "En ket $|a\\rangle$ er en tilstandsvektor, og bra-vektoren $\\langle a|$ har de komplekskonjugerte komponentene. En bra og en ket satt sammen gir skalarproduktet $\\langle a|b\\rangle$."
     section: "Diracnotasjon og representasjoner"
   - term: "Fullstendighetsrelasjonen"
-    definition: "$\\sum_n |n\\rangle\\langle n| = \\mathbb{1}$ for et ortonormert basissett. Settes inn mellom en bra og en ket for å skrive uttrykket i den basisen."
+    definition: "$\\sum_n |n\\rangle\\langle n| = \\mathbb{1}$ for en ortonormert, fullstendig basis. Settes inn mellom en bra og en ket for å skrive uttrykket i den basisen."
+    section: "Diracnotasjon og representasjoner"
+  - term: "Ytre produkt"
+    definition: "En ket ganger en bra, $|a\\rangle\\langle b|$. Produktet er en operator, ikke et tall: satt foran $|\\Psi\\rangle$ gir det $|a\\rangle\\langle b|\\Psi\\rangle$."
     section: "Diracnotasjon og representasjoner"
   - term: "Projeksjonsoperator"
     definition: "$\\hat P_n = |n\\rangle\\langle n|$. Plukker ut den delen av en vektor som peker langs $|n\\rangle$. Hermitesk, med $\\hat P_n^2 = \\hat P_n$."
     section: "Diracnotasjon og representasjoner"
   - term: "Adjungert operator"
-    definition: "$\\hat A^\\dagger$, definert ved $\\langle a|\\hat A^\\dagger|b\\rangle = \\langle b|\\hat A|a\\rangle^*$. Den duale vektoren til $\\hat A|a\\rangle$ er $\\langle a|\\hat A^\\dagger$."
+    definition: "$\\hat A^\\dagger$, definert ved $\\langle a|\\hat A^\\dagger|b\\rangle = \\langle b|\\hat A|a\\rangle^*$. Bra-vektoren til $\\hat A|a\\rangle$ er $\\langle a|\\hat A^\\dagger$."
     section: "Diracnotasjon og representasjoner"
   - term: "Hermitesk operator"
     definition: "Operator med $\\hat A^\\dagger = \\hat A$. Har reelle egenverdier og reelle forventningsverdier, og observable svarer til hermiteske operatorer."
+    section: "Diracnotasjon og representasjoner"
+  - term: "Spektralrepresentasjon"
+    definition: "En hermitesk operator skrevet med egenvektorene og egenverdiene sine, $\\hat F = \\sum_n |f_n\\rangle f_n\\langle f_n|$: projiser på hver egenvektor, gang med egenverdien og legg sammen."
     section: "Diracnotasjon og representasjoner"
   - term: "Spektrum"
     definition: "Mengden av egenverdier til en operator. Kan være diskret, kontinuerlig eller begge deler."
     section: "Diracnotasjon og representasjoner"
   - term: "Representasjon"
-    definition: "Den generelle formuleringen projisert på en bestemt basis. Posisjonsbasisen gir bølgemekanikk i $x$, impulsbasisen gir impulsrommet, og en diskret basis gir matrisemekanikk."
+    definition: "Kvantemekanikken skrevet med komponentene i én basis. Posisjonsbasisen gir bølgemekanikken i $x$, impulsbasisen gir impulsrommet."
     section: "Diracnotasjon og representasjoner"
   - term: "Posisjonsrepresentasjonen"
-    definition: "Kvantemekanikken med egenvektorene $|x'\\rangle$ til $\\hat x$ som basis. Der er $\\psi(x) = \\langle x|\\psi\\rangle$ bølgefunksjonen og $(\\hbar/i)\\,\\partial/\\partial x$ impulsoperatoren."
-    section: "Diracnotasjon og representasjoner"
-  - term: "Matrisemekanikk"
-    definition: "Kvantemekanikken i en diskret basis: tilstander er kolonnematriser $a_k = \\langle k|a\\rangle$ og operatorer er matriser $A_{kn} = \\langle k|\\hat A|n\\rangle$."
+    definition: "Kvantemekanikken med egenvektorene $|x'\\rangle$ til $\\hat x$ som basis. Der er $\\Psi(x) = \\langle x|\\Psi\\rangle$ bølgefunksjonen og $(\\hbar/i)\\,\\partial/\\partial x$ impulsoperatoren."
     section: "Diracnotasjon og representasjoner"
 
   - term: "Algebraisk metode"

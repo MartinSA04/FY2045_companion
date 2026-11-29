@@ -22,7 +22,7 @@ maintainer), **rewritten** (approved and committed).
 |---|---|---|
 | 01 Repetisjon og postulater | rewritten | Approved after round 2 (2026-11-29). Opens on an electron in a 1 nm box; two sims («Partikkel i en boks», «Tjue like bokser»); the history (blackbody radiation, the photoelectric effect, Compton, Bohr) is cut as prerequisite from TFY4215, with its course.yaml entries, and the Bohr entries moved to «Dreieimpuls». Exam text in every section. |
 | 02 Tidsutvikling, måling og impulsrommet | rewritten | Approved after round 1 (2026-11-29). Opens on a wave packet and a classical ball in a harmonic and an x⁴ well; three sims («Bølgepakke og kule», «Todimensjonal oscillator», «Posisjon og impuls»). Ehrenfest and δ-normalisation are taught here, since TFY4215 is now «Modern Physics». Compatible observables are left out (not in the week-2 notes); the glossary entry moved to «Dreieimpuls», «Egenrom» to «Diracnotasjon og representasjoner». The 2022-des 1g key is derived (no published solution). Exam text in every section. |
-| 03 Diracnotasjon og representasjoner | to rewrite |  |
+| 03 Diracnotasjon og representasjoner | rewritten | Approved after round 1 (2026-11-29). Opens on the box state (ψ₁ + ψ₂)/√2 written three ways (c₁ = c₂ = 1/√2, Ψ(x), Φ(p)); two sims («Tilstanden som en pil», «Fra celler til posisjoner»). Matrix mechanics (Ø10.4) is left out: the week-3 notes stop at the momentum representation. «Matrisemekanikk» left the glossary; «Egenrom» moved to «Tidsutvikling, måling og impulsrommet». The state is written \|Ψ⟩ with Ψ(x) = ⟨x\|Ψ⟩. Exam text in every section. |
 | 04 Harmonisk oscillator | to rewrite |  |
 | 05 Dreieimpuls | to rewrite |  |
 | 06 Spinn | to rewrite |  |
