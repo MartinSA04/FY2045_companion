@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 290" width="340" height="290">
+  <!-- The classical oscillator in the plane of mωx (right) and p (up). The point
+       (mωx, p) runs clockwise round a circle of radius √(2mE) once per period, so the
+       complex number mωx + ip (blue arrow) keeps its length and turns with angular
+       velocity ω. Dashed lines: its two components. viewBox width 340, text >= 15 px,
+       transparent background and mid-tone colours, as the course's other figures. -->
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d7cc4"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7c8795"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0703a"/></marker>
+  </defs>
+  <!-- axes -->
+  <line x1="40" y1="150" x2="312" y2="150" stroke="#7c8795" stroke-width="1.4" marker-end="url(#ag)"/>
+  <line x1="160" y1="270" x2="160" y2="22" stroke="#7c8795" stroke-width="1.4" marker-end="url(#ag)"/>
+  <text x="316" y="172" font-family="KaTeX_Math, 'Times New Roman', serif" font-style="italic" font-size="18" fill="#6f7a88" text-anchor="end">mωx</text>
+  <text x="170" y="26" font-family="KaTeX_Math, 'Times New Roman', serif" font-style="italic" font-size="18" fill="#6f7a88" text-anchor="start">p</text>
+  <!-- the orbit -->
+  <circle cx="160" cy="150" r="96" fill="none" stroke="#8d98a6" stroke-width="1.6"/>
+  <!-- components of the point at 35° -->
+  <line x1="238.6" y1="94.9" x2="238.6" y2="150" stroke="#3d7cc4" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="238.6" y1="94.9" x2="160" y2="94.9" stroke="#3d7cc4" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- mωx + ip -->
+  <line x1="160" y1="150" x2="236.4" y2="96.4" stroke="#3d7cc4" stroke-width="3" marker-end="url(#ab)"/>
+  <circle cx="238.6" cy="94.9" r="4.5" fill="#3d7cc4"/>
+  <text x="246" y="84" font-family="KaTeX_Math, 'Times New Roman', serif" font-style="italic" font-size="18" fill="#3d7cc4" text-anchor="start">mωx + ip</text>
+  <!-- turning direction: clockwise arc outside the circle, upper left -->
+  <path d="M 72.3 96.6 A 104 104 0 0 1 121.1 52.6" fill="none" stroke="#c0703a" stroke-width="2" marker-end="url(#ao)"/>
+  <text x="74" y="62" font-family="KaTeX_Math, 'Times New Roman', serif" font-style="italic" font-size="18" fill="#c0703a" text-anchor="end">ω</text>
+  <!-- radius -->
+  <line x1="160" y1="150" x2="92.1" y2="217.9" stroke="#8d98a6" stroke-width="1.2" stroke-dasharray="2 3"/>
+  <text x="78" y="248" font-family="KaTeX_Main, 'Times New Roman', serif" font-size="17" fill="#6f7a88" text-anchor="middle">√(2mE)</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300" width="340" height="300">
+  <!-- Two ladders walked downwards with a. Each rung is an eigenvector of N̂ and carries
+       its eigenvalue n, which is also ‖a|n⟩‖². Left: start at n = 3; the rungs 3, 2, 1, 0
+       land exactly on the floor n = 0, where a|0⟩ = 0 ends the ladder. Right: start at
+       n = 2,4; the rungs 2,4, 1,4, 0,4 never hit 0, so a gives one more rung at −0,6, below
+       the floor, where ‖a|n⟩‖² = n would be negative (red, crossed). y = 236 − 50 n.
+       viewBox width 340, text >= 15 px, transparent background and mid-tone colours. -->
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3d7cc4"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c14a3e"/></marker>
+  </defs>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#6f7a88" text-anchor="middle">
+    <text x="85" y="22">start på n = 3</text>
+    <text x="255" y="22">start på n = 2,4</text>
+  </g>
+  <!-- floor n = 0 -->
+  <line x1="12" y1="236" x2="40" y2="236" stroke="#8d98a6" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="140" y1="236" x2="328" y2="236" stroke="#8d98a6" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="170" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#6f7a88" text-anchor="middle">n = 0</text>
+  <!-- left ladder: 3, 2, 1, 0 -->
+  <g stroke="#3d7cc4" stroke-width="3" stroke-linecap="round">
+    <line x1="45" y1="86" x2="115" y2="86"/>
+    <line x1="45" y1="136" x2="115" y2="136"/>
+    <line x1="45" y1="186" x2="115" y2="186"/>
+    <line x1="45" y1="236" x2="115" y2="236"/>
+  </g>
+  <g stroke="#3d7cc4" stroke-width="1.6" marker-end="url(#ab)">
+    <line x1="80" y1="92" x2="80" y2="128"/>
+    <line x1="80" y1="142" x2="80" y2="178"/>
+    <line x1="80" y1="192" x2="80" y2="228"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#3d7cc4">
+    <text x="122" y="91">3</text>
+    <text x="122" y="141">2</text>
+    <text x="122" y="191">1</text>
+    <text x="122" y="241">0</text>
+    <text x="70" y="114" text-anchor="end" font-style="italic">a</text>
+    <text x="80" y="284" text-anchor="middle">a|0⟩ = 0</text>
+  </g>
+  <!-- right ladder: 2,4, 1,4, 0,4, then −0,6 -->
+  <g stroke="#3d7cc4" stroke-width="3" stroke-linecap="round">
+    <line x1="215" y1="116" x2="285" y2="116"/>
+    <line x1="215" y1="166" x2="285" y2="166"/>
+    <line x1="215" y1="216" x2="285" y2="216"/>
+  </g>
+  <g stroke="#3d7cc4" stroke-width="1.6" marker-end="url(#ab)">
+    <line x1="250" y1="122" x2="250" y2="158"/>
+    <line x1="250" y1="172" x2="250" y2="208"/>
+  </g>
+  <line x1="250" y1="222" x2="250" y2="258" stroke="#c14a3e" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="215" y1="266" x2="285" y2="266" stroke="#c14a3e" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+  <g stroke="#c14a3e" stroke-width="2.4" stroke-linecap="round">
+    <line x1="238" y1="256" x2="262" y2="276"/>
+    <line x1="262" y1="256" x2="238" y2="276"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#3d7cc4">
+    <text x="292" y="121">2,4</text>
+    <text x="292" y="171">1,4</text>
+    <text x="292" y="221">0,4</text>
+    <text x="240" y="144" text-anchor="end" font-style="italic">a</text>
+  </g>
+  <text x="292" y="271" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#c14a3e">−0,6</text>
+</svg>

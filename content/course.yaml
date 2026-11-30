@@ -203,7 +203,7 @@ formulas:
     section: "Diracnotasjon og representasjoner"
 
   - id: stigeoperatorene
-    tex: "\\begin{aligned} a &= \\dfrac{i\\hat p + m\\omega\\hat x}{\\sqrt{2\\hbar m\\omega}}, \\\\[4pt] a^\\dagger &= \\dfrac{-i\\hat p + m\\omega\\hat x}{\\sqrt{2\\hbar m\\omega}} \\end{aligned}"
+    tex: "\\begin{aligned} a &= \\dfrac{m\\omega\\hat x + i\\hat p}{\\sqrt{2\\hbar m\\omega}}, \\\\[4pt] a^\\dagger &= \\dfrac{m\\omega\\hat x - i\\hat p}{\\sqrt{2\\hbar m\\omega}} \\end{aligned}"
     label: "Stigeoperatorene: $a$ senker og $a^\\dagger$ hever energien ett trinn $\\hbar\\omega$. De er hverandres adjungerte."
     section: "Harmonisk oscillator"
   - id: oscillator-hamilton
@@ -421,7 +421,7 @@ symbols:
   - { tex: "E_n", meaning: "Energien til nivå $n$, $\\hbar\\omega(n + \\tfrac12)$", unit: "J", section: "Harmonisk oscillator", formula: oscillator-energiene, note: "$E_0 = \\tfrac12\\hbar\\omega$ er nullpunktsenergien." }
   - { tex: "H_n(\\xi)", meaning: "Hermitepolynomet av grad $n$", section: "Harmonisk oscillator", formula: oscillator-egenfunksjonene, note: "Ikke Hamiltonoperatoren $\\hat H$." }
   - { tex: "\\xi", meaning: "Dimensjonsløs posisjon, $\\sqrt{m\\omega/\\hbar}\\,x$", section: "Harmonisk oscillator", formula: oscillator-egenfunksjonene }
-  - { tex: "\\alpha,\\ |\\alpha\\rangle", meaning: "Den koherente tilstanden, med $a|\\alpha\\rangle = \\alpha|\\alpha\\rangle$", section: "Harmonisk oscillator", term: "Koherent tilstand", formula: koherent-tilstand, id: alfa, note: "Kompleks, $\\alpha = |\\alpha|e^{i\\theta}$, og $\\langle n\\rangle = |\\alpha|^2$. Ikke finstrukturkonstanten $\\alpha$." }
+  - { tex: "\\alpha,\\ |\\alpha\\rangle", meaning: "Den koherente tilstanden, med $a|\\alpha\\rangle = \\alpha|\\alpha\\rangle$", section: "Harmonisk oscillator", term: "Koherent tilstand", formula: koherent-tilstand, id: alfa, note: "Kompleks, $\\alpha = |\\alpha|e^{i\\theta}$, og $\\langle\\hat N\\rangle = |\\alpha|^2$. Ikke finstrukturkonstanten $\\alpha$." }
   - { tex: "\\hat U(t, t_0)", meaning: "Tidsutviklingsoperatoren", section: "Harmonisk oscillator", term: "Tidsutviklingsoperator", formula: tidsutviklingsoperatoren, note: "Unitær: $\\hat U^\\dagger = \\hat U^{-1}$." }
   - { tex: "\\hat F_H(t)", meaning: "Operatoren $\\hat F$ i Heisenbergbildet", section: "Harmonisk oscillator", term: "Heisenbergbildet", formula: heisenbergbildet, note: "$\\hat F_H = \\hat U^\\dagger\\hat F\\hat U$. For oscillatoren er $a_H(t) = e^{-i\\omega t}a$." }
   # ── Dreieimpuls og hydrogen ──
@@ -577,7 +577,7 @@ glossary:
     definition: "Å løse et egenverdiproblem med operatoralgebra alene, uten å velge noen basis. Kalles også operatormetoden."
     section: "Harmonisk oscillator"
   - term: "Stigeoperatorer"
-    definition: "Samlenavn på $a$ og $a^\\dagger$: senkeoperatoren $a$ senker og heveoperatoren $a^\\dagger$ hever energien ett trinn $\\hbar\\omega$. De er hverandres adjungerte og ikke hermiteske."
+    definition: "Samlenavn på $a$ og $a^\\dagger$: senkeoperatoren $a$ senker og heveoperatoren $a^\\dagger$ hever energien ett trinn $\\hbar\\omega$. De er hverandres adjungerte og ikke hermiteske. På engelsk heter de også annihilation operator og creation operator."
     section: "Harmonisk oscillator"
   - term: "Talloperator"
     definition: "$\\hat N = a^\\dagger a$, med $\\hat N|n\\rangle = n|n\\rangle$. Egenverdien teller kvantene $\\hbar\\omega$ over nullpunktsenergien."
@@ -586,13 +586,13 @@ glossary:
     definition: "Grunntilstandsenergien $E_0 = \\tfrac12\\hbar\\omega$. Oscillatoren har den fordi $\\Delta x$ og $\\Delta p$ ikke kan være null samtidig."
     section: "Harmonisk oscillator"
   - term: "Koherent tilstand"
-    definition: "Egentilstand av senkeoperatoren, $a|\\alpha\\rangle = \\alpha|\\alpha\\rangle$: en gausspakke med grunntilstandens bredde som svinger som en klassisk partikkel med amplitude $|\\alpha|\\sqrt{2\\hbar/m\\omega}$."
+    definition: "Egentilstand av senkeoperatoren, $a|\\alpha\\rangle = \\alpha|\\alpha\\rangle$: en gausspakke med grunntilstandens bredde som svinger som en klassisk oscillator med amplitude $|\\alpha|\\sqrt{2\\hbar/m\\omega}$."
     section: "Harmonisk oscillator"
   - term: "Tidsutviklingsoperator"
     definition: "$\\hat U(t, t_0) = e^{-i(t - t_0)\\hat H/\\hbar}$, som fører en tilstand fra $t_0$ til $t$. Den er unitær, så normen er bevart."
     section: "Harmonisk oscillator"
   - term: "Schrödingerbildet"
-    definition: "Beskrivelsen der tilstanden $|\\Psi, t\\rangle$ utvikler seg i tid og operatorene står fast. Guiden bruker den der ikke annet er sagt."
+    definition: "Beskrivelsen der tilstanden $|\\Psi, t\\rangle$ utvikler seg i tid og operatorene står fast."
     section: "Harmonisk oscillator"
   - term: "Heisenbergbildet"
     definition: "Beskrivelsen der tilstanden står fast og operatorene utvikler seg, $\\hat F_H(t) = \\hat U^\\dagger\\hat F\\hat U$. Gir de samme forventningsverdiene som Schrödingerbildet."
