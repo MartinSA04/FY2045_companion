@@ -265,7 +265,7 @@ formulas:
     section: "Dreieimpuls"
   - id: virkningen-av-jpm
     tex: "J_\\pm|j, m\\rangle = \\hbar\\sqrt{j(j + 1) - m(m \\pm 1)}\\;|j, m \\pm 1\\rangle"
-    label: "Virkningen av heve- og senkeoperatoren. Null for $m = j$ oppover og for $m = -j$ nedover."
+    label: "Virkningen av heve- og senkeoperatoren. Roten er den samme som $\\sqrt{(j \\mp m)(j \\pm m + 1)}$, og den er null for $m = j$ oppover og for $m = -j$ nedover."
     section: "Dreieimpuls"
   - id: banedreieimpuls-kulekoordinater
     tex: "L_z = \\dfrac{\\hbar}{i}\\dfrac{\\partial}{\\partial\\varphi}, \\allowbreak\\quad L^2 = -\\hbar^2\\Bigl(\\dfrac{\\partial^2}{\\partial\\theta^2} + \\cot\\theta\\,\\dfrac{\\partial}{\\partial\\theta} + \\dfrac{1}{\\sin^2\\theta}\\dfrac{\\partial^2}{\\partial\\varphi^2}\\Bigr)"
@@ -278,6 +278,14 @@ formulas:
   - id: kuleflatefunksjoner
     tex: "\\psi_{lm}(r, \\theta, \\varphi) = R(r)\\,Y_{lm}(\\theta, \\varphi), \\allowbreak\\quad Y_{lm} = \\Theta_{lm}(\\theta)\\,e^{im\\varphi}"
     label: "Felles egenfunksjoner for $L^2$ og $L_z$. Kuleflatefunksjonene $Y_{lm}$ er ortonormerte på kuleflaten, og $l$ og $m$ er heltall."
+    section: "Dreieimpuls"
+  - id: kuleflatefunksjoner-laveste
+    tex: "Y_{00} = \\dfrac{1}{\\sqrt{4\\pi}}, \\allowbreak\\quad Y_{10} = \\sqrt{\\dfrac{3}{4\\pi}}\\cos\\theta, \\allowbreak\\quad Y_{1,\\pm1} = \\mp\\sqrt{\\dfrac{3}{8\\pi}}\\sin\\theta\\,e^{\\pm i\\varphi}"
+    label: "De laveste kuleflatefunksjonene. $Y_{10} \\propto z/r$ og $Y_{1,\\pm1} \\propto \\mp(x \\pm iy)/r$."
+    section: "Dreieimpuls"
+  - id: hamilton-sentralsymmetrisk
+    tex: "\\hat H = -\\dfrac{\\hbar^2}{2m}\\,\\dfrac{1}{r^2}\\dfrac{\\partial}{\\partial r}\\Bigl(r^2\\dfrac{\\partial}{\\partial r}\\Bigr) \\allowbreak + \\dfrac{L^2}{2mr^2} + V(r)"
+    label: "Hamiltonoperatoren i et sentralsymmetrisk potensial. Vinkeldelen av Laplaceoperatoren er $-L^2/\\hbar^2r^2$."
     section: "Dreieimpuls"
   - id: radiallikningen
     tex: "-\\dfrac{\\hbar^2}{2m}\\dfrac{d^2u}{dr^2} \\allowbreak + \\Bigl[V(r) + \\dfrac{\\hbar^2 l(l + 1)}{2mr^2}\\Bigr]u \\allowbreak = Eu"
@@ -608,7 +616,7 @@ glossary:
     definition: "$Y_{lm}(\\theta, \\varphi) = \\langle \\theta, \\varphi|l, m\\rangle$, de felles egenfunksjonene til $L^2$ og $L_z$. Et ortonormert, fullstendig sett på kuleflaten."
     section: "Dreieimpuls"
   - term: "Sentralsymmetrisk potensial"
-    definition: "Potensial som bare avhenger av avstanden $r$ fra origo. Da er $L^2$ og alle komponentene av $\\vec L$ bevegelseskonstanter."
+    definition: "Potensial som bare avhenger av avstanden $r$ fra origo, og som derfor er det samme etter enhver dreining om origo. Da er $L^2$ og alle komponentene av $\\vec L$ bevegelseskonstanter."
     section: "Dreieimpuls"
   - term: "Radiallikningen"
     definition: "Den endimensjonale likningen for $u(r) = rR(r)$ som står igjen når vinkeldelen $Y_{lm}$ er skilt ut i et sentralsymmetrisk potensial."

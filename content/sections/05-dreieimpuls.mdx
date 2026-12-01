@@ -1,163 +1,356 @@
 ---
 order: 5
 title: "Dreieimpuls"
-summary: "Dreieimpuls definert ved kommutatorene: egenverdiene ħ²j(j+1) og ħm fra heve- og senkeoperatorene alene, hvorfor banedreieimpulsen bare har heltallige kvantetall, og radiallikningen for et sentralsymmetrisk potensial med hydrogenatomet som eksempel."
+summary: "Dreieimpulsen definert ved kommutatorene, som kommer av at dreininger i rommet ikke kommuterer: egenverdiene ħ²j(j+1) og ħm fra heve- og senkeoperatorene, hvorfor banedreieimpulsen bare har heltallige kvantetall, og radiallikningen i et sentralsymmetrisk potensial med hydrogenatomet som eksempel."
 importance: core
-updated: 2026-09-27
+updated: 2026-11-30
 ---
 
-Fra TFY4215 er banedreieimpulsen $\vec L = \vec r \times \vec p$ kjent
-i posisjonsrommet: $L_z$ og $L^2$ som differensialoperatorer i
-vinklene, kuleflatefunksjonene som egenfunksjoner og kvantetallene $l$ og
-$m$. Her defineres en dreieimpuls i stedet ved kommutatorene mellom
-komponentene, og spekteret følger av dem med den samme
-<Term name="Algebraisk metode">algebraiske metoden</Term> som ga
-oscillatorspekteret. Metoden gir mer enn banedreieimpulsen. Den tillater
-også halvtallige kvantetall, og de hører til spinn. Dreieimpulsen er
-bevart i ethvert sentralsymmetrisk potensial, og derfor bærer den
-kvantetallene som ordner nivåene i atomer.
+Et elektron i en 2p-tilstand i hydrogen har banedreieimpuls med lengde ${\sqrt2\,\hbar \approx 1{,}41\,\hbar}$.
+Måler du komponenten langs en akse, får du $-\hbar$, $0$ eller $\hbar$, aldri $\sqrt2\,\hbar$, uansett
+hvilken akse du velger. Dreieimpulsen peker altså aldri langs aksen du måler langs. Elektronet har i
+tillegg spinn, en dreieimpuls med komponenten ${\pm\hbar/2}$ langs enhver akse, og den verdien kan
+${\vec r \times \vec p}$ aldri gi.
+
+Alle disse tallene følger av tre kommutatorer mellom komponentene av dreieimpulsen og av at
+bølgefunksjonen har én verdi i hvert punkt. Kommutatorene følger av hvordan dreininger i rommet
+virker. Metoden er den samme som ga nivåene til den harmoniske
+oscillatoren: en heveoperator, en senkeoperator og kravet om at en norm ikke kan være negativ.
 
 <LearningGoals>
 
-- Utlede egenverdiene $\hbar^2 j(j+1)$ og $\hbar m$ fra kommutatorene alene, med heve- og senkeoperatorene $J_\pm$.
-- Bruke $J_\pm|j,m\rangle = \hbar\sqrt{j(j+1) - m(m\pm1)}\,|j,m\pm1\rangle$ til å regne matriseelementer og forventningsverdier.
+- Forklare hvorfor komponentene av dreieimpulsen ikke kommuterer, og regne ut kommutatorer med
+  ${[\hat x_i, \hat p_j] = i\hbar\,\delta_{ij}}$.
+- Utlede egenverdiene $\hbar^2 j(j+1)$ og $\hbar m$ fra kommutatorene med $J_\pm$.
+- Bruke $J_\pm$ til å regne ut forventningsverdier i en superposisjon av tilstander $|j, m\rangle$.
 - Forklare hvorfor banedreieimpulsen bare har heltallige $l$ og $m$.
-- Redusere Schrödingerlikningen i et <Term name="Sentralsymmetrisk potensial">sentralsymmetrisk potensial</Term> til <Term name="Radiallikningen">radiallikningen</Term>, og kjenne spekteret til hydrogenatomet.
+- Skille ut vinklene i et sentralsymmetrisk potensial, og forklare formen på radialfunksjonene i
+  hydrogen.
 
 </LearningGoals>
 
-## Dreieimpulsoperatorene
+<ExamText>
 
-Banedreieimpulsen $\vec L = \vec r \times \vec p$ har komponentene
+En dreieimpuls er tre hermiteske operatorer med ${[J_x, J_y] = i\hbar J_z}$ og de to sykliske
+permutasjonene. Kommutatorene uttrykker at dreininger om ulike akser ikke kommuterer. Heve- og
+senkeoperatorene $J_\pm$ og kravet om at en norm ikke kan være negativ, gir ${J^2 = \hbar^2 j(j+1)}$
+og ${J_z = \hbar m}$ med ${j = 0, \tfrac12, 1, \dots}$ Banedreieimpulsen har bare heltallige $l$,
+fordi bølgefunksjonen har én verdi i hvert punkt. I et sentralsymmetrisk potensial skilles vinklene
+ut, og radiallikningen står igjen.
+
+</ExamText>
+
+## Dreininger og kommutatorene
+
+<ExamText>
+
+I posisjonsbasisen er ${L_z = \hat x\hat p_y - \hat y\hat p_x = (\hbar/i)\,\partial/\partial\varphi}$,
+der $\varphi$ er vinkelen rundt $z$-aksen, så en liten dreining $\alpha$ om $z$-aksen virker på en
+tilstand som ${1 - i\alpha L_z/\hbar}$, og tilsvarende for $L_x$ og $L_y$. Fire små dreininger om $x$,
+om $y$, tilbake om $x$ og tilbake om $y$ etterlater en dreining på $-\alpha^2$ om $z$-aksen, og det er
+innholdet i ${[L_x, L_y] = i\hbar L_z}$. En dreieimpuls er definert ved disse kommutatorene, også når
+den ikke er ${\vec r \times \vec p}$. $J^2$ er en lengde i andre og endres ikke av en dreining, så den
+kommuterer med hver komponent. $J^2$ og $J_z$ har derfor felles egenvektorer $|a, b\rangle$, med
+egenverdien $a$ for $J^2$ og $b$ for $J_z$.
+
+</ExamText>
+
+Klassisk er dreieimpulsen ${\vec L = \vec r \times \vec p}$. Som operatorer er komponentene
 
 $$
-L_x = \hat y\hat p_z - \hat z\hat p_y, \allowbreak\quad L_y = \hat z\hat p_x - \hat x\hat p_z, \allowbreak\quad L_z = \hat x\hat p_y - \hat y\hat p_x .
+L_x = \hat y\hat p_z - \hat z\hat p_y, \allowbreak\qquad L_y = \hat z\hat p_x - \hat x\hat p_z, \allowbreak\qquad L_z = \hat x\hat p_y - \hat y\hat p_x .
 $$
 
-Komponentene har kommutatoren $[L_x, L_y] = i\hbar L_z$, og de to andre
-følger ved syklisk permutasjon av $x$, $y$ og $z$.
+Dreieimpulsoperatorene skrives uten hatt, som stigeoperatorene $a$ og $a^\dagger$.
 
-<Derivation title="Kommutatorene til banedreieimpulsen">
+Hver komponent hører til dreininger om sin akse. Se på $L_z$ i posisjonsbasisen, der
+${\hat p_x = (\hbar/i)\,\partial/\partial x}$. Skriv ${x = \rho\cos\varphi}$ og
+${y = \rho\sin\varphi}$, der $\rho$ er avstanden fra $z$-aksen og $\varphi$ er vinkelen rundt den.
+Kjerneregelen gir ${\partial/\partial\varphi = x\,\partial/\partial y - y\,\partial/\partial x}$, så
 
-Kommutatorene følger av $[\hat x_i, \hat p_j] = i\hbar\,\delta_{ij}$. Bare
-de to leddene der en koordinat møter sin egen impuls, bidrar:
+$$
+L_z = \frac{\hbar}{i}\Bigl(x\frac{\partial}{\partial y} - y\frac{\partial}{\partial x}\Bigr) = \frac{\hbar}{i}\frac{\partial}{\partial\varphi} .
+$$
+
+Dreier du en bølgefunksjon vinkelen $\alpha$ om $z$-aksen, har den nye bølgefunksjonen i vinkelen
+$\varphi$ den verdien den gamle hadde i ${\varphi - \alpha}$. For en liten vinkel er
+
+$$
+\psi(\varphi - \alpha) \approx \psi - \alpha\,\frac{\partial\psi}{\partial\varphi} \allowbreak = \Bigl(1 - \frac{i\alpha}{\hbar}\,L_z\Bigr)\psi .
+$$
+
+$L_z$ dreier altså tilstander om $z$-aksen, slik Hamiltonoperatoren flytter dem framover i tid. Med
+aksene byttet om gjelder det samme for $L_x$ om $x$-aksen og $L_y$ om $y$-aksen. Kommutatoren mellom
+$L_x$ og $L_y$ sier derfor hva som skjer når du dreier om $x$ og om $y$ i ulik rekkefølge, og det
+kan du se på en bok.
+
+<Simulation
+  src="/sims/dreininger.js"
+  title="Fire små dreininger"
+  host="dom"
+  height={330}
+  caption="En bok og de faste aksene $x$, $y$ og $z$. Det stiplede omrisset er startstillingen. Under hver dreining er aksen og dreieretningen markert, og etter fire dreininger viser den oransje streken og buen den samlede dreiningen fra startstillingen. En positiv vinkel dreier mot klokka sett fra spissen av aksen."
+/>
+
+Sett vinkelen til 90° og trykk «Spill av». Boka dreies 90° om $x$, 90° om $y$, 90° tilbake om $x$
+og 90° tilbake om $y$. Hvis rekkefølgen ikke spilte noen rolle, ville de to siste dreiningene oppheve
+de to første. Boka står i stedet på høykant, dreid 120° fra startstillingen. Sett vinkelen til 20°
+og spill av igjen. Nå er boka bare dreid 6,9°, om en akse nesten langs $z$, med klokka sett ovenfra.
+Med 10° står den igjen en firedel så mye. Det som blir igjen, er en dreining på omtrent $\alpha^2$ om
+$z$-aksen: 20° er 0,35 rad, og ${0{,}35^2 = 0{,}12}$ rad er 7°. Jo mindre $\alpha$ er, jo nærmere
+$z$-aksen ligger aksen for den samlede dreiningen.
+
+Gjør de samme fire dreiningene på en tilstand. Hver av dem er ${1 \mp i\alpha L_x/\hbar}$ eller
+${1 \mp i\alpha L_y/\hbar}$ til første orden, og leddene av første orden opphever hverandre
+parvis. Det som blir igjen, er av andre orden, og der står kommutatoren: de fire dreiningene er til
+sammen ${1 + (\alpha^2/\hbar^2)[L_x, L_y]}$. Boka viste at resultatet er en dreining på
+$\alpha^2$ med klokka om $z$-aksen, altså vinkelen ${-\alpha^2}$, og den virker som
+${1 + i\alpha^2 L_z/\hbar}$. De to uttrykkene er like bare når
+
+$$
+[L_x, L_y] = i\hbar L_z .
+$$
+
+<Derivation title="De fire dreiningene til andre orden">
+
+To dreininger om samme akse legger vinklene sammen, så en dreining om $x$-aksen er en
+eksponentialfunksjon, ${e^{-i\alpha L_x/\hbar}}$, på samme måte som tidsutviklingen er
+${e^{-i\hat Ht/\hbar}}$. Skriv ${A = -i\alpha L_x/\hbar}$ og ${B = -i\alpha L_y/\hbar}$.
+Dreiningen om $x$ kommer først, så den står lengst til høyre:
+
+$$
+e^{-B}e^{-A}e^{B}e^{A} \allowbreak \approx \bigl(1 - B + \tfrac12B^2\bigr) \allowbreak \bigl(1 - A + \tfrac12A^2\bigr) \allowbreak \bigl(1 + B + \tfrac12B^2\bigr) \allowbreak \bigl(1 + A + \tfrac12A^2\bigr) .
+$$
+
+Leddene av første orden er ${-B - A + B + A = 0}$. Av andre orden gir kvadratene ${A^2 + B^2}$, og
+produktene av to ulike faktorer, med den venstre faktoren først, gir
+
+$$
+BA - B^2 - BA \allowbreak - AB - A^2 + BA \allowbreak = BA - AB - A^2 - B^2 .
+$$
+
+Til sammen står ${BA - AB = [B, A]}$ igjen, og
+
+$$
+[B, A] = -\frac{\alpha^2}{\hbar^2}\,[L_y, L_x] \allowbreak = \frac{\alpha^2}{\hbar^2}\,[L_x, L_y] .
+$$
+
+En dreining på vinkelen ${-\alpha^2}$ om $z$-aksen er ${1 + i\alpha^2L_z/\hbar}$ til
+denne ordenen. Sett de to like, og ${[L_x, L_y] = i\hbar L_z}$.
+
+</Derivation>
+
+<Derivation title="Kommutatoren regnet ut fra $[\hat x_i, \hat p_j] = i\hbar\,\delta_{ij}$">
+
+Bare leddene der en koordinat møter sin egen impuls, bidrar. I
+${[L_x, L_y] = [\hat y\hat p_z - \hat z\hat p_y,\ \hat z\hat p_x - \hat x\hat p_z]}$ er det
+${[\hat y\hat p_z, \hat z\hat p_x]}$ og ${[\hat z\hat p_y, \hat x\hat p_z]}$:
 
 $$
 \begin{aligned}
-[L_x, L_y] &= [\hat y\hat p_z, \hat z\hat p_x] + [\hat z\hat p_y, \hat x\hat p_z] \\
-&= \hat y\,[\hat p_z, \hat z]\,\hat p_x + \hat x\,[\hat z, \hat p_z]\,\hat p_y \\
-&= i\hbar\,(\hat x\hat p_y - \hat y\hat p_x) = i\hbar L_z .
+[L_x, L_y] &= \hat y\,[\hat p_z, \hat z]\,\hat p_x \\
+&\quad + \hat x\,[\hat z, \hat p_z]\,\hat p_y \\
+&= -i\hbar\,\hat y\hat p_x + i\hbar\,\hat x\hat p_y \\
+&= i\hbar L_z .
 \end{aligned}
 $$
 
 </Derivation>
 
-En <Term name="Dreieimpuls">dreieimpuls</Term> er enhver vektor $\vec J$ av
-tre hermiteske operatorer $J_x$, $J_y$ og $J_z$ med de samme
-kommutatorene som $\vec L$:
+Kommutatoren sier hvordan dreininger setter seg sammen, og ingenting i den krever at dreieimpulsen er
+${\vec r \times \vec p}$. En <Term name="Dreieimpuls">dreieimpuls</Term> $\vec J$ er derfor definert
+som tre hermiteske operatorer $J_x$, $J_y$ og $J_z$ med de samme kommutatorene:
 
-<Formula tex={"[J_x, J_y] = i\\hbar J_z, \\allowbreak\\quad [J_y, J_z] = i\\hbar J_x, \\allowbreak\\quad [J_z, J_x] = i\\hbar J_y"} caption={"Definisjonen av en dreieimpuls."} />
+<Formula tex={"[J_x, J_y] = i\\hbar J_z, \\allowbreak\\quad [J_y, J_z] = i\\hbar J_x, \\allowbreak\\quad [J_z, J_x] = i\\hbar J_y"} caption={"Definisjonen av en dreieimpuls $\\vec J$."} />
 
-Kort skrevet er $[J_i, J_j] = i\hbar\sum_k \varepsilon_{ijk}J_k$, der
-Levi-Civita-symbolet $\varepsilon_{ijk}$ er $+1$ for $xyz$ og sykliske
-permutasjoner av den, $-1$ for de andre permutasjonene og $0$ når to
-indekser er like. Dreieimpulsoperatorene skrives uten hatt, som
-stigeoperatorene.
+Kort skrevet er ${[J_i, J_j] = i\hbar\sum_k\varepsilon_{ijk}J_k}$, der Levi-Civita-symbolet
+$\varepsilon_{ijk}$ er $1$ for $xyz$, $yzx$ og $zxy$, $-1$ når to av indeksene i en av disse bytter
+plass, og $0$ når to indekser er like. Banedreieimpulsen $\vec L$ er én dreieimpuls. Spinnet til
+elektronet er en annen, og den er ikke ${\vec r \times \vec p}$.
 
-At komponentene ikke kommuterer, henger sammen med at dreininger om ulike
-akser ikke kommuterer. Drei en bok 90° om $x$-aksen og så 90° om
-$y$-aksen, og gjør det samme i motsatt rekkefølge. Boka ender i to ulike
-stillinger. Med $L_z = (\hbar/i)\,\partial/\partial\varphi$ fra TFY4215 er
-$e^{-i\varphi_0 L_z/\hbar} = e^{-\varphi_0\,\partial/\partial\varphi}$
-Taylorrekka som gjør $\psi(r, \theta, \varphi)$ til
-$\psi(r, \theta, \varphi - \varphi_0)$, altså dreier bølgefunksjonen
-vinkelen $\varphi_0$ om $z$-aksen. Dreieimpulsen er slik generatoren for
-dreininger, og når dreiningene ikke kommuterer, kan ikke generatorene
-heller gjøre det.
-
-Kvadratet $J^2 = J_x^2 + J_y^2 + J_z^2$ kommuterer derimot med hver
-komponent, fordi $J^2$ er lengden i andre, og ingen dreining endrer
-lengden. Med $[J_i^2, J_j] = J_i[J_i, J_j] + [J_i, J_j]J_i$ er
+Lengden i andre, ${J^2 = J_x^2 + J_y^2 + J_z^2}$, endres ikke av noen dreining. En liten dreining om
+$x$-aksen er ${1 - i\alpha J_x/\hbar}$, og at $J^2$ er den samme etter dreiningen, betyr at
+$J^2$ kommuterer med den, altså med $J_x$. Det samme gjelder de to andre aksene:
 
 $$
-[J^2, J_j] = \sum_i [J_i^2, J_j] \allowbreak = i\hbar\sum_{i,k}\varepsilon_{ijk}\,(J_iJ_k + J_kJ_i) \allowbreak = 0,
+[J^2, J_x] = [J^2, J_y] = [J^2, J_z] = 0 .
 $$
 
-fordi $\varepsilon_{ijk}$ skifter fortegn når $i$ og $k$ bytter plass,
-mens parentesen ikke gjør det. $J^2$ og én komponent, etter vane $J_z$, er
-dermed <Term name="Kompatible observable">kompatible observable</Term> med
-et fullstendig sett felles egenvektorer. To komponenter kan ikke ha skarpe
-verdier samtidig, unntatt når hele dreieimpulsen er null. Er $|\psi\rangle$
-en felles egenvektor for $J_x$ og $J_y$, gir $[J_x, J_y] = i\hbar J_z$ at
-$J_z|\psi\rangle = 0$, og da gir de to andre kommutatorene på samme måte
-$J_x|\psi\rangle = J_y|\psi\rangle = 0$.
+<Derivation title="$[J^2, J_j] = 0$ fra kommutatorene">
 
-<Callout title="Skarpe verdier">
+Med ${[J_i^2, J_j] = J_i[J_i, J_j] + [J_i, J_j]J_i}$ er
 
-$J^2$ kommuterer med hver komponent, men komponentene kommuterer ikke med
-hverandre. $J^2$ og én komponent kan ha skarpe verdier samtidig, to
-komponenter bare når hele dreieimpulsen er null.
+$$
+[J^2, J_j] = \sum_i [J_i^2, J_j] \allowbreak = i\hbar\sum_{i,k}\varepsilon_{ijk}\,\bigl(J_iJ_k + J_kJ_i\bigr) .
+$$
+
+Parentesen er den samme når $i$ og $k$ bytter plass, mens $\varepsilon_{ijk}$ skifter fortegn. Leddene
+med $(i, k)$ og $(k, i)$ opphever derfor hverandre, og summen er null.
+
+</Derivation>
+
+$J^2$ og $J_z$ er dermed <Term name="Kompatible observable">kompatible observable</Term>, med et
+fullstendig sett felles egenvektorer. Komponenten er $J_z$ etter vane, men enhver annen akse kunne
+vært valgt. To komponenter kan derimot ikke være skarpe samtidig. Er $|\psi\rangle$ en egenvektor
+for både $J_x$ og $J_y$, gir ${[J_x, J_y] = i\hbar J_z}$ at ${J_z|\psi\rangle = 0}$, og de to andre
+kommutatorene gir på samme måte ${J_x|\psi\rangle = J_y|\psi\rangle = 0}$. Det er bare mulig når hele
+dreieimpulsen er null.
+
+Skriv de felles egenvektorene som $|a, b\rangle$:
+
+$$
+J^2|a, b\rangle = a\,|a, b\rangle, \allowbreak\qquad J_z|a, b\rangle = b\,|a, b\rangle .
+$$
+
+<Callout title="$J^2$ og én komponent">
+
+$J^2$ kommuterer med hver komponent, men komponentene kommuterer ikke med hverandre. $J^2$ og én
+komponent, vanligvis $J_z$, kan være skarpe samtidig. To komponenter kan bare det når hele
+dreieimpulsen er null.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Uskarphet i to komponenter">
+<ExamRef id="2025-des" task="1 a" />
+
+a) The generalized uncertainty principle states:
+
+$$
+\sigma_A \cdot \sigma_B \;\ge\; \tfrac12\,\bigl|\langle[A, B]\rangle\bigr| \qquad (1)
+$$
+
+where $\sigma_A$ and $\sigma_B$ are the standard deviations of observables $A$ and $B$.
+
+<Quiz
+  question={"Which of the following correctly applies the generalized uncertainty relation in a non-trivial case?"}
+  options={[
+    "For angular momentum components $L_x$ and $L_y$: $\\sigma_{L_x} \\cdot \\sigma_{L_y} \\ge \\frac{\\hbar}{2}|\\langle L_z\\rangle|$",
+    "For commuting observables $A$ and $B$: $\\sigma_A \\cdot \\sigma_B \\ge \\frac{\\hbar}{2}$",
+    "For spin operators $S_x$ and $S_y$: $\\sigma_{S_x} \\cdot \\sigma_{S_y} \\ge \\frac{\\hbar}{2}$",
+    "For position $x$ and momentum $p$: $\\sigma_x \\cdot \\sigma_p \\ge \\hbar$",
+    "For any two observables: $\\sigma_A \\cdot \\sigma_B \\ge \\frac12$ independent of their commutator."
+  ]}
+  answer={0}
+  explanation={"Sett ${A = L_x}$ og ${B = L_y}$. Med ${[L_x, L_y] = i\\hbar L_z}$ er ${\\tfrac12|\\langle i\\hbar L_z\\rangle| = \\tfrac{\\hbar}{2}|\\langle L_z\\rangle|}$, som i A. For kommuterende observable er høyre side null, ikke $\\hbar/2$. Spinnet er en dreieimpuls, så $S_x$ og $S_y$ gir $\\tfrac{\\hbar}{2}|\\langle S_z\\rangle|$, ikke $\\tfrac{\\hbar}{2}$. ${[\\hat x, \\hat p] = i\\hbar}$ gir $\\hbar/2$, ikke $\\hbar$, og høyre side avhenger av kommutatoren."}
+/>
+
+</Example>
+
+## Heve- og senkeoperatorene
+
+<ExamText>
+
+En kombinasjon ${J_x + cJ_y}$ flytter egenverdien til $J_z$ et fast trinn bare når
+${[J_z, J_x + cJ_y] = \lambda(J_x + cJ_y)}$, og det krever ${c = \pm i}$ og gir trinnet ${\lambda = \pm\hbar}$.
+$J_x$ og $J_y$ kommuterer med $J^2$, så lengden står fast. ${J_+^\dagger = J_-}$, så ingen av dem er
+hermitesk.
+
+</ExamText>
+
+For oscillatoren flyttet heveoperatoren energien ett trinn opp, fordi
+${[\hat H, a^\dagger] = \hbar\omega\,a^\dagger}$. Her trengs en operator $X$ som flytter egenverdien
+til $J_z$ på samme måte, altså med ${[J_z, X] = \lambda X}$ for et tall $\lambda$. Kommutatorene
+mellom $J_z$ og de to andre komponentene er
+
+$$
+[J_z, J_x] = i\hbar J_y, \allowbreak\qquad [J_z, J_y] = -i\hbar J_x .
+$$
+
+Prøv en kombinasjon ${X = J_x + cJ_y}$:
+
+$$
+[J_z, J_x + cJ_y] = -ic\hbar\,J_x + i\hbar\,J_y .
+$$
+
+Dette skal være ${\lambda J_x + \lambda c\,J_y}$. Leddet med $J_x$ krever ${\lambda = -ic\hbar}$, og
+leddet med $J_y$ krever ${\lambda c = i\hbar}$. Sett det første inn i det andre:
+${-ic^2\hbar = i\hbar}$, så ${c^2 = -1}$. Altså er ${c = \pm i}$ og ${\lambda = \pm\hbar}$:
+
+<Formula tex={"J_\\pm = J_x \\pm iJ_y, \\allowbreak\\quad [J_z, J_\\pm] = \\pm\\hbar J_\\pm, \\allowbreak\\quad [J^2, J_\\pm] = 0"} caption={"Heveoperatoren $J_+$ og senkeoperatoren $J_-$."} />
+
+$J^2$ kommuterer med $J_x$ og $J_y$, og derfor med $J_\pm$. Bruk kommutatoren med $J_z$ til å flytte
+$J_z$ forbi $J_\pm$:
+
+$$
+J_z\,J_\pm|a, b\rangle = \bigl(J_\pm J_z \pm \hbar J_\pm\bigr)|a, b\rangle \allowbreak = (b \pm \hbar)\,J_\pm|a, b\rangle .
+$$
+
+$J_\pm|a, b\rangle$ er altså en egenvektor for $J_z$ med egenverdien ${b \pm \hbar}$, eller
+nullvektoren, og egenverdien til $J^2$ er fortsatt $a$. Heveoperatoren $J_+$ flytter $J_z$ ett trinn
+$\hbar$ opp, og senkeoperatoren $J_-$ flytter den ett trinn ned, mens lengden står fast. $J_x$ og
+$J_y$ er hermiteske, så den adjungerte til $J_+$ er ${J_x - iJ_y = J_-}$. Ingen av dem er hermitesk,
+akkurat som $a$ og $a^\dagger$.
+
+<Callout title="$J_\pm$ flytter $J_z$ ett trinn">
+
+$J_\pm|a, b\rangle$ har samme egenverdi $a$ for $J^2$ og egenverdien ${b \pm \hbar}$ for $J_z$, eller
+den er null.
 
 </Callout>
 
 ## Egenverdiene
 
-Kall de felles egenvektorene $|a, b\rangle$, med
-$J^2|a, b\rangle = a\,|a, b\rangle$ og $J_z|a, b\rangle = b\,|a, b\rangle$.
-For oscillatoren ga heve- og senkeoperatoren spekteret, fordi hver av dem
-flytter energien ett fast trinn. Se etter en kombinasjon $J_x + cJ_y$ som
-flytter egenverdien til $J_z$ på samme måte, altså med
-$[J_z, J_x + cJ_y] = \lambda\,(J_x + cJ_y)$.
-Kommutatorene gir $[J_z, J_x + cJ_y] = i\hbar J_y - ic\hbar J_x$. Leddet med
-$J_x$ krever $\lambda = -ic\hbar$, og leddet med $J_y$ krever
-$\lambda c = i\hbar$. Sammen gir de $c^2 = -1$, altså $c = \pm i$ og
-$\lambda = \pm\hbar$:
+<ExamText>
 
-<Formula tex={"J_\\pm = J_x \\pm iJ_y, \\allowbreak\\quad [J_z, J_\\pm] = \\pm\\hbar J_\\pm, \\allowbreak\\quad [J^2, J_\\pm] = 0"} caption={"Heveoperatoren $J_+$ og senkeoperatoren $J_-$."} />
+Siden ${J_\mp J_\pm = J^2 - J_z^2 \mp \hbar J_z}$, er normkvadratet
+${\|J_\pm|a, b\rangle\|^2 = (a - b^2) \mp \hbar b}$, der ${a - b^2}$ er den vinkelrette delen av
+$\vec J$ i andre. Normkvadratet kan ikke være negativt, så stigen må ende i en topp $b_{\max}$ med
+${a = b_{\max}(b_{\max} + \hbar)}$ og en bunn ${-b_{\max}}$, og fra bunnen til toppen går det et helt
+antall trinn $\hbar$. Med ${b_{\max} = j\hbar}$ er ${a = \hbar^2 j(j+1)}$. På toppen er den vinkelrette
+delen i andre ${a - b_{\max}^2 = \hbar^2 j}$. For stor $j$ er vinkelen mot aksen omtrent $1/\sqrt j$,
+og den klassiske grensen er en vektor langs aksen.
 
-Kommutatoren $[J_z, J_\pm] = \pm\hbar J_\pm$ flytter $J_z$ forbi $J_\pm$:
+</ExamText>
 
-$$
-J_z\,(J_\pm|a, b\rangle) = (J_\pm J_z \pm \hbar J_\pm)|a, b\rangle \allowbreak = (b \pm \hbar)\,(J_\pm|a, b\rangle),
-$$
-
-og siden $J_\pm$ kommuterer med $J^2$, har $J_\pm|a, b\rangle$ fortsatt
-egenverdien $a$. Heveoperatoren øker egenverdien til $J_z$ med $\hbar$ og
-senkeoperatoren minsker den med $\hbar$, mens $J^2$ er uendret.
-
-Stigen kan ikke fortsette i noen retning, og normen til
-$J_\pm|a, b\rangle$ viser hvorfor. Siden $J_x$ og $J_y$ er hermiteske, er
-$J_\pm^\dagger = J_\mp$, så kvadratet av normen er
-$\langle a, b|J_\mp J_\pm|a, b\rangle$. Produktet er
+Stigen kan ikke fortsette i det uendelige. $J_z$ er en komponent av $\vec J$, og egenverdien $b$ kan
+ikke bli vilkårlig stor når lengden i andre er $a$. Siden
+${J_\pm^\dagger = J_\mp}$, er kvadratet av normen til $J_\pm|a, b\rangle$ forventningsverdien av
+${J_\mp J_\pm}$, og produktet er
 
 $$
-J_\mp J_\pm = J_x^2 + J_y^2 \pm i[J_x, J_y] \allowbreak = J^2 - J_z^2 \mp \hbar J_z ,
+J_\mp J_\pm = J_x^2 + J_y^2 \pm i[J_x, J_y] \allowbreak = J^2 - J_z^2 \mp \hbar J_z .
 $$
 
-og et normkvadrat kan ikke være negativt:
+I tilstanden $|a, b\rangle$ gir det
 
 $$
-\langle a, b|J_\mp J_\pm|a, b\rangle = a - b(b \pm \hbar) \ge 0 .
+\bigl\|J_\pm|a, b\rangle\bigr\|^2 = (a - b^2) \mp \hbar b \;\ge\; 0 .
 $$
 
-For en gitt $a$ holder ikke ulikheten når $|b|$ blir for stor, uansett
-fortegn, fordi $b(b \pm \hbar)$ vokser som $b^2$. Det må derfor finnes en
-øverste verdi $b_{\max}$ der
-$J_+|a, b_{\max}\rangle = 0$ og en nederste $b_{\min}$ der
-$J_-|a, b_{\min}\rangle = 0$. Der er normen null, så
+Det første leddet, ${a - b^2}$, er forventningsverdien av ${J_x^2 + J_y^2}$: den delen av $\vec J$
+som står vinkelrett på $z$-aksen, i andre. For å flytte $J_z$ ett trinn opp må den vinkelrette delen
+i andre være minst $\hbar b$. Jo høyere stigen kommer, jo mindre er den vinkelrette delen, og til
+slutt ville neste trinn få negativt normkvadrat. Det er umulig, så stigen må ende på et trinn der
+$J_+$ gir nøyaktig null. Kall det øverste trinnet $b_{\max}$. Der er normkvadratet null:
 
 $$
-a = b_{\max}(b_{\max} + \hbar) = b_{\min}(b_{\min} - \hbar).
+a = b_{\max}(b_{\max} + \hbar) .
 $$
 
-Likningen har to løsninger, $b_{\min} = b_{\max} + \hbar$ og
-$b_{\min} = -b_{\max}$. Den første gir $b_{\min} > b_{\max}$, så den andre
-gjelder. Fra $b_{\min}$ går stigen i trinn på $\hbar$, og den stopper bare
-der $J_+$ gir null, altså ved $b_{\max}$. Den må lande nøyaktig der, ellers
-går den forbi $b_{\max}$, der ulikheten ikke holder. Fra bunnen til toppen
-går det dermed et helt antall trinn $n = 0, 1, 2, \dots$, altså $2b_{\max} = n\hbar$ og
-$a = \hbar^2\,\tfrac n2\bigl(\tfrac n2 + 1\bigr)$. Med $j = n/2 \ge 0$ og
-$m = b/\hbar$ blir resultatet:
+På samme måte må stigen ende nede på et trinn $b_{\min}$ der $J_-$ gir null, med
+${a = b_{\min}(b_{\min} - \hbar)}$. Den likningen har løsningene ${b_{\min} = -b_{\max}}$ og
+${b_{\min} = b_{\max} + \hbar}$, og den andre ligger over toppen. Bunnen er altså ${-b_{\max}}$, like
+langt under null som toppen er over.
+
+<Simulation
+  src="/sims/stigen-jz.js"
+  title="Stigen må lukke seg"
+  host="dom"
+  height={360}
+  caption="Vektormodellen sett fra siden, med $J_z$ oppover i enheter av $\hbar$. $a$ er egenverdien til $J^2$, og sirkelen har radius ${|J| = \sqrt a}$. Hvert trinn er en strek i høyden $J_z = b$ med halv lengde $\sqrt{a - b^2}$, den delen av $\vec J$ som står vinkelrett på $z$-aksen. De stiplede linjene er toppen og bunnen, der $J_+$ og $J_-$ gir null, og pilene er $J_-$. Et rødt trinn ligger under bunnen. Når stigen lukker seg, er de svake linjene kjeglene i vektormodellen."
+/>
+
+Simuleringen tegner stigen for en egenverdi $a$ du velger. Stigen starter i toppen og går ned ett trinn
+$\hbar$ om gangen med $J_-$. Med ${a = 3\hbar^2}$ er toppen ${1{,}30\,\hbar}$, og trinnene
+${0{,}30\,\hbar}$ og ${-0{,}70\,\hbar}$ ligger mellom toppen og bunnen. Neste trinn,
+${-1{,}70\,\hbar}$, ligger under bunnen, og der ville $J_-$ gi negativt normkvadrat. En tilstand med
+${a = 3\hbar^2}$ finnes derfor ikke. Dra glidebryteren til ${2\hbar^2}$. Toppen er $\hbar$, og stigen
+går gjennom $0$ og lander nøyaktig på bunnen ${-\hbar}$. Prøv også ${0{,}75\,\hbar^2}$ og
+${3{,}75\,\hbar^2}$.
+
+Stigen lukker seg bare når bunnen ligger et helt antall trinn under toppen, altså når
+${2b_{\max} = n\hbar}$ med ${n = 0, 1, 2, \dots}$ Skriv ${j = n/2}$ og ${b = m\hbar}$. Da er
+${b_{\max} = j\hbar}$, og likningen for toppen gir ${a = \hbar^2 j(j+1)}$:
 
 <Statement kind="theorem" name="Egenverdiene til en dreieimpuls" id="dreieimpuls-egenverdiene">
 
@@ -168,168 +361,88 @@ J_z\,|j, m\rangle &= \hbar m\,|j, m\rangle,
 \end{aligned}
 $$
 
-med $j = 0, \tfrac12, 1, \tfrac32, \dots$ og
-$m = -j, -j + 1, \dots, j - 1, j$. Til hver $j$ hører $2j + 1$ verdier
-av $m$.
+med ${j = 0, \tfrac12, 1, \tfrac32, \dots}$ og ${m = -j, -j + 1, \dots, j - 1, j}$. Til hver $j$
+hører ${2j + 1}$ verdier av $m$.
 
 </Statement>
 
-Sett $a = \hbar^2 j(j + 1)$ og $b = \hbar m$ inn i normkvadratet
-$a - b(b \pm \hbar)$. Da er kvadratet av
-normen til $J_\pm|j, m\rangle$ lik $\hbar^2[j(j + 1) - m(m \pm 1)]$, og med
-fasen valgt reell og positiv er
+Verdien ${a = 2\hbar^2}$ i simuleringen er ${j = 1}$. Dreieimpulsen har lengden
+${\sqrt{1 \cdot 2}\,\hbar = \sqrt2\,\hbar}$, og $J_z$ har de tre verdiene $-\hbar$, $0$ og $\hbar$:
+det er 2p-tilstandene fra starten. Verdien ${a = 0{,}75\,\hbar^2}$ er ${j = \tfrac12}$, med
+${J_z = \pm\hbar/2}$. Ingenting i kommutatorene utelukker halvtallige $j$, og spinnet til elektronet
+har ${j = \tfrac12}$.
 
-<Formula tex={"J_\\pm|j, m\\rangle = \\hbar\\sqrt{j(j + 1) - m(m \\pm 1)}\\;|j, m \\pm 1\\rangle"} caption={"Virkningen av heve- og senkeoperatoren. Roten er null for $m = j$ oppover og for $m = -j$ nedover, så stigen stopper av seg selv."} />
+På det øverste trinnet er den vinkelrette delen i andre ${a - b_{\max}^2 = \hbar^2 j}$, som er større
+enn null for alle ${j > 0}$. $\vec J$ kan altså ikke peke langs $z$-aksen, selv ikke i tilstanden med
+størst $m$. Hadde den gjort det, ville $J_x$ og $J_y$ begge hatt den skarpe verdien null, og to
+komponenter kan ikke være skarpe samtidig. Kjeglene i simuleringen tegner de skarpe verdiene, lengden
+$|J|$ og høyden $m\hbar$. De sier ikke at $\vec J$ peker et bestemt sted på kjeglen, for $J_x$ og
+$J_y$ har ingen skarp verdi. For stor $j$ er vinkelen mellom kjeglen med ${m = j}$ og $z$-aksen
+omtrent $1/\sqrt j$. Et hjul som snurrer med dreieimpuls ${1\ \text{J·s}}$ har ${j \approx 10^{34}}$,
+så vinkelen er $10^{-17}$ rad, og hjulet peker i praksis rett langs aksen.
 
-Egenverdiene fulgte av kommutatorene alene, og heltallige og halvtallige
-$j$ er like gode løsninger. Med $j = 1$ er $J^2 = 2\hbar^2$ og
-$J_z = -\hbar, 0, \hbar$, som for $p$-orbitalene fra TFY4215. For $j > 0$
-er $j(j + 1) > j^2$, så $|J_z|$ er alltid mindre enn lengden
-$\sqrt{j(j+1)}\,\hbar$. Pekte $\vec J$ langs $z$-aksen, ville $J_x$ og
-$J_y$ begge vært null, og dermed skarpe samtidig.
+<Callout title="Lengden er større enn den største komponenten">
 
-I $|j, m\rangle$ er $\langle J_x\rangle = 0$, fordi
-$J_x = (J_+ + J_-)/2$ flytter $m$, og $|j, m \pm 1\rangle$ står ortogonalt
-på $|j, m\rangle$. En dreining på 90° om $z$-aksen gjør $J_x$ til $J_y$
-og gir $|j, m\rangle$ bare en fase, så $\langle J_x^2\rangle = \langle J_y^2\rangle$,
-og
-
-$$
-\langle J_x^2\rangle = \tfrac12\langle J^2 - J_z^2\rangle \allowbreak = \tfrac12\hbar^2\bigl[j(j + 1) - m^2\bigr] .
-$$
-
-Selv for $m = j$ er uskarpheten altså $\Delta J_x = \hbar\sqrt{j/2}$, ikke
-null. For $j = \tfrac12$ er $\langle J_x^2\rangle = \hbar^2/4$, som passer
-med at $J_x$ da bare kan gi $\pm\hbar/2$.
-
-<Callout title="$J_x$ og $J_y$ i $|j, m\rangle$">
-
-I $|j, m\rangle$ med $j > 0$ er $J^2$ og $J_z$ skarpe, men $J_x$ og $J_y$ er
-det ikke, heller ikke for $m = j$. Derfor er $|J_z| \le j\hbar$ alltid mindre enn
-lengden $\sqrt{j(j+1)}\,\hbar$.
+$J_z$ er høyst $j\hbar$, men lengden er $\sqrt{j(j+1)}\,\hbar$. Dreieimpulsen kan ikke peke langs
+aksen, for da ville $J_x$ og $J_y$ vært skarpe samtidig.
 
 </Callout>
 
-Vektormodellen i figuren tegner $|j, m\rangle$ som en kjegle med
-sidekant $\sqrt{j(j+1)}\,\hbar$ og høyde $m\hbar$. Kjeglen står for de
-skarpe verdiene av $J^2$ og $J_z$, og pila på den er ikke en retning
-$\vec J$ har.
-
-<Simulation
-  src="/sims/dreieimpuls.js"
-  title="Dreieimpulsen i tilstanden |j,m⟩"
-  caption="Kula har radius $|\vec J| = \sqrt{j(j+1)}\,\hbar$, og ringene ligger i høydene $J_z = m\hbar$. Kjeglen og pila er vektormodellen av $|j,m\rangle$, og de stiplede linjene markerer hvor langt kjeglen rekker langs $J_x$-aksen. Søylene er sannsynligheten for hvert utfall $m'\hbar$ når $J_x$ måles."
-  height={400}
+<Quiz
+  question={"En tilstand $|j, m\\rangle$ har ${J_z = \\tfrac32\\hbar}$. Hvilke verdier kan $J^2$ ha?"}
+  options={[
+    "Bare $\\tfrac94\\hbar^2$",
+    "Bare $\\tfrac{15}{4}\\hbar^2$",
+    "$\\tfrac{15}{4}\\hbar^2$, $\\tfrac{35}{4}\\hbar^2$, $\\tfrac{63}{4}\\hbar^2, \\dots$",
+    "$\\tfrac{15}{4}\\hbar^2$, $6\\hbar^2$, $\\tfrac{35}{4}\\hbar^2, \\dots$"
+  ]}
+  answer={2}
+  explanation={"${m = \\tfrac32}$ krever ${j \\ge \\tfrac32}$, og siden $m$ går i hele trinn fra $-j$ til $j$, er $j$ halvtallig når $m$ er det: ${j = \\tfrac32, \\tfrac52, \\tfrac72, \\dots}$ med ${J^2 = \\hbar^2 j(j+1) = \\tfrac{15}{4}\\hbar^2, \\tfrac{35}{4}\\hbar^2, \\tfrac{63}{4}\\hbar^2, \\dots}$ $\\tfrac94\\hbar^2$ er $(m\\hbar)^2$, som ville latt $\\vec J$ peke langs aksen. «Bare $\\tfrac{15}{4}\\hbar^2$» antar at $m$ er den største verdien, og $6\\hbar^2$ hører til ${j = 2}$, der $m$ er et heltall."}
 />
 
-## Banedreieimpuls
+## Regning med heve- og senkeoperatorene
 
-<Term name="Banedreieimpuls">Banedreieimpulsen</Term> $\vec L$ er en
-dreieimpuls, så alt som er vist for $\vec J$ gjelder, med $l$ i stedet for $j$:
-$L^2|l, m\rangle = \hbar^2 l(l + 1)|l, m\rangle$ og
-$L_z|l, m\rangle = \hbar m|l, m\rangle$. Det som gjenstår, er å finne ut
-hvilke $l$ som faktisk forekommer.
+<ExamText>
 
-I kulekoordinatene $(r, \theta, \varphi)$ blir operatorene
-differensialoperatorer i vinklene alene:
+Formelen for $J_\pm|j, m\rangle$ er normkvadratet med ${a = \hbar^2 j(j+1)}$ og ${b = \hbar m}$, med
+fasen valgt reell og positiv, og roten er null i endene av stigen.
+${J_x = (J_+ + J_-)/2}$ og ${J_y = (J_+ - J_-)/2i}$ flytter $m$ ett trinn, så
+${\langle J_x\rangle = \langle J_y\rangle = 0}$ i $|j, m\rangle$, og i en superposisjon bidrar bare
+par av naboverdier av $m$.
 
-<Formula tex={"L_z = \\frac{\\hbar}{i}\\frac{\\partial}{\\partial\\varphi}, \\allowbreak\\quad L^2 = -\\hbar^2\\Bigl(\\frac{\\partial^2}{\\partial\\theta^2} + \\cot\\theta\\,\\frac{\\partial}{\\partial\\theta} + \\frac{1}{\\sin^2\\theta}\\frac{\\partial^2}{\\partial\\varphi^2}\\Bigr)"} caption={"Banedreieimpulsen i posisjonsrepresentasjonen, i kulekoordinater. Ingen av dem inneholder $r$."} />
+</ExamText>
 
-Projiser egenverdilikningene på $\langle r, \theta, \varphi|$. Da blir
-$\psi_{lm}(r, \theta, \varphi) = \langle r, \theta, \varphi|l, m\rangle$
-løsningen av to differensiallikninger der $r$ ikke inngår. Med
-$L_z = (\hbar/i)\,\partial/\partial\varphi$ er $L_z$-likningen
-$\partial\psi/\partial\varphi = im\psi$, så $\psi$ avhenger av $\varphi$ bare
-gjennom faktoren $e^{im\varphi}$. Løsningen skiller seg:
+Sett ${a = \hbar^2 j(j+1)}$ og ${b = \hbar m}$ inn i normkvadratet ${(a - b^2) \mp \hbar b}$. Det gir
+lengden av $J_\pm|j, m\rangle$, og fasen velges reell og positiv, som for $a$ og $a^\dagger$:
 
-$$
-\psi_{lm}(r, \theta, \varphi) = R(r)\,Y_{lm}(\theta, \varphi), \allowbreak\quad Y_{lm}(\theta, \varphi) = \Theta_{lm}(\theta)\,e^{im\varphi} .
-$$
+<Formula tex={"J_\\pm|j, m\\rangle = \\hbar\\sqrt{j(j + 1) - m(m \\pm 1)}\\;|j, m \\pm 1\\rangle"} caption={"Virkningen av heve- og senkeoperatoren. Roten er den samme som $\\sqrt{(j \\mp m)(j \\pm m + 1)}$."} />
 
-<Term name="Kuleflatefunksjoner">Kuleflatefunksjonene</Term> $Y_{lm}$ er
-et ortonormert, fullstendig sett av funksjoner på kuleflaten. Faktoren
-$e^{im\varphi}$ avgjør hvilke $m$ som er lov. Vinklene $\varphi$ og $\varphi + 2\pi$ er samme punkt, men for
-halvtallig $m$ er $e^{im(\varphi + 2\pi)} = -e^{im\varphi}$. Da ville
-$Y_{lm}(\theta, \varphi + 2\pi) = -Y_{lm}(\theta, \varphi)$, og
-bølgefunksjonen ville ikke vært entydig. Altså er $m$ et heltall, og
-siden $m$ går i hele trinn opp til $l$, er $l$ det også. Som alle $j$ er
-$l \ge 0$, så $l = 0, 1, 2, \dots$
-
-De halvtallige verdiene fra algebraen kan derfor ikke beskrives med
-funksjoner av posisjonen. De finnes likevel: elektronet har en indre
-dreieimpuls, spinnet, med $j = \tfrac12$.
-
-<Callout title="Heltallige $l$ og $m$">
-
-Bølgefunksjonen må ha samme verdi i $\varphi$ og $\varphi + 2\pi$, så
-banedreieimpulsen har bare heltallige $m$ og $l = 0, 1, 2, \dots$
-Halvtallige $j$ hører til spinn.
-
-</Callout>
-
-<Example label="Eksamensoppgave" title="Heltallige kvantetall">
-<ExamRef id="2025-des" task="2 d" />
-
-d) Why is the orbital angular momentum restricted to non-negative integer
-values?
-
-<Solution>
-
-$Y_{lm}$ inneholder faktoren $e^{im\varphi}$, og $\varphi$ og
-$\varphi + 2\pi$ er samme punkt. Bølgefunksjonen må ha samme verdi der,
-og det krever heltallig $m$. Siden $m$ går i hele trinn fra $-l$ til $l$,
-er $l$ også et heltall. $l$ er heller ikke negativ: stigen gir
-$l = b_{\max}/\hbar$, og $b_{\max} \ge 0$ fordi $b_{\min} = -b_{\max}$
-ikke kan ligge over $b_{\max}$. Kvantetallet $m$ kan være negativt.
-
-<Answer>Entydig $e^{im\varphi}$ krever heltallig $m$, og dermed heltallig $l$; $l = b_{\max}/\hbar \ge 0$ fordi stigen går fra $-l$ til $l$.</Answer>
-
-</Solution>
-
-</Example>
-
-<Example title="heveoperatoren på en kuleflatefunksjon">
-
-I kulekoordinater er
+Roten er null for ${m = j}$ med $J_+$ og for ${m = -j}$ med $J_-$, så stigen stopper av seg selv. Med
+$J_\pm$ kan du regne ut $J_x$ og $J_y$ uten å vite noe mer om tilstandene, fordi
 
 $$
-L_\pm = \hbar\,e^{\pm i\varphi}\Bigl(\pm\frac{\partial}{\partial\theta} + i\cot\theta\,\frac{\partial}{\partial\varphi}\Bigr).
+J_x = \tfrac12\bigl(J_+ + J_-\bigr), \allowbreak\qquad J_y = \tfrac{1}{2i}\bigl(J_+ - J_-\bigr) .
 $$
 
-Start med $Y_{10}(\theta, \varphi) = \sqrt{3/4\pi}\,\cos\theta$. Finn
-$Y_{11}$ med heveoperatoren, og vis at stigen stopper der.
+Begge flytter $m$ ett trinn, og ${|j, m \pm 1\rangle}$ står ortogonalt på $|j, m\rangle$. I en
+egentilstand $|j, m\rangle$ er derfor ${\langle J_x\rangle = \langle J_y\rangle = 0}$. I en
+superposisjon av flere $m$ bidrar bare par av naboverdier.
 
-<Solution>
+<SelfCheck question={"Regn ut $\\langle J_x\\rangle$ i tilstanden $(|1, 1\\rangle + |1, 0\\rangle)/\\sqrt2$."}>
 
-$Y_{10}$ avhenger ikke av $\varphi$, så bare $\theta$-leddet virker:
-
-$$
-L_+Y_{10} = \sqrt{\frac{3}{4\pi}}\;\hbar\,e^{i\varphi}\,\frac{\partial\cos\theta}{\partial\theta} \allowbreak = -\hbar\sqrt{\frac{3}{4\pi}}\,\sin\theta\,e^{i\varphi} .
-$$
-
-Med $l = 1$ og $m = 0$ er $\hbar\sqrt{l(l + 1) - m(m + 1)} = \sqrt2\,\hbar$, så
-$L_+|1, 0\rangle = \hbar\sqrt{2}\,|1, 1\rangle$. Del på $\sqrt2\,\hbar$:
+Med ${j = 1}$ gir formelen ${J_+|1, 0\rangle = \sqrt2\,\hbar\,|1, 1\rangle}$ og
+${J_-|1, 1\rangle = \sqrt2\,\hbar\,|1, 0\rangle}$. $J_+|1, 1\rangle$ er null, og
+${J_-|1, 0\rangle \propto |1, -1\rangle}$ står ortogonalt på begge leddene. Bare de to kryssleddene
+bidrar:
 
 $$
-Y_{11} = -\sqrt{\frac{3}{8\pi}}\,\sin\theta\,e^{i\varphi} .
+\langle J_x\rangle = \tfrac14\langle 1, 1|J_+|1, 0\rangle \allowbreak + \tfrac14\langle 1, 0|J_-|1, 1\rangle \allowbreak = \tfrac14\bigl(\sqrt2\,\hbar + \sqrt2\,\hbar\bigr) \allowbreak = \frac{\hbar}{\sqrt2} .
 $$
 
-Normen stemmer:
-$\tfrac{3}{8\pi}\int_0^{2\pi}\!d\varphi\int_0^{\pi}\sin^2\theta\,\sin\theta\,d\theta = \tfrac{3}{8\pi}\cdot 2\pi\cdot\tfrac43 = 1$.
-Én gang til: $\partial_\varphi$ gir en faktor $i$, og bortsett fra
-fellesfaktoren $-\hbar\sqrt{3/8\pi}\,e^{2i\varphi}$ er
+Med ${\langle J_z\rangle = \hbar/2}$ heller forventningsverdien av $\vec J$ mot $x$-aksen. Ingen
+måling av $J_x$ gir ${\hbar/\sqrt2}$; utfallene er $-\hbar$, $0$ og $\hbar$.
 
-$$
-L_+Y_{11} \propto \cos\theta - \cot\theta\,\sin\theta = 0 .
-$$
-
-Stigen stopper ved $m = l = 1$, der roten $\sqrt{l(l + 1) - m(m + 1)}$ er null.
-
-<Answer>$Y_{11} = -\sqrt{3/8\pi}\,\sin\theta\,e^{i\varphi}$, og $L_+Y_{11} = 0$</Answer>
-
-</Solution>
-
-</Example>
+</SelfCheck>
 
 <Example label="Eksamensoppgave" title="Måling på en superposisjon">
 <ExamRef id="2025-des" task="1 p" />
@@ -353,103 +466,326 @@ Here $|\ell, m\rangle$ are simultaneous eigenstates of $L^2$ and $L_z$.
     "The expectation value of $L^2$ is $\\langle L^2\\rangle = 6\\hbar^2$."
   ]}
   answer={1}
-  explanation={"Sannsynlighetene er $|c_m|^2$: $P(L_z = 2\\hbar) = 4/14 = 2/7$, men $P(L_z = 0) = 9/14$. Verdien $3/14$ får du ved å glemme å kvadrere tallet $3$. Med $P(\\hbar) = 1/14$ er $\\langle L_z\\rangle = (4\\cdot 2 + 1)\\hbar/14 = 9\\hbar/14$, gjennomsnittet over mange målinger. Ingen enkeltmåling gir $9\\hbar/14$, bare $2\\hbar$, $\\hbar$ eller $0$. $L_y = (L_+ - L_-)/2i$ kopler bare nabo-$m$, og med reelle koeffisienter blir $\\langle L_y\\rangle = 0$. Alle leddene har $\\ell = 2$, så $L^2|\\psi\\rangle = 6\\hbar^2|\\psi\\rangle$."}
+  explanation={"Sannsynlighetene er $|c_m|^2$: ${P(L_z = 2\\hbar) = 4/14 = 2/7}$, men ${P(L_z = 0) = 9/14}$. Verdien $3/14$ får du hvis du glemmer å kvadrere $3$. Med ${P(L_z = \\hbar) = 1/14}$ er ${\\langle L_z\\rangle = (4 \\cdot 2 + 1)\\hbar/14 = 9\\hbar/14}$, et gjennomsnitt som ingen enkeltmåling gir. ${L_y = (L_+ - L_-)/2i}$ kobler bare naboverdier av $m$, og ${\\langle L_y\\rangle = \\text{Im}\\,\\langle L_+\\rangle}$, som er null når koeffisientene er reelle. Alle leddene har ${\\ell = 2}$, så ${L^2|\\psi\\rangle = 6\\hbar^2|\\psi\\rangle}$."}
 />
+
+</Example>
+
+## Banedreieimpuls
+
+<ExamText>
+
+Klassisk er ${p^2 = p_r^2 + L^2/r^2}$, og med ${\hat p^2 = -\hbar^2\nabla^2}$ er $L^2$ vinkeldelen av
+Laplaceoperatoren: ${\nabla^2 = r^{-2}\partial_r(r^2\partial_r) - L^2/\hbar^2r^2}$. Ingen av
+operatorene inneholder $r$, så de felles egenfunksjonene er ${R(r)\,Y_{lm}(\theta, \varphi)}$ med
+${Y_{lm} = \Theta_{lm}(\theta)\,e^{im\varphi}}$, og $\varphi$ og ${\varphi + 2\pi}$ er samme punkt.
+${p_z \propto \cos\theta}$ er $Y_{10}$, mens $p_x$ og $p_y$ er blandinger av ${m = \pm1}$.
+
+</ExamText>
+
+<Term name="Banedreieimpuls">Banedreieimpulsen</Term> er en dreieimpuls, så alt ovenfor gjelder med
+$l$ i stedet for $j$: ${L^2 = \hbar^2 l(l+1)}$ og ${L_z = \hbar m}$. Det som gjenstår, er hvilke $l$
+som forekommer, og svaret ligger i posisjonsbasisen, der tilstandene er funksjoner.
+
+Bruk kulekoordinatene $(r, \theta, \varphi)$: avstanden fra origo, polarvinkelen $\theta$ fra
+$z$-aksen og vinkelen $\varphi$ rundt $z$-aksen. $L_z$ er ${(\hbar/i)\,\partial/\partial\varphi}$ som
+før. $L^2$ finner du fra lengden av impulsen. Klassisk er ${p^2 = p_r^2 + L^2/r^2}$: bevegelsen ut fra
+origo og bevegelsen rundt origo. Kvantemekanisk er ${\hat p^2 = -\hbar^2\nabla^2}$, og
+Laplaceoperatoren i kulekoordinater har også en radiell del og en del med vinklene:
+
+$$
+\nabla^2 = \frac{1}{r^2}\frac{\partial}{\partial r}\Bigl(r^2\frac{\partial}{\partial r}\Bigr) \allowbreak + \frac{1}{r^2}\frac{\partial^2}{\partial\theta^2} \allowbreak + \frac{\cot\theta}{r^2}\frac{\partial}{\partial\theta} \allowbreak + \frac{1}{r^2\sin^2\theta}\frac{\partial^2}{\partial\varphi^2} .
+$$
+
+Delen med vinklene er ${-L^2/\hbar^2r^2}$, så $L^2$ er en differensialoperator i vinklene alene:
+
+<Formula tex={"L_z = \\frac{\\hbar}{i}\\frac{\\partial}{\\partial\\varphi}, \\allowbreak\\quad L^2 = -\\hbar^2\\Bigl(\\frac{\\partial^2}{\\partial\\theta^2} + \\cot\\theta\\,\\frac{\\partial}{\\partial\\theta} + \\frac{1}{\\sin^2\\theta}\\frac{\\partial^2}{\\partial\\varphi^2}\\Bigr)"} caption={"Banedreieimpulsen i kulekoordinater."} />
+
+Laplaceoperatoren er altså ${\nabla^2 = r^{-2}\,\partial_r(r^2\partial_r) - L^2/\hbar^2r^2}$. Verken $L_z$ eller $L^2$ inneholder $r$. En felles egenfunksjon
+${\psi_{lm}(r, \theta, \varphi) = \langle r, \theta, \varphi|l, m\rangle}$ er derfor en funksjon
+$R(r)$ ganger en funksjon av vinklene, og egenverdilikningen for $L_z$,
+${(\hbar/i)\,\partial\psi/\partial\varphi = \hbar m\,\psi}$, gir faktoren $e^{im\varphi}$:
+
+$$
+\psi_{lm}(r, \theta, \varphi) = R(r)\,Y_{lm}(\theta, \varphi), \allowbreak\qquad Y_{lm}(\theta, \varphi) = \Theta_{lm}(\theta)\,e^{im\varphi} .
+$$
+
+<Term name="Kuleflatefunksjoner">Kuleflatefunksjonene</Term> $Y_{lm}$ er et ortonormert, fullstendig
+sett av funksjoner på kuleflaten. $R(r)$ er så langt hvilken som helst funksjon; den bestemmes av
+Hamiltonoperatoren.
+
+Vinklene $\varphi$ og ${\varphi + 2\pi}$ er samme punkt i rommet, så bølgefunksjonen må ha samme
+verdi der. Faktoren $e^{im\varphi}$ har det bare når $m$ er et heltall. Figur 1 viser realdelen
+${\cos m\varphi}$ rundt en ring. For ${m = 2}$ møter kurven seg selv. For ${m = \tfrac32}$ kommer den
+tilbake med motsatt fortegn, ${e^{im(\varphi + 2\pi)} = -e^{im\varphi}}$, og bølgefunksjonen ville
+hatt to verdier i samme punkt.
+
+<Figure
+  src="/figures/fy05-ring.svg"
+  alt="To ringer sett ovenfra. Til venstre, m = 2: en blå kurve rundt en stiplet sirkel, som går over i seg selv ved den grå streken mot høyre. Til høyre, m = 3/2: kurven starter utenfor sirkelen ved streken og kommer tilbake innenfor, med et rødt sprang mellom de to endene."
+  width={340}
+  height={222}
+  number={1}
+  caption="Realdelen $\cos m\varphi$ av $e^{im\varphi}$ rundt $z$-aksen, sett ovenfra med $z$-aksen mot deg. Avstanden fra den stiplede sirkelen er verdien, og den grå streken er retningen $\varphi = 0$, som er samme punkt som $\varphi = 2\pi$."
+/>
+
+$m$ er altså et heltall, og siden $m$ går i hele trinn opp til $l$, er $l$ også et heltall:
+${l = 0, 1, 2, \dots}$ De halvtallige $j$ fra algebraen kan ikke beskrives med en funksjon av
+posisjonen. Elektronet har likevel en dreieimpuls med ${j = \tfrac12}$, spinnet, som ikke kommer av
+bevegelse i rommet. Spinnet gir komponenten ${\pm\hbar/2}$, som ${\vec r \times \vec p}$ aldri gir.
+
+<Callout title="Heltallige $l$ og $m$">
+
+Bølgefunksjonen har én verdi i hvert punkt, så $e^{im\varphi}$ krever heltallig $m$, og dermed
+heltallig $l$. Halvtallige $j$ hører til spinn.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Heltallige kvantetall">
+<ExamRef id="2025-des" task="2 d" />
+
+d) Why is the orbital angular momentum restricted to non-negative integer values?
+
+<Solution>
+
+$Y_{lm}$ inneholder faktoren $e^{im\varphi}$, og $\varphi$ og ${\varphi + 2\pi}$ er samme punkt.
+Bølgefunksjonen må ha samme verdi der, og det krever heltallig $m$. Siden $m$ går i hele trinn fra
+$-l$ til $l$, er $l$ også et heltall. $l$ er ikke negativ, fordi ${l = b_{\max}/\hbar}$ og toppen av
+stigen ikke ligger under bunnen ${-b_{\max}}$.
+
+<Answer>Entydig $e^{im\varphi}$ krever heltallig $m$, og dermed heltallig $l$; ${l \ge 0}$ fordi toppen $l\hbar$ ikke ligger under bunnen $-l\hbar$.</Answer>
+
+</Solution>
+
+</Example>
+
+De første kuleflatefunksjonene er
+
+$$
+Y_{00} = \frac{1}{\sqrt{4\pi}}, \allowbreak\qquad Y_{10} = \sqrt{\frac{3}{4\pi}}\,\cos\theta, \allowbreak\qquad Y_{1,\pm1} = \mp\sqrt{\frac{3}{8\pi}}\,\sin\theta\,e^{\pm i\varphi} .
+$$
+
+Med ${z = r\cos\theta}$ og ${x \pm iy = r\sin\theta\,e^{\pm i\varphi}}$ er ${Y_{10} \propto z/r}$ og
+${Y_{1,\pm1} \propto \mp(x \pm iy)/r}$. Sett $\cos\theta$ inn i $L^2$: det gir
+${-\hbar^2(-\cos\theta - \cos\theta) = 2\hbar^2\cos\theta}$, altså ${l = 1}$, og $\cos\theta$ avhenger
+ikke av $\varphi$, så ${m = 0}$. p-orbitalene fra kjemien er ${p_x \propto x/r}$,
+${p_y \propto y/r}$ og ${p_z \propto z/r}$. $p_z$ er $Y_{10}$, med ${m = 0}$, men $p_x$ og $p_y$ er
+ikke egenfunksjoner av $L_z$:
+
+$$
+\frac{x}{r} = \sin\theta\cos\varphi \allowbreak = \frac{\sin\theta}{2}\bigl(e^{i\varphi} + e^{-i\varphi}\bigr) \allowbreak \propto Y_{1,-1} - Y_{11} .
+$$
+
+Måler du $L_z$ på et elektron i $p_x$, får du $\hbar$ eller $-\hbar$, med sannsynlighet ½ for hver.
+
+<Example title="Heveoperatoren på en kuleflatefunksjon">
+
+I kulekoordinater er
+
+$$
+L_\pm = \hbar\,e^{\pm i\varphi}\Bigl(\pm\frac{\partial}{\partial\theta} + i\cot\theta\,\frac{\partial}{\partial\varphi}\Bigr) .
+$$
+
+Bruk $L_+$ på ${Y_{10} = \sqrt{3/4\pi}\,\cos\theta}$ for å finne $Y_{11}$, og vis at stigen stopper
+der.
+
+<Solution>
+
+$Y_{10}$ avhenger ikke av $\varphi$, så bare leddet med $\partial/\partial\theta$ virker:
+
+$$
+L_+Y_{10} = \hbar\,e^{i\varphi}\sqrt{\frac{3}{4\pi}}\,\frac{\partial\cos\theta}{\partial\theta} \allowbreak = -\hbar\sqrt{\frac{3}{4\pi}}\,\sin\theta\,e^{i\varphi} .
+$$
+
+Formelen for $J_+$ med ${l = 1}$ og ${m = 0}$ gir ${L_+|1, 0\rangle = \hbar\sqrt{2 - 0}\,|1, 1\rangle}$.
+Del på ${\sqrt2\,\hbar}$:
+
+$$
+Y_{11} = -\sqrt{\frac{3}{8\pi}}\,\sin\theta\,e^{i\varphi} .
+$$
+
+Normen stemmer:
+${\tfrac{3}{8\pi}\int_0^{2\pi}d\varphi\int_0^{\pi}\sin^2\theta\,\sin\theta\,d\theta = \tfrac{3}{8\pi}\cdot 2\pi\cdot\tfrac43 = 1}$.
+Bruk $L_+$ én gang til. ${\partial/\partial\varphi}$ gir en faktor $i$, og bortsett fra
+fellesfaktoren ${-\hbar\sqrt{3/8\pi}\,e^{2i\varphi}}$ står det igjen
+
+$$
+\frac{\partial\sin\theta}{\partial\theta} + i\cot\theta \cdot i\sin\theta \allowbreak = \cos\theta - \cos\theta = 0 .
+$$
+
+Stigen stopper ved ${m = l = 1}$, der roten ${\sqrt{l(l+1) - m(m+1)}}$ er null. $Y_{11}$ er
+proporsjonal med ${(x + iy)/r}$, altså ${p_x + ip_y}$.
+
+<Answer>${Y_{11} = -\sqrt{3/8\pi}\,\sin\theta\,e^{i\varphi}}$, og ${L_+Y_{11} = 0}$.</Answer>
+
+</Solution>
 
 </Example>
 
 ## Sentralsymmetrisk potensial
 
-I et sentralsymmetrisk potensial avhenger $V$ bare av avstanden
-$r = |\vec r|$. Laplaceoperatoren i kulekoordinater inneholder nettopp
-vinkeldelen av $L^2$, så Hamiltonoperatoren blir
+<ExamText>
+
+Når $V$ bare avhenger av $r$, endres verken potensialet eller $\hat p^2$ av en dreining om origo.
+Sentrifugalpotensialet ${\hbar^2 l(l+1)/2mr^2}$ er den kinetiske energien i bevegelsen rundt origo.
+$\hbar m$ er komponenten langs en akse du har valgt, og ingen akse er annerledes enn de andre.
+
+</ExamText>
+
+I hydrogenatomet har elektronet den potensielle energien ${V(r) = -e^2/4\pi\varepsilon_0 r}$ i feltet
+fra protonet, og den avhenger bare av avstanden $r$. Et slikt potensial er
+<Term name="Sentralsymmetrisk potensial">sentralsymmetrisk</Term>: det er det samme etter enhver
+dreining om origo. Den kinetiske energien ${\hat p^2/2m}$ er også det, fordi $\hat p^2$ er en lengde
+i andre. Hele $\hat H$ er altså uendret av dreininger, og derfor kommuterer $\hat H$ med hver
+komponent av $\vec L$, som $J^2$ gjorde med $\vec J$, og dermed også med $L^2$. $L^2$, $L_x$, $L_y$
+og $L_z$ er <Term name="Bevegelseskonstant">bevegelseskonstanter</Term>, og $\hat H$, $L^2$ og $L_z$
+har felles egenfunksjoner ${\psi = R(r)\,Y_{lm}(\theta, \varphi)}$.
+
+Med Laplaceoperatoren skrevet med $L^2$ er
 
 $$
-\hat H = -\frac{\hbar^2}{2m}\Bigl(\frac{\partial^2}{\partial r^2} + \frac{2}{r}\frac{\partial}{\partial r}\Bigr) \allowbreak + \frac{L^2}{2mr^2} + V(r),
+\hat H = -\frac{\hbar^2}{2m}\,\frac{1}{r^2}\frac{\partial}{\partial r}\Bigl(r^2\frac{\partial}{\partial r}\Bigr) \allowbreak + \frac{L^2}{2mr^2} + V(r),
 $$
 
-der $m$ er massen til partikkelen. Potensialet ser likt ut etter enhver
-dreining om origo, og dreieimpulsen er generatoren for dreininger, så
-$\hat H$ kommuterer med hver komponent av $\vec L$. I $\hat H$ inngår
-vinklene bare gjennom $L^2$, som kommuterer med sine egne komponenter, og
-de radielle leddene virker ikke på vinklene. Derfor kommuterer $\hat H$
-med $L^2$ og med $L_x$, $L_y$ og $L_z$. Alle fire er
-<Term name="Bevegelseskonstant">bevegelseskonstanter</Term>, og $\hat H$,
-$L^2$ og $L_z$ har et fullstendig sett felles egenfunksjoner
-$\psi(r, \theta, \varphi) = R(r)\,Y_{lm}(\theta, \varphi)$. Sett den inn og
-bytt $L^2$ med $\hbar^2 l(l + 1)$. Med $u(r) = rR(r)$ er
-$R'' + \tfrac2r R' = u''/r$, så de to radielle leddene blir ett. Gang med $r$:
+der $m$ er massen til partikkelen. Sett inn ${\psi = R(r)\,Y_{lm}}$. $L^2$ virker bare på $Y_{lm}$ og
+gir ${\hbar^2 l(l+1)}$, og etterpå kan $Y_{lm}$ forkortes bort. Med ${u(r) = rR(r)}$ er den radielle
+deriverte ${r^{-2}(r^2R')' = u''/r}$, og etter multiplikasjon med $r$ står
+<Term name="Radiallikningen">radiallikningen</Term> igjen:
 
-<Formula tex={"-\\frac{\\hbar^2}{2m}\\frac{d^2u}{dr^2} \\allowbreak + \\Bigl[V(r) + \\frac{\\hbar^2 l(l + 1)}{2mr^2}\\Bigr]u \\allowbreak = Eu"} caption={"Radiallikningen for $u(r) = rR(r)$."} />
+<Formula tex={"-\\frac{\\hbar^2}{2m}\\frac{d^2u}{dr^2} \\allowbreak + \\Bigl[V(r) + \\frac{\\hbar^2 l(l + 1)}{2mr^2}\\Bigr]u \\allowbreak = Eu"} caption={"Radiallikningen for $u(r) = rR(r)$, med massen $m$."} />
 
-Radiallikningen har samme form som en endimensjonal Schrödingerlikning for
-$r > 0$, med <Term name="Sentrifugalpotensialet">sentrifugalpotensialet</Term>
-$\hbar^2 l(l+1)/2mr^2$ lagt til $V(r)$. Sentrifugalpotensialet er den
-kinetiske energien i bevegelsen rundt origo. Leddet er positivt og vokser
-som $1/r^2$ mot origo, så for $l > 0$ holder leddet partikkelen borte fra
-sentrum. Radiallikningen inneholder $l$, men ikke $L_z$-kvantetallet $m$. Hver
-løsning $u(r)$ gir derfor en tilstand for hver av de $2l + 1$ verdiene av
-$m$, og hvert energinivå er minst $(2l + 1)$ ganger degenerert, uansett
-hvordan $V(r)$ ser ut.
+Radiallikningen er en endimensjonal Schrödingerlikning for ${r > 0}$, med
+<Term name="Sentrifugalpotensialet">sentrifugalpotensialet</Term> ${\hbar^2 l(l+1)/2mr^2}$ lagt til
+$V(r)$. Klassisk er ${L^2/2mr^2}$ den kinetiske energien i bevegelsen rundt origo, og den vokser når
+partikkelen kommer nærmere origo med samme dreieimpuls. For ${l > 0}$ er leddet en vegg som holder
+partikkelen borte fra sentrum.
+
+Radiallikningen inneholder $l$, men ikke kvantetallet $m$. Hver løsning $u(r)$ gir derfor ${2l + 1}$
+tilstander med samme energi, én for hver $m$, uansett hvordan $V(r)$ ser ut, fordi $\hbar m$ er
+komponenten langs aksen du har kalt $z$, og i et sentralsymmetrisk potensial er ingen akse annerledes
+enn de andre.
 
 <Callout title="Sentralsymmetrisk potensial">
 
-$\hat H$ kommuterer med $L^2$ og alle komponentene av $\vec L$, så
-$\psi = R(r)\,Y_{lm}$. Radiallikningen inneholder $l$, men ikke
-$L_z$-kvantetallet $m$, så hvert nivå er minst $(2l + 1)$ ganger degenerert.
+$\hat H$ kommuterer med $L^2$ og alle komponentene av $\vec L$, så ${\psi = R(r)\,Y_{lm}}$.
+Radiallikningen inneholder $l$, men ikke $m$, så hvert nivå har minst ${2l + 1}$ tilstander.
 
 </Callout>
 
-<Example label="Eksamensoppgave" title="Dreieimpulsen er bevart">
-<ExamRef id="2023-des" task="5 b" />
+<Example label="Eksamensoppgave" title="Den tredimensjonale oscillatoren">
+<ExamRef id="2023-des" task="5 b–d" />
 
-A three-dimensional (3D) isotropic harmonic oscillator is described by the
-Hamiltonian
+A three-dimensional (3D) isotropic harmonic oscillator is described by the Hamiltonian
 
 $$
 \hat H = \frac{\hat p_x^2 + \hat p_y^2 + \hat p_z^2}{2m} \allowbreak + \frac12 m\omega^2(\hat x^2 + \hat y^2 + \hat z^2), \allowbreak\qquad (10)
 $$
 
-where $m$ is the mass of the particle, and $\omega = \sqrt{k/m}$ with
-spring constant $k$. The momentum operator $\hat p_j$ and position
-operator $\hat x_j$ along direction $j \in \{x, y, z\}$ satisfy the
-commutation relation $[\hat x_j, \hat p_j] = i\hbar$, while operators in
-different directions commute, for instance, $[\hat p_x, \hat y] = 0$.
+where $m$ is the mass of the particle, and $\omega = \sqrt{k/m}$ with spring constant $k$. The
+momentum operator $\hat p_j$ and position operator $\hat x_j$ along direction $j \in \{x, y, z\}$
+satisfy the commutation relation $[\hat x_j, \hat p_j] = i\hbar$, while operators in different
+directions commute, for instance, $[\hat p_x, \hat y] = 0$.
 
-b) The orbital angular momentum operator is
-$\hat{\mathbf L} = \hat{\mathbf r} \times \hat{\mathbf p}$, where
-$\hat{\mathbf r} = (\hat x, \hat y, \hat z)$ and
-$\hat{\mathbf p} = (\hat p_x, \hat p_y, \hat p_z)$. Show that the
-Hamiltonian commutes with the $z$ component of the orbital angular
-momentum, $\hat L_z = \hat x\hat p_y - \hat y\hat p_x$. Use this to
-argue/show that the Hamiltonian commutes with all components of
-$\hat{\mathbf L}$ as well as $\hat{\mathbf L}^2$.
+b) The orbital angular momentum operator is $\hat{\mathbf L} = \hat{\mathbf r} \times \hat{\mathbf p}$,
+where $\hat{\mathbf r} = (\hat x, \hat y, \hat z)$ and $\hat{\mathbf p} = (\hat p_x, \hat p_y, \hat p_z)$.
+Show that the Hamiltonian commutes with the $z$ component of the orbital angular momentum,
+$\hat L_z = \hat x\hat p_y - \hat y\hat p_x$. Use this to argue/show that the Hamiltonian commutes
+with all components of $\hat{\mathbf L}$ as well as $\hat{\mathbf L}^2$.
 
 *Hint:* The commutation relations in the formula sheet might be useful.
 
+c) The position and momentum operators along direction $j$ can be used to define ladder operators
+
+$$
+\begin{aligned}
+a_j &= \sqrt{\frac{m\omega}{2\hbar}}\Bigl(\hat x_j + i\frac{\hat p_j}{m\omega}\Bigr), &(14) \\
+a_j^\dagger &= \sqrt{\frac{m\omega}{2\hbar}}\Bigl(\hat x_j - i\frac{\hat p_j}{m\omega}\Bigr), &(15)
+\end{aligned}
+$$
+
+which lower or raise the quantum number $n_j$ with 1, respectively. For instance
+
+$$
+\begin{aligned}
+a_x|n_x, n_y, n_z\rangle &= \sqrt{n_x}\,|n_x - 1, n_y, n_z\rangle, \\
+a_x^\dagger|n_x, n_y, n_z\rangle &= \sqrt{n_x + 1}\,|n_x + 1, n_y, n_z\rangle.
+\end{aligned}
+$$
+
+Find expressions for the position and momentum operators in terms of the ladder operators, and use
+them to show that the angular momentum operator $\hat L_z$ can be expressed in terms of ladder
+operators in the following way:
+
+$$
+\hat L_z = i\hbar\bigl(a_x a_y^\dagger - a_x^\dagger a_y\bigr). \qquad (16)
+$$
+
+d) Find simultaneous eigenstates of $\hat H$ and $\hat L_z$ with energy $E = \tfrac52\hbar\omega$.
+What are the angular momentum quantum numbers $m$ of the states?
+
+*Hint:* It might be useful to remember that a general state with energy $E$ can be expressed as a
+superposition of states with quantum numbers $n_x, n_y, n_z$ such that $E_{n_xn_yn_z} = E$:
+
+$$
+|\psi\rangle = \sum_{\{n_x, n_y, n_z | E_{n_xn_yn_z} = E\}} c_{n_xn_yn_z}|n_x, n_y, n_z\rangle .
+$$
+
 <Solution>
 
-Leddene med $\hat p_z$ og $\hat z$ kommuterer med $\hat L_z$. Med
-$[\hat p_x^2, \hat x] = -2i\hbar\,\hat p_x$ og
-$[\hat x^2, \hat p_x] = 2i\hbar\,\hat x$ er
+b) Leddene med $\hat z$ og $\hat p_z$ kommuterer med $\hat L_z$, som bare inneholder $x$ og $y$. Med
+${[\hat p_x^2, \hat x] = -2i\hbar\,\hat p_x}$ og ${[\hat x^2, \hat p_x] = 2i\hbar\,\hat x}$ er
 
 $$
-[\hat p_x^2, \hat L_z] = -2i\hbar\,\hat p_x\hat p_y, \allowbreak\quad [\hat p_y^2, \hat L_z] = 2i\hbar\,\hat p_y\hat p_x, \allowbreak\quad [\hat x^2, \hat L_z] = -2i\hbar\,\hat y\hat x, \allowbreak\quad [\hat y^2, \hat L_z] = 2i\hbar\,\hat x\hat y .
+\begin{aligned}
+[\hat p_x^2, \hat L_z] &= -2i\hbar\,\hat p_x\hat p_y, \\
+[\hat p_y^2, \hat L_z] &= 2i\hbar\,\hat p_y\hat p_x, \\
+[\hat x^2, \hat L_z] &= -2i\hbar\,\hat x\hat y, \\
+[\hat y^2, \hat L_z] &= 2i\hbar\,\hat x\hat y .
+\end{aligned}
 $$
 
-Impulsene kommuterer innbyrdes, og det gjør koordinatene også, så leddene
-nuller hverandre parvis. Altså er $[\hat H, \hat L_z] = 0$. $\hat H$ er uendret når $x$, $y$ og $z$
-bytter plass, så samme regning gir $[\hat H, \hat L_x] = [\hat H, \hat L_y] = 0$.
-Da er også
+Impulsene kommuterer med hverandre, så de to første opphever hverandre, og de to siste gjør det
+samme. Altså er ${[\hat H, \hat L_z] = 0}$. $\hat H$ er uendret når $x$, $y$ og $z$ bytter plass, så
+samme regning gir ${[\hat H, \hat L_x] = [\hat H, \hat L_y] = 0}$, og
 
 $$
-[\hat H, \hat{\mathbf L}^2] = \sum_i\bigl(\hat L_i[\hat H, \hat L_i] \allowbreak + [\hat H, \hat L_i]\hat L_i\bigr) \allowbreak = 0 .
+[\hat H, \hat{\mathbf L}^2] = \sum_i\hat L_i[\hat H, \hat L_i] \allowbreak + \sum_i[\hat H, \hat L_i]\hat L_i \allowbreak = 0 .
 $$
 
-Resultatet er ventet, fordi potensialet $\tfrac12 m\omega^2 r^2$ er
-sentralsymmetrisk.
+Resultatet er ventet: potensialet ${\tfrac12 m\omega^2 r^2}$ er sentralsymmetrisk.
 
-<Answer>$[\hat H, \hat L_z] = 0$; ved symmetri også $[\hat H, \hat L_x] = [\hat H, \hat L_y] = 0$, og dermed $[\hat H, \hat{\mathbf L}^2] = 0$.</Answer>
+c) Summen og differansen av (14) og (15) gir
+
+$$
+\hat x_j = \sqrt{\frac{\hbar}{2m\omega}}\,\bigl(a_j + a_j^\dagger\bigr), \allowbreak\qquad \hat p_j = i\sqrt{\frac{\hbar m\omega}{2}}\,\bigl(a_j^\dagger - a_j\bigr) .
+$$
+
+Sett inn i ${\hat L_z = \hat x\hat p_y - \hat y\hat p_x}$. Faktorene foran blir ${i\hbar/2}$, og
+
+$$
+\hat L_z = \frac{i\hbar}{2}\bigl(a_x + a_x^\dagger\bigr)\bigl(a_y^\dagger - a_y\bigr) \allowbreak - \frac{i\hbar}{2}\bigl(a_y + a_y^\dagger\bigr)\bigl(a_x^\dagger - a_x\bigr) .
+$$
+
+Operatorer i ulike retninger kommuterer. Leddene ${a_xa_y}$ og ${a_x^\dagger a_y^\dagger}$ opphever
+da hverandre, mens ${a_xa_y^\dagger}$ og ${-a_x^\dagger a_y}$ kommer to ganger hver. Det gir (16).
+
+d) Energien er summen av tre oscillatorer,
+${E = \hbar\omega(n_x + n_y + n_z + \tfrac32)}$, så ${E = \tfrac52\hbar\omega}$ betyr
+${n_x + n_y + n_z = 1}$: tilstandene $|1, 0, 0\rangle$, $|0, 1, 0\rangle$ og $|0, 0, 1\rangle$. Med (16)
+er
+
+$$
+\hat L_z|1, 0, 0\rangle = i\hbar\,|0, 1, 0\rangle, \allowbreak\qquad \hat L_z|0, 1, 0\rangle = -i\hbar\,|1, 0, 0\rangle, \allowbreak\qquad \hat L_z|0, 0, 1\rangle = 0 .
+$$
+
+$\hat L_z$ bytter de to første tilstandene, og kombinasjonene
+${|1, 0, 0\rangle \pm i|0, 1, 0\rangle}$ gir
+${\hat L_z(|1, 0, 0\rangle \pm i|0, 1, 0\rangle) = \pm\hbar\,(|1, 0, 0\rangle \pm i|0, 1, 0\rangle)}$.
+Tilstanden $|1, 0, 0\rangle$ har bølgefunksjonen ${x\,e^{-m\omega r^2/2\hbar}}$, så de tre tilstandene
+er formet som $p_x$, $p_y$ og $p_z$, og egentilstandene for $\hat L_z$ er ${p_x \pm ip_y}$ og $p_z$,
+som for kuleflatefunksjonene med ${l = 1}$.
+
+<Answer>${(|1, 0, 0\rangle \pm i|0, 1, 0\rangle)/\sqrt2}$ med ${m = \pm1}$, og $|0, 0, 1\rangle$ med ${m = 0}$.</Answer>
 
 </Solution>
 
@@ -457,89 +793,77 @@ sentralsymmetrisk.
 
 ### Hydrogenatomet
 
-For hydrogen er $V(r) = -e^2/4\pi\varepsilon_0 r$, og radiallikningen har
-normerbare løsninger bare for energiene
+<ExamText>
 
-$$
-E_n = -\frac{m_e}{2\hbar^2}\Bigl(\frac{e^2}{4\pi\varepsilon_0}\Bigr)^2\frac{1}{n^2} \allowbreak = -\frac{13{,}6\ \text{eV}}{n^2}, \allowbreak\qquad n = 1, 2, 3, \dots
-$$
+For hydrogen er massen $m_e$ og ${V(r) = -e^2/4\pi\varepsilon_0 r}$. Langt ute er
+${u \propto e^{-\kappa r}}$ med ${\kappa = \sqrt{-2m_eE}/\hbar}$, og nær origo er
+${u \propto r^{l+1}}$, fordi $r^{-l}$ gir en $R$ som går mot uendelig i origo. Polynomet $v$ mellom
+dem må stoppe for at $u$ skal kunne normeres, og det skjer bare for energiene $E_n$, der $n$ er
+graden til $v$. $v$ starter på $r^{l+1}$, så ${l \le n - 1}$. En energi under bunnen av potensialet
+i radiallikningen gir ingen tilstand, fordi den kinetiske energien i den radielle bevegelsen er
+positiv.
 
-Dette er <FormulaRef id="bohr-energier">Bohr-energiene</FormulaRef>, med
-$l = 0, 1, \dots, n - 1$. Radialfunksjonen $R_{nl}$ er et polynom av grad
-$n - 1$ ganger $e^{-r/na_0}$, der $a_0$ er
-<Term name="Bohrradius">Bohrradien</Term>. Energien avhenger bare av $n$.
-Summen over $l$ gir $\sum_{l=0}^{n-1}(2l + 1) = n^2$ tilstander på hvert
-nivå, flere enn de $2l + 1$ som kulesymmetrien alene krever.
+</ExamText>
 
-<Derivation title="Hvorfor energien er kvantisert">
+For hydrogen er massen i radiallikningen elektronmassen $m_e$. Formen på løsningene følger av
+likningen langt ute og nær origo.
 
-Langt ute går både $V(r)$ og sentrifugalpotensialet mot null, og for en bunden tilstand med $E < 0$ står det igjen
+Langt ute går begge potensialleddene mot null. For en bunden tilstand med ${E < 0}$ står
+${u'' = \kappa^2 u}$ igjen, med ${\kappa = \sqrt{-2m_eE}/\hbar}$, og løsningen som ikke vokser, er
+${u \propto e^{-\kappa r}}$. Nær origo er sentrifugalpotensialet størst, og
+${u'' \approx l(l+1)\,u/r^2}$ har løsningene $r^{l+1}$ og $r^{-l}$. Den andre gir
+${R = u/r \propto r^{-l-1}}$, som går mot uendelig i origo. Altså er ${u \propto r^{l+1}}$ og
+${R \propto r^l}$ nær origo.
 
-$$
-\frac{d^2u}{dr^2} = \kappa^2 u, \qquad \kappa = \frac{\sqrt{-2m_eE}}{\hbar},
-$$
+Mellom de to endene er ${u = e^{-\kappa r}v(r)}$, der $v$ er en potensrekke som starter med
+$r^{l+1}$. Rekka må stoppe etter et endelig antall ledd. En rekke som fortsetter, vokser som
+$e^{2\kappa r}$, og da vokser $u$ som $e^{\kappa r}$ og kan ikke normeres. Rekka stopper bare for
+bestemte energier. Kall graden til polynomet $v$ for $n$. Da er energien gitt ved
+<FormulaRef id="bohr-energier">energinivåene i hydrogen</FormulaRef>:
 
-med den avtagende løsningen $u \propto e^{-\kappa r}$. Nær origo dominerer sentrifugalpotensialet for $l \ge 1$, $u'' \approx l(l + 1)\,u/r^2$, med løsningene $r^{l+1}$ og $r^{-l}$. For $l = 0$ er de to løsningene nær origo $u \approx r$ og $u \approx 1$, altså de samme potensene. Den andre gir $R = u/r \propto r^{-l-1}$, som går mot uendelig i origo for alle $l$. For $l \ge 1$ kan den ikke normeres, og for $l = 0$ løser $R \propto 1/r$ ikke Schrödingerlikningen i origo, fordi $\nabla^2(1/r) = -4\pi\delta^3(\vec r)$. Altså er $u \propto r^{l+1}$ og $R \propto r^l$.
+<Formula tex={"E_n = -\\frac{m_e}{2\\hbar^2}\\Bigl(\\frac{e^2}{4\\pi\\varepsilon_0}\\Bigr)^2\\frac{1}{n^2} \\allowbreak = -\\frac{13{,}6\\ \\text{eV}}{n^2}, \\allowbreak\\qquad n = 1, 2, 3, \\dots"} caption={"Energinivåene i hydrogen. Nivået $n$ har ${l = 0, 1, \\dots, n - 1}$ og $n^2$ tilstander uten spinn."} />
 
-Sett $u = e^{-\kappa r}v(r)$ og $a_0 = 4\pi\varepsilon_0\hbar^2/m_ee^2$. Radiallikningen blir $v'' - 2\kappa v' = \bigl[l(l+1)/r^2 - 2/a_0 r\bigr]v$. Med $v = \sum_{k \ge l+1} c_k r^k$ gir koeffisientene foran $r^{k-2}$
+$v$ starter på $r^{l+1}$ og slutter på $r^n$, så ${l \le n - 1}$, og $R_{nl}$ er et polynom av grad
+${n - 1}$ ganger $e^{-r/na_0}$, der $a_0$ er <Term name="Bohrradius">Bohrradien</Term>.
 
-$$
-\frac{c_k}{c_{k-1}} = \frac{2\,[\kappa(k - 1) - 1/a_0]}{k(k - 1) - l(l + 1)} .
-$$
-
-En rekke som aldri stopper, har $c_k/c_{k-1} \to 2\kappa/k$ og vokser som $e^{2\kappa r}$. Da vokser $u \propto e^{\kappa r}$, og $u$ kan ikke normeres. Rekka stopper etter $r^n$ bare når telleren for $k = n + 1$ er null, altså $\kappa = 1/na_0$, og siden den begynner på $r^{l+1}$, er $n \ge l + 1$. Da er $E_n = -\hbar^2\kappa^2/2m_e$, som er Bohr-energiene ovenfor.
-
-</Derivation>
-
-## Sjekk deg selv
-
-<Quiz
-  question={"En partikkel er i en egentilstand av $J^2$ med egenverdi $\\tfrac{15}{4}\\hbar^2$. Hva er den største verdien en måling av $J_z$ kan gi?"}
-  options={[
-    "$\\tfrac{\\sqrt{15}}{2}\\,\\hbar$",
-    "$\\tfrac32\\hbar$",
-    "$2\\hbar$",
-    "$4\\hbar$"
-  ]}
-  answer={1}
-  explanation={"$j(j + 1) = \\tfrac{15}{4}$ gir $j = \\tfrac32$, og $m$ går i hele trinn fra $-\\tfrac32$ til $\\tfrac32$. Største utfall er $\\tfrac32\\hbar$. $J_z$ når aldri lengden $\\tfrac{\\sqrt{15}}{2}\\,\\hbar$, for da ville $J_x$ og $J_y$ vært skarpe samtidig. Halvtallig $j$ er lov for en dreieimpuls i sin alminnelighet, så $2\\hbar$ kommer av å runde til et heltall, og $4 = 2j + 1$ er antallet verdier av $m$."}
+<Simulation
+  src="/sims/hydrogen-radial.js"
+  title="Radiallikningen for hydrogen"
+  host="dom"
+  height={380}
+  caption="Den heltrukne kurven er potensialet i radiallikningen, $V(r) + \hbar^2 l(l+1)/2m_er^2$, og den stiplede er coulombpotensialet $V(r)$ alene. Strekene er nivåene $E_1$, $E_2$ og $E_3$, og den fargede kurven er $u_{nl}(r)$, tegnet på nivået sitt. Kurvene for $u$ er skalert til samme høyde, $E$ er i eV, og $r$ er i enheter av Bohrradien $a_0$."
 />
 
-<Quiz
-  question={"En partikkel beveger seg i et sentralsymmetrisk potensial $V(r)$ som ikke går som $1/r$. Et energinivå har $l = 2$, og ingen tilstand med annen $l$ har samme energi. Hvor mange tilstander har nivået når spinnet ikke regnes med?"}
-  options={[
-    "$1$",
-    "$3$",
-    "$5$",
-    "$9$"
-  ]}
-  answer={2}
-  explanation={"Radiallikningen inneholder $l$, men ikke $L_z$-kvantetallet $m$, så løsningen $u(r)$ gir én tilstand for hver $m = -2, \\dots, 2$: fem i alt. Med $1$ har du glemt at hver $u(r)$ gir $2l + 1$ tilstander, og med $3$ har du bare telt $m \\ge 0$. $9 = n^2$ for $n = 3$ er degenerasjonen i hydrogen, der energien ikke avhenger av $l$, og den krever et potensial som går som $1/r$."}
-/>
+Velg ${l = 0}$ og ${n = 1}$. Kurven for 1s starter som $r$ og dør ut som $e^{-r/a_0}$. Velg
+${n = 2}$ og ${n = 3}$: 2s har ett nullpunkt og 3s to. Velg så ${l = 1}$ og ${n = 1}$. Sentrifugalpotensialet
+løfter kurven nær origo til en vegg, og bunnen av brønnen ligger på ${-6{,}8\ \text{eV}}$. Energien
+til en tilstand ligger alltid over bunnen, fordi den kinetiske energien i den radielle bevegelsen er
+positiv. ${E_1 = -13{,}6\ \text{eV}}$ ligger under, så det finnes ingen tilstand med ${n = 1}$ og
+${l = 1}$. Med ${n = 2}$ ligger nivået i brønnen, og 2p starter som $r^2$. Med ${l = 2}$ ligger både
+$E_1$ og $E_2$ under bunnen, og 3d er den laveste tilstanden.
 
-<SelfCheck question={"Vis at $[L_z, \\hat x] = i\\hbar\\hat y$."}>
-
-Med $L_z = \hat x\hat p_y - \hat y\hat p_x$ kommuterer det første leddet
-med $\hat x$. I det andre er bare $[\hat p_x, \hat x] = -i\hbar$ ulik
-null:
-
-$$
-[L_z, \hat x] = -\hat y\,[\hat p_x, \hat x] = i\hbar\,\hat y .
-$$
-
-Samme regning gir $[L_z, \hat y] = -i\hbar\,\hat x$ og
-$[L_z, \hat z] = 0$. Komponentene av posisjonsoperatoren oppfører seg
-under $L_z$ som komponentene av en vektor som dreies om $z$-aksen.
-
-</SelfCheck>
+Energien avhenger bare av $n$. Nivået $n$ har ${l = 0, 1, \dots, n - 1}$, hver med ${2l + 1}$ verdier
+av $m$, i alt ${\sum_{l=0}^{n-1}(2l + 1) = n^2}$ tilstander uten spinn. Nivået med ${n = 2}$ har 2s
+og de tre 2p-tilstandene fra starten, fire i alt. At 2s og 2p har samme energi, er en egenskap ved
+$1/r$-potensialet. Kulesymmetrien alene krever bare at de ${2l + 1}$ tilstandene med samme $u(r)$ har
+samme energi.
 
 <KeyTakeaways>
 
-- En dreieimpuls er definert ved $[J_i, J_j] = i\hbar\sum_k\varepsilon_{ijk}J_k$. $J^2$ kommuterer med hver komponent, så $J^2$ og $J_z$ har et fullstendig sett felles egenvektorer $|j, m\rangle$.
-- Heve- og senkeoperatorene $J_\pm = J_x \pm iJ_y$ endrer $m$ med $\pm1$. Normkravet stopper stigen i begge ender og gir $J^2 = \hbar^2 j(j+1)$, $J_z = \hbar m$ med $j = 0, \tfrac12, 1, \dots$ og $m = -j, \dots, j$.
-- $J_\pm|j, m\rangle = \hbar\sqrt{j(j+1) - m(m\pm1)}\,|j, m\pm1\rangle$, og $J_\mp J_\pm = J^2 - J_z^2 \mp \hbar J_z$ gjør matriseelementer til algebra.
-- Banedreieimpulsen $\vec r \times \vec p$ er en dreieimpuls. Kravet om entydig $e^{im\varphi}$ gjør $l$ og $m$ til heltall; halvtallige $j$ hører til spinn.
-- I et sentralsymmetrisk potensial er $L^2$ og $L_z$ bevegelseskonstanter, $\psi = R(r)Y_{lm}$, og $u = rR$ løser radiallikningen med sentrifugalpotensialet $\hbar^2 l(l+1)/2mr^2$.
-- Hydrogen har $E_n = -13{,}6\ \text{eV}/n^2$ med $l = 0, \dots, n - 1$ og $n^2$ tilstander per nivå uten spinn.
+- Komponentene av dreieimpulsen dreier tilstander om hver sin akse. Dreininger kommuterer ikke, og
+  det er innholdet i ${[J_i, J_j] = i\hbar\sum_k\varepsilon_{ijk}J_k}$, som definerer en dreieimpuls.
+- $J^2$ kommuterer med hver komponent, så $J^2$ og $J_z$ har felles egenvektorer. To komponenter kan
+  ikke være skarpe samtidig.
+- ${J_\pm = J_x \pm iJ_y}$ flytter $m$ ett trinn. Normkvadratet ${(a - b^2) \mp \hbar b \ge 0}$ gjør
+  at stigen må ende i begge ender, og det gir ${J^2 = \hbar^2 j(j+1)}$ og ${J_z = \hbar m}$ med
+  ${j = 0, \tfrac12, 1, \dots}$ og ${m = -j, \dots, j}$.
+- ${J_\pm|j, m\rangle = \hbar\sqrt{j(j+1) - m(m\pm1)}\,|j, m\pm1\rangle}$, og $J_x$, $J_y$ kobler bare
+  naboverdier av $m$.
+- Banedreieimpulsen har ${Y_{lm} \propto e^{im\varphi}}$. Bølgefunksjonen har én verdi i hvert punkt,
+  så $l$ og $m$ er heltall. Halvtallige $j$ hører til spinn.
+- I et sentralsymmetrisk potensial er ${\psi = R(r)\,Y_{lm}}$, og ${u = rR}$ løser radiallikningen med
+  sentrifugalpotensialet ${\hbar^2 l(l+1)/2mr^2}$. Hvert nivå har minst ${2l + 1}$ tilstander.
+- Hydrogen har ${E_n = -13{,}6\ \text{eV}/n^2}$ med ${l = 0, \dots, n - 1}$ og $n^2$ tilstander per
+  nivå uten spinn.
 
 </KeyTakeaways>
