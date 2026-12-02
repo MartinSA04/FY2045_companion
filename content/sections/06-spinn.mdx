@@ -1,519 +1,729 @@
 ---
 order: 6
 title: "Spinn"
-summary: "Elektronets indre dreieimpuls: magnetisk moment og Stern–Gerlach-eksperimentet, spinn ½ med spinorer og Paulimatrisene, måling langs en vilkårlig akse og Larmor-presesjon i et magnetfelt."
+summary: "Elektronets indre dreieimpuls: magnetisk moment og Stern–Gerlach-eksperimentet med sølvatomer, spinn ½ som spinorer og Paulimatriser, måling langs x, y og z, spinnretningen og Larmor-presesjon i et magnetfelt."
 importance: core
-updated: 2026-10-04
+updated: 2026-12-01
 ---
 
-Elektronet har en dreieimpuls som ikke kommer av bevegelse i rommet. Den
-kalles <Term name="Spinn">spinnet</Term> $\vec S$, og kvantetallet er
-$s = \tfrac12$, en av de halvtallige verdiene som dreieimpulsalgebraen
-tillater og banedreieimpulsen ikke kan ha. Spinnet vises gjennom det
-magnetiske momentet som følger med det: i finstrukturen i atomspektra, i
-Zeeman-effekten og i Stern–Gerlach-eksperimentet, som splitter en stråle av
-sølvatomer i to. For spinn ½ er Hilbertrommet todimensjonalt, og alle
-operatorene er $2\times2$-matriser.
+I 1922 sendte Otto Stern og Walther Gerlach en stråle av sølvatomer gjennom en magnet. Atomene kom fra
+en ovn på 1000 °C, gikk gjennom to smale spalter og så 3,5 cm gjennom et magnetfelt som ble 10 T
+sterkere per centimeter oppover. Etter magneten traff de en plate. Uten felt la atomene seg langs én
+strek. Med feltet delte strålen seg i to striper, 0,2 mm fra hverandre, og ingen atomer traff mellom
+dem.
+
+Hvert sølvatom har et magnetisk moment, som en liten kompassnål. I et felt som er sterkere øverst enn
+nederst, blir momentet skjøvet opp eller ned, og hvor hardt avhenger av hvilken vei det peker.
+Momentene i strålen peker i alle retninger, så platen skulle fått ett bredt bånd. De to stripene viser
+at komponenten av momentet langs feltet bare har to verdier. Momentet hører til spinnet til elektronet,
+en dreieimpuls som ikke kommer av bevegelse i rommet. Komponenten av spinnet langs enhver akse er enten
+$+\hbar/2$ eller $-\hbar/2$.
 
 <LearningGoals>
 
-- Forklare hvordan Stern–Gerlach-eksperimentet viser at elektronet har spinn $s = \tfrac12$.
-- Regne med spinorer og Paulimatrisene: forventningsverdier, spinnretningen og egenspinorer.
-- Finne sannsynlighetene når spinnet måles langs $x$, $y$, $z$ eller en vilkårlig akse $\hat n$.
-- Løse Schrödingerlikningen for et spinn i et konstant magnetfelt og vise at $\langle\vec S\rangle$ preseserer med Larmor-frekvensen.
+- Forklare hvordan en dreieimpuls gir et magnetisk moment, og hva et homogent og et inhomogent
+  magnetfelt gjør med momentet.
+- Forklare hvorfor Stern–Gerlach-eksperimentet med sølvatomer viser at elektronet har spinn ½.
+- Skrive en spinntilstand som en spinor og spinnoperatorene som Paulimatriser.
+- Regne ut sannsynlighetene for $\pm\hbar/2$ når spinnet måles langs $x$, $y$ eller $z$, og regne ut
+  spinnretningen $\langle\vec S\rangle$.
+- Finne tidsutviklingen til et spinn i et homogent magnetfelt og forklare Larmor-presesjonen.
 
 </LearningGoals>
 
+<ExamText>
+
+Elektronet har en indre dreieimpuls, spinnet $\vec S$, med ${s = \tfrac12}$: hver komponent gir
+$\pm\hbar/2$ når den måles. Stern–Gerlach-eksperimentet viser det: sølvatomer deler seg i to striper i
+et inhomogent felt. Bare det ytterste elektronet bidrar, og det har ${l = 0}$. En spinntilstand
+er en spinor med to komplekse komponenter, spinnoperatorene er ${\vec S = (\hbar/2)\vec\sigma}$, og i
+et homogent felt går spinnretningen rundt feltet med Larmor-frekvensen.
+
+</ExamText>
+
 ## Magnetisk moment
 
-En ladning $q$ med masse $m$ som går i en sirkel med radius $r$ og fart $v$,
-er en strømsløyfe med strømmen $I = qv/2\pi r$ og arealet $\pi r^2$. Det
-<Term name="Magnetisk moment">magnetiske momentet</Term> er
-$\mu = IA = \tfrac12 qvr$, og med $L = mvr$ blir det
+<ExamText>
 
-<Formula tex={"\\vec\\mu_L = \\frac{q}{2m}\\,\\vec L = \\gamma\\vec L"} caption={"Det magnetiske momentet til en ladning i bane. $\\gamma = q/2m$ er det gyromagnetiske forholdet."} />
+En ladning $q$ med masse $m$ i bane er en strømsløyfe med ${\vec\mu_L = (q/2m)\vec L = \gamma\vec L}$.
+Et magnetfelt gir energien ${-\vec\mu\cdot\vec B}$ og dreiemomentet ${\vec\mu\times\vec B}$.
+Dreiemomentet står vinkelrett på $\vec L$ og på feltet, så $\vec L$ går rundt $\vec B$ med
+${\vec\omega_L = -\gamma\vec B}$, der en kompassnål ville dreid seg inn langs feltet. Vinkelen mot
+feltet og energien står fast. I et inhomogent felt virker i tillegg kraften
+${\nabla(\vec\mu\cdot\vec B)}$. I kvantemekanikken er ${L_z = \hbar m}$ med kvantetallet $m$, så for
+elektronet er ${(\mu_L)_z = -\mu_B m}$ med Bohr-magnetonet ${\mu_B = e\hbar/2m_e}$.
 
-I et magnetfelt $\vec B$ har momentet energien $H = -\vec\mu\cdot\vec B$, og
-feltet virker på det med dreiemomentet $\vec\tau = \vec\mu\times\vec B$.
-Dreiemomentet endrer dreieimpulsen:
+</ExamText>
 
-$$
-\frac{d\vec L}{dt} = \gamma\,\vec L\times\vec B = \vec\omega_L\times\vec L, \allowbreak\qquad \vec\omega_L = -\gamma\vec B .
-$$
-
-Endringen står vinkelrett både på $\vec L$ og på $\vec B$, så lengden av
-$\vec L$ og komponenten langs feltet er konstante, og $\vec L$ dreier rundt
-feltet med fast vinkel mot det. Dette er
-<Term name="Larmor-presesjon">Larmor-presesjon</Term>, og vinkelfrekvensen
-$\omega_L = |\gamma| B$ er Larmor-frekvensen. I et inhomogent felt virker det
-i tillegg en kraft, minus gradienten av energien:
+En ladning $q$ med masse $m$ som går i en sirkel med radius $r$ og fart $v$, er en liten strømsløyfe.
+Strømmen er ladningen som passerer et punkt per sekund, ${I = qv/2\pi r}$, og det magnetiske momentet
+er strømmen ganger arealet:
 
 $$
-\vec F = \nabla(\vec\mu\cdot\vec B).
+|\vec\mu| = I\cdot\pi r^2 = \tfrac12\,|q|vr .
 $$
 
-I kvantemekanikken er $\vec\mu_L = (q/2m)\vec L$ en operator, og den arver
-kvantiseringen av $\vec L$. For elektronet er $q = -e$ og massen $m_e$, og med
-<Term name="Bohr-magneton">Bohr-magnetonet</Term>
+Dreieimpulsen er ${|\vec L| = mvr}$, og begge vektorene står vinkelrett på sirkelen. For en positiv
+ladning går strømmen samme vei som ladningen, så de to vektorene peker samme vei. Altså er
 
-<Formula tex={"\\mu_B = \\frac{e\\hbar}{2m_e} = 9{,}27\\cdot10^{-24}\\ \\text{J/T} \\allowbreak = 5{,}79\\cdot10^{-5}\\ \\text{eV/T}"} caption={"Bohr-magnetonet, den naturlige enheten for magnetiske momenter i atomer."} />
+<Formula tex={"\\vec\\mu_L = \\frac{q}{2m}\\,\\vec L = \\gamma\\vec L"} caption={"Det magnetiske momentet til en ladning i bane. $\\gamma$ er det gyromagnetiske forholdet."} />
 
-er $|\vec\mu_L| = \mu_B\sqrt{l(l + 1)}$ og $(\mu_L)_z = -\mu_B m$ med
-kvantetallet $m = -l, \dots, l$. En måling av $(\mu_L)_z$ kan
-bare gi $2l + 1$ verdier.
+der $\gamma$ er det <Term name="Gyromagnetisk forhold">gyromagnetiske forholdet</Term>. Radien og farten
+har falt ut, så forholdet er det samme for enhver bane. For elektronet er ${q = -e}$, og momentet peker
+motsatt av dreieimpulsen.
+
+Et magnetfelt gir momentet energien ${H = -\vec\mu\cdot\vec B}$, som er lavest når momentet peker langs
+feltet. Feltet gir også dreiemomentet ${\vec\tau = \vec\mu\times\vec B}$, og en kompassnål dreier seg
+derfor inn langs feltet. Et moment som hører til en dreieimpuls, gjør ikke det. Dreiemomentet endrer dreieimpulsen:
+
+$$
+\frac{d\vec L}{dt} = \vec\mu\times\vec B = \gamma\,\vec L\times\vec B \allowbreak = \vec\omega_L\times\vec L, \allowbreak\qquad \vec\omega_L = -\gamma\vec B .
+$$
+
+Endringen står vinkelrett på både $\vec L$ og feltet, så lengden av $\vec L$ og vinkelen mot feltet står
+fast, og dermed også energien. $\vec L$ går rundt feltet med vinkelfrekvensen ${\omega_L = |\gamma|B}$,
+Larmor-frekvensen. En snurrebass gjør det samme. Tyngden gir et dreiemoment som står vinkelrett på
+aksen, og i stedet for å falle går aksen rundt loddlinjen. Tyngden svarer til feltet og aksen til
+dreieimpulsen. Bevegelsen heter <Term name="Larmor-presesjon">Larmor-presesjon</Term>. For elektronet
+er ${\gamma < 0}$, så $\vec\omega_L$ peker langs feltet, og $\vec L$ går rundt mot klokka sett fra
+spissen av $\vec B$. For ${\gamma > 0}$ går den andre veien.
+
+Er feltet inhomogent, altså ulikt fra sted til sted, avhenger energien av hvor momentet er, og momentet
+får i tillegg en kraft:
+
+<Formula tex={"\\vec F = -\\nabla H = \\nabla(\\vec\\mu\\cdot\\vec B)"} caption={"Kraften på et magnetisk moment. Den er null i et homogent felt og trekker momentet mot der energien $-\\vec\\mu\\cdot\\vec B$ er lavest."} />
+
+I kvantemekanikken er ${\vec\mu_L = \gamma\vec L}$ en operator, og $z$-komponenten har egenverdiene til
+$\gamma L_z$. For elektronet er ${\gamma = -e/2m_e}$, og ${L_z = \hbar m}$ gir
+
+$$
+(\mu_L)_z = -\frac{e\hbar}{2m_e}\,m = -\mu_B\,m, \allowbreak\qquad m = -l, \dots, l ,
+$$
+
+med <Term name="Bohr-magneton">Bohr-magnetonet</Term> ${\mu_B = e\hbar/2m_e = 9{,}27\cdot10^{-24}}$ J/T.
+Komponenten av momentet langs en akse har altså ${2l + 1}$ verdier med like store trinn, én for hver
+verdi av $L_z$.
+
+<Callout title="Momentet følger dreieimpulsen">
+
+Et magnetisk moment som kommer av en dreieimpuls, er ${\vec\mu = \gamma\vec L}$. Et homogent felt får
+dreieimpulsen til å gå rundt feltet med fast vinkel. Et inhomogent felt skyver i tillegg momentet, med
+en kraft som avhenger av hvilken vei det peker.
+
+</Callout>
 
 ## Stern–Gerlach-eksperimentet
 
-I <Term name="Stern–Gerlach-eksperimentet">Stern–Gerlach-eksperimentet</Term>
-går en stråle av nøytrale atomer langs $y$-aksen gjennom en magnet. Magneten
-skal avbøye hvert atom etter $\mu_z$, så feltet må variere langs $z$. Et felt
-$-(B_0 + az)\,\hat z$ har $\nabla\cdot\vec B = -a$, men et magnetfelt har alltid
-null divergens. Et ledd $ax\,\hat x$ på tvers av strålen gir $+a$ og fjerner
-bidraget:
+<ExamText>
+
+Feltet er tilnærmet ${\vec B = ax\,\hat x - (B_0 + az)\,\hat z}$, der $B_0$ er den homogene delen og $a$
+sier hvor raskt feltet blir sterkere oppover. Kraften ${\nabla(\vec\mu\cdot\vec B)}$ er
+${a(\mu_x\hat x - \mu_z\hat z)}$, men momentet går rundt den homogene delen, så $\mu_x$ er null i snitt.
+En dreieimpuls med kvantetall $j$ har ${2j + 1}$ verdier av $J_z$ og gir like mange striper. I sølv
+danner 46 elektroner par med null dreieimpuls, og det siste er i 5s. To striper krever ${2s + 1 = 2}$,
+og avstanden mellom dem svarer til ${|\mu_z| \approx \mu_B}$.
+
+</ExamText>
+
+Magneten i eksperimentet har en spiss pol over strålen og en pol med en renne under. Feltlinjene samles
+mot spissen, så feltet er sterkest øverst. Med strålen langs $y$ er feltet nær strålen tilnærmet
 
 $$
-\vec B = ax\,\hat x - (B_0 + az)\,\hat z ,
+\vec B = ax\,\hat x - (B_0 + az)\,\hat z .
 $$
 
-der den homogene delen $B_0$ er stor sammenlignet med variasjonen $az$ over
-strålen. Kraften blir
+$B_0$ er den homogene delen av feltet, som peker nedover, og $a$ sier hvor raskt feltet blir sterkere
+oppover. I eksperimentet var $B_0$ omtrent 0,1 T og ${a = 10}$ T/cm. Leddet ${ax\,\hat x}$ må være med,
+fordi ${\nabla\cdot\vec B = 0}$ krever at $B_x$ endrer seg langs $x$ når $B_z$ endrer seg langs $z$.
+Kraften blir
 
 $$
-\vec F = \nabla\bigl(a\mu_x x - \mu_z(B_0 + az)\bigr) \allowbreak = a\,(\mu_x\hat x - \mu_z\hat z).
+\vec F = \nabla\bigl(ax\,\mu_x - (B_0 + az)\,\mu_z\bigr) = a\bigl(\mu_x\,\hat x - \mu_z\,\hat z\bigr) .
 $$
 
-Den sterke homogene delen $-B_0\hat z$ av feltet får $\vec\mu$ til å
-presesere raskt rundt $z$-aksen. Da midles $\mu_x$ til null, mens $\mu_z$ er konstant, og igjen
-står $F_z = -a\mu_z$. Hvert atom avbøyes i $z$-retningen etter verdien av
-$\mu_z$.
+Atomene blir likevel ikke skjøvet sideveis. Den homogene delen $B_0$ er sterk, og den får momentet til
+å gå rundt $z$-aksen, så $\mu_x$ skifter fortegn hele tiden og er null i snitt, mens $\mu_z$ står fast.
+Atomene fra ovnen har en fart på omtrent 600 m/s og bruker ${5{,}8\cdot10^{-5}}$ s på å gå gjennom
+magneten. Et moment med ${|\gamma| = e/2m_e}$, som momentet fra en elektronbane, går rundt omtrent
+80 000 ganger på den tiden når ${B_0 = 0{,}1}$ T. Det som er igjen, er
 
-Klassisk kan $\mu_z$ ha enhver verdi mellom $-|\vec\mu|$ og $|\vec\mu|$, og
-strålen burde bli en sammenhengende stripe på skjermen. Stern og Gerlach
-brukte sølvatomer og fikk to adskilte flekker. En banedreieimpuls kan ikke
-forklare det, for $2l + 1$ verdier av $m$ gir et oddetall stråler. Sølv har
-47 elektroner. 46 av dem er paret slik at dreieimpulsene opphever hverandre,
-og det siste er i en $5s$-tilstand med $l = 0$. Atomet har altså ingen
-banedreieimpuls. Elektronet må derfor ha en egen dreieimpuls med to
-verdier av $m$, og $2s + 1 = 2$ gir $s = \tfrac12$.
+<Formula tex={"F_z = -a\\,\\mu_z"} caption={"Kraften i Stern–Gerlach-magneten, med feltet $\\vec B = ax\\,\\hat x - (B_0 + az)\\,\\hat z$."} />
 
-<Callout title="To stråler">
-En banedreieimpuls gir $2l + 1$ stråler, alltid et oddetall. Sølvatomet har ingen banedreieimpuls og gir to stråler, så elektronet har en egen dreieimpuls med $s = \tfrac12$.
+Avbøyningen måler altså $\mu_z$, og dermed $z$-komponenten av dreieimpulsen som momentet hører til.
+
+<Simulation
+  src="/sims/sg-eksperimentet.js"
+  title="Stern–Gerlach-eksperimentet"
+  host="dom"
+  height={420}
+  caption="Bildet fra siden er et snitt midt i strålen. Bak platen ligger omrisset av den spisse polen og polen med renne. Den stiplede streken er der strålen treffer uten felt. Avbøyningen er sterkt overdrevet."
+/>
+
+Velg «Klassisk». Momentene peker i alle retninger, så $\mu_z$ tar alle verdier mellom ${-|\vec\mu|}$ og
+$|\vec\mu|$, og platen fylles av et sammenhengende bånd. Velg «Bane, l = 1». En banedreieimpuls med ${l = 1}$
+har ${(\mu_L)_z = -\mu_B m}$ med ${m = -1, 0, 1}$, og strålen deler seg i tre striper. Den midterste går
+rett fram. Velg «Sølv». Strålen deler seg i to, og ingen atomer treffer mellom stripene. Begge stripene
+ligger lengst fra midten rett under spissen, der feltet endrer seg raskest.
+
+En dreieimpuls med kvantetall $j$ har ${2j + 1}$ verdier av $J_z$ og gir ${2j + 1}$ striper. For en
+banedreieimpuls er $l$ et heltall, så antallet er et oddetall, og den midterste stripen går rett fram.
+To striper kan ikke komme fra en banedreieimpuls.
+
+Sølvatomet har 47 elektroner. Av dem danner 46 par der dreieimpulsene og momentene opphever hverandre,
+og det siste er i 5s-tilstanden, med ${l = 0}$. Atomet har altså ingen banedreieimpuls, og hvis bare
+banebevegelsen ga et moment, skulle strålen ikke delt seg. Det ytterste elektronet må ha en
+dreieimpuls av et annet slag, med to verdier av $z$-komponenten. ${2s + 1 = 2}$ gir ${s = \tfrac12}$.
+Denne dreieimpulsen er <Term name="Spinn">spinnet</Term> $\vec S$, og de to verdiene er
+${S_z = \pm\hbar/2}$.
+
+Avstanden mellom stripene sier hvor stort momentet er. Med ${|\mu_z| = \mu_B}$ er kraften
+
+$$
+F_z = a\mu_B = 1000\ \text{T/m}\cdot9{,}27\cdot10^{-24}\ \text{J/T} \allowbreak = 9{,}3\cdot10^{-21}\ \text{N} .
+$$
+
+Et sølvatom har massen ${M = 1{,}79\cdot10^{-25}}$ kg, og på tiden $t$ gjennom magneten flytter
+kraften det
+
+$$
+\Delta z = \frac12\,\frac{F_z}{M}\,t^2 = \frac12\cdot\frac{9{,}3\cdot10^{-21}\ \text{N}}{1{,}79\cdot10^{-25}\ \text{kg}}\cdot\bigl(5{,}8\cdot10^{-5}\ \text{s}\bigr)^2 \allowbreak \approx 0{,}09\ \text{mm}
+$$
+
+opp eller ned. Stripene havner da nesten 0,2 mm fra hverandre, som Stern og Gerlach målte. Momentet til
+sølvatomet langs feltet er altså omtrent $\mu_B$.
+
+<Callout title="To striper betyr spinn ½">
+
+Magneten avbøyer hvert atom med ${F_z = -a\mu_z}$. En banedreieimpuls gir et oddetall striper. Sølv,
+med ${l = 0}$, gir to, så elektronet har en egen dreieimpuls med ${s = \tfrac12}$.
+
 </Callout>
 
-## Spinnoperatoren
+## Elektronspinnet
 
-Spinnet er en dreieimpuls. Komponentene oppfyller
-$[S_i, S_j] = i\hbar\sum_k\varepsilon_{ijk}S_k$, og alt som fulgte av
-kommutatorene, gjelder:
+<ExamText>
 
-$$
-S^2|s, m\rangle = \hbar^2 s(s + 1)\,|s, m\rangle, \allowbreak\qquad S_z|s, m\rangle = \hbar m\,|s, m\rangle,
-$$
+Spinnet oppfyller de samme kommutatorene som enhver dreieimpuls, så ${S^2 = \hbar^2 s(s+1)}$ og
+${S_z = \hbar m}$ med ${m = -s, \dots, s}$. Spinnet kommer ikke av at partikkelen roterer. En kule med
+elektronets masse og den klassiske elektronradien måtte hatt 170 ganger lysfarten på ekvator.
+Spinntilstandene er ingen funksjoner av posisjonen. ${g_e \approx 2}$ gir dobbelt så mye moment per
+dreieimpuls som en bane, og momentet peker motsatt av spinnet, så et atom med spinn opp har
+${\mu_z \approx -\mu_B}$ og havner i den øverste stripen.
+Protonet og nøytronet har også spinn ½, men momenter som er hundrevis av ganger mindre.
 
-med $S_\pm = S_x \pm iS_y$ som heve- og senkeoperator. Egenvektorene er ingen
-funksjoner av $\theta$ og $\varphi$, så kravet om entydighet som gjorde $l$
-til et heltall, gjelder ikke. Elektronet, protonet og nøytronet har alle
-$s = \tfrac12$, med $m = \pm\tfrac12$, som kalles spinn opp og spinn ned.
+</ExamText>
 
-Det magnetiske momentet til elektronspinnet er
-
-<Formula tex={"\\vec\\mu_s = -g_e\\frac{e}{2m_e}\\,\\vec S = \\gamma_e\\vec S, \\allowbreak\\qquad g_e = 2{,}0023"} caption={"Det magnetiske momentet til elektronspinnet."} />
-
-Elektronet er negativt ladd, så $\gamma_e < 0$, og $\vec\mu_s$ peker motsatt
-av $\vec S$. <Term name="g-faktor">g-faktoren</Term> $g_e$ er nesten nøyaktig 2, dobbelt
-så stor som $g = 1$ for banebevegelsen, der $\vec\mu_L = -(e/2m_e)\vec L$. For
-spinn opp og ned er $(\mu_s)_z = \mp\tfrac12 g_e\mu_B \approx \mp\mu_B$. Protonet og nøytronet har også spinn ½, men momentet
-er omvendt proporsjonalt med massen og er av størrelsesorden en tusendel av elektronets. Det
-er elektronene som bestemmer hvordan et atom oppfører seg i et magnetfelt.
-
-## Spinn ½
-
-For $s = \tfrac12$ er det to egentilstander for $S^2$ og $S_z$,
-$|\tfrac12, \tfrac12\rangle = |{\uparrow}\rangle$ og
-$|\tfrac12, -\tfrac12\rangle = |{\downarrow}\rangle$. De er ortonormerte og
-fullstendige, $|{\uparrow}\rangle\langle{\uparrow}| + |{\downarrow}\rangle\langle{\downarrow}| = \mathbb{1}$.
-Stigeformelen $S_\pm|s, m\rangle = \hbar\sqrt{s(s + 1) - m(m \pm 1)}\,|s, m \pm 1\rangle$
-har med $s = \tfrac12$ og $m = \mp\tfrac12$ roten $\sqrt{\tfrac34 + \tfrac14} = 1$, så
-$S_+|{\downarrow}\rangle = \hbar|{\uparrow}\rangle$ og
-$S_-|{\uparrow}\rangle = \hbar|{\downarrow}\rangle$. Med $m = \tfrac12$ i $S_+$ og
-$m = -\tfrac12$ i $S_-$ er roten null, så
-$S_+|{\uparrow}\rangle = S_-|{\downarrow}\rangle = 0$. En vilkårlig
-spinntilstand er
+Spinnet er en dreieimpuls, så komponentene oppfyller de samme kommutatorene som $\vec J$:
 
 $$
-|\chi\rangle = a_+|{\uparrow}\rangle + a_-|{\downarrow}\rangle, \allowbreak\qquad |a_+|^2 + |a_-|^2 = 1,
+[S_x, S_y] = i\hbar S_z, \allowbreak\qquad [S_y, S_z] = i\hbar S_x, \allowbreak\qquad [S_z, S_x] = i\hbar S_y .
 $$
 
-der $a_+ = \langle{\uparrow}|\chi\rangle$ og
-$a_- = \langle{\downarrow}|\chi\rangle$ er amplitudene for å måle
-$S_z = +\hbar/2$ og $S_z = -\hbar/2$.
+Egenverdiene følger av kommutatorene alene: ${S^2 = \hbar^2 s(s+1)}$ og ${S_z = \hbar m}$ med
+${m = -s, \dots, s}$, og halvtallige $s$ er tillatt. Spinnoperatorene skrives uten hatt, som $\vec J$.
+For elektronet er ${s = \tfrac12}$. Det gir ${S^2 = \tfrac34\hbar^2}$ og to tilstander: spinn opp, med
+${S_z = \hbar/2}$, og spinn ned, med ${S_z = -\hbar/2}$.
 
-I basisen $\{|{\uparrow}\rangle, |{\downarrow}\rangle\}$ er tilstanden en
-søylevektor, en <Term name="Spinor">spinor</Term>:
-
-$$
-\chi = \begin{pmatrix} a_+ \\ a_- \end{pmatrix} = a_+\chi_+ + a_-\chi_-, \allowbreak\qquad \chi_+ = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \allowbreak\quad \chi_- = \begin{pmatrix} 0 \\ 1 \end{pmatrix}.
-$$
-
-Søylene $\chi_+$ og $\chi_-$ er $|{\uparrow}\rangle$ og $|{\downarrow}\rangle$
-skrevet i denne basisen. Bravektoren er radvektoren
-$\chi^\dagger = (a_+^*, a_-^*)$, og en operator $\hat F$ er en
-$2\times2$-matrise med elementet $\langle{\uparrow}|\hat F|{\downarrow}\rangle$
-i første rad og andre søyle, og tilsvarende for de tre andre. $S_z$ er diagonal
-med $\pm\hbar/2$. Stigeformelen gir
+Spinnet kommer ikke av at elektronet roterer. En jevn kule med masse $m_e$ og radius $r$ som roterer
+slik at et punkt på ekvator har farten $v$, har dreieimpulsen ${\tfrac25 m_evr}$. Med den klassiske
+elektronradien, ${r = e^2/4\pi\varepsilon_0m_ec^2 = 2{,}8\cdot10^{-15}}$ m, krever
+${\tfrac25 m_evr = \hbar/2}$ farten
 
 $$
-S_+ = \hbar\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \allowbreak\qquad S_- = \hbar\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix},
+v = \frac{5\hbar}{4m_er} \approx 5\cdot10^{10}\ \text{m/s},
 $$
 
-og $S_x = (S_+ + S_-)/2$, $S_y = (S_+ - S_-)/2i$. Med $1/i = -i$ har $S_y$
-elementene $-i$ og $i$ utenfor diagonalen. Alle tre komponentene har
-faktoren $\hbar/2$ foran, og det som står igjen, er
-<Term name="Paulimatrisene">Paulimatrisene</Term>:
+170 ganger lysfarten. Spinnet er en egenskap ved elektronet, som ladningen og massen, og
+spinntilstandene er ikke funksjoner av vinklene $\theta$ og $\varphi$ eller av noen annen posisjon.
 
-<Formula tex={"\\vec S = \\frac{\\hbar}{2}\\,\\vec\\sigma, \\allowbreak\\quad \\sigma_x = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}, \\allowbreak\\quad \\sigma_y = \\begin{pmatrix} 0 & -i \\\\ i & 0 \\end{pmatrix}, \\allowbreak\\quad \\sigma_z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}"} caption={"Spinnoperatoren for spinn ½ i basisen $\\{|{\\uparrow}\\rangle, |{\\downarrow}\\rangle\\}$."} />
+Stripene viste ${|\mu_z| \approx \mu_B}$ for ${S_z = \pm\hbar/2}$, dobbelt så mye moment per enhet
+dreieimpuls som en bane gir. Momentet til spinnet får derfor en faktor $g_e$,
+<Term name="g-faktor">g-faktoren</Term>, som er målt til 2,0023:
 
-Ganger du ut matrisene parvis, får du
+<Statement kind="principle" name="Elektronspinnet" id="spinn-en-halv">
 
-<Formula tex={"\\sigma_i\\sigma_j = \\delta_{ij}\\,\\mathbb{1} + i\\sum_k \\varepsilon_{ijk}\\,\\sigma_k"} caption={"Produktet av to Paulimatriser."} />
-
-Med $i = j$ står $\sigma_i^2 = \mathbb{1}$ igjen. Bytter $i$ og $j$ plass,
-skifter bare leddet med $\varepsilon_{ijk}$ fortegn, så kommutatoren er
-$[\sigma_i, \sigma_j] = 2i\sum_k\varepsilon_{ijk}\sigma_k$ og antikommutatoren
-$\{\sigma_i, \sigma_j\} = 2\delta_{ij}\mathbb{1}$. Med
-$\vec S = (\hbar/2)\vec\sigma$ er kommutatoren
-$[S_i, S_j] = i\hbar\sum_k\varepsilon_{ijk}S_k$, den samme som for en
-dreieimpuls. Siden $\sigma_i^2 = \mathbb{1}$, er
-$S^2 = \tfrac34\hbar^2\,\mathbb{1} = \hbar^2 s(s + 1)\,\mathbb{1}$ med
-$s = \tfrac12$.
-
-### Spinnretningen
-
-En forventningsverdi er $\langle F\rangle = \chi^\dagger F\chi$, en rad
-ganger en matrise ganger en søyle. For $S_x$ er
-$\chi^\dagger\sigma_x\chi = a_+^*a_- + a_-^*a_+ = 2\,\mathrm{Re}(a_+^*a_-)$, og
-de tre komponentene av spinnet blir
+Elektronet har en indre dreieimpuls $\vec S$ med ${s = \tfrac12}$, så ${S^2 = \tfrac34\hbar^2}$ og
+${S_z = \pm\hbar/2}$. Momentet er
 
 $$
-\begin{aligned}
-\langle S_x\rangle &= \hbar\,\mathrm{Re}(a_+^*a_-), \\
-\langle S_y\rangle &= \hbar\,\mathrm{Im}(a_+^*a_-), \\
-\langle S_z\rangle &= \tfrac{\hbar}{2}\bigl(|a_+|^2 - |a_-|^2\bigr).
-\end{aligned}
+\vec\mu_s = -g_e\frac{e}{2m_e}\,\vec S = \gamma_e\vec S, \qquad g_e = 2{,}0023 .
 $$
-
-Vektoren $\langle\vec S\rangle$ kalles
-<Term name="Spinnretning">spinnretningen</Term>. For $\chi_+$ er
-$\langle\vec S\rangle = \tfrac\hbar2\hat z$. Hver komponent er et
-gjennomsnitt. En måling av $S_z$ gir alltid $+\hbar/2$ eller $-\hbar/2$, og
-$\langle S_z\rangle$ er gjennomsnittet over mange målinger på spinn i samme tilstand. Retningen til selve
-$\vec S$ er ingen observabel, fordi komponentene ikke kommuterer og ikke kan
-ha skarpe verdier samtidig.
-
-## Måling langs andre akser
-
-Måler du $S_z$, får du $+\hbar/2$ med sannsynlighet $|a_+|^2$ og $-\hbar/2$
-med sannsynlighet $|a_-|^2$. For å finne sannsynlighetene når $S_x$ måles, trenger du egenverdiene og
-egenvektorene til $S_x$. Egenverdiene er løsningene av
-$\det(S_x - \lambda\mathbb{1}) = 0$:
-
-$$
-\begin{vmatrix} -\lambda & \hbar/2 \\ \hbar/2 & -\lambda \end{vmatrix} = \lambda^2 - \frac{\hbar^2}{4} = 0,
-$$
-
-så $\lambda = \pm\hbar/2$, som for $S_z$. Første rad av
-$(S_x - \lambda\mathbb{1})\chi = 0$ gir $a_- = (2\lambda/\hbar)\,a_+ = \pm a_+$.
-Regningen for $S_y$ er den samme og gir $a_- = \pm i\,a_+$:
-
-<Formula tex={"\\chi_\\pm^{(x)} = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ \\pm 1 \\end{pmatrix}, \\allowbreak\\qquad \\chi_\\pm^{(y)} = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ \\pm i \\end{pmatrix}"} caption={"Egenspinorene til $S_x$ og $S_y$ med egenverdiene $\\pm\\hbar/2$."} />
-
-Sannsynligheten for $S_x = \pm\hbar/2$ er
-$|\chi_\pm^{(x)\dagger}\chi|^2 = \tfrac12|a_+ \pm a_-|^2$.
-
-Langs en vilkårlig akse
-$\hat n = (\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$ er
-spinnkomponenten
-
-$$
-S_n = \hat n\cdot\vec S \allowbreak = \frac{\hbar}{2}\begin{pmatrix} \cos\theta & \sin\theta\,e^{-i\varphi} \\ \sin\theta\,e^{i\varphi} & -\cos\theta \end{pmatrix}.
-$$
-
-Produktet $\sigma_i\sigma_j = \delta_{ij}\,\mathbb{1} + i\sum_k\varepsilon_{ijk}\sigma_k$ gir
-
-$$
-(\hat n\cdot\vec\sigma)^2 = \sum_{i,j} n_i n_j\,\sigma_i\sigma_j = |\hat n|^2\,\mathbb{1} = \mathbb{1},
-$$
-
-fordi leddene med $\varepsilon_{ijk}$ skifter fortegn når $i$ og $j$ bytter
-plass, mens $n_i n_j$ ikke gjør det, så de faller bort i summen. En egenverdi
-$\lambda$ av $\hat n\cdot\vec\sigma$ oppfyller da $\lambda^2 = 1$. Sporet av
-matrisen er null, så egenverdiene er $+1$ og $-1$, og $S_n$ har igjen
-egenverdiene $\pm\hbar/2$.
-
-Egenspinoren til $S_n$ med egenverdien $+\hbar/2$ er den normerte
-$\chi = (a_+, a_-)^T$ som oppfyller $S_n\chi = \tfrac\hbar2\chi$.
-
-<Derivation title="Egenspinoren og spinnretningen langs $\hat n$">
-
-Første rad av $S_n\chi = \tfrac\hbar2\chi$ gir
-$(\cos\theta - 1)\,a_+ + \sin\theta\,e^{-i\varphi}a_- = 0$. Med
-$1 - \cos\theta = 2\sin^2\tfrac\theta2$ og
-$\sin\theta = 2\sin\tfrac\theta2\cos\tfrac\theta2$ er
-$a_-/a_+ = e^{i\varphi}\tan\tfrac\theta2$, og normert er
-$a_+ = \cos\tfrac\theta2$ og $a_- = e^{i\varphi}\sin\tfrac\theta2$. Sett dem
-inn i $\langle S_x\rangle = \hbar\,\mathrm{Re}(a_+^*a_-)$,
-$\langle S_y\rangle = \hbar\,\mathrm{Im}(a_+^*a_-)$ og
-$\langle S_z\rangle = \tfrac\hbar2(|a_+|^2 - |a_-|^2)$. Da er
-$a_+^*a_- = \tfrac12\sin\theta\,e^{i\varphi}$, som gir
-$\langle S_x\rangle = \tfrac\hbar2\sin\theta\cos\varphi$ og
-$\langle S_y\rangle = \tfrac\hbar2\sin\theta\sin\varphi$, og
-$|a_+|^2 - |a_-|^2 = \cos\theta$ gir $\langle S_z\rangle = \tfrac\hbar2\cos\theta$.
-
-</Derivation>
-
-<Statement kind="theorem" name="Spinn opp langs $\hat n$" id="spinn-opp-langs-n">
-
-$$
-\chi_+^{(n)} = \begin{pmatrix} \cos\frac\theta2 \\ e^{i\varphi}\sin\frac\theta2 \end{pmatrix}, \allowbreak\qquad \langle\vec S\rangle = \frac{\hbar}{2}\,\hat n .
-$$
-
-$\chi_+^{(n)}$ er egenspinoren til $S_n$ med egenverdien $+\hbar/2$. Enhver
-normert spinor er lik $\chi_+^{(n)}$ for én retning $\hat n$, bortsett fra en
-fasefaktor, så hver spinntilstand er spinn opp langs spinnretningen sin.
 
 </Statement>
 
-Den siste påstanden følger av normeringen. Siden
-$|a_+|^2 + |a_-|^2 = 1$, finnes det en $\theta$ mellom $0$ og $\pi$ med
-$\cos\tfrac\theta2 = |a_+|$ og $\sin\tfrac\theta2 = |a_-|$. Trekk ut fasen til
-$a_+$ som en felles fasefaktor, og la $\varphi$ være faseforskjellen mellom
-$a_-$ og $a_+$. En måling av $S_z$ på $\chi_+^{(n)}$ gir
-$+\hbar/2$ med sannsynlighet $\cos^2\tfrac\theta2$, der $\theta$ er vinkelen
-mellom spinnretningen og $z$-aksen. Ingen akse er spesiell, så når spinnet
-måles langs en akse som danner vinkelen $\theta$ med spinnretningen, er
-sannsynligheten for $+\hbar/2$ lik $\cos^2\tfrac\theta2$.
+Med ${g_e \approx 2}$ gir ${S_z = \pm\hbar/2}$ momentet ${(\mu_s)_z = \mp\tfrac12 g_e\mu_B \approx \mp\mu_B}$.
+Elektronet har negativ ladning, så momentet peker motsatt av spinnet. Et sølvatom med spinn opp har ${\mu_z = -\mu_B}$,
+får kraften ${F_z = -a\mu_z = a\mu_B}$ oppover og havner i den øverste stripen.
 
-Ved $\theta = 0$ er sannsynligheten 1, ved $\theta = 90^\circ$ er den
-$\tfrac12$, som for $S_x$ i $\chi_+$, og ved $\theta = 180^\circ$ er den null.
-Spinorene for to motsatte retninger i rommet er altså ortogonale, og spinn
-opp langs $-\hat n$ er spinn ned langs $\hat n$.
+Protonet og nøytronet har også ${s = \tfrac12}$. Et magnetisk moment har massen i nevneren, som i
+${e/2m}$, og protonet og nøytronet er nesten 2000 ganger tyngre enn elektronet. Momentet til protonet er
+omtrent 660 ganger mindre enn $\mu_B$, så atomkjernen endrer avbøyningen svært lite. Elektronene
+bestemmer hvordan et atom oppfører seg i et magnetfelt.
 
-<Callout title="Måling langs en akse">
-Enhver spinor er spinn opp langs spinnretningen sin. Måles spinnet langs en akse med vinkelen $\theta$ fra spinnretningen, er sannsynligheten for $+\hbar/2$ lik $\cos^2\tfrac\theta2$.
+<Quiz
+  question={"En stråle av hydrogenatomer i grunntilstanden 1s sendes gjennom magneten. Hvor mange striper gir den på platen?"}
+  options={[
+    "Én",
+    "To",
+    "Tre",
+    "Fire"
+  ]}
+  answer={1}
+  explanation={"Med ${l = 0}$ har atomet ingen banedreieimpuls, som sølv, men elektronet har spinn ½ og gir to striper. Én stripe ville vært riktig hvis bare banedreieimpulsen hadde et moment. Tre striper krever en dreieimpuls med ${j = 1}$. Protonet har også spinn ½, men momentet er omtrent 660 ganger mindre, så det deler hver stripe så lite at det ikke synes, og fire striper ser du ikke."}
+/>
+
+## Spinoren
+
+<ExamText>
+
+$|{\uparrow}\rangle$ og $|{\downarrow}\rangle$ er en fullstendig basis, så enhver spinntilstand er
+${|\chi\rangle = a_+|{\uparrow}\rangle + a_-|{\downarrow}\rangle}$ med ${a_+ = \langle{\uparrow}|\chi\rangle}$
+og ${a_- = \langle{\downarrow}|\chi\rangle}$. Braen er raden ${\chi^\dagger = (a_+^*, a_-^*)}$. En
+operator $F$ er en 2 × 2-matrise med ${\langle m|F|n\rangle}$ i rad $m$ og kolonne $n$, der $m$ og $n$
+er ↑ og ↓. $S_z$ er diagonal. $S_+$ og $S_-$ har ett element $\hbar$ hver, fordi stigen med
+${s = \tfrac12}$ har to trinn, og ${S_x = (S_+ + S_-)/2}$ og ${S_y = (S_+ - S_-)/2i}$. Produktet
+${\sigma_i\sigma_j = \delta_{ij}\mathbb 1 + i\sum_k\varepsilon_{ijk}\sigma_k}$ gir
+${[S_x, S_y] = i\hbar S_z}$.
+
+</ExamText>
+
+Et sølvatom fra den øverste stripen har spinn opp, $|{\uparrow}\rangle$, og et fra den nederste har
+spinn ned, $|{\downarrow}\rangle$. De to er egenvektorene til den hermiteske operatoren $S_z$ og danner
+en fullstendig basis, ${|{\uparrow}\rangle\langle{\uparrow}| + |{\downarrow}\rangle\langle{\downarrow}| = \mathbb 1}$.
+Enhver spinntilstand er derfor
+
+$$
+|\chi\rangle = a_+|{\uparrow}\rangle + a_-|{\downarrow}\rangle, \allowbreak\qquad a_+ = \langle{\uparrow}|\chi\rangle, \allowbreak\quad a_- = \langle{\downarrow}|\chi\rangle .
+$$
+
+Hele spinntilstanden er altså to komplekse tall. Måles $S_z$, er sannsynligheten for $\hbar/2$ lik
+$|a_+|^2$, og spinnet står etterpå i $|{\uparrow}\rangle$. Sannsynligheten for $-\hbar/2$ er $|a_-|^2$.
+Et elektron i et atom har i tillegg en bølgefunksjon i rommet, men her er bare spinnet med.
+
+Skrevet som en kolonne er tilstanden en <Term name="Spinor">spinor</Term>:
+
+<Formula tex={"\\chi = \\begin{pmatrix} a_+ \\\\ a_- \\end{pmatrix} = a_+\\chi_+ + a_-\\chi_-"} caption={"En spinor, med $\\chi_+ = (1, 0)^T$ for spinn opp og $\\chi_- = (0, 1)^T$ for spinn ned. $|a_\\pm|^2$ er sannsynlighetene for $S_z = \\pm\\hbar/2$, og $|a_+|^2 + |a_-|^2 = 1$."} />
+
+Braen $\langle\chi|$ er raden ${\chi^\dagger = (a_+^*, a_-^*)}$, transponert og kompleks konjugert, og
+skalarproduktet ${\langle\phi|\chi\rangle}$ er matriseproduktet ${\phi^\dagger\chi}$. Normeringen er
+${\chi^\dagger\chi = |a_+|^2 + |a_-|^2 = 1}$.
+
+I basisen ${\{|{\uparrow}\rangle, |{\downarrow}\rangle\}}$ er en operator $F$ en 2 × 2-matrise, med
+matriseelementet ${\langle m|F|n\rangle}$ i rad $m$ og kolonne $n$, der $m$ og $n$ er $\uparrow$ og
+$\downarrow$. Fullstendighetsrelasjonen gir ${\langle m|F|\chi\rangle = \sum_n\langle m|F|n\rangle\,a_n}$,
+så $F|\chi\rangle$ er matrisen ganget med spinoren.
+
+$S_z$ ganger $\chi_\pm$ med $\pm\hbar/2$, og $S^2$ ganger begge med $\tfrac34\hbar^2$, så begge
+matrisene er diagonale:
+
+$$
+S_z = \frac{\hbar}{2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \allowbreak\qquad S^2 = \frac34\hbar^2\,\mathbb 1 .
+$$
+
+Du finner $S_x$ og $S_y$ fra heve- og senkeoperatorene ${S_\pm = S_x \pm iS_y}$, som virker som for
+enhver dreieimpuls:
+
+$$
+S_\pm|s, m\rangle = \hbar\sqrt{s(s + 1) - m(m \pm 1)}\;|s, m \pm 1\rangle .
+$$
+
+Med ${s = \tfrac12}$ og ${m = -\tfrac12}$ er roten ${\sqrt{\tfrac34 + \tfrac14} = 1}$, så
+${S_+|{\downarrow}\rangle = \hbar|{\uparrow}\rangle}$, og ${S_+|{\uparrow}\rangle = 0}$, fordi stigen
+ender der. $S_-$ gjør det motsatte. Hver av dem har derfor bare ett element som ikke er null:
+
+$$
+S_+ = \hbar\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \allowbreak\qquad S_- = \hbar\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} .
+$$
+
+Summen og differansen gir
+
+$$
+S_x = \frac{S_+ + S_-}{2} = \frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \allowbreak\qquad S_y = \frac{S_+ - S_-}{2i} = \frac{\hbar}{2}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} .
+$$
+
+$S_x$ bytter om de to komponentene av spinoren, så $|{\uparrow}\rangle$ er ingen egenvektor til $S_x$.
+De tre matrisene uten faktoren $\hbar/2$ er <Term name="Paulimatrisene">Paulimatrisene</Term>, så
+${\vec S = (\hbar/2)\,\vec\sigma}$:
+
+<Formula tex={"\\sigma_x = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}, \\allowbreak\\quad \\sigma_y = \\begin{pmatrix} 0 & -i \\\\ i & 0 \\end{pmatrix}, \\allowbreak\\quad \\sigma_z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}"} caption={"Paulimatrisene. For spinn ½ er $\\vec S = (\\hbar/2)\\vec\\sigma$ i basisen $\\{|{\\uparrow}\\rangle, |{\\downarrow}\\rangle\\}$."} />
+
+Ganger du dem ut, finner du
+
+<Formula tex={"\\sigma_i\\sigma_j = \\delta_{ij}\\,\\mathbb 1 + i\\sum_k\\varepsilon_{ijk}\\,\\sigma_k"} caption={"Produktet av to Paulimatriser, med $\\varepsilon_{xyz} = 1$."} />
+
+Med ${i = j}$ sier regelen at ${\sigma_i^2 = \mathbb 1}$, så
+${S_x^2 + S_y^2 + S_z^2 = 3\cdot\tfrac{\hbar^2}{4}\,\mathbb 1}$, som er $S^2$. Med ${i \ne j}$ er
+${\sigma_x\sigma_y = i\sigma_z}$ og ${\sigma_y\sigma_x = -i\sigma_z}$, så ${[\sigma_x, \sigma_y] = 2i\sigma_z}$
+og ${[S_x, S_y] = i\hbar S_z}$. Matrisene oppfyller altså kommutatorene for en dreieimpuls, med
+${s = \tfrac12}$.
+
+<Derivation title="Produktene av Paulimatrisene">
+
+Kvadratet av hver matrise er enhetsmatrisen:
+
+$$
+\sigma_x^2 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \mathbb 1, \allowbreak\qquad \sigma_y^2 = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} = \begin{pmatrix} -i^2 & 0 \\ 0 & -i^2 \end{pmatrix} = \mathbb 1 ,
+$$
+
+og ${\sigma_z^2 = \mathbb 1}$ fordi diagonalen er $\pm1$. To ulike matriser:
+
+$$
+\sigma_x\sigma_y = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix} = i\sigma_z, \allowbreak\qquad \sigma_y\sigma_x = \begin{pmatrix} -i & 0 \\ 0 & i \end{pmatrix} = -i\sigma_z .
+$$
+
+På samme måte er ${\sigma_y\sigma_z = i\sigma_x = -\sigma_z\sigma_y}$ og
+${\sigma_z\sigma_x = i\sigma_y = -\sigma_x\sigma_z}$. To ulike matriser gir altså $i$ ganger den
+tredje når rekkefølgen er syklisk ($xy$, $yz$, $zx$) og $-i$ ganger den ellers, som er
+${i\sum_k\varepsilon_{ijk}\sigma_k}$. Like matriser gir $\mathbb 1$, som er ${\delta_{ij}\mathbb 1}$.
+Kommutatoren og antikommutatoren følger:
+
+$$
+[\sigma_i, \sigma_j] = 2i\sum_k\varepsilon_{ijk}\,\sigma_k, \allowbreak\qquad \{\sigma_i, \sigma_j\} = \sigma_i\sigma_j + \sigma_j\sigma_i = 2\delta_{ij}\,\mathbb 1 .
+$$
+
+</Derivation>
+
+<Callout title="Spinoren og Paulimatrisene">
+
+En spinn-½-tilstand er spinoren ${(a_+, a_-)^T}$, og $|a_\pm|^2$ er sannsynlighetene for
+${S_z = \pm\hbar/2}$. Spinnoperatorene er Paulimatrisene ganget med $\hbar/2$, og ${S^2 = \tfrac34\hbar^2\,\mathbb 1}$.
+
 </Callout>
 
-En måling endrer tilstanden. Er spinnet i $\chi_+$, gir $S_z$ alltid
-$+\hbar/2$, mens $S_x$ gir $\pm\hbar/2$ med sannsynlighet $\tfrac12$ hver.
-Gir $S_x$-målingen $+\hbar/2$, er tilstanden etterpå $\chi_+^{(x)}$, og en ny
-måling av $S_z$ gir $\pm\hbar/2$ med like stor sannsynlighet. Resultatet av
-den første $S_z$-målingen er borte. En Stern–Gerlach-magnet gjør nettopp en
-slik måling. Hvert atom går ut i strålen som svarer til måleverdien, og står
-etterpå i egentilstanden for den.
+## Måling langs en annen akse
 
-<Callout title="Målingen endrer tilstanden">
-Etter en måling står spinnet i egentilstanden for måleverdien. En $S_x$-måling mellom to $S_z$-målinger gjør utfallet av den andre $S_z$-målingen helt tilfeldig.
-</Callout>
+<ExamText>
+
+$S_x$ og $S_y$ har også egenverdiene ${\pm\hbar/2}$, fordi ingen retning er spesiell for spinnet.
+Egenspinorene gir ${P(S_x = \pm\hbar/2) = \tfrac12|a_+ \pm a_-|^2}$ og
+${P(S_y = \pm\hbar/2) = \tfrac12|a_+ \mp ia_-|^2}$, så spinn opp langs $z$ gir $\pm\hbar/2$ langs $x$
+med sannsynlighet ½ hver. $S_x$ og $S_z$ kommuterer ikke, så etter en måling av $S_x$ er $S_z$
+tilfeldig igjen, med ½ for hvert utfall.
+
+</ExamText>
+
+Ta et atom fra den øverste stripen, med spinn opp, og send det gjennom en magnet til, dreid 90° om
+strålen slik at feltet endrer seg langs $x$. Den magneten måler $S_x$. Utfallene er egenverdiene til
+matrisen $S_x$:
+
+$$
+\det(S_x - \lambda\,\mathbb 1) = \begin{vmatrix} -\lambda & \hbar/2 \\ \hbar/2 & -\lambda \end{vmatrix} = \lambda^2 - \frac{\hbar^2}{4} = 0 \allowbreak\quad\Rightarrow\quad \lambda = \pm\frac{\hbar}{2} .
+$$
+
+Langs $x$ gir målingen også bare $\pm\hbar/2$, som den må, siden ingen retning er spesiell for spinnet.
+Du finner egenspinorene fra ${S_x\chi = \pm(\hbar/2)\chi}$. $S_x$ bytter om komponentene, så
+likningen sier at de to komponentene er like (for $+\hbar/2$) eller motsatte (for $-\hbar/2$). For $S_y$
+er den nederste komponenten $i$ eller $-i$ ganger den øverste:
+
+<Formula tex={"\\chi_\\pm^{(x)} = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ \\pm1 \\end{pmatrix}, \\allowbreak\\qquad \\chi_\\pm^{(y)} = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ \\pm i \\end{pmatrix}"} caption={"Egenspinorene til $S_x$ og $S_y$ med egenverdiene $\\pm\\hbar/2$. Eksamensoppgaver skriver også $\\chi_\\pm^x$."} />
+
+Sannsynligheten for et utfall er absoluttkvadratet av komponenten langs egenspinoren, for eksempel
+${|\chi_+^{(x)\dagger}\chi|^2}$. Med ${\chi = (a_+, a_-)^T}$ blir det
+
+$$
+P\bigl(S_x = \pm\tfrac{\hbar}{2}\bigr) = \tfrac12\,|a_+ \pm a_-|^2, \allowbreak\qquad P\bigl(S_y = \pm\tfrac{\hbar}{2}\bigr) = \tfrac12\,|a_+ \mp ia_-|^2 .
+$$
+
+Spinn opp har ${a_+ = 1}$ og ${a_- = 0}$, så målingen av $S_x$ gir $\hbar/2$ og $-\hbar/2$ med
+sannsynlighet ½ hver.
 
 <Simulation
-  src="/sims/stern-gerlach.js"
-  title="Tre Stern–Gerlach-magneter etter hverandre"
-  caption="Magnet 1 og 3 måler $S_z$, og magnet 2 måler langs $\hat n$ med vinkelen $\theta$ fra $z$-aksen. Magnet 1 stopper spinn ned, og magnet 2 slipper bare én utgang videre. Hver magnet sender atomet ut øverst ved $+\hbar/2$ og nederst ved $-\hbar/2$, prosentene er sannsynligheten for hver utgang for et atom som kommer inn i magneten, og pilene viser aksene sett langs strålen, med $z$ opp og $x$ til høyre."
+  src="/sims/sg-tre-magneter.js"
+  title="Tre magneter etter hverandre"
+  host="dom"
   height={320}
+  caption="Sølvatomer gjennom tre Stern–Gerlach-magneter, sett fra siden og tegnet skjematisk. Sirkelen over hver magnet viser aksen den måler langs, sett langs strålen med $z$ opp og $x$ til høyre. A stopper atomene fra utgang −, og C tar imot atomene fra utgang + i B. Bredden på en stråle er hvor mange atomer den har, og tallet ved + og − er andelen av atomene som gikk inn i magneten."
 />
 
-<Video
-  id="https://www.youtube.com/watch?v=cd2Ua9dKEl8"
-  title="What is Spin? | Quantum Mechanics"
-  channel="Looking Glass Universe"
-  duration="10:17"
-  caption="Stern–Gerlach-eksperimentet, hvordan spinnet oppfører seg når det måles, og hva spinn egentlig er."
-  number={1}
-/>
+Simuleringen har tre magneter etter hverandre. A måler $S_z$ og slipper bare spinn opp videre. B kan
+dreies om strålen, og C måler $S_z$ igjen. Med B dreid 90° måler B $S_x$, og halvparten av atomene
+kommer ut av hver utgang. C deler atomene fra utgang + i to like store deler, selv om A bare slapp
+gjennom spinn opp. Målingen i B satte atomene i $\chi_+^{(x)}$, og der er ${|a_\pm|^2 = \tfrac12}$.
+Sett vinkelen for B til 0°. Da måler B $S_z$ igjen, og alle atomene kommer ut av utgang + i B og
+utgang + i C.
 
-<Example title="Spinnretningen til en spinor">
+En måling setter spinnet i egentilstanden for verdien som ble målt, og verdien av $S_z$ som A fant, er
+ikke lenger skarp etter B. $S_x$ og $S_z$ kommuterer ikke, så de kan ikke ha skarpe verdier samtidig.
 
-En spinn-½-partikkel er i tilstanden
+<Callout title="En måling setter tilstanden">
 
-$$
-\chi = \frac{1}{\sqrt6}\begin{pmatrix} 1 + i \\ 2 \end{pmatrix}.
-$$
+Spinnet målt langs en akse gir $\pm\hbar/2$, og spinnet står etterpå i egentilstanden for verdien.
+Sannsynligheten er absoluttkvadratet av komponenten langs egenspinoren, ${\tfrac12|a_+ \pm a_-|^2}$
+langs $x$.
 
-Finn sannsynlighetene for $\pm\hbar/2$ når $S_z$ og når $S_x$ måles, og finn
-spinnretningen.
+</Callout>
+
+<Example title="Sannsynligheter langs tre akser">
+
+Et elektron er i spinntilstanden ${\chi = \tfrac{1}{\sqrt6}\,(1 + i,\ 2)^T}$. Finn sannsynlighetene for
+$\pm\hbar/2$ når du måler $S_z$, $S_x$ eller $S_y$.
 
 <Solution>
 
-For $S_z$ er sannsynlighetene $|a_+|^2 = |1 + i|^2/6 = \tfrac13$ og
-$|a_-|^2 = 4/6 = \tfrac23$. For $S_x$ gir $\tfrac12|a_+ \pm a_-|^2$
+Langs $z$ er sannsynlighetene kvadratene av komponentene:
 
 $$
-P_+^{(x)} = \frac{|3 + i|^2}{12} = \frac56, \allowbreak\qquad P_-^{(x)} = \frac{|{-1} + i|^2}{12} = \frac16 .
+P_z(+) = \frac{|1 + i|^2}{6} = \frac{2}{6} = \frac13, \allowbreak\qquad P_z(-) = \frac{4}{6} = \frac23 .
 $$
 
-Spinnretningen: $a_+^*a_- = (1 - i)\cdot 2/6 = (1 - i)/3$, så
+Langs $x$ er de ${\tfrac12|a_+ \pm a_-|^2}$:
 
 $$
-\langle\vec S\rangle = \hbar\Bigl(\frac13, -\frac13, \frac12\Bigl(\frac13 - \frac23\Bigr)\Bigr) \allowbreak = \frac{\hbar}{6}\,(2, -2, -1).
+P_x(+) = \frac{|3 + i|^2}{12} = \frac{10}{12} = \frac56, \allowbreak\qquad P_x(-) = \frac{|-1 + i|^2}{12} = \frac{2}{12} = \frac16 .
 $$
 
-Lengden er $\tfrac\hbar6\sqrt{4 + 4 + 1} = \tfrac\hbar2$, som for enhver
-spinor. Vinkelen med $z$-aksen er $\cos\theta = -\tfrac13$, og
-$\cos^2\tfrac\theta2 = \tfrac12(1 + \cos\theta) = \tfrac13$ stemmer med
-$P(S_z = +\hbar/2)$.
+Langs $y$ er de ${\tfrac12|a_+ \mp ia_-|^2}$:
 
-<Answer>$P(S_z = \pm\hbar/2) = \tfrac13, \tfrac23$; $P(S_x = \pm\hbar/2) = \tfrac56, \tfrac16$; $\langle\vec S\rangle = \tfrac{\hbar}{6}(2, -2, -1)$</Answer>
+$$
+P_y(+) = \frac{|1 + i - 2i|^2}{12} = \frac{2}{12} = \frac16, \allowbreak\qquad P_y(-) = \frac{|1 + 3i|^2}{12} = \frac{10}{12} = \frac56 .
+$$
+
+Langs hver akse er summen 1.
+
+<Answer>
+
+$S_z$: $\tfrac13$ og $\tfrac23$. $S_x$: $\tfrac56$ og $\tfrac16$. $S_y$: $\tfrac16$ og $\tfrac56$.
+
+</Answer>
 
 </Solution>
 
 </Example>
 
-<Example label="Eksamensoppgave" title="Hvilken egenspinor?">
+<Example label="Eksamensoppgave" title="Hvilken egenspinor">
 <ExamRef id="2025-des" task="1 g" />
 
-g) Consider that the initial spin state is
-$\chi = A\begin{pmatrix} 3 - i \\ 2 \end{pmatrix}$.
+g) Consider that the initial spin state is $\chi = A\begin{pmatrix} 3 - i \\ 2 \end{pmatrix}$.
 
 <Quiz
   question={"Which eigenspinor leads to the corresponding eigenvalue $-\\frac{\\hbar}{2}$ with a probability $P = \\frac{5}{14}$?"}
   options={[
-    "$\\chi_+^z = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$",
-    "$\\chi_-^x = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$",
-    "$\\chi_+^y = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ i \\end{pmatrix}$",
-    "$\\chi_-^z = \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}$",
-    "$\\chi_-^y = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ -i \\end{pmatrix}$"
+    "$\\chi^z_+ = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$",
+    "$\\chi^x_- = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$",
+    "$\\chi^y_+ = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ i \\end{pmatrix}$",
+    "$\\chi^z_- = \\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}$",
+    "$\\chi^y_- = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ -i \\end{pmatrix}$"
   ]}
   answer={4}
-  explanation={"Normeringen gir $|A|^2(10 + 4) = 1$, altså $A = 1/\\sqrt{14}$. Sannsynligheten for $-\\hbar/2$ er $|\\chi_-^\\dagger\\chi|^2$. For $S_z$ er den $4/14$, for $S_x$ er den $|3 - i - 2|^2/28 = 2/28$, og for $S_y$ er den $|3 - i + 2i|^2/28 = |3 + i|^2/28 = 5/14$. A og C hører til egenverdien $+\\hbar/2$."}
+  explanation={"Normeringen gir ${|A|^2(|3 - i|^2 + 4) = 14|A|^2 = 1}$. $\\chi^z_+$ og $\\chi^y_+$ hører til $+\\hbar/2$. For de tre andre er sannsynligheten absoluttkvadratet av komponenten langs egenspinoren: $\\chi^z_-$ gir ${4/14}$, $\\chi^x_-$ gir ${\\tfrac12|3 - i - 2|^2/14 = 1/14}$, og $\\chi^y_-$ gir ${\\tfrac12|3 - i + 2i|^2/14 = 5/14}$. Braen til $\\chi^y_-$ er ${(1,\\ +i)/\\sqrt2}$, så den nederste komponenten av $\\chi$ ganges med $+i$."}
 />
 
 </Example>
 
-## Elektron i magnetfelt
+## Spinnretningen
 
-Et elektron i ro i feltet $\vec B = B_0\hat z$ har Hamiltonoperatoren
+<ExamText>
 
-$$
-\hat H = -\vec\mu_s\cdot\vec B = -\gamma_e B_0 S_z = \omega_L S_z ,
-$$
+Forventningsverdiene er ${\langle S_i\rangle = \chi^\dagger S_i\chi}$, og
+${\langle S_x\rangle + i\langle S_y\rangle = \langle S_+\rangle = \hbar a_+^*a_-}$. Med halve vinkler i
+spinoren har spinnretningen polarvinkel $\theta$ og asimut $\varphi$: lengdene av komponentene gir
+vinkelen mot $z$-aksen, og den relative fasen gir retningen rundt den. En måling av
+${\hat n\cdot\vec S}$ gir $+\hbar/2$ hver gang, fordi forventningsverdien
+${\hat n\cdot\langle\vec S\rangle = \hbar/2}$ er den største verdien en måling kan gi. Halve vinkelen i
+${\cos^2(\Theta/2)}$ kommer av at spinn opp og spinn ned er motsatt rettet, men ortogonale. Retningen til
+selve $\vec S$ er ingen observabel, fordi komponentene ikke kommuterer.
 
-der Larmor-frekvensen er $\omega_L = -\gamma_e B_0 = g_e eB_0/2m_e$.
+</ExamText>
 
-$\hat H$ er diagonal, med energien $E_\pm = \pm\hbar\omega_L/2$ for $\chi_\pm$.
-Spinn ned har lavest energi, fordi $\vec\mu_s$ da peker langs feltet. Hver
-komponent får sin egen fase, og løsningen av
-$i\hbar\,\partial\chi/\partial t = H\chi$ er
-
-$$
-\chi(t) = \begin{pmatrix} a_+e^{-i\omega_L t/2} \\ a_-e^{i\omega_L t/2} \end{pmatrix}.
-$$
-
-Produktet $a_+^*a_-$ får faktoren $e^{i\omega_L t}$, og formlene for
-spinnretningen gir
+Et atom fra utgang + i B, med B dreid 90°, har spinn opp langs $x$. Spinoren $\chi_+^{(x)}$ har like
+store komponenter, og det har $\chi_-^{(x)}$ og $\chi_+^{(y)}$ også, men de peker andre veier.
+Retningen ligger i forventningsverdiene av de tre komponentene av spinnet. Forventningsverdien av en
+spinnkomponent regnes ut med fullstendighetsrelasjonen satt inn på begge sider av operatoren:
 
 $$
-\begin{aligned}
-\langle S_x\rangle + i\langle S_y\rangle &= \hbar\,a_+^*a_-\,e^{i\omega_L t}, \\
-\langle S_z\rangle &= \tfrac{\hbar}{2}\bigl(|a_+|^2 - |a_-|^2\bigr).
-\end{aligned}
+\langle S_z\rangle = \langle\chi|S_z|\chi\rangle = \sum_{m,n}\langle\chi|m\rangle\langle m|S_z|n\rangle\langle n|\chi\rangle \allowbreak = \chi^\dagger S_z\chi .
 $$
 
-$\langle S_z\rangle$ er konstant, mens fasen til
-$\langle S_x\rangle + i\langle S_y\rangle$ øker med $\omega_L t$. Sett fra
-spissen av $\vec B$ går $(\langle S_x\rangle, \langle S_y\rangle)$ derfor
-mot klokka rundt $z$-aksen med vinkelfrekvensen $\omega_L$. Spinnretningen
-preseserer rundt feltet med Larmor-frekvensen, slik et klassisk magnetisk
-moment gjør. Tidsderiverten av $\langle S_x\rangle + i\langle S_y\rangle$ er
-$i\omega_L$ ganger den selv, så
-$d\langle S_x\rangle/dt = -\omega_L\langle S_y\rangle$ og
-$d\langle S_y\rangle/dt = \omega_L\langle S_x\rangle$. Med $\langle S_z\rangle$
-konstant samles komponentene i den samme likningen som for $\vec L$, der
-$\vec\omega_L = -\gamma_e\vec B$ peker langs feltet fordi $\gamma_e < 0$:
+Med matrisene blir det
 
-<Formula tex={"\\frac{d\\langle\\vec S\\rangle}{dt} = \\vec\\omega_L\\times\\langle\\vec S\\rangle, \\allowbreak\\qquad \\vec\\omega_L = -\\gamma_e\\vec B"} caption={"Larmor-presesjon av spinnretningen for elektronet."} />
+$$
+\langle S_z\rangle = \frac{\hbar}{2}\bigl(|a_+|^2 - |a_-|^2\bigr), \allowbreak\qquad \langle S_x\rangle + i\langle S_y\rangle = \hbar\,a_+^*a_- .
+$$
 
-I $\chi_+$ og $\chi_-$ er $a_+^*a_- = 0$. Da er
-$\langle S_x\rangle = \langle S_y\rangle = 0$, og spinnretningen ligger
-stille langs $z$-aksen. Presesjonen krever en superposisjon av de to
-energiegentilstandene, og vinkelfrekvensen er $\omega_L = (E_+ - E_-)/\hbar$.
-For $B_0 = 1$ T er
-$\omega_L = 1{,}76\cdot10^{11}\ \text{s}^{-1}$, en frekvens på 28 GHz.
+Den andre formelen kommer av at ${\langle S_x\rangle + i\langle S_y\rangle = \langle S_+\rangle}$, og $S_+$
+har bare elementet $\hbar$ i rad $\uparrow$ og kolonne $\downarrow$, så
+${\langle S_+\rangle = \hbar\,a_+^*a_-}$.
 
-<Callout title="Larmor-presesjon av spinnet">
-I feltet $B_0\hat z$ er $\langle S_z\rangle$ konstant, og spinnretningen preseserer mot klokka rundt feltet, sett fra spissen av $\vec B$, med $\omega_L = g_e eB_0/2m_e$. I $\chi_+$ og $\chi_-$ ligger spinnretningen stille langs $z$-aksen.
+Vektoren ${\langle\vec S\rangle = \langle S_x\rangle\hat x + \langle S_y\rangle\hat y + \langle S_z\rangle\hat z}$
+er <Term name="Spinnretning">spinnretningen</Term>. For spinn opp er den ${(\hbar/2)\hat z}$, for
+$\chi_+^{(x)}$ er den ${(\hbar/2)\hat x}$, og for $\chi_+^{(y)}$ er den ${(\hbar/2)\hat y}$.
+
+En felles fase på begge komponentene endrer ingen sannsynlighet og ingen forventningsverdi, så $a_+$
+kan velges reell og ikke negativ. Normeringen lar deg da skrive ${a_+ = \cos\frac\theta2}$ og
+${a_- = e^{i\varphi}\sin\frac\theta2}$ med ${0 \le \theta \le \pi}$. Formlene over gir
+
+$$
+\langle S_z\rangle = \frac{\hbar}{2}\Bigl(\cos^2\frac\theta2 - \sin^2\frac\theta2\Bigr) = \frac{\hbar}{2}\cos\theta, \allowbreak\qquad \hbar\,a_+^*a_- = \hbar\cos\frac\theta2\sin\frac\theta2\,e^{i\varphi} = \frac{\hbar}{2}\sin\theta\,e^{i\varphi} .
+$$
+
+Halve vinkler i spinoren gir altså hele vinkler i spinnretningen:
+
+<Formula tex={"\\chi = \\begin{pmatrix} \\cos\\frac\\theta2 \\\\ e^{i\\varphi}\\sin\\frac\\theta2 \\end{pmatrix}, \\allowbreak\\qquad \\langle\\vec S\\rangle = \\frac{\\hbar}{2}\\,\\hat n"} caption={"Enhver spinor, med en felles fase tatt ut, og spinnretningen den har, med $\\hat n = (\\sin\\theta\\cos\\varphi, \\sin\\theta\\sin\\varphi, \\cos\\theta)$. $\\varphi$ er fasen til $a_-$ i forhold til $a_+$."} />
+
+Spinnretningen har lengden $\hbar/2$ og danner vinkelen $\theta$ med $z$-aksen. Lengdene av
+komponentene bestemmer vinkelen mot $z$-aksen, og fasen $\varphi$ mellom dem bestemmer retningen rundt
+$z$-aksen.
+
+<Simulation
+  src="/sims/spinor-retning.js"
+  title="Spinoren og spinnretningen"
+  host="dom"
+  height={400}
+  caption="Til venstre eller øverst er komponentene $a_+$ og $a_-$ av spinoren tegnet som piler i det komplekse planet, inne i sirkelen med radius 1. Til høyre eller nederst er spinnretningen $\langle\vec S\rangle/(\hbar/2)$ en pil i en kule med radius 1, med skyggen i $xy$-planet. Feltet er $B_0\hat z$ når det er slått på, og da går tiden. Farten er ikke i skala."
+/>
+
+Sett ${\theta = 90^\circ}$ og ${\varphi = 0}$. Pilene for $a_+$ og $a_-$ er like lange og peker samme
+vei, og spinnretningen er langs $x$. Sett ${\varphi = 90^\circ}$. Pilen for $a_-$ er dreid en kvart
+omgang, og spinnretningen er dreid til $y$. Med ${\varphi = 180^\circ}$ peker den langs $-x$. I alle
+tre er komponentene like lange, så $S_z$ gir $\pm\hbar/2$ med ½ hver. Bare den relative fasen skiller
+dem.
+
+Mål komponenten ${\hat n\cdot\vec S}$ langs spinnretningen. Forventningsverdien er
+${\hat n\cdot\langle\vec S\rangle = \hbar/2}$, den største verdien en måling kan gi, så hver måling gir
+$+\hbar/2$. Spinoren er altså egenspinoren til ${\hat n\cdot\vec S}$ med egenverdien $+\hbar/2$, og
+enhver spinn-½-tilstand er spinn opp langs spinnretningen. Måles spinnet langs $z$, er sannsynligheten
+for $+\hbar/2$ lik ${|a_+|^2 = \cos^2(\theta/2)}$. Ingen akse er spesiell, så langs en måleakse som
+danner vinkelen $\Theta$ med spinnretningen, er sannsynligheten ${\cos^2(\Theta/2)}$.
+
+<Derivation title="Spinoren er spinn opp langs $\hat n$">
+
+Med ${\vec S = (\hbar/2)\vec\sigma}$ og komponentene av $\hat n$ er
+
+$$
+\hat n\cdot\vec S = \frac{\hbar}{2}\bigl(n_x\sigma_x + n_y\sigma_y + n_z\sigma_z\bigr) = \frac{\hbar}{2}\begin{pmatrix} \cos\theta & e^{-i\varphi}\sin\theta \\ e^{i\varphi}\sin\theta & -\cos\theta \end{pmatrix} .
+$$
+
+Gang med spinoren. Den øverste raden gir
+${\cos\theta\cos\frac\theta2 + \sin\theta\sin\frac\theta2 = \cos(\theta - \frac\theta2) = \cos\frac\theta2}$,
+og den nederste gir
+${e^{i\varphi}\bigl(\sin\theta\cos\frac\theta2 - \cos\theta\sin\frac\theta2\bigr) = e^{i\varphi}\sin\frac\theta2}$.
+Altså er
+
+$$
+\hat n\cdot\vec S\,\chi = \frac{\hbar}{2}\,\chi .
+$$
+
+</Derivation>
+
+I simuleringen «Tre magneter etter hverandre», sett vinkelen for B til 60°. Atomene som går inn i B,
+har spinn opp langs $z$, 60° fra aksen til B, så 75 % kommer ut av utgang +, fordi
+${\cos^2 30^\circ = \tfrac34}$.
+De som kommer ut der, har spinn opp langs aksen til B, og C finner spinn opp langs $z$ hos 75 % av dem.
+
+Halve vinkelen kommer av at spinn opp og spinn ned peker motsatt vei og likevel er ortogonale
+tilstander, og med ${\Theta = 180^\circ}$ er ${\cos^2 90^\circ = 0}$. Sett ${\theta = 180^\circ}$ i
+simuleringen «Spinoren og spinnretningen». Pilen for $a_+$ forsvinner, fordi spinn ned ikke har noen
+komponent langs spinn opp, og spinnretningen peker langs $-z$.
+
+Spinnretningen er en forventningsverdi. Langs $\hat n$ gir en måling $+\hbar/2$ med sikkerhet, men
+langs enhver annen akse enn $\pm\hat n$ er utfallet tilfeldig. Lengden av spinnet er
+${\sqrt{s(s+1)}\,\hbar = \tfrac{\sqrt3}{2}\hbar}$, større enn $\hbar/2$. Retningen til selve $\vec S$ er ingen
+observabel, fordi komponentene ikke kommuterer og ikke kan være skarpe samtidig. Pilen i simuleringen
+tegner forventningsverdien.
+
+<Callout title="Spinn opp langs spinnretningen">
+
+Enhver spinn-½-tilstand er spinn opp langs spinnretningen ${\langle\vec S\rangle = (\hbar/2)\hat n}$.
+Måles spinnet langs en akse som danner vinkelen $\Theta$ med $\hat n$, er sannsynligheten for
+$+\hbar/2$ lik ${\cos^2(\Theta/2)}$.
+
 </Callout>
 
-<Example label="Eksamensoppgave" title="Spinn i et magnetfelt">
-<ExamRef id="2023-des" task="3 a–c" />
+<SelfCheck question={"Et elektron er i spinntilstanden ${\\chi = \\tfrac13\\,(1 - 2i,\\ 2)^T}$. Finn spinnretningen."}>
 
-Consider a spin $\frac12$ particle in a constant magnetic field
-$\mathbf B = B\hat e_z$, described by the Hamiltonian
+Komponentene er ${a_+ = (1 - 2i)/3}$ og ${a_- = 2/3}$. Da er
 
 $$
-\hat H = -\frac{2\mu_B B}{\hbar}\hat S_z, \qquad (5)
+\langle S_x\rangle + i\langle S_y\rangle = \hbar\,a_+^*a_- = \hbar\,\frac{(1 + 2i)\cdot2}{9} = \frac{\hbar}{2}\Bigl(\frac49 + \frac89\,i\Bigr),
 $$
 
-where $\hat S_z$ is the operator for the $z$-component of the spin, and
-$\mu_B$ is the Bohr magneton.
+og ${\langle S_z\rangle = \tfrac{\hbar}{2}\bigl(\tfrac59 - \tfrac49\bigr) = \tfrac{\hbar}{2}\cdot\tfrac19}$.
+Spinnretningen er ${\tfrac{\hbar}{2}\cdot\tfrac19(4,\ 8,\ 1)}$, og ${4^2 + 8^2 + 1^2 = 81}$, så lengden
+er $\hbar/2$, som den må være.
 
-a) Solve the time-dependent Schrödinger equation to find the two
-eigenenergies and eigenstates of the system. You are free to use either
-abstract spin state vectors or spin spinors. *Hint:* The Pauli matrices are
-given in the formula sheet.
+</SelfCheck>
 
-b) At time $t = 0$, the spin is measured to be in the state
+## Spinn i et magnetfelt
 
-$$
-|\chi\rangle = \frac{1}{\sqrt3}|{\uparrow}\rangle - \sqrt{\frac23}\,i|{\downarrow}\rangle \quad\allowbreak\Leftrightarrow\quad \chi = \frac{1}{\sqrt3}\begin{pmatrix} 1 \\ -i\sqrt2 \end{pmatrix}, \enspace (6)
-$$
+<ExamText>
 
-where $|{\uparrow}\rangle$ and $|{\downarrow}\rangle$ are the states with spin
-up and down with respect to the $z$ direction. Calculate the spin and energy
-expectation values $\langle\mathbf S\rangle$ and $\langle H\rangle$ for this
-state.
+Et elektron i ro har ${\hat H = -\vec\mu_s\cdot\vec B = -\gamma_eB_0S_z}$, så egentilstandene er
+$\chi_\pm$ med ${E_\pm = \pm\hbar\omega_L/2}$. Spinn ned er lavest fordi momentet da peker langs feltet.
+Hver komponent får fasen ${e^{-iE_\pm t/\hbar}}$, så lengdene står fast og den relative fasen vokser
+med ${\omega_Lt}$. En egentilstand av energien får bare en felles fase og står stille. Tidsutviklingen
+til forventningsverdien gir ${d\langle\vec S\rangle/dt = \vec\omega_L\times\langle\vec S\rangle}$, den
+klassiske likningen. En partikkel med moment langs spinnet, ${\gamma > 0}$, går rundt den andre veien.
 
-c) What is the spin state at times $t > 0$?
+</ExamText>
 
-<Solution>
+For et elektron i ro i feltet ${\vec B = B_0\hat z}$ er det bare spinnet som kan endre seg, og energien
+er ${\hat H = -\vec\mu_s\cdot\vec B = -\gamma_eB_0S_z}$. Med ${\omega_L = -\gamma_eB_0}$, som er positiv
+fordi ${\gamma_e < 0}$, er
 
-a) Med $\hat S_z = \tfrac\hbar2\sigma_z$ er $\hat H = -\mu_B B\,\sigma_z$,
-som er diagonal. Settes $\chi\,e^{-iEt/\hbar}$ inn i
-$i\hbar\,\partial\chi/\partial t = \hat H\chi$, står egenverdilikningen
-$\hat H\chi = E\chi$ igjen, med løsningene $E_+ = -\mu_B B$ for $\chi_+$ og
-$E_- = +\mu_B B$ for $\chi_-$. Fortegnet i $\hat H$ er motsatt av
-elektronets $\omega_L S_z$, så her har spinn opp lavest energi.
+<Formula tex={"\\hat H = \\omega_LS_z, \\allowbreak\\qquad \\omega_L = \\frac{g_eeB_0}{2m_e}"} caption={"Et elektron i feltet $B_0\\hat z$. $\\omega_L$ er Larmor-frekvensen."} />
 
-b) Her er $a_+ = 1/\sqrt3$ og $a_- = -i\sqrt2/\sqrt3$, så
-$a_+^*a_- = -i\sqrt2/3$. Med $\langle S_x\rangle = \hbar\,\mathrm{Re}(a_+^*a_-)$
-og $\langle S_y\rangle = \hbar\,\mathrm{Im}(a_+^*a_-)$ er
+$\hat H$ er proporsjonal med $S_z$, så egentilstandene er $\chi_\pm$, med energiene
+${E_\pm = \pm\hbar\omega_L/2}$. Spinn ned har lavest energi, fordi momentet til elektronet peker
+motsatt av spinnet, og for spinn ned peker det opp, langs feltet.
+
+$\hat H$ avhenger ikke av tiden, så hver egentilstand får sin fasefaktor ${e^{-iE_\pm t/\hbar}}$:
 
 $$
-\langle S_x\rangle = 0, \allowbreak\quad \langle S_y\rangle = -\frac{\sqrt2}{3}\hbar, \allowbreak\quad \langle S_z\rangle = \frac\hbar2\Bigl(\frac13 - \frac23\Bigr) = -\frac\hbar6 .
+\chi(t) = a_+\chi_+e^{-i\omega_Lt/2} + a_-\chi_-e^{i\omega_Lt/2} = \begin{pmatrix} a_+e^{-i\omega_Lt/2} \\ a_-e^{i\omega_Lt/2} \end{pmatrix} .
 $$
 
-Ingen enkeltmåling av $S_z$ gir $-\hbar/6$. Den gir $+\hbar/2$ med
-sannsynlighet $\tfrac13$ og $-\hbar/2$ med sannsynlighet $\tfrac23$, og
-$-\hbar/6$ er gjennomsnittet.
-
-Energien: $\langle H\rangle = -(2\mu_B B/\hbar)\langle S_z\rangle = \mu_B B/3$.
-Kontroll: $\tfrac13 E_+ + \tfrac23 E_- = \mu_B B/3$.
-
-c) Hver komponent får fasen $e^{-iE_\pm t/\hbar}$:
+Lengdene ${|a_\pm|}$ står fast, så vinkelen $\theta$ mellom spinnretningen og feltet er den samme hele
+tiden. Fasen til $a_-$ i forhold til $a_+$ vokser med ${\omega_Lt}$, og den relative fasen er asimuten
+til spinnretningen:
 
 $$
-\chi(t) = \tfrac{1}{\sqrt3}\begin{pmatrix} e^{i\mu_B Bt/\hbar} \\ -i\sqrt2\,e^{-i\mu_B Bt/\hbar} \end{pmatrix}.
+\varphi(t) = \varphi_0 + \omega_Lt .
 $$
 
-<Answer>a) $E_\pm = \mp\mu_B B$ med $\chi_\pm$. b) $\langle\mathbf S\rangle = -\tfrac\hbar6(2\sqrt2\,\hat e_y + \hat e_z)$, $\langle H\rangle = \mu_B B/3$. c) $\chi(t) = \tfrac{1}{\sqrt3}\bigl(e^{i\mu_B Bt/\hbar}, -i\sqrt2\,e^{-i\mu_B Bt/\hbar}\bigr)^T$</Answer>
+Spinnretningen går altså rundt feltet med vinkelfrekvensen $\omega_L$, mot klokka sett fra spissen av
+$\vec B$. Bevegelsen er Larmor-presesjonen til et klassisk moment med ${\gamma = \gamma_e}$, og
+${\vec\omega_L = -\gamma_e\vec B}$ peker langs feltet fordi ${\gamma_e < 0}$. I et felt på 1 T er
+${\omega_L = 1{,}76\cdot10^{11}\ \text{s}^{-1}}$, så spinnretningen går rundt 28 milliarder ganger i
+sekundet.
 
-</Solution>
+Trykk «Slå på feltet» i simuleringen «Spinoren og spinnretningen», med ${\theta = 90^\circ}$. Pilen for
+$a_+$ dreier med klokka og pilen for $a_-$ mot klokka, like fort, så vinkelen $\varphi$ mellom dem
+vokser jevnt. Spinnretningen går rundt ekvator, mot klokka sett ovenfra. Sett ${\theta = 0}$. Pilen for
+$a_+$ dreier fortsatt, men spinnretningen står stille langs $z$. En egentilstand av energien får bare en
+felles fase, og den endrer ingen sannsynlighet.
 
-</Example>
+<Callout title="Spinnet går rundt feltet">
 
-<Example label="Eksamensoppgave" title="Spinnet etter en halv omdreining">
+I feltet ${B_0\hat z}$ har spinn ned lavest energi. Den relative fasen mellom $a_+$ og $a_-$ vokser med
+${\omega_Lt}$, så spinnretningen går rundt feltet med fast vinkel, mot klokka sett fra spissen av
+$\vec B$.
+
+</Callout>
+
+<Derivation title="Forventningsverdien følger den klassiske likningen">
+
+Tidsutviklingen til en forventningsverdi er ${d\langle F\rangle/dt = (i/\hbar)\langle[\hat H, F]\rangle}$.
+Med ${\hat H = \omega_LS_z}$ og kommutatorene ${[S_z, S_x] = i\hbar S_y}$ og ${[S_z, S_y] = -i\hbar S_x}$
+er
+
+$$
+\frac{d\langle S_x\rangle}{dt} = \frac{i\omega_L}{\hbar}\,i\hbar\langle S_y\rangle = -\omega_L\langle S_y\rangle, \allowbreak\qquad \frac{d\langle S_y\rangle}{dt} = \omega_L\langle S_x\rangle, \allowbreak\qquad \frac{d\langle S_z\rangle}{dt} = 0 .
+$$
+
+Likningene er komponentene av
+
+$$
+\frac{d\langle\vec S\rangle}{dt} = \vec\omega_L\times\langle\vec S\rangle, \allowbreak\qquad \vec\omega_L = \omega_L\hat z = -\gamma_e\vec B ,
+$$
+
+den samme likningen som for et klassisk moment.
+
+</Derivation>
+
+<Example label="Eksamensoppgave" title="Spinnet i feltet langs z">
 <ExamRef id="2025-des" task="1 n–o" />
 
-n) At time $t = 0$, a particle with spin $\frac12$ is measured to be in the
-spin state
+n) At time $t = 0$, a particle with spin $\frac12$ is measured to be in the spin state
 
 $$
 \chi(t = 0) = \frac{1}{\sqrt2}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad (13)
@@ -526,7 +736,7 @@ H = \hbar\omega\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}. \qquad (14)
 $$
 
 <Quiz
-  question={"What is $\\chi(t)$, that is, the spin state of the particle at time $t \\geq 0$?"}
+  question={"What is $\\chi(t)$, that is, the spin state of the particle at time $t \\ge 0$?"}
   options={[
     "$\\chi(t) = \\frac{1}{\\sqrt2}\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$",
     "$\\chi(t) = \\begin{pmatrix} e^{-i\\omega t} \\\\ 0 \\end{pmatrix}$",
@@ -535,11 +745,11 @@ $$
     "$\\chi(t) = \\frac{1}{\\sqrt2}\\begin{pmatrix} e^{-i\\omega t} \\\\ e^{i\\omega t} \\end{pmatrix}$"
   ]}
   answer={4}
-  explanation={"$H$ er diagonal med $E_\\pm = \\pm\\hbar\\omega$, så komponentene får fasene $e^{\\mp i\\omega t}$, og $\\chi(t) = \\tfrac{1}{\\sqrt2}(e^{-i\\omega t}, e^{i\\omega t})^T$. D har fortegnene byttet om, og B og C mister den ene komponenten."}
+  explanation={"$H$ er diagonal, så egentilstandene er $\\chi_\\pm$ med ${E_\\pm = \\pm\\hbar\\omega}$, og hver komponent får fasefaktoren ${e^{-iE_\\pm t/\\hbar} = e^{\\mp i\\omega t}}$: ${e^{-i\\omega t}}$ øverst og ${e^{i\\omega t}}$ nederst. Spinoren med fortegnene byttet går feil vei, starttilstanden uten faser har ingen tidsutvikling, og de to med én komponent er energiegentilstander, som starttilstanden ikke er."}
 />
 
-o) Again, consider the particle described by the Hamiltonian in Eq. (14),
-measured to be in the spin state in Eq. (13) at $t = 0$.
+o) Again, consider the particle described by the Hamiltonian in Eq. (14), measured to be in the spin
+state in Eq. (13) at $t = 0$.
 
 <Quiz
   question={"Assuming no measurements have been made since $t = 0$, which of the following statements is true?"}
@@ -551,50 +761,144 @@ measured to be in the spin state in Eq. (13) at $t = 0$.
     "If you measure the energy of the particle, you lose all information about the spin state of the particle."
   ]}
   answer={1}
-  explanation={"Ved $t = \\pi/2\\omega$ er $\\chi = \\tfrac{1}{\\sqrt2}(-i, i)^T = -i\\,\\chi_-^{(x)}$, en egentilstand for $S_x$ med egenverdien $-\\hbar/2$. Spinnretningen starter langs $x$ og dreier rundt $z$-aksen med $(E_+ - E_-)/\\hbar = 2\\omega$, så den har gått en halv omdreining. A gjelder bare ved $t = 0$, og ved $t = \\pi/2\\omega$ er tilstanden ingen egentilstand for $S_y$. Sannsynlighetene for $S_y$ kan alltid regnes ut, og etter en energimåling er spinnet i $\\chi_+$ eller $\\chi_-$, som er kjente tilstander."}
+  explanation={"${H = \\hbar\\omega\\sigma_z = 2\\omega S_z}$, så Larmor-frekvensen er $2\\omega$, og den relative fasen vokser med ${2\\omega t}$. Spinnretningen starter langs $+x$ og har gått en halv omdreining ved ${t = \\pi/2\\omega}$. Da er ${\\chi = \\tfrac{1}{\\sqrt2}(-i,\\ i)^T = -i\\,\\chi_-^{(x)}}$, så $S_x$ gir $-\\hbar/2$ med sikkerhet. ${S_x = \\hbar/2}$ med sikkerhet gjelder bare ved ${t = 0}$. Langs $y$ kan sannsynlighetene regnes ut, og ved ${t = \\pi/2\\omega}$ er de ½ hver, så ingenting er garantert der. En energimåling setter spinnet i $\\chi_+$ eller $\\chi_-$, og da er spinntilstanden kjent."}
 />
 
 </Example>
 
-## Sjekk deg selv
+<Example label="Eksamensoppgave" title="Larmor-presesjon med heve- og senkeoperatorer">
+<ExamRef id="2024-aug-kont" task="5 a–c" />
 
-<Quiz
-  question={"Et atom har $l = 1$ og spinn null. I hvor mange stråler splitter en Stern–Gerlach-magnet en stråle av slike atomer?"}
-  options={[
-    "$1$",
-    "$2$",
-    "$3$",
-    "En sammenhengende stripe"
-  ]}
-  answer={2}
-  explanation={"$\\mu_z = -\\mu_B m$ med $m = -1, 0, 1$ gir tre stråler, og atomene med $m = 0$ går rett fram. Et heltallig $l$ gir alltid et oddetall stråler, og derfor krevde de to strålene for sølv spinn ½."}
-/>
-
-<SelfCheck question={"Et atom kommer ut av strålen for $S_x = +\\hbar/2$ og går inn i en magnet som måler langs $\\hat n$ i $xz$-planet, $60^\\circ$ fra $z$-aksen. Hvor stor er sannsynligheten for $+\\hbar/2$?"}>
-
-Spinnretningen er $\hat x$, så det er vinkelen mellom $\hat x$ og $\hat n$
-som inngår i $\cos^2\tfrac\theta2$. Med
-$\hat n = (\sin 60^\circ, 0, \cos 60^\circ)$ er
-$\hat x\cdot\hat n = \sin 60^\circ = \cos 30^\circ$, så vinkelen er
-$30^\circ$, og
+a) A spin-$\frac12$ particle is subject to a static magnetic field with strength $B_0$, described by
+the Hamiltonian
 
 $$
-P(+\hbar/2) = \cos^2 15^\circ = \tfrac12\bigl(1 + \cos 30^\circ\bigr) \allowbreak = \frac{2 + \sqrt3}{4} \approx 0{,}93 .
+\hat H_0 = -\frac{2\mu_B}{\hbar}B_0\hat S_z. \qquad (4)
 $$
 
-Den samme verdien får du som $|\chi_+^{(n)\dagger}\chi_+^{(x)}|^2$ med
-$\chi_+^{(n)} = (\cos 30^\circ, \sin 30^\circ)^T$. Brukes $\cos^2 30^\circ = 0{,}75$,
-er halvvinkelen glemt.
+Given that the eigenstates of the $z$-component of the spin operator, $\hat S_z$, satisfy
 
-</SelfCheck>
+$$
+\hat S_z|{\uparrow}\rangle = +\frac{\hbar}{2}|{\uparrow}\rangle, \qquad (5\text{a})
+$$
+
+$$
+\hat S_z|{\downarrow}\rangle = -\frac{\hbar}{2}|{\downarrow}\rangle, \qquad (5\text{b})
+$$
+
+write down the energy eigenstates and eigenenergies of the system.
+
+b) A general, normalized spin state for a spin-$\frac12$ particle can be written
+
+$$
+|\chi\rangle = \cos\alpha|{\uparrow}\rangle + e^{i\phi}\sin\alpha|{\downarrow}\rangle, \qquad (6)
+$$
+
+where $\alpha$ and $\phi$ are real numbers. Calculate the expectation values $\langle S_z\rangle$ and
+$\langle H_0\rangle$ using Eqs. (4) and (5). For what values of $\alpha$ and $\phi$ is the state
+$|\chi\rangle$ an energy eigenstate of the system?
+
+c) At time $t = 0$ the particle is measured to be in the state
+$|\psi(t = 0)\rangle = \bigl(|{\uparrow}\rangle + e^{i\phi}|{\downarrow}\rangle\bigr)/\sqrt2$.
+Assuming that no other measurement is made, the state at $t > 0$ is given by
+
+$$
+|\psi(t)\rangle = \frac{e^{i\mu_BB_0t/\hbar}}{\sqrt2}|{\uparrow}\rangle + \frac{e^{i\phi - i\mu_BB_0t/\hbar}}{\sqrt2}|{\downarrow}\rangle. \qquad (7)
+$$
+
+Use Eq. (7) and the definitions of the spin-$\frac12$ ladder operators,
+
+$$
+\hat S_\pm = \hat S_x \pm i\hat S_y, \qquad (8)
+$$
+
+where $\hat S_{x(y)}$ is the $x$ ($y$) component of the spin operator, to show that the expectation
+values for the spin components at times $t > 0$ are
+
+$$
+\begin{aligned}
+\langle S_x\rangle(t) &= \frac{\hbar}{2}\cos(\phi - 2\mu_BB_0t/\hbar), \\
+\langle S_y\rangle(t) &= \frac{\hbar}{2}\sin(\phi - 2\mu_BB_0t/\hbar), \\
+\langle S_z\rangle(t) &= 0.
+\end{aligned}
+$$
+
+Which physical effect does this describe?
+
+*Hint:* Operating with the ladder operators on the eigenstates of $\hat S_z$ gives
+
+$$
+\hat S_+|{\uparrow}\rangle = \hat S_-|{\downarrow}\rangle = 0, \qquad (9\text{a})
+$$
+
+$$
+\hat S_+|{\downarrow}\rangle = \hbar|{\uparrow}\rangle, \qquad (9\text{b})
+$$
+
+$$
+\hat S_-|{\uparrow}\rangle = \hbar|{\downarrow}\rangle. \qquad (9\text{c})
+$$
+
+<Solution>
+
+a) $\hat H_0$ er proporsjonal med $\hat S_z$, så egentilstandene til $\hat S_z$ er energiegentilstander:
+
+$$
+\hat H_0|{\uparrow}\rangle = -\mu_BB_0|{\uparrow}\rangle, \allowbreak\qquad \hat H_0|{\downarrow}\rangle = +\mu_BB_0|{\downarrow}\rangle .
+$$
+
+Her har spinn opp lavest energi, fordi $\hat H_0$ har motsatt fortegn av ${\omega_LS_z}$ for et elektron
+i feltet $B_0\hat z$.
+
+b) Med ${a_+ = \cos\alpha}$ og ${a_- = e^{i\phi}\sin\alpha}$ er
+
+$$
+\langle S_z\rangle = \frac{\hbar}{2}\bigl(\cos^2\alpha - \sin^2\alpha\bigr) = \frac{\hbar}{2}\cos2\alpha, \allowbreak\qquad \langle H_0\rangle = -\frac{2\mu_BB_0}{\hbar}\langle S_z\rangle = -\mu_BB_0\cos2\alpha .
+$$
+
+Tilstanden er en energiegentilstand når den bare har én av komponentene, altså når ${\cos\alpha = 0}$
+eller ${\sin\alpha = 0}$: ${\alpha = n\pi/2}$ med heltallig $n$, og $\phi$ er vilkårlig. Sammenlignet
+med spinoren med vinklene $\theta$ og $\varphi$ er ${\alpha = \theta/2}$ og ${\phi = \varphi}$.
+
+c) ${\hat S_+|\psi\rangle}$ tar bare med leddet med $|{\downarrow}\rangle$, som (9b) sender til
+${\hbar|{\uparrow}\rangle}$, så
+
+$$
+\langle\hat S_+\rangle = \hbar\,a_+^*a_- = \hbar\cdot\frac{e^{-i\mu_BB_0t/\hbar}}{\sqrt2}\cdot\frac{e^{i\phi - i\mu_BB_0t/\hbar}}{\sqrt2} = \frac{\hbar}{2}\,e^{i(\phi - 2\mu_BB_0t/\hbar)} .
+$$
+
+$\langle S_x\rangle$ og $\langle S_y\rangle$ er reelle, og ${\langle\hat S_+\rangle = \langle S_x\rangle + i\langle S_y\rangle}$,
+så realdelen og imaginærdelen gir de to første uttrykkene. ${|a_+|^2 = |a_-|^2 = \tfrac12}$ gir
+${\langle S_z\rangle = 0}$.
+
+<Answer>
+
+a) $|{\uparrow}\rangle$ med $-\mu_BB_0$ og $|{\downarrow}\rangle$ med $+\mu_BB_0$. b)
+${\langle S_z\rangle = \tfrac{\hbar}{2}\cos2\alpha}$, ${\langle H_0\rangle = -\mu_BB_0\cos2\alpha}$,
+energiegentilstand for ${\alpha = n\pi/2}$ og alle $\phi$. c) Larmor-presesjon: spinnretningen ligger i
+$xy$-planet og går rundt $z$-aksen med vinkelfrekvensen $2\mu_BB_0/\hbar$, med klokka sett fra $+z$,
+fordi den relative fasen ${\phi - 2\mu_BB_0t/\hbar}$ minker.
+
+</Answer>
+
+</Solution>
+
+</Example>
 
 <KeyTakeaways>
 
-- Et magnetisk moment $\vec\mu = \gamma\vec L$ har energien $-\vec\mu\cdot\vec B$. I et homogent felt preseserer det med Larmor-frekvensen $|\gamma|B$, og i et inhomogent felt virker kraften $\nabla(\vec\mu\cdot\vec B)$.
-- Stern–Gerlach-eksperimentet splitter sølvatomer i to stråler. Et heltallig $l$ gir et oddetall, så elektronet har spinn $s = \tfrac12$, med $\vec\mu_s = -g_e(e/2m_e)\vec S$ og $g_e \approx 2$.
-- For spinn ½ er tilstanden en spinor $\chi = (a_+, a_-)^T$, og $\vec S = (\hbar/2)\vec\sigma$ med Paulimatrisene, der $\sigma_i\sigma_j = \delta_{ij}\mathbb{1} + i\sum_k\varepsilon_{ijk}\sigma_k$.
-- Langs enhver akse gir en måling $\pm\hbar/2$. Sannsynligheten er $|\chi_\pm^\dagger\chi|^2$ med egenspinoren for aksen, for $S_x$ altså $\tfrac12|a_+ \pm a_-|^2$.
-- Enhver spinor er spinn opp langs spinnretningen $\hat n$, med $\langle\vec S\rangle = \tfrac\hbar2\hat n$. Langs en akse med vinkelen $\theta$ fra $\hat n$ er sannsynligheten for $+\hbar/2$ lik $\cos^2\tfrac\theta2$.
-- I feltet $B_0\hat z$ er $\hat H = \omega_L S_z$ med $\omega_L = g_e eB_0/2m_e$, og $\langle\vec S\rangle$ preseserer rundt feltet med $\omega_L$.
+- En dreieimpuls gir et magnetisk moment ${\vec\mu = \gamma\vec L}$. I et homogent felt går
+  dreieimpulsen rundt feltet med ${\vec\omega_L = -\gamma\vec B}$, og i et inhomogent felt virker i
+  tillegg kraften ${\nabla(\vec\mu\cdot\vec B)}$.
+- Stern–Gerlach-magneten avbøyer atomene etter $\mu_z$. Sølvatomer, med ${l = 0}$, gir to striper, så
+  elektronet har spinn ${s = \tfrac12}$ med ${S_z = \pm\hbar/2}$ og momentet ${\vec\mu_s = \gamma_e\vec S}$,
+  ${g_e \approx 2}$. Spinnet kommer ikke av at elektronet roterer.
+- En spinntilstand er spinoren ${(a_+, a_-)^T}$, og spinnoperatorene er ${\vec S = (\hbar/2)\vec\sigma}$.
+- Langs enhver akse gir en måling $\pm\hbar/2$. Sannsynligheten er absoluttkvadratet av komponenten langs
+  egenspinoren, og målingen setter spinnet i egentilstanden.
+- Enhver tilstand er spinn opp langs spinnretningen ${\langle\vec S\rangle = (\hbar/2)\hat n}$, og
+  sannsynligheten for $+\hbar/2$ langs en akse er $\cos^2$ av halve vinkelen mellom dem.
+- I feltet ${B_0\hat z}$ er ${E_\pm = \pm\hbar\omega_L/2}$. Den relative fasen mellom $a_+$ og $a_-$
+  vokser med ${\omega_Lt}$, så spinnretningen går rundt feltet som et klassisk moment.
 
 </KeyTakeaways>

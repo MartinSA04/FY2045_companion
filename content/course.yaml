@@ -333,12 +333,12 @@ formulas:
     label: "Egenspinorene til $S_x$ og $S_y$ med egenverdiene $\\pm\\hbar/2$. Sannsynligheten for $S_x = \\pm\\hbar/2$ er $\\tfrac12|a_+ \\pm a_-|^2$."
     section: "Spinn"
   - id: spinn-langs-n
-    tex: "\\chi_+^{(n)} = \\begin{pmatrix} \\cos\\frac\\theta2 \\\\ e^{i\\varphi}\\sin\\frac\\theta2 \\end{pmatrix}, \\allowbreak\\quad \\langle\\vec S\\rangle = \\dfrac{\\hbar}{2}\\,\\hat n"
-    label: "Spinn opp langs $\\hat n = (\\sin\\theta\\cos\\varphi, \\sin\\theta\\sin\\varphi, \\cos\\theta)$. Måles $S_z$, er sannsynligheten for $+\\hbar/2$ lik $\\cos^2(\\theta/2)$."
+    tex: "\\chi = \\begin{pmatrix} \\cos\\frac\\theta2 \\\\ e^{i\\varphi}\\sin\\frac\\theta2 \\end{pmatrix}, \\allowbreak\\quad \\langle\\vec S\\rangle = \\dfrac{\\hbar}{2}\\,\\hat n"
+    label: "Enhver spinor, med en felles fase tatt ut, er spinn opp langs $\\hat n = (\\sin\\theta\\cos\\varphi, \\sin\\theta\\sin\\varphi, \\cos\\theta)$. Måles spinnet langs en akse som danner vinkelen $\\Theta$ med $\\hat n$, er sannsynligheten for $+\\hbar/2$ lik $\\cos^2(\\Theta/2)$."
     section: "Spinn"
   - id: spinn-i-magnetfelt
     tex: "\\hat H = \\omega_L S_z, \\allowbreak\\quad \\omega_L = \\dfrac{g_e eB_0}{2m_e}, \\allowbreak\\quad \\chi(t) = \\begin{pmatrix} a_+e^{-i\\omega_L t/2} \\\\ a_-e^{i\\omega_L t/2} \\end{pmatrix}"
-    label: "Et elektron i feltet $B_0\\hat z$. Spinnretningen preseserer rundt feltet med vinkelfrekvensen $\\omega_L$."
+    label: "Et elektron i feltet $B_0\\hat z$. Spinnretningen går rundt feltet med vinkelfrekvensen $\\omega_L$, mot klokka sett fra spissen av feltet."
     section: "Spinn"
 
   - id: to-partikler-uten-vekselvirkning
@@ -452,7 +452,8 @@ symbols:
   - { tex: "s", meaning: "Spinnkvantetallet, med egenverdien $\\hbar^2 s(s+1)$ for $S^2$", section: "Spinn", term: "Spinn", note: "$s = \\tfrac12$ for elektronet, protonet og nøytronet. Kvantetallet til $S_z$ er $m$, hos noen $m_s$." }
   - { tex: "|{\\uparrow}\\rangle,\\allowbreak\\ |{\\downarrow}\\rangle", meaning: "Spinn opp og spinn ned langs $z$-aksen", section: "Spinn", formula: spinor, note: "Som spinorer $\\chi_+ = (1, 0)^T$ og $\\chi_- = (0, 1)^T$." }
   - { tex: "\\chi,\\allowbreak\\ a_\\pm", meaning: "Spinoren og komponentene av den, amplitudene for $S_z = \\pm\\hbar/2$", section: "Spinn", term: "Spinor", formula: spinor, note: "Ikke senkeoperatoren $a$. I Stern–Gerlach-feltet er $a$ feltgradienten." }
-  - { tex: "\\chi_\\pm^{(x)},\\allowbreak\\ \\chi_\\pm^{(y)},\\allowbreak\\ \\chi_+^{(n)}", meaning: "Egenspinorene til $S_x$, $S_y$ og $S_n = \\hat n\\cdot\\vec S$", section: "Spinn", formula: egenspinorer-x-y, note: "Eksamensoppgaver skriver også $\\chi_\\pm^x$." }
+  - { tex: "a", meaning: "Hvor raskt feltet i Stern–Gerlach-magneten blir sterkere oppover, $-\\partial B_z/\\partial z$", unit: "T/m", section: "Spinn", formula: stern-gerlach-kraft, note: "10 T/cm i eksperimentet fra 1922. Ikke komponentene $a_\\pm$ av spinoren." }
+  - { tex: "\\chi_\\pm^{(x)},\\allowbreak\\ \\chi_\\pm^{(y)}", meaning: "Egenspinorene til $S_x$ og $S_y$", section: "Spinn", formula: egenspinorer-x-y, note: "Eksamensoppgaver skriver også $\\chi_\\pm^x$." }
   - { tex: "\\vec\\sigma", meaning: "Paulimatrisene $(\\sigma_x, \\sigma_y, \\sigma_z)$", section: "Spinn", term: "Paulimatrisene", formula: paulimatrisene, note: "Dimensjonsløse, med $\\vec S = (\\hbar/2)\\vec\\sigma$. Eksamensoppgaver bruker også $\\sigma_A$ for standardavviket til $A$." }
   - { tex: "\\vec\\mu", meaning: "Magnetisk moment", unit: "J/T", section: "Spinn", term: "Magnetisk moment", formula: magnetisk-moment, note: "$\\vec\\mu_L$ for banebevegelsen, $\\vec\\mu_s$ for spinnet." }
   - { tex: "\\gamma,\\allowbreak\\ \\gamma_e", meaning: "Det gyromagnetiske forholdet", unit: "C/kg", section: "Spinn", term: "Gyromagnetisk forhold", formula: magnetisk-moment, note: "$\\gamma = q/2m$ for banebevegelse, $\\gamma_e = -g_ee/2m_e$ for elektronspinnet." }
@@ -461,7 +462,7 @@ symbols:
   - { tex: "q", meaning: "Ladningen til partikkelen", unit: "C", section: "Spinn", formula: magnetisk-moment, note: "$q = -e$ for elektronet." }
   - { tex: "\\vec B,\\allowbreak\\ B_0", meaning: "Magnetfeltet og styrken av det", unit: "T", section: "Spinn", formula: spinn-i-magnetfelt, note: "I Stern–Gerlach-magneten er $B_0$ den homogene delen av feltet." }
   - { tex: "\\omega_L", meaning: "Larmor-frekvensen", unit: "s⁻¹", section: "Spinn", term: "Larmor-presesjon", formula: larmor-presesjon, note: "$|\\gamma|B$. For elektronspinnet er den $g_eeB/2m_e = 1{,}76\\cdot10^{11}\\ \\text{s}^{-1}$ ved 1 T. Ikke oscillatorens $\\omega$." }
-  - { tex: "\\hat n,\\allowbreak\\ \\theta,\\allowbreak\\ \\varphi", meaning: "Enhetsvektoren langs en måleakse og vinklene som angir den", section: "Spinn", formula: spinn-langs-n, note: "$\\hat n = (\\sin\\theta\\cos\\varphi, \\sin\\theta\\sin\\varphi, \\cos\\theta)$, de samme vinklene som i kulekoordinater." }
+  - { tex: "\\hat n,\\allowbreak\\ \\theta,\\allowbreak\\ \\varphi", meaning: "Enhetsvektoren langs spinnretningen og vinklene som angir den", section: "Spinn", formula: spinn-langs-n, note: "$\\hat n = (\\sin\\theta\\cos\\varphi, \\sin\\theta\\sin\\varphi, \\cos\\theta)$, de samme vinklene som i kulekoordinater." }
   # ── Identiske partikler og tredimensjonal boks ──
   - { tex: "\\vec r_1,\\allowbreak\\ \\vec r_2", meaning: "Koordinatene til partikkel 1 og partikkel 2", section: "Identiske partikler og tredimensjonal boks", formula: ombyttingssymmetri, note: "I én dimensjon $x_1$ og $x_2$." }
   - { tex: "\\psi_a,\\allowbreak\\ \\psi_b", meaning: "Énpartikkeltilstandene til to partikler", section: "Identiske partikler og tredimensjonal boks", term: "Énpartikkeltilstand", formula: to-partikler-uten-vekselvirkning, note: "Ikke spinorkomponentene $a_\\pm$." }
@@ -638,10 +639,10 @@ glossary:
     definition: "Det dimensjonsløse tallet $g$ i $\\vec\\mu = g\\,(q/2m)\\,\\vec J$, også kalt gyromagnetisk faktor. $g = 1$ for banedreieimpuls og $g_e = 2{,}0023$ for elektronspinnet."
     section: "Spinn"
   - term: "Bohr-magneton"
-    definition: "$\\mu_B = e\\hbar/2m_e = 5{,}79\\cdot10^{-5}$ eV/T, størrelsen på magnetiske momenter i atomer."
+    definition: "$\\mu_B = e\\hbar/2m_e = 5{,}79\\cdot10^{-5}$ eV/T, størrelsesordenen til magnetiske momenter i atomer."
     section: "Spinn"
   - term: "Larmor-presesjon"
-    definition: "Et magnetisk moment i et homogent felt dreier rundt feltet med fast vinkel mot det og vinkelfrekvensen $\\omega_L = |\\gamma|B$. For elektronspinnet preseserer forventningsverdien $\\langle\\vec S\\rangle$ mot klokka sett fra spissen av $\\vec B$, og en energiegentilstand preseserer ikke."
+    definition: "En dreieimpuls med et magnetisk moment går rundt et homogent felt med fast vinkel mot det og vinkelfrekvensen $\\omega_L = |\\gamma|B$, fordi dreiemomentet står vinkelrett på dreieimpulsen. For elektronspinnet går spinnretningen $\\langle\\vec S\\rangle$ rundt mot klokka sett fra spissen av $\\vec B$, og en energiegentilstand står stille."
     section: "Spinn"
   - term: "Stern–Gerlach-eksperimentet"
     definition: "En stråle av sølvatomer sendes gjennom et inhomogent magnetfelt, som avbøyer hvert atom etter $\\mu_z$. Strålen deles i to, og det viser at elektronet har spinn $\\tfrac12$."
