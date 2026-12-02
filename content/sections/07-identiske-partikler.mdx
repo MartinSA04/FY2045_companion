@@ -1,0 +1,663 @@
+---
+order: 7
+title: "Identiske partikler"
+summary: "To partikler i én bølgefunksjon: hvorfor identiske partikler er symmetriske bosoner eller antisymmetriske fermioner, Pauliprinsippet og Slater-determinanten, utvekslingskraften som samler bosoner og holder fermioner fra hverandre, og romdelen og spinndelen for to elektroner."
+importance: core
+updated: 2026-12-02
+---
+
+I et forsøk publisert i 2007 holdt forskere i Nederland og Frankrike en sky av helium-4-atomer i en
+magnetisk felle og kjølte den ned til en halv mikrokelvin. Atomene i skya var i samme spinntilstand. Så
+slo forskerne av fella, og atomene falt 63 cm ned på en detektor som registrerer enkeltatomer, med tid og
+sted. Atomene vekselvirker nesten ikke med hverandre, så de skulle falle uavhengig av hverandre. Likevel
+traff de oftere nær hverandre, innenfor rundt en halv millimeter, enn uavhengige atomer ville gjort. Så
+gjentok gruppen forsøket med helium-3 i den samme fella og ved den samme temperaturen. Helium-3-atomene
+traff sjeldnere nær hverandre.
+
+De to isotopene har samme kjemi. Forskjellen som teller her, er spinnet: et helium-4-atom har heltallig
+spinn, et helium-3-atom halvtallig. Når to partikler er helt like, kan ingen måling si hvilken som er
+hvilken, og da må bølgefunksjonen for paret enten være uforandret eller skifte fortegn når partiklene
+bytter plass. Partikler med heltallig spinn følger den første regelen, partikler med halvtallig spinn
+den andre. Den første regelen gjør det mer sannsynlig enn for uavhengige partikler å finne to partikler
+på samme sted. Den andre gjør det umulig for to partikler i samme spinntilstand, og den gir også
+Pauliprinsippet.
+
+<LearningGoals>
+
+- Skrive bølgefunksjonen for to partikler og finne de stasjonære tilstandene og energiene når
+  partiklene ikke vekselvirker.
+- Forklare hvorfor bølgefunksjonen for identiske partikler er symmetrisk eller antisymmetrisk, og sette
+  opp tilstanden for to bosoner og for to fermioner.
+- Utlede Pauliprinsippet og skrive tilstanden for flere fermioner som en Slater-determinant.
+- Forklare utvekslingskraften og regne ut $\langle(x_1 - x_2)^2\rangle$ for skjelnbare partikler,
+  bosoner og fermioner.
+- Sette sammen romdelen og spinndelen for to elektroner og finne de laveste tilstandene i en boks.
+
+</LearningGoals>
+
+<ExamText>
+
+Identiske partikler kan ikke skilles, så $|\Psi|^2$ er uforandret når to partikler bytter plass, og
+$\Psi$ selv er symmetrisk for bosoner, som har heltallig spinn, og antisymmetrisk for fermioner, som
+har halvtallig spinn. Antisymmetrien gir Pauliprinsippet. Den gjør også at to fermioner i samme
+spinntilstand aldri er på samme sted, mens to bosoner i forskjellige tilstander er der dobbelt så ofte
+som skjelnbare partikler i de samme tilstandene.
+
+</ExamText>
+
+## To partikler
+
+<ExamText>
+
+To partikler har én bølgefunksjon ${\Psi(\vec r_1, \vec r_2, t)}$, og
+${|\Psi|^2\,d^3r_1\,d^3r_2}$ er sannsynligheten for å finne partikkel 1 i $d^3r_1$ og partikkel 2 i
+$d^3r_2$. Hamiltonoperatoren har en kinetisk energi for hver partikkel, og når partiklene ikke
+vekselvirker, er potensialet også en sum. Da virker hver del av $\hat H$ bare på koordinatene til sin
+partikkel og ser den andre faktoren i produktet som en konstant. For skjelnbare partikler er
+${\psi_b(\vec r_1)\,\psi_a(\vec r_2)}$ en annen tilstand med samme energi. En sum av produkter som ikke
+kan skrives som ett produkt, er sammenfiltret: ingen av partiklene har en tilstand for seg selv.
+
+</ExamText>
+
+Ta to partikler i en boks med bredde $L$, uten noen vekselvirkning mellom dem. Hver av dem har de
+stasjonære tilstandene til én partikkel i boksen, ${\psi_n(x) = \sqrt{2/L}\,\sin(n\pi x/L)}$ med
+energien ${E_n = Kn^2}$, der ${K = \pi^2\hbar^2/2mL^2}$ er den laveste energien. For to partikler er
+tilstanden én bølgefunksjon av begge posisjonene, ${\Psi(x_1, x_2, t)}$. Sannsynligheten for at en
+måling finner partikkel 1 mellom $x_1$ og ${x_1 + dx_1}$ og samtidig partikkel 2 mellom $x_2$ og
+${x_2 + dx_2}$, er
+
+$$
+|\Psi(x_1, x_2, t)|^2\,dx_1\,dx_2 .
+$$
+
+En måling av begge posisjonene gir altså et par ${(x_1, x_2)}$, et punkt i et kvadrat med sider $L$.
+Simuleringen tegner boksen med nivåene, og bølgefunksjonen over dette kvadratet.
+
+<Simulation
+  src="/sims/to-partikler.js"
+  title="To partikler i en boks"
+  host="dom"
+  height={400}
+  caption="Boksen viser de fire laveste nivåene, tegnet i høyde etter energien, med $\psi_n$ skissert på hvert nivå. Prikkene er partiklene. Kvadratet viser den stasjonære bølgefunksjonen $\psi(x_1, x_2)$ for ${0 \le x_1, x_2 \le L}$, og jo sterkere fargen er, jo større er $|\psi|^2$, på samme skala for de tre partikkeltypene. ${K = \pi^2\hbar^2/2mL^2}$."
+/>
+
+Simuleringen starter med skjelnbare partikler: partikkel 1 i nivå 1 og partikkel 2 i nivå 2.
+Bølgefunksjonen er produktet ${\psi_1(x_1)\,\psi_2(x_2)}$. Langs $x_1$ har den formen til $\psi_1$, én
+bue, og langs $x_2$ formen til $\psi_2$, som skifter fortegn midt i boksen. Kvadratet har derfor ett
+område der ${x_2 < L/2}$ og ett med motsatt fortegn der ${x_2 > L/2}$.
+
+Produktet er en stasjonær tilstand fordi $\hat H$ deler seg i én del for hver partikkel når partiklene
+ikke vekselvirker. For to partikler med masse $m$ er
+
+$$
+\hat H = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x_1^2} - \frac{\hbar^2}{2m}\frac{\partial^2}{\partial x_2^2} + V(x_1, x_2) .
+$$
+
+De kinetiske leddene er alltid ett for hver partikkel. Når partiklene ikke vekselvirker, er også
+potensialet en sum, ${V(x_1, x_2) = V(x_1) + V(x_2)}$, her veggene i boksen for hver av dem. Da deler
+$\hat H$ seg i ${\hat H_1 + \hat H_2}$, der $\hat H_1$ bare inneholder $x_1$. La $\psi_a$ og $\psi_b$ være
+stasjonære tilstander for én partikkel, ${\hat H_1\psi_a(x_1) = E_a\,\psi_a(x_1)}$ og
+${\hat H_2\psi_b(x_2) = E_b\,\psi_b(x_2)}$. Virker $\hat H_1$ på ${\psi_a(x_1)\,\psi_b(x_2)}$, er
+${\psi_b(x_2)}$ en konstant faktor, og resultatet er ${E_a\,\psi_a(x_1)\,\psi_b(x_2)}$. $\hat H_2$ gir
+$E_b$ på samme måte, så
+
+$$
+\hat H\,\psi_a(x_1)\,\psi_b(x_2) = (E_a + E_b)\,\psi_a(x_1)\,\psi_b(x_2) .
+$$
+
+Partikkel 1 er i <Term name="Énpartikkeltilstand">énpartikkeltilstanden</Term> $a$ og partikkel 2 i $b$.
+I tre dimensjoner gjelder det samme, med $\nabla_1^2$ og $\nabla_2^2$ i stedet for de andrederiverte:
+
+<Formula tex={"\\hat H = \\hat H_1 + \\hat H_2, \\allowbreak\\quad \\psi = \\psi_a(\\vec r_1)\\,\\psi_b(\\vec r_2), \\allowbreak\\quad E = E_a + E_b"} caption={"To partikler uten vekselvirkning. Partikkel 1 er i énpartikkeltilstanden $a$ og partikkel 2 i $b$."} />
+
+I boksen er energien ${E = K(n_1^2 + n_2^2)}$, og med nivå 1 og 2 er den $5K$.
+
+Dra partikkel 1 opp til nivå 2 og partikkel 2 ned til nivå 1. Energien er fortsatt $5K$, men kvadratet
+er speilet om diagonalen ${x_1 = x_2}$, og fortegnet skifter nå ved ${x_1 = L/2}$. Diagonalen er
+punktene der partiklene er på samme sted. Å speile kvadratet om den er å bytte $x_1$ og $x_2$, altså å
+bytte om partiklene. For skjelnbare partikler er ${\psi_1(x_1)\,\psi_2(x_2)}$ og
+${\psi_2(x_1)\,\psi_1(x_2)}$ to forskjellige tilstander med samme energi, så nivået $5K$ er dobbelt
+degenerert.
+
+En sum av to slike produkter er også en tilstand, for eksempel
+
+$$
+\Psi = \tfrac35\,\psi_a(x_1)\,\psi_b(x_2) + \tfrac45\,\psi_c(x_1)\,\psi_d(x_2)
+$$
+
+med fire forskjellige énpartikkeltilstander. Den kan ikke skrives som ett produkt, så ingen av
+partiklene har en tilstand for seg selv. En måling som finner partikkel 1 i tilstand $a$, setter
+partikkel 2 i tilstand $b$. En slik tilstand er <Term name="Sammenfiltret tilstand">sammenfiltret</Term>.
+
+<Callout title="To partikler, én bølgefunksjon">
+
+Bølgefunksjonen for to partikler avhenger av begge posisjonene. Uten vekselvirkning er produktet
+${\psi_a(\vec r_1)\,\psi_b(\vec r_2)}$ en stasjonær tilstand, og energiene adderes.
+
+</Callout>
+
+## Bosoner og fermioner
+
+<ExamText>
+
+Ingen måling kan skille to identiske partikler, så
+${|\Psi(\vec r_1, \vec r_2)|^2 = |\Psi(\vec r_2, \vec r_1)|^2}$. Da er
+${\Psi(\vec r_2, \vec r_1) = e^{i\phi}\,\Psi(\vec r_1, \vec r_2)}$ med et fast tall $e^{i\phi}$ for
+partikkeltypen, og regelen brukt to ganger gir ${e^{2i\phi} = 1}$, så ${e^{i\phi} = \pm1}$. Det ene
+produktet ${\psi_a(\vec r_1)\,\psi_b(\vec r_2)}$ har ikke denne symmetrien, men summen eller differansen
+av de to rekkefølgene har det. Når partiklene er i samme spinntilstand, er spinnet det samme når de
+bytter plass, og kravet gjelder bølgefunksjonen av posisjonene alene.
+
+</ExamText>
+
+To elektroner er helt like: samme masse, samme ladning og samme spinn. I klassisk mekanikk kan du
+likevel følge hvert av dem langs banen og vite hvilket som er hvilket. I kvantemekanikken har
+partiklene ingen bane, bare en bølgefunksjon, og der bølgefunksjonene overlapper, kan ingen måling si
+hvilket elektron du fant. Tallene 1 og 2 er da bare navn på koordinatene. Sannsynligheten for å finne
+én partikkel i $x_1$ og én i $x_2$ kan ikke avhenge av hvilken du kalte 1:
+
+$$
+|\Psi(x_1, x_2)|^2 = |\Psi(x_2, x_1)|^2 .
+$$
+
+I kvadratet betyr kravet at $|\psi|^2$ er den samme når kvadratet speiles om diagonalen. Produktet
+${\psi_1(x_1)\,\psi_2(x_2)}$ oppfyller det ikke: $|\psi|^2$ er null langs linja ${x_2 = L/2}$, mens
+speilbildet er null langs ${x_1 = L/2}$. For identiske partikler er produktet ingen mulig tilstand.
+
+Når absoluttverdiene er like, kan bølgefunksjonene bare skille seg med en fase,
+${\Psi(x_2, x_1) = e^{i\phi}\,\Psi(x_1, x_2)}$. Tallet $e^{i\phi}$ er fast for partikkeltypen og
+avhenger ikke av $x_1$ og $x_2$, så den samme regelen gjelder med $x_1$ og $x_2$ byttet:
+${\Psi(x_1, x_2) = e^{i\phi}\,\Psi(x_2, x_1)}$. Sett den første likningen inn i den andre:
+
+$$
+\Psi(x_1, x_2) = e^{2i\phi}\,\Psi(x_1, x_2) \;\Rightarrow\; e^{2i\phi} = 1 \;\Rightarrow\; e^{i\phi} = \pm1 .
+$$
+
+Bølgefunksjonen er altså enten symmetrisk eller antisymmetrisk når to partikler bytter plass. Hvilken
+av de to reglene som gjelder, avgjøres av spinnet:
+
+<Statement kind="principle" name="Spinn og statistikk" id="spinn-og-statistikk">
+
+Identiske partikler med heltallig spinn er <Term name="Boson">bosoner</Term>, og bølgefunksjonen er
+symmetrisk: ${\Psi(2, 1) = \Psi(1, 2)}$. Identiske partikler med halvtallig spinn er
+<Term name="Fermion">fermioner</Term>, og bølgefunksjonen er antisymmetrisk: ${\Psi(2, 1) = -\Psi(1, 2)}$.
+Her står 1 for posisjonen og spinnet til partikkel 1, og 2 for partikkel 2.
+
+</Statement>
+
+Sammenhengen med spinnet kommer fra relativistisk kvantemekanikk, og her tas den som gitt. Elektroner,
+protoner og nøytroner har spinn ½ og er fermioner. Fotonet har spinn 1 og Higgs-partikkelen spinn 0, så
+de er bosoner. Et atom er et boson eller et fermion etter spinnet til hele atomet: helium-4 er et
+boson, helium-3 et fermion.
+
+Partiklene i boksen er i samme spinntilstand, for eksempel begge med spinn opp. Da er spinnet det samme
+når partiklene bytter plass, og kravet gjelder bølgefunksjonen av posisjonene alene. Hvordan spinnet
+kommer inn når elektronene har forskjellig spinn, står i avsnittet «Elektroner med spinn».
+
+Fra produktet kan du lage en tilstand som oppfyller kravet. Byttet om er produktet
+${\psi_b(x_1)\,\psi_a(x_2)}$. De to produktene er de to rekkefølgene partiklene kan ha i $a$ og $b$, og de
+har den samme energien ${E_a + E_b}$. Summen og differansen av dem er derfor også stasjonære tilstander
+med den energien. Summen er uforandret når $x_1$ og $x_2$ bytter plass, og differansen skifter fortegn:
+
+<Formula tex={"\\psi_\\pm = \\frac{1}{\\sqrt2}\\bigl[\\psi_a(\\vec r_1)\\,\\psi_b(\\vec r_2) \\allowbreak \\pm \\psi_b(\\vec r_1)\\,\\psi_a(\\vec r_2)\\bigr]"} caption={"To identiske partikler uten vekselvirkning i énpartikkeltilstandene $a \\ne b$: $\\psi_+$ for bosoner og $\\psi_-$ for fermioner i samme spinntilstand."} />
+
+De to leddene er ortogonale når ${a \ne b}$, så
+
+$$
+\iint\bigl|\psi_a(x_1)\,\psi_b(x_2) \pm \psi_b(x_1)\,\psi_a(x_2)\bigr|^2\,dx_1\,dx_2 = 1 + 1 = 2 ,
+$$
+
+og faktoren $1/\sqrt2$ gjør det til 1.
+
+Velg «Bosoner» i simuleringen, med partiklene i nivå 1 og 2. Partiklene er nå tegnet like og uten
+nummer. Kvadratet er symmetrisk om diagonalen: $\psi$ er positiv der begge partiklene er i venstre
+halvdel av boksen og negativ der begge er i høyre halvdel. Fortegnet skifter langs den andre diagonalen,
+${x_1 + x_2 = L}$, og der partiklene er i hver sin halvdel, er fargen svak. Velg «Fermioner». Nå skifter
+$\psi$ fortegn når kvadratet speiles om diagonalen, og langs selve diagonalen er $\psi$ null. Den sterke
+fargen ligger der partiklene er i hver sin halvdel.
+
+Dra den ene partikkelen opp til nivå 2 og den andre ned til nivå 1, og kvadratet er det samme som før.
+For identiske partikler er «partikkel 1 i $a$ og partikkel 2 i $b$» og det omvendte den samme
+tilstanden. Nivået $5K$, som var dobbelt degenerert for skjelnbare partikler, har én tilstand for
+bosoner og én for fermioner. Begge er sammenfiltret: én partikkel er i $a$ og én i $b$, men ingen av
+dem er i en bestemt énpartikkeltilstand.
+
+<Callout title="Summen eller differansen">
+
+Uten vekselvirkning er tilstanden summen (bosoner) eller differansen (fermioner) av de to
+rekkefølgene, delt på $\sqrt2$, og nivået som hadde to tilstander for skjelnbare partikler, har bare
+én.
+
+</Callout>
+
+<Quiz
+  question={"Hvilke partikler kan bølgefunksjonen ${\\Psi(x_1, x_2) = A\\,(x_1 - x_2)\\,e^{-(x_1^2 + x_2^2)/2b^2}}$ beskrive?"}
+  options={[
+    "Bare identiske bosoner",
+    "Identiske fermioner eller skjelnbare partikler",
+    "Bare skjelnbare partikler",
+    "Ingen partikler, fordi $\\Psi$ er null der $x_1 = x_2$"
+  ]}
+  answer={1}
+  explanation={"Bytter du $x_1$ og $x_2$, skifter ${x_1 - x_2}$ fortegn, mens eksponentialfaktoren er uforandret. $\\Psi$ er altså antisymmetrisk og kan beskrive to identiske fermioner i samme spinntilstand. Skjelnbare partikler har ikke noe symmetrikrav og kan ha denne bølgefunksjonen også. Bosoner trenger en symmetrisk funksjon, som ${(x_1 - x_2)^2}$ ville gitt. Nullpunktet på diagonalen er ikke noe hinder: en antisymmetrisk funksjon må være null der."}
+/>
+
+## Pauliprinsippet
+
+<ExamText>
+
+Med ${a = b}$ er de to leddene i $\psi_-$ like, og ${\psi_- = 0}$ overalt. En tilstand med to fermioner i
+samme énpartikkeltilstand ville vært uforandret når de bytter plass, og den eneste funksjonen som både
+er uforandret og skifter fortegn, er null. Bosoner har ingen slik grense. To partikler i boksen har
+grunntilstanden $2K$ som skjelnbare partikler eller bosoner og $5K$ som fermioner i samme spinntilstand.
+
+</ExamText>
+
+Legg begge partiklene i nivå 1 i simuleringen. For skjelnbare partikler og for bosoner er tilstanden
+${\psi_1(x_1)\,\psi_1(x_2)}$, med energien $2K$. For fermioner er kvadratet tomt. Med ${a = b}$ er de to
+leddene i $\psi_-$ det samme produktet,
+
+$$
+\psi_a(x_1)\,\psi_a(x_2) - \psi_a(x_1)\,\psi_a(x_2) = 0
+$$
+
+for alle $x_1$ og $x_2$, og en bølgefunksjon som er null overalt, er ingen tilstand.
+
+<Statement kind="principle" name="Pauliprinsippet" id="pauli">
+
+To identiske fermioner kan ikke være i samme énpartikkeltilstand.
+
+</Statement>
+
+Pauliprinsippet følger av antisymmetrien. En tilstand med to fermioner i samme énpartikkeltilstand ville
+vært uforandret når de bytter plass, og den eneste funksjonen som både er uforandret og skifter fortegn,
+er null. Bosoner har ingen slik grense, og et hvilket som helst antall kan være i samme tilstand. Svært
+mange bosoner i den laveste tilstanden er et Bose–Einstein-kondensat.
+
+Pauliprinsippet endrer grunntilstanden i boksen, selv om ingen kraft virker mellom partiklene:
+
+<Table
+  columns={["", "$2K$", "$5K$"]}
+  rows={[
+    ["Skjelnbare", "1", "2"],
+    ["Bosoner", "1", "1"],
+    ["Fermioner", "0", "1"],
+  ]}
+  caption="Antall tilstander med energien $2K$ (begge i nivå 1) og $5K$ (én i nivå 1 og én i nivå 2) for to partikler uten vekselvirkning i boksen. Fermionene er i samme spinntilstand."
+/>
+
+To fermioner i samme spinntilstand har grunntilstanden $5K$, fordi den ene må opp i nivå 2.
+
+<Example label="Eksamensoppgave" title="Pauliprinsippet">
+<ExamRef id="2025-aug-kont" task="2 b" />
+
+Give a short explanation (maximum 2-3 sentences) to the four questions below. You may use simple
+equations in your answers.
+
+b) What is the Pauli exclusion principle, and what is the reason behind it?
+
+<Solution>
+
+To identiske fermioner kan ikke være i samme énpartikkeltilstand. Grunnen er at bølgefunksjonen for
+identiske fermioner er antisymmetrisk: den skifter fortegn når to partikler bytter plass. Er begge i
+tilstand $a$, er de to leddene i ${\psi_a(1)\,\psi_b(2) - \psi_b(1)\,\psi_a(2)}$ like, og
+bølgefunksjonen er null.
+
+<Answer>To identiske fermioner kan ikke være i samme énpartikkeltilstand, fordi den antisymmetriske bølgefunksjonen da blir null.</Answer>
+
+</Solution>
+
+</Example>
+
+### Mange fermioner
+
+<ExamText>
+
+For $N$ fermioner uten vekselvirkning er tilstanden en Slater-determinant med énpartikkeltilstandene i
+radene og partiklene i kolonnene. Å bytte to partikler er å bytte to kolonner, så determinanten skifter
+fortegn, og to like tilstander gir to like rader, så determinanten er null. For ${N = 2}$ er den
+$\psi_-$.
+
+</ExamText>
+
+For tre eller flere fermioner trengs en bølgefunksjon som skifter fortegn når hvilke som helst to av
+dem bytter plass. En determinant gjør det, fordi den skifter fortegn når to kolonner bytter plass. Den
+heter <Term name="Slater-determinant">Slater-determinanten</Term>. Sett énpartikkeltilstandene
+$\psi_1, \dots, \psi_N$ i radene og partiklene i kolonnene, der $\psi_i(j)$ er $\psi_i$ med
+koordinatene til partikkel $j$. Indeksen nummererer her tilstandene og er ikke nivået i boksen.
+
+<Formula tex={"\\psi(1, \\dots, N) = \\frac{1}{\\sqrt{N!}}\\begin{vmatrix} \\psi_1(1) & \\psi_1(2) & \\cdots & \\psi_1(N) \\\\ \\psi_2(1) & \\psi_2(2) & \\cdots & \\psi_2(N) \\\\ \\vdots & \\vdots & & \\vdots \\\\ \\psi_N(1) & \\psi_N(2) & \\cdots & \\psi_N(N) \\end{vmatrix}"} caption={"Slater-determinanten for $N$ fermioner uten vekselvirkning i de ortonormale énpartikkeltilstandene $\\psi_1, \\dots, \\psi_N$."} />
+
+Å bytte partikkel $j$ og $k$ er å bytte to kolonner, så $\psi$ skifter fortegn. To like
+énpartikkeltilstander gir to like rader, og da er determinanten null: Pauliprinsippet følger av seg
+selv. Determinanten har $N!$ ledd, ett for hver måte å fordele partiklene på tilstandene, og
+$1/\sqrt{N!}$ normerer den. For ${N = 2}$, med tilstandene $a$ og $b$, er den $\psi_-$:
+
+$$
+\frac{1}{\sqrt2}\begin{vmatrix} \psi_a(1) & \psi_a(2) \\ \psi_b(1) & \psi_b(2) \end{vmatrix} = \frac{1}{\sqrt2}\bigl[\psi_a(1)\,\psi_b(2) - \psi_b(1)\,\psi_a(2)\bigr] .
+$$
+
+Slater-determinanten er en egenfunksjon av $\hat H$ bare når fermionene ikke vekselvirker.
+
+<Callout title="Slater-determinanten">
+
+Determinanten skifter fortegn når to partikler bytter plass, og den er null når to
+énpartikkeltilstander er like.
+
+</Callout>
+
+## Utvekslingskraften
+
+<ExamText>
+
+På diagonalen ${x_1 = x_2 = x}$ er de to leddene i $\psi_\pm$ like, så ${\psi_+ = \sqrt2\,\psi_a\psi_b}$ og
+${\psi_- = 0}$. De to rekkefølgene er to amplituder for det samme utfallet. De forsterker hverandre for
+bosoner og slukker hverandre for fermioner i samme spinntilstand. Kryssleddene gir leddet
+${\mp2|\langle x\rangle_{ab}|^2}$ i $\langle(x_1 - x_2)^2\rangle$, med
+${\langle x\rangle_{ab} = \int x\,\psi_a^*\psi_b\,dx}$, og partikler langt fra hverandre kan regnes som
+skjelnbare. Ingen kraft virker; forskjellen kommer av symmetrikravet.
+
+</ExamText>
+
+I simuleringen er $\psi$ for fermioner null langs diagonalen, og for bosoner er $|\psi|$ størst på
+diagonalen. På diagonalen er partiklene på samme sted, ${x_1 = x_2 = x}$, og der er de to leddene i
+$\psi_\pm$ det samme tallet, ${\psi_a(x)\,\psi_b(x)}$. Derfor er
+
+$$
+\psi_+(x, x) = \sqrt2\,\psi_a(x)\,\psi_b(x), \qquad \psi_-(x, x) = 0 .
+$$
+
+Sammenlign med to skjelnbare partikler, den ene i $a$ og den andre i $b$. Sannsynlighetstettheten for å
+finne begge i $x$ er ${|\psi_a(x)\,\psi_b(x)|^2}$, uansett hvilken av dem som er i $a$. For bosoner er
+tettheten der dobbelt så stor, og for fermioner er den null. Bytt mellom «Skjelnbare» og «Bosoner» i
+simuleringen, og fargen på diagonalen blir sterkere. De to rekkefølgene er to amplituder for det samme
+utfallet. For bosoner legges de sammen med samme fortegn og forsterker hverandre, og for fermioner med
+motsatt fortegn, så de slukker hverandre.
+
+Avstanden ${|x_1 - x_2|}$ er hvor langt punktet ${(x_1, x_2)}$ ligger fra diagonalen i kvadratet. Figur 1
+samler $|\psi|^2$ fra simuleringen etter denne avstanden, for partikler i nivå 1 og 2. Ved null avstand
+er kurven for bosoner dobbelt så høy som kurven for skjelnbare partikler, og kurven for fermioner starter
+på null. Fermionene er oftest litt over en tredel av boksen fra hverandre.
+
+<Figure
+  src="/figures/fy07-avstand.svg"
+  alt="Tre kurver over avstanden mellom partiklene, fra 0 til L. Den grønne kurven for bosoner starter høyest og faller raskt. Den grå, stiplede kurven for skjelnbare partikler starter på halve høyden og faller langsommere. Den oransje kurven for fermioner starter på null, har en topp ved litt over en tredel av L og faller mot null ved L."
+  width={600}
+  height={330}
+  number={1}
+  caption="Sannsynlighetstettheten for avstanden ${|x_1 - x_2|}$ mellom to partikler i nivå 1 og 2 i boksen. Fermionene er i samme spinntilstand. Arealet under hver kurve er 1."
+/>
+
+Dette er det heliumatomene viste. Argumentet gjelder for hvert par av énpartikkeltilstander, så det
+gjelder for hele skya. Helium-4-atomene er bosoner og treffer detektoren oftere nær hverandre enn
+uavhengige atomer. Helium-3-atomene er fermioner i samme spinntilstand og treffer sjeldnere nær
+hverandre. Med helium-4 ville en perfekt detektor sett dobbelt så mange par med null avstand som
+uavhengige atomer gir, og med helium-3 ingen. Detektoren smører ut hvert treff over omtrent en halv
+millimeter, så toppen for helium-4 og dalen for helium-3 ble omtrent ti ganger mindre i målingen.
+
+Middelkvadratet av avstanden måler effekten. For skjelnbare partikler i $a$ og $b$ er det
+${\langle x^2\rangle_a + \langle x^2\rangle_b - 2\langle x\rangle_a\langle x\rangle_b}$, der
+$\langle x^2\rangle_a$ er forventningsverdien i tilstand $a$ for én partikkel. For bosoner og fermioner
+gir kvadratet av hvert ledd i $\psi_\pm$ de samme bidragene, og i tillegg kommer kryssleddene mellom de to
+rekkefølgene. Kryssleddene forsvinner i $\langle x_1^2\rangle$ og $\langle x_2^2\rangle$, fordi $\psi_a$
+og $\psi_b$ er ortogonale. I $\langle x_1x_2\rangle$ står $x$ i begge integralene, og der gir de
+${\langle x\rangle_{ab} = \int x\,\psi_a^*(x)\,\psi_b(x)\,dx}$ i stedet for null:
+
+<Formula tex={"\\langle(x_1 - x_2)^2\\rangle_\\pm = \\langle x^2\\rangle_a + \\langle x^2\\rangle_b \\allowbreak - 2\\langle x\\rangle_a\\langle x\\rangle_b \\allowbreak \\mp 2\\,|\\langle x\\rangle_{ab}|^2"} caption={"Middelkvadratet av avstanden for to bosoner (øvre fortegn) eller to fermioner i samme spinntilstand (nedre) i tilstandene $a$ og $b$. Uten det siste leddet gjelder uttrykket for skjelnbare partikler."} />
+
+<Derivation title="Middelkvadratet av avstanden">
+
+Skriv ${\langle(x_1 - x_2)^2\rangle = \langle x_1^2\rangle + \langle x_2^2\rangle - 2\langle x_1x_2\rangle}$.
+
+For skjelnbare partikler i ${\psi_a(x_1)\,\psi_b(x_2)}$ er
+
+$$
+\langle x_1^2\rangle = \int x_1^2\,|\psi_a(x_1)|^2\,dx_1 \int|\psi_b(x_2)|^2\,dx_2 = \langle x^2\rangle_a ,
+$$
+
+og på samme måte ${\langle x_2^2\rangle = \langle x^2\rangle_b}$ og
+${\langle x_1x_2\rangle = \langle x\rangle_a\langle x\rangle_b}$.
+
+For bosoner og fermioner er
+
+$$
+|\psi_\pm|^2 = \tfrac12\Bigl[|\psi_a(x_1)|^2|\psi_b(x_2)|^2 + |\psi_b(x_1)|^2|\psi_a(x_2)|^2 \allowbreak \pm \psi_a^*(x_1)\psi_b(x_1)\,\psi_b^*(x_2)\psi_a(x_2) \allowbreak \pm \psi_b^*(x_1)\psi_a(x_1)\,\psi_a^*(x_2)\psi_b(x_2)\Bigr] .
+$$
+
+I $\langle x_1^2\rangle$ gir de to første leddene ${\tfrac12(\langle x^2\rangle_a + \langle x^2\rangle_b)}$.
+Kryssleddene inneholder ${\int\psi_b^*(x_2)\,\psi_a(x_2)\,dx_2 = 0}$ og forsvinner. $\langle x_2^2\rangle$
+blir det samme, så ${\langle x_1^2\rangle + \langle x_2^2\rangle = \langle x^2\rangle_a + \langle x^2\rangle_b}$.
+
+I $\langle x_1x_2\rangle$ gir de to første leddene ${\langle x\rangle_a\langle x\rangle_b}$. Det første
+kryssleddet gir ${\pm\tfrac12\,\langle x\rangle_{ab}\,\langle x\rangle_{ba}}$ med
+${\langle x\rangle_{ba} = \int x\,\psi_b^*\psi_a\,dx = \langle x\rangle_{ab}^*}$, og det andre gir det
+kompleks konjugerte. Sammen er de ${\pm|\langle x\rangle_{ab}|^2}$, så
+
+$$
+\langle x_1x_2\rangle_\pm = \langle x\rangle_a\langle x\rangle_b \pm |\langle x\rangle_{ab}|^2 .
+$$
+
+Med faktoren $-2$ foran gir dette leddet ${\mp2|\langle x\rangle_{ab}|^2}$.
+
+</Derivation>
+
+Det siste leddet er negativt for bosoner, som altså er nærmere hverandre i middel, og positivt for
+fermioner, som er lenger fra hverandre.
+
+<Example title="Avstanden i boksen">
+
+To partikler er i nivå 1 og 2 i boksen. Finn ${\sqrt{\langle(x_1 - x_2)^2\rangle}}$ for skjelnbare
+partikler, bosoner og fermioner i samme spinntilstand. I tilstand $n$ er ${\langle x\rangle_n = L/2}$ og
+${\langle x^2\rangle_n = L^2\bigl(\tfrac13 - \tfrac{1}{2n^2\pi^2}\bigr)}$.
+
+<Solution>
+
+For skjelnbare partikler er
+
+$$
+\langle x^2\rangle_1 + \langle x^2\rangle_2 - 2\Bigl(\frac L2\Bigr)^2 = L^2\Bigl(\frac23 - \frac{1}{2\pi^2} - \frac{1}{8\pi^2} - \frac12\Bigr) = L^2\Bigl(\frac16 - \frac{5}{8\pi^2}\Bigr) = 0{,}1033\,L^2 .
+$$
+
+Med ${\sin A\sin B = \tfrac12[\cos(A - B) - \cos(A + B)]}$ er
+
+$$
+\langle x\rangle_{12} = \frac2L\int_0^L x\,\sin\frac{\pi x}{L}\,\sin\frac{2\pi x}{L}\,dx = \frac1L\int_0^L x\Bigl(\cos\frac{\pi x}{L} - \cos\frac{3\pi x}{L}\Bigr)dx .
+$$
+
+Delvis integrasjon gir
+
+$$
+\int_0^L x\cos kx\,dx = \frac{L\sin kL}{k} + \frac{\cos kL - 1}{k^2} .
+$$
+
+Her er ${\sin kL = 0}$, så integralet er ${-2L^2/\pi^2}$ for ${k = \pi/L}$ og ${-2L^2/9\pi^2}$ for
+${k = 3\pi/L}$. Da er
+
+$$
+\langle x\rangle_{12} = \frac1L\Bigl(-\frac{2L^2}{\pi^2} + \frac{2L^2}{9\pi^2}\Bigr) = -\frac{16L}{9\pi^2}, \qquad 2|\langle x\rangle_{12}|^2 = \frac{512}{81\pi^4}\,L^2 = 0{,}0649\,L^2 .
+$$
+
+Bosoner får ${0{,}1033\,L^2 - 0{,}0649\,L^2 = 0{,}0385\,L^2}$, fermioner
+${0{,}1033\,L^2 + 0{,}0649\,L^2 = 0{,}1682\,L^2}$.
+
+<Answer>$0{,}20\,L$ for bosoner, $0{,}32\,L$ for skjelnbare partikler og $0{,}41\,L$ for fermioner.</Answer>
+
+</Solution>
+
+</Example>
+
+Leddet $\langle x\rangle_{ab}$ er bare forskjellig fra null når $\psi_a$ og $\psi_b$ overlapper, altså
+er forskjellige fra null på de samme stedene. Er ett elektron i laboratoriet ditt og et annet på Månen,
+overlapper bølgefunksjonene ikke, og kryssleddene i $|\psi_\pm|^2$ er null overalt. Da endrer ikke
+symmetrikravet noen sannsynlighet, og du kan regne på partiklene som om de var skjelnbare. Effekten
+teller bare for partikler som kan være på samme sted.
+
+Effekten kalles <Term name="Utvekslingskraft">utvekslingskraften</Term>, men ingen kraft virker:
+Hamiltonoperatoren har ingen vekselvirkning mellom partiklene. Bosonene samler seg og fermionene holder
+avstand bare fordi bølgefunksjonen må være symmetrisk eller antisymmetrisk.
+
+<Callout title="Bosoner samler seg, fermioner holder avstand">
+
+Der partiklene er på samme sted, er tettheten for to bosoner i forskjellige tilstander dobbelt så stor
+som for skjelnbare partikler i de samme tilstandene. For fermioner i samme spinntilstand er den null.
+Effekten krever at $\psi_a$ og $\psi_b$ overlapper.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Bosoner nær hverandre">
+<ExamRef id="2025-des" task="2 a" />
+
+Give a short explanation (maximum 2-3 sentences) to only three of the four questions below. If four
+answers are given, the first three will be graded but keep your answers concise.
+
+a) Give the physical reason why, in the same box, non-interacting identical bosons tend to be found
+closer together than fermions?
+
+<Solution>
+
+Bølgefunksjonen for to bosoner er symmetrisk, så de to rekkefølgene ${\psi_a(x_1)\,\psi_b(x_2)}$ og
+${\psi_b(x_1)\,\psi_a(x_2)}$ legges sammen og forsterker hverandre der partiklene er nær hverandre. For
+fermioner er bølgefunksjonen antisymmetrisk, rekkefølgene trekkes fra hverandre og slukker hverandre, og
+på samme sted er bølgefunksjonen null. Ingen kraft virker; forskjellen kommer av symmetrikravet.
+
+<Answer>De to rekkefølgene forsterker hverandre for den symmetriske bølgefunksjonen til bosoner og slukker hverandre for den antisymmetriske til fermioner.</Answer>
+
+</Solution>
+
+</Example>
+
+## Elektroner med spinn
+
+<ExamText>
+
+Når $\hat H$ ikke virker på spinnet, kan tilstanden for to elektroner skrives som en romdel ganger en
+spinndel, og når elektronene bytter plass, bytter de både posisjon og spinn. Spinndelen bygges som
+$\psi_\pm$, med ↑ og ↓ for $a$ og $b$. Med spinnet regnet med er ${\psi_a(\vec r)|{\uparrow}\rangle}$ og
+${\psi_a(\vec r)|{\downarrow}\rangle}$ to énpartikkeltilstander. Med singletten er romdelen symmetrisk,
+som for bosoner, og med en av de tre symmetriske spinntilstandene er den antisymmetrisk, som for
+fermioner. To elektroner i boksen har grunntilstanden $2K$, og nivået $5K$ har fire tilstander.
+
+</ExamText>
+
+Et elektron har to spinntilstander, $|{\uparrow}\rangle$ og $|{\downarrow}\rangle$. Når
+Hamiltonoperatoren ikke virker på spinnet, kan tilstanden til to elektroner skrives som en romdel ganger
+en spinndel, ${\psi(\vec r_1, \vec r_2)\,\chi(1, 2)}$. Når elektronene bytter plass, bytter de både
+posisjon og spinn, og det er hele tilstanden som må skifte fortegn. Da er det to muligheter: romdelen er
+antisymmetrisk og spinndelen symmetrisk, eller romdelen er symmetrisk og spinndelen antisymmetrisk.
+
+Skriv $|{\uparrow\downarrow}\rangle$ for tilstanden der elektron 1 har spinn opp og elektron 2 spinn
+ned. De fire tilstandene $|{\uparrow\uparrow}\rangle$, $|{\uparrow\downarrow}\rangle$,
+$|{\downarrow\uparrow}\rangle$ og $|{\downarrow\downarrow}\rangle$ er en basis for spinnet til to
+elektroner. Å bytte elektronene gjør $|{\uparrow\downarrow}\rangle$ til $|{\downarrow\uparrow}\rangle$,
+så $|{\uparrow\downarrow}\rangle$ er verken symmetrisk eller antisymmetrisk. Spinndelen bygges akkurat
+som $\psi_\pm$, med ↑ og ↓ i stedet for $a$ og $b$. Begge spinnene i samme tilstand gir
+$|{\uparrow\uparrow}\rangle$ og $|{\downarrow\downarrow}\rangle$, og de to rekkefølgene gir en sum og en
+differanse:
+
+<Formula tex={"|{\\uparrow\\uparrow}\\rangle, \\allowbreak\\quad \\frac{|{\\uparrow\\downarrow}\\rangle + |{\\downarrow\\uparrow}\\rangle}{\\sqrt2}, \\allowbreak\\quad |{\\downarrow\\downarrow}\\rangle, \\allowbreak\\qquad \\chi_\\text{singlett} = \\frac{|{\\uparrow\\downarrow}\\rangle - |{\\downarrow\\uparrow}\\rangle}{\\sqrt2}"} caption={"De tre symmetriske spinntilstandene og den antisymmetriske singletten for to elektroner."} />
+
+Som for $\psi_-$ finnes det ingen antisymmetrisk spinntilstand med begge spinnene like. Den antisymmetriske
+tilstanden heter <Term name="Singlett">singletten</Term>. Singletten er sammenfiltret: ingen av
+elektronene har en bestemt spinntilstand, men måler du spinn opp for det ene, har det andre spinn ned.
+
+To elektroner i samme romtilstand har romdelen ${\psi_a(\vec r_1)\,\psi_a(\vec r_2)}$, som er
+symmetrisk. Da må spinndelen være antisymmetrisk, og den eneste antisymmetriske spinntilstanden er
+singletten:
+
+$$
+\Psi = \psi_a(\vec r_1)\,\psi_a(\vec r_2)\,\frac{|{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle}{\sqrt2} .
+$$
+
+Med spinnet regnet med er ${\psi_a(\vec r)|{\uparrow}\rangle}$ og ${\psi_a(\vec r)|{\downarrow}\rangle}$
+to forskjellige énpartikkeltilstander, og Pauliprinsippet tillater ett elektron i hver. Et tredje
+elektron må i en annen romtilstand. Derfor har en romtilstand, et orbital i et atom, plass til to
+elektroner med motsatt spinn.
+
+I boksen kan to elektroner i singletten altså begge være i nivå 1, så grunntilstanden deres er $2K$.
+Med ett elektron i nivå 1 og ett i nivå 2 er det fire tilstander med energien $5K$: $\psi_+$ med
+singletten og $\psi_-$ med hver av de tre symmetriske spinntilstandene. Med singletten er romdelen
+symmetrisk, som for bosoner, så den er det du så med «Bosoner» i simuleringen, og elektronene er oftere
+nær hverandre enn skjelnbare partikler. Med en symmetrisk spinntilstand, for eksempel
+$|{\uparrow\uparrow}\rangle$, er romdelen den antisymmetriske fra «Fermioner», og elektronene er aldri
+på samme sted.
+
+<Callout title="Romdel og spinndel">
+
+For to elektroner er enten romdelen eller spinndelen antisymmetrisk. To elektroner i samme romtilstand
+er i singletten, så en romtilstand har plass til to elektroner med motsatt spinn.
+
+</Callout>
+
+<Quiz
+  question={"Tre elektroner uten vekselvirkning er i boksen. Hva er energien i grunntilstanden?"}
+  options={[
+    "$3K$",
+    "$6K$",
+    "$9K$",
+    "$14K$"
+  ]}
+  answer={1}
+  explanation={"Nivå 1 har plass til to elektroner med motsatt spinn, så det tredje må i nivå 2: ${K + K + 4K = 6K}$. $3K$ setter alle tre i nivå 1, som Pauliprinsippet forbyr. $14K$ gir hvert elektron sitt eget nivå, ${1 + 4 + 9}$, som om elektronene ikke hadde spinn. $9K$ setter to i nivå 2 og ett i nivå 1, men nivå 1 har plass til to."}
+/>
+
+<Example label="Eksamensoppgave" title="To fermioner i en boks">
+<ExamRef id="2025-aug-kont" task="5 a" />
+
+Two identical spin-1/2 fermions are placed in an infinite square well. They do not interact with each
+other but they experience an external potential
+
+$$
+V(x) = \lambda\delta\Bigl(x - \frac L2\Bigr), \qquad (9)
+$$
+
+where $L$ is the width of the well and $\lambda$ is a small constant.
+
+a) First, determine the ground state and the first excited state of the unperturbed system - both the
+two-particle wave functions and associated energies.
+
+<Solution>
+
+Med ${K = \pi^2\hbar^2/2mL^2}$ er énpartikkeltilstandene ${\psi_n(x) = \sqrt{2/L}\,\sin(n\pi x/L)}$ med
+energiene ${E_n = Kn^2}$ når $V(x)$ er borte. I grunntilstanden er begge fermionene i nivå 1. Romdelen
+${\psi_1(x_1)\,\psi_1(x_2)}$ er symmetrisk, så spinndelen er singletten:
+
+$$
+\Psi_0 = \psi_1(x_1)\,\psi_1(x_2)\,\frac{|{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle}{\sqrt2}, \qquad E_0 = 2K = \frac{\pi^2\hbar^2}{mL^2} .
+$$
+
+I den første eksiterte tilstanden er ett fermion i nivå 1 og ett i nivå 2, og energien er
+${K + 4K = 5K}$. Romdelen kan være symmetrisk, og da er spinndelen singletten, eller antisymmetrisk, og
+da er spinndelen en av de tre symmetriske:
+
+$$
+\psi_\pm(x_1, x_2) = \frac{1}{\sqrt2}\bigl[\psi_1(x_1)\,\psi_2(x_2) \pm \psi_2(x_1)\,\psi_1(x_2)\bigr] ,
+$$
+
+$$
+\Psi_1 = \psi_+\,\chi_\text{singlett} \quad\text{eller}\quad \Psi_1 = \psi_-\,|{\uparrow\uparrow}\rangle,\ \ \psi_-\,\frac{|{\uparrow\downarrow}\rangle + |{\downarrow\uparrow}\rangle}{\sqrt2},\ \ \psi_-\,|{\downarrow\downarrow}\rangle .
+$$
+
+<Answer>Grunntilstanden er ${\psi_1(x_1)\psi_1(x_2)\,\chi_\text{singlett}}$ med ${E = \pi^2\hbar^2/mL^2}$. Den første eksiterte har ${E = 5\pi^2\hbar^2/2mL^2}$ og fire tilstander: $\psi_+$ med singletten og $\psi_-$ med hver av de tre symmetriske spinntilstandene.</Answer>
+
+</Solution>
+
+</Example>
+
+<KeyTakeaways>
+
+- To partikler har én bølgefunksjon ${\Psi(\vec r_1, \vec r_2, t)}$. Uten vekselvirkning er
+  ${\psi_a(\vec r_1)\,\psi_b(\vec r_2)}$ en stasjonær tilstand med ${E = E_a + E_b}$.
+- Identiske partikler kan ikke skilles, så bølgefunksjonen er symmetrisk for bosoner, med heltallig
+  spinn, og antisymmetrisk for fermioner, med halvtallig spinn, når partiklene bytter posisjon og spinn.
+  Uten vekselvirkning er tilstanden $\psi_\pm$, summen eller differansen av de to rekkefølgene delt på
+  $\sqrt2$.
+- Antisymmetrien gir Pauliprinsippet: to identiske fermioner kan ikke være i samme
+  énpartikkeltilstand. For $N$ fermioner er tilstanden en Slater-determinant.
+- Der partiklene er på samme sted, er tettheten for to bosoner i forskjellige tilstander dobbelt så
+  stor som for skjelnbare partikler, og for fermioner i samme spinntilstand null.
+  $\langle(x_1 - x_2)^2\rangle$ får leddet ${\mp2|\langle x\rangle_{ab}|^2}$, som krever overlapp, og
+  ingen kraft virker.
+- For to elektroner er enten romdelen eller spinndelen antisymmetrisk. To elektroner i samme
+  romtilstand er i singletten, så en romtilstand har plass til to.
+
+</KeyTakeaways>

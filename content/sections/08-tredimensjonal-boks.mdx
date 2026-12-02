@@ -1,0 +1,594 @@
+---
+order: 8
+title: "Tredimensjonal boks"
+summary: "En partikkel i en boks i tre dimensjoner: energinivåene og degenerasjonen, tilstandstettheten fra tellingen av tilstander i k-rommet, periodiske grensebetingelser, Fermi-energien til elektronene i et metall og degenerasjonstrykket fra Pauliprinsippet."
+importance: core
+updated: 2026-12-02
+---
+
+En kobberbit har omtrent ett fritt elektron per atom, $8{,}5\cdot10^{28}$ per kubikkmeter. Selv ved det
+absolutte nullpunktet går de raskeste av disse elektronene med en fart på $1{,}6\cdot10^6$ m/s, og
+elektronene presser på metallet med $3{,}8\cdot10^{10}$ Pa, nesten 400 000 atmosfærer. En klassisk gass
+ved null temperatur ligger stille og presser ikke på noe.
+
+Forskjellen kommer av Pauliprinsippet. Elektronene kan ikke alle være i den laveste tilstanden, så de
+fyller tilstandene nedenfra, to i hver, og de siste havner høyt opp. For å regne ut farten og trykket
+trengs tilstandene til én partikkel i en boks i tre dimensjoner, og så mange av dem at de må telles i
+stedet for å listes opp.
+
+<LearningGoals>
+
+- Finne tilstandene og energinivåene i en tredimensjonal boks, og forklare degenerasjonen med symmetrien
+  til boksen.
+- Fylle nivåene med elektroner og forklare når en tynn boks oppfører seg som et todimensjonalt system.
+- Utlede tilstandstettheten ved å telle tilstander i $k$-rommet, med vegger og med periodiske
+  grensebetingelser.
+- Regne ut Fermi-energien, den totale energien og degenerasjonstrykket for en gass av fermioner uten
+  vekselvirkning.
+
+</LearningGoals>
+
+<ExamText>
+
+En partikkel i en boks har tre kvantetall, ett for hver retning, og energien er en sum av tre ledd. I en
+stor boks ligger nivåene så tett at de telles med tilstandstettheten $g(E)$. Fermioner fyller tilstandene
+nedenfra, to i hver for spinn ½, opp til Fermi-energien, og gassen har et trykk også ved null
+temperatur.
+
+</ExamText>
+
+## Boks i tre dimensjoner
+
+<ExamText>
+
+Inne i boksen er ${\hat H = \hat H_x + \hat H_y + \hat H_z}$, der hvert ledd bare deriverer etter én
+koordinat. Da er egenfunksjonen et produkt av tre løsninger i én dimensjon, og energiene adderes. Hver
+$n_i$ starter på 1: ${n_i = 0}$ gir en bølgefunksjon som er null, og en negativ $n_i$ gir bare $-\psi$,
+som er den samme tilstanden.
+
+</ExamText>
+
+Boksen har sidene $L_x$, $L_y$ og $L_z$. Inne i den er potensialet null, og utenfor er det uendelig.
+Inne i boksen er
+
+$$
+\hat H = -\frac{\hbar^2}{2m}\Bigl(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}\Bigr) = \hat H_x + \hat H_y + \hat H_z ,
+$$
+
+der $\hat H_x$ bare inneholder $x$. Det er samme oppdeling som for to partikler uten vekselvirkning: hvert
+ledd deriverer bare etter sin egen koordinat, så de to andre faktorene i et produkt står som konstanter.
+Egenfunksjonen er derfor et produkt av tre løsninger i én dimensjon, og hver av dem må være null på
+veggene i sin retning:
+
+$$
+\psi_{n_xn_yn_z}(x, y, z) = \sqrt{\frac{8}{L_xL_yL_z}}\,\sin\frac{n_x\pi x}{L_x}\,\sin\frac{n_y\pi y}{L_y}\,\sin\frac{n_z\pi z}{L_z} .
+$$
+
+Energiene adderes:
+
+<Formula tex={"E_{n_xn_yn_z} = \\frac{\\pi^2\\hbar^2}{2m}\\Bigl(\\frac{n_x^2}{L_x^2} + \\frac{n_y^2}{L_y^2} \\allowbreak + \\frac{n_z^2}{L_z^2}\\Bigr)"} caption={"Energinivåene i en tredimensjonal boks, med $n_x, n_y, n_z = 1, 2, 3, \\dots$"} />
+
+Hvert kvantetall starter på 1. Med ${n_x = 0}$ er $\sin(0) = 0$ overalt, og en bølgefunksjon som er null
+overalt, er ingen tilstand. Et negativt kvantetall gir bare $-\psi$, som er den samme tilstanden. Den
+laveste tilstanden er $(1, 1, 1)$.
+
+Simuleringen har en boks med kvadratisk bunn, ${L_x = L_y = L}$, og et lokk du kan flytte opp og ned,
+så høyden $L_z$ endrer seg. Med ${K = \pi^2\hbar^2/2mL^2}$ er energien
+${K\bigl(n_x^2 + n_y^2 + n_z^2L^2/L_z^2\bigr)}$.
+
+<Simulation
+  src="/sims/elektroner-boks.js"
+  title="Elektroner i en boks"
+  host="dom"
+  height={420}
+  caption="Boksen har bunnen ${L \times L}$ og høyden $L_z$. Nivåene er tegnet med lik avstand, med energien i enheter av ${K = \pi^2\hbar^2/2mL^2}$. Hver rute er én romtilstand $(n_x, n_y, n_z)$ med plass til ett elektron med spinn opp og ett med spinn ned. $E_\text{tot}$ er summen av energiene til elektronene."
+/>
+
+Med høyden $L$ er boksen en kube. Det laveste nivået, $3K$, har én tilstand, $(1, 1, 1)$. Det neste,
+$6K$, har tre: $(2, 1, 1)$, $(1, 2, 1)$ og $(1, 1, 2)$. Hver av dem har ett kvantetall lik 2, og for
+energien spiller det ingen rolle i hvilken retning 2-tallet står.
+
+### Degenerasjon fra symmetri
+
+<ExamText>
+
+En symmetri er en transformasjon som lar $\hat H$ være uforandret. Den fører en egenfunksjon over i en
+egenfunksjon med samme energi, og er det en annen funksjon, er nivået degenerert.
+
+</ExamText>
+
+I en kube er $\hat H$ uforandret når $x$ og $y$ bytter plass, siden de to andrederiverte står i $\hat H$
+med samme faktor og veggene står på samme sted. Byttet gjør $\psi_{211}$ til $\psi_{121}$, en annen
+funksjon. Begge er egenfunksjoner av den samme $\hat H$ med samme energi, så nivået er
+<Term name="Degenerasjon">degenerert</Term>. En symmetri er en transformasjon som lar $\hat H$ være
+uforandret, og den gir degenerasjon når den gjør en egenfunksjon om til en annen. I en kube kan også $z$
+bytte plass med $x$ eller $y$, så alle tre tilstandene med én 2-er har samme energi.
+
+Sett «Høyde» til $2L/3$. Nivået $6K$ deler seg: $(2, 1, 1)$ og $(1, 2, 1)$ ligger fortsatt sammen, på
+$7{,}25K$, mens $(1, 1, 2)$ har gått opp til $11K$. Bunnen er fortsatt kvadratisk, så byttet av $x$ og $y$
+er fortsatt en symmetri, men $z$ kan ikke lenger byttes med de andre.
+
+<Callout title="Like sider, like energier">
+
+Energien i en boks er en sum av tre ledd, ett for hver retning. Når to sider er like lange, kan de to
+kvantetallene bytte plass uten at energien endrer seg.
+
+</Callout>
+
+### Tynne og lange bokser
+
+<ExamText>
+
+Energien til et trinn i én retning går som $1/L_i^2$. Er $L_z$ mye mindre enn de andre sidene, koster
+${n_z = 2}$ mer enn mange trinn i $x$ og $y$, og så lenge de fylte nivåene ligger under det trinnet,
+beveger elektronene seg som i to dimensjoner. En lang boks oppfører seg på samme måte som et system i én
+dimensjon.
+
+</ExamText>
+
+Sett «Høyde» til $0{,}1L$. Det laveste nivået ligger nå på $102K$, og alle de laveste rutene har
+${n_z = 1}$. Å gå fra ${n_z = 1}$ til ${n_z = 2}$ koster ${(4 - 1)\cdot100K = 300K}$, mens et trinn i $x$
+eller $y$ bare koster noen få $K$. Bevegelsen i $z$-retningen står da fast i den laveste tilstanden, og
+partikkelen oppfører seg som i en todimensjonal boks med energiene ${K(n_x^2 + n_y^2)}$ pluss en
+konstant. Det holder så lenge de fylte nivåene ligger mindre enn $300K$ over det laveste. Fylles flere,
+får noen elektroner ${n_z = 2}$. Slike systemer lages i virkeligheten, for eksempel som et tynt lag av en
+halvleder.
+
+Sett «Høyde» til $2L$. Nå er det $L_z$ som er lang, og de tre laveste nivåene er $(1, 1, 1)$, $(1, 1, 2)$
+og $(1, 1, 3)$. Boksen begynner å oppføre seg som et system i én dimensjon.
+
+### Elektroner i boksen
+
+<ExamText>
+
+Elektroner uten vekselvirkning fyller nivåene nedenfra, to i hver romtilstand, ett med spinn opp og ett
+med spinn ned. Er det siste nivået degenerert og bare delvis fylt, kan elektronene fordeles på flere
+måter med samme energi.
+
+</ExamText>
+
+Elektroner er fermioner med spinn ½, så hver romtilstand har plass til to, ett med spinn opp og ett med
+spinn ned. I grunntilstanden fyller elektronene nivåene nedenfra. Dra «Elektroner» opp og se rutene fylles
+nedenfra, to piler i hver. Er det øverste nivået bare delvis fylt, kan elektronene fordeles på flere måter
+med samme energi. Med høyden $2L/3$ og fem elektroner kan det femte gå i $(2, 1, 1)$ eller i
+$(1, 2, 1)$.
+
+<Example label="Eksamensoppgave" title="Fem fermioner i en boks">
+<ExamRef id="2023-des" task="1 g" />
+
+g) A rectangular box with dimensions $L_x$, $L_y$ and $L_z$ contains 5
+identical, non-interacting fermions with spin $\frac12$. The single-particle
+eigenenergies are given by
+
+$$
+E_{n_xn_yn_z} = \frac{\hbar^2\pi^2}{2m}\Biggl[\frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2} \allowbreak + \frac{n_z^2}{L_z^2}\Biggr], \allowbreak\qquad (3)
+$$
+
+where $n_x, n_y, n_z = 1, 2, 3, \ldots$, and $L_x = L_y = L$ and
+$L_z = \frac23 L$.
+
+<Quiz
+  question={"What are the quantum numbers $(n_x, n_y, n_z)$ of the filled single-particle states of the ground state of the system?"}
+  options={[
+    "5 particles in $(1, 1, 1)$",
+    "2 particles in $(1, 1, 1)$; 2 particles in $(2, 1, 1)$ and 1 in $(1, 2, 1)$ or vice versa",
+    "1 particle in $(1, 1, 1)$; 1 particle in $(2, 1, 1)$, $(1, 2, 1)$ and $(1, 1, 2)$; 1 particle in $(2, 2, 1)$",
+    "2 particles in $(1, 1, 1)$; 2 particles in $(1, 1, 2)$; 1 in $(2, 1, 1)$ or $(1, 2, 1)$",
+    "2 particles in $(1, 1, 1)$; 3 particles in any combination of states with $n_x + n_y + n_z = 4$"
+  ]}
+  answer={1}
+  explanation={"Med ${K = \\hbar^2\\pi^2/2mL^2}$ og ${L^2/L_z^2 = 9/4}$ er ${E_{111} = 4{,}25K}$, ${E_{211} = E_{121} = 7{,}25K}$, ${E_{221} = 10{,}25K}$ og ${E_{112} = 11K}$. To fermioner går i $(1, 1, 1)$, og de tre andre fyller tre av de fire plassene i $(2, 1, 1)$ og $(1, 2, 1)$. Sett «Høyde» til $2L/3$ og «Elektroner» til 5 i simuleringen, så ser du det. Fem i $(1, 1, 1)$ bryter Pauliprinsippet. Ett i hver tilstand glemmer spinnet. To i $(1, 1, 2)$ overser at den korte siden gjør ${n_z = 2}$ dyrt. Alternativet med ${n_x + n_y + n_z = 4}$ teller summen av kvantetallene i stedet for energien."}
+/>
+
+</Example>
+
+<Quiz
+  question={"Elektroner uten vekselvirkning er i en kube. Hvor mange elektroner har plass på nivået med energien $14K$?"}
+  options={[
+    "$2$",
+    "$6$",
+    "$12$",
+    "$24$"
+  ]}
+  answer={2}
+  explanation={"${n_x^2 + n_y^2 + n_z^2 = 14}$ krever tallene 1, 2 og 3, og de kan stå i ${3! = 6}$ rekkefølger: $(1, 2, 3)$, $(1, 3, 2)$, $(2, 1, 3)$, $(2, 3, 1)$, $(3, 1, 2)$ og $(3, 2, 1)$. Hver romtilstand har plass til to elektroner, så nivået har plass til 12. Med 6 har du glemt spinnet, med 2 har du bare tatt med én rekkefølge, og 24 teller spinnet to ganger."}
+/>
+
+## Tilstandstettheten
+
+<ExamText>
+
+Volumet innenfor radius $k$ vokser som $k^d$ i $d$ dimensjoner, og ${k \propto \sqrt E}$, så
+${N \propto E^{d/2}}$. Tilstandstettheten ${g = dN/dE}$ vokser derfor som $\sqrt E$ i tre dimensjoner, er
+konstant i to og avtar som $1/\sqrt E$ i én. $N(E)$ og $g(E)$ teller romtilstander, altså én
+spinnretning.
+
+</ExamText>
+
+Ta en kobberbit på 1 cm³. Med ${L = 1}$ cm er ${K = 3{,}8\cdot10^{-15}}$ eV, og elektronene fyller nivåene
+opp til omtrent 7 eV, som regnes ut nedenfor, altså opp til kvantetall rundt ${4\cdot10^7}$ i hver
+retning. Nivåene ligger så tett at ingen lister dem opp. I stedet teller du hvor mange tilstander det er i
+et energiintervall. Det tallet per energienhet er <Term name="Tilstandstetthet">tilstandstettheten</Term>,
+
+$$
+g(E) = \frac{dN}{dE} ,
+$$
+
+der $N(E)$ er antall tilstander med energi under $E$.
+
+Tellingen er enklest med bølgevektoren ${\vec k = (k_x, k_y, k_z)}$, der ${k_x = \pi n_x/L_x}$ og
+tilsvarende for $y$ og $z$. Energien er da ${E = \hbar^2k^2/2m}$, og hver tilstand er ett punkt i
+$k$-rommet. Punktene ligger i et gitter med avstanden ${\pi/L_x}$, ${\pi/L_y}$ og ${\pi/L_z}$, så hvert punkt
+har volumet ${\pi^3/V}$ for seg selv, med ${V = L_xL_yL_z}$. Tilstandene med energi under $E$ er punktene
+nærmere origo enn ${k = \sqrt{2mE}/\hbar}$. Siden alle $n_i$ er positive, ligger de i åttendedelen av en
+kule.
+
+<Simulation
+  src="/sims/k-rommet.js"
+  title="Tilstander i k-rommet"
+  host="dom"
+  height={420}
+  caption="Punktene er tilstandene til en fri partikkel i en boks med vegger, og avstanden mellom dem er $\pi$ delt på sidelengden. Punktene i det tonede området er tilstandene med energi under $E$, innenfor et linjestykke, en kvart sirkel eller en åttendedels kule med radius $k$. Grafen viser antall tilstander per volum mot $E$, telt (trappen) og etter formelen (den stiplede kurven), regnet for én spinnretning."
+/>
+
+Simuleringen starter i to dimensjoner. Dra «E» opp. Den kvarte sirkelen vokser og tar med seg flere
+punkter, og trappen går opp hver gang kanten passerer et punkt. Sett «Boksen» til $4L$. Avstanden mellom
+punktene er nå en firedel, trinnene blir små, og trappen følger den stiplede kurven. Grafen viser antall
+per volum, så kurven er den samme for alle størrelser på boksen. I to dimensjoner er kurven en rett linje:
+antall tilstander vokser like mye for hver energienhet, så tilstandstettheten er konstant.
+
+Trappen ligger litt under kurven. Punktene starter ett gittertrinn ut fra aksene, siden ${n_i = 0}$ ikke er
+en tilstand. Gir du hvert punkt en rute med punktet i midten, dekker rutene ikke en stripe et halvt
+gittertrinn bred langs hver akse, mens kurven regner med hele arealet. Relativt sett er forskjellen av
+størrelsen ${\pi/kL}$, ett gittertrinn delt på radien, så den blir mindre jo flere punkter som er innenfor.
+I kobberbiten er ${kL/\pi}$ rundt ${4\cdot10^7}$, og forskjellen er uten betydning.
+
+Velg «3D». Punktene innenfor fyller en åttendedels kule, og antallet er volumet delt på volumet per punkt:
+
+$$
+N = \frac18\cdot\frac{4\pi}{3}k^3\cdot\frac{V}{\pi^3} = \frac{Vk^3}{6\pi^2} .
+$$
+
+I tre dimensjoner mangler en flate langs hver av de tre aksene, så trappen ligger lenger under kurven ved
+samme radius. Med ${k = \sqrt{2mE}/\hbar}$ og ${g = dN/dE}$ blir det
+
+<Formula tex={"N(E) = \\frac{V}{6\\pi^2}\\Bigl(\\frac{2mE}{\\hbar^2}\\Bigr)^{3/2}, \\allowbreak\\quad g(E) = \\frac{V}{4\\pi^2}\\Bigl(\\frac{2m}{\\hbar^2}\\Bigr)^{3/2}\\sqrt E"} caption={"Antall tilstander under $E$ og tilstandstettheten for en fri partikkel i volumet $V$, regnet for én spinnretning. For spinn ½ er begge dobbelt så store."} />
+
+$N(E)$ og $g(E)$ teller romtilstander, altså én spinnretning. For elektroner er det plass til dobbelt så
+mange.
+
+Kurven i simuleringen bøyer seg oppover: jo høyere energi, jo flere tilstander per energienhet. Velg «1D».
+Nå bøyer kurven seg nedover. Forskjellen kommer av hvor fort området i $k$-rommet vokser med $k$: som $k^3$
+i tre dimensjoner, $k^2$ i to og $k$ i én. Med ${k \propto \sqrt E}$ vokser $N$ som $E^{3/2}$, $E$ og
+$\sqrt E$. Den samme tellingen gir ${N = kL/\pi}$ i én dimensjon og ${N = Ak^2/4\pi}$ i to, med
+${A = L_xL_y}$, og
+
+$$
+g^{(1D)}(E) = \frac{L}{2\pi\hbar}\sqrt{\frac{2m}{E}}, \qquad g^{(2D)}(E) = \frac{Am}{2\pi\hbar^2} .
+$$
+
+<Callout title="Tell punkter i k-rommet">
+
+Hver tilstand er et punkt i $k$-rommet med volumet ${\pi^3/V}$. Antall tilstander under $E$ er volumet av
+det området som har ${|\vec k| < \sqrt{2mE}/\hbar}$, delt på volumet per punkt.
+
+</Callout>
+
+### Periodiske grensebetingelser
+
+<ExamText>
+
+I stedet for ${\psi = 0}$ på veggene kreves ${\psi(x + L) = \psi(x)}$. Løsningene er løpende bølger
+${e^{ikx}/\sqrt L}$ med ${k = 2\pi n/L}$ for alle heltall $n$. Med vegger står punktene dobbelt så tett,
+men med periodiske grensebetingelser er både positive og negative $k$ med, så antall tilstander per
+energiintervall blir det samme.
+
+</ExamText>
+
+I en stor boks merker de fleste elektronene ingenting til veggene, og det er ofte enklere å regne med
+løpende bølger enn med stående. Tenk deg at du bøyer en lang stav til en ring, så den ene enden møter den
+andre. En partikkel som går ut i den ene enden, kommer inn i den andre, og bølgefunksjonen må ha samme
+verdi i de to endene:
+
+$$
+\psi(x + L) = \psi(x) .
+$$
+
+Med ${\psi = Ae^{ikx}}$ krever det ${e^{ikL} = 1}$, så ${kL = 2\pi n}$ med ${n = 0, \pm1, \pm2, \dots}$.
+Hver tilstand er en løpende bølge med impulsen $\hbar k$, og $e^{ikx}$ og $e^{-ikx}$ er to forskjellige
+tilstander, som går hver sin vei. Normeringen over lengden $L$ gir ${|A|^2L = 1}$, så ${A = 1/\sqrt L}$. I
+tre dimensjoner er det samme krav i hver retning:
+
+<Formula tex={"\\psi_{\\vec k}(\\vec r) = \\frac{1}{\\sqrt V}\\,e^{i\\vec k\\cdot\\vec r}, \\allowbreak\\quad k_i = \\frac{2\\pi n_i}{L_i}"} caption={"Periodiske grensebetingelser i volumet ${V = L_xL_yL_z}$, med ${n_i = 0, \\pm1, \\pm2, \\dots}$"} />
+
+Figur 1 viser forskjellen langs én retning. Med <Term name="Periodiske grensebetingelser">periodiske
+grensebetingelser</Term> står punktene dobbelt så langt fra hverandre, ${2\pi/L}$ mot ${\pi/L}$, men de
+finnes på begge sider av ${k = 0}$. Under en gitt energi er det derfor nesten like mange tilstander, og
+forskjellen er det ene punktet i ${k = 0}$. I tre dimensjoner har hvert punkt volumet ${(2\pi)^3/V}$, åtte
+ganger så stort, men punktene fyller hele kula, ikke bare en åttendedel, og $N(E)$ blir den samme.
+
+<Figure
+  src="/figures/fy08-periodiske.svg"
+  alt="To grafer av energien mot bølgetallet k, tegnet i samme skala. Til venstre, med vegger: punkter på parabelen for k lik π/L, 2π/L og videre, bare på den positive siden. Til høyre, med periodiske grensebetingelser: punkter i k lik 0, ±2π/L, ±4π/L og ±6π/L, dobbelt så langt fra hverandre, på begge sider."
+  width={600}
+  height={300}
+  number={1}
+  caption="Tillatte bølgetall langs én retning som punkter på parabelen ${E = \hbar^2k^2/2m}$, med samme skala for $k$ i begge grafene. Med vegger er ${k = n\pi/L}$ med ${n \ge 1}$, med periodiske grensebetingelser er ${k = 2\pi n/L}$ for alle heltall $n$."
+/>
+
+<Example label="Eksamensoppgave" title="Tilstandstettheten med spinn">
+<ExamRef id="2025-des" task="1 k" />
+
+k) Consider a 3D cubic box of side L (volume $V = L^3$) with periodic
+boundary conditions
+
+$$
+\mathbf k = \frac{2\pi}{L}\,(n_x, n_y, n_z), \allowbreak\qquad n_x, n_y, n_z \in \mathbb Z. \allowbreak\qquad (8)
+$$
+
+The number of states with $|\mathbf k| \le k$ (including spin degeneracy 2)
+is
+
+$$
+N(k) = 2\times\frac{\frac{4\pi}{3}k^3}{\left(\frac{2\pi}{L}\right)^3} \allowbreak = \frac{V\,k^3}{3\pi^2}. \allowbreak\qquad (9)
+$$
+
+<Quiz
+  question={"Which is the correct result for the density of states $g(E)$ assuming that we have a free particle?"}
+  options={[
+    "$\\frac{V}{2\\pi^2}\\left(\\frac{2m}{\\hbar^2}\\right)^{3/2}\\sqrt{E}$",
+    "$\\frac{V}{\\pi^2}\\left(\\frac{m}{\\hbar^2}\\right)^{3/2}\\sqrt{E}$",
+    "$\\frac{V}{6\\pi^2}\\left(\\frac{2m}{\\hbar^2}\\right)^{3/2}\\sqrt{E}$",
+    "$\\frac{V}{2\\pi^2}\\left(\\frac{m}{\\hbar^2}\\right)^{3/2}E$",
+    "$\\frac{V}{\\pi^2}\\left(\\frac{2m}{\\hbar^2}\\right)^{3/2}\\frac{1}{\\sqrt{E}}$"
+  ]}
+  answer={0}
+  explanation={"Sett ${k = \\sqrt{2mE}/\\hbar}$ inn i $N(k)$: ${N(E) = (V/3\\pi^2)(2mE/\\hbar^2)^{3/2}}$, og ${g(E) = dN/dE = (V/2\\pi^2)(2m/\\hbar^2)^{3/2}\\sqrt E}$. Det er det dobbelte av tilstandstettheten for én spinnretning, siden $N(k)$ her teller med spinnet. Alternativet med ${V/6\\pi^2}$ er ${N(E)/E}$ for én spinnretning, ikke den deriverte. Alternativet med ${1/\\sqrt E}$ avtar med energien, som i én dimensjon."}
+/>
+
+</Example>
+
+## Fermi-energien
+
+<ExamText>
+
+Energien avhenger bare av $|\vec k|$, så de $N/2$ laveste romtilstandene er punktene i en kule med radius
+$k_F$. Med periodiske grensebetingelser er ${N/2 = \tfrac{4\pi}{3}k_F^3\cdot V/(2\pi)^3}$. Dobles både $N$
+og $V$, er hvert punkt halvparten så stort, og de dobbelt så mange elektronene får plass i den samme kula.
+
+</ExamText>
+
+Fyll $N$ elektroner uten vekselvirkning i en stor boks med volumet $V$. For elektronene i et metall er det
+en god modell: de ytterste elektronene i hvert atom løsner og beveger seg nesten fritt gjennom metallet.
+Modellen heter <Term name="Fritt-elektron-modellen">fritt-elektron-modellen</Term>. I grunntilstanden er de
+$N/2$ laveste romtilstandene fylt, med to elektroner i hver. Det er det samme som i simuleringen
+«Elektroner i en boks», bare med et enormt antall nivåer.
+
+Energien avhenger bare av $|\vec k|$, så de fylte tilstandene er alle punktene innenfor en kule i
+$k$-rommet. Radiusen er <Term name="Fermi-bølgetall">Fermi-bølgetallet</Term> $k_F$. Her er periodiske
+grensebetingelser praktiske, siden punktene da fyller hele kula. Hvert punkt har volumet
+${(2\pi)^3/V}$, så
+
+$$
+\frac N2 = \frac{4\pi}{3}k_F^3\cdot\frac{V}{(2\pi)^3} \;\Rightarrow\; k_F = (3\pi^2\rho)^{1/3}, \qquad \rho = \frac NV .
+$$
+
+Energien til de øverste fylte tilstandene er <Term name="Fermi-energi">Fermi-energien</Term>:
+
+<Formula tex={"k_F = (3\\pi^2\\rho)^{1/3}, \\allowbreak\\quad E_F = \\frac{\\hbar^2k_F^2}{2m} = \\frac{\\hbar^2}{2m}\\,(3\\pi^2\\rho)^{2/3}"} caption={"Fermi-bølgetallet og Fermi-energien for fermioner med spinn ½ uten vekselvirkning, med partikkeltettheten $\\rho$."} />
+
+$E_F$ avhenger bare av tettheten. Dobler du både antallet og volumet, er hvert punkt halvparten så stort i
+$k$-rommet, og de dobbelt så mange elektronene får plass i den samme kula. I simuleringen «Tilstander i
+k-rommet», der boksen har vegger, er de fylte tilstandene punktene i det tonede området når «E» står på
+$E_F$, med to elektroner på hvert punkt.
+
+<Example title="Elektronene i kobber">
+
+Kobber har ${\rho = 8{,}5\cdot10^{28}\ \text{m}^{-3}}$ frie elektroner. Finn $k_F$, $E_F$ og farten til de
+raskeste elektronene, og sammenlign $E_F$ med ${k_BT = 0{,}026}$ eV ved romtemperatur.
+
+<Solution>
+
+$$
+k_F = (3\pi^2 \cdot 8{,}5\cdot10^{28}\ \text{m}^{-3})^{1/3} = (2{,}52\cdot10^{30}\ \text{m}^{-3})^{1/3} = 1{,}36\cdot10^{10}\ \text{m}^{-1} .
+$$
+
+$$
+E_F = \frac{\hbar^2k_F^2}{2m} = \frac{(1{,}055\cdot10^{-34}\ \text{J s})^2\,(1{,}36\cdot10^{10}\ \text{m}^{-1})^2}{2\cdot9{,}11\cdot10^{-31}\ \text{kg}} = 1{,}13\cdot10^{-18}\ \text{J} = 7{,}0\ \text{eV} .
+$$
+
+De raskeste elektronene har impulsen $\hbar k_F$, så
+
+$$
+v_F = \frac{\hbar k_F}{m} = \frac{1{,}055\cdot10^{-34}\cdot1{,}36\cdot10^{10}}{9{,}11\cdot10^{-31}}\ \text{m/s} = 1{,}6\cdot10^6\ \text{m/s} .
+$$
+
+<Answer>${E_F = 7{,}0}$ eV, omtrent 270 ganger $k_BT$ ved romtemperatur, og ${v_F = 1{,}6\cdot10^6}$ m/s.</Answer>
+
+</Solution>
+
+</Example>
+
+De raskeste elektronene i kobber har denne farten også ved det absolutte nullpunktet, fordi alle
+tilstandene med lavere energi er fylt. Energien $k_BT$ ved romtemperatur er så liten at bare elektronene
+helt øverst i kula merker temperaturen.
+
+<Callout title="Fermi-energien">
+
+Fermioner fyller tilstandene nedenfra, to i hver. $E_F$ er energien til de øverste fylte tilstandene og
+avhenger bare av tettheten, ${E_F \propto \rho^{2/3}}$.
+
+</Callout>
+
+<Quiz
+  question={"Elektroner uten vekselvirkning er i et tynt lag, så de beveger seg som i to dimensjoner. Hva skjer med $E_F$ når du dobler antallet elektroner i laget?"}
+  options={[
+    "$E_F$ blir dobbelt så stor",
+    "$E_F$ øker med faktoren $2^{2/3}$",
+    "$E_F$ øker med faktoren $\\sqrt2$",
+    "$E_F$ er uforandret"
+  ]}
+  answer={0}
+  explanation={"I to dimensjoner er tilstandstettheten konstant, så antall tilstander under $E_F$ er proporsjonalt med $E_F$. Dobbelt så mange elektroner trenger dobbelt så mange tilstander, og $E_F$ dobles. Faktoren $2^{2/3}$ gjelder i tre dimensjoner, der ${N \\propto E_F^{3/2}}$. $\\sqrt2$ er faktoren for $k_F$, siden ${N \\propto k_F^2}$; da har du glemt kvadratet i ${E = \\hbar^2k^2/2m}$. $E_F$ er uforandret bare når arealet dobles også."}
+/>
+
+## Degenerasjonstrykket
+
+<ExamText>
+
+Når volumet øker, gjør gassen arbeid på veggene, så ${P\,dV = -dE_\text{tot}}$. Middelenergien er
+$\tfrac35E_F$ fordi $g(E)$ vokser med $E$, og med fast $N$ er ${E_F \propto V^{-2/3}}$, siden punktene i
+$k$-rommet står tettere i en større boks. Uten Pauliprinsippet ville alle partiklene vært i den laveste
+tilstanden, der energien er nesten null i en stor boks.
+
+</ExamText>
+
+Gå tilbake til simuleringen «Elektroner i en boks», og sett «Elektroner» til 10 og «Høyde» til $L$. Senk
+lokket. Alle nivåene stiger, mest de med stor $n_z$, og $E_\text{tot}$ øker. Elektronene gjør motstand mot
+å bli presset sammen. Flyttes lokket sakte, beholder elektronene kvantetallene sine, og når lokket går opp
+igjen, gir de fra seg energien som arbeid på lokket. Arbeidet når volumet øker med $dV$, er
+${P\,dV = -dE_\text{tot}}$, så
+
+$$
+P = -\frac{\partial E_\text{tot}}{\partial V} .
+$$
+
+For å finne trykket i en stor boks trengs $E_\text{tot}$ som funksjon av $V$. Summen over alle fylte
+tilstander blir et integral over energien, med to elektroner per romtilstand, og det gir
+
+$$
+E_\text{tot} = 2\int_0^{E_F}E\,g(E)\,dE = \frac35NE_F .
+$$
+
+Middelenergien er ${\tfrac35E_F}$, over halvparten av $E_F$, fordi tilstandstettheten vokser med $E$ og
+de fleste elektronene ligger høyt i kula.
+
+<Derivation title="Den totale energien">
+
+Med ${g(E) = CV\sqrt E}$ og ${C = (2m/\hbar^2)^{3/2}/4\pi^2}$ er antallet
+
+$$
+N = 2\int_0^{E_F}g(E)\,dE = 2CV\cdot\tfrac23E_F^{3/2}
+$$
+
+og energien
+
+$$
+E_\text{tot} = 2\int_0^{E_F}E\,g(E)\,dE = 2CV\cdot\tfrac25E_F^{5/2} .
+$$
+
+Forholdet er ${E_\text{tot}/N = \tfrac{2/5}{2/3}\,E_F = \tfrac35E_F}$.
+
+</Derivation>
+
+I en mindre boks står punktene i $k$-rommet lenger fra hverandre, så de samme $N/2$ punktene trenger en
+større kule, og $E_F$ blir høyere. Med fast $N$ er ${E_F \propto \rho^{2/3} \propto V^{-2/3}}$, så
+${E_\text{tot} \propto V^{-2/3}}$. Da er ${\partial E_\text{tot}/\partial V = -\tfrac23E_\text{tot}/V}$, og
+
+<Formula tex={"E_\\text{tot} = \\tfrac35NE_F, \\allowbreak\\quad P = -\\frac{\\partial E_\\text{tot}}{\\partial V} = \\frac23\\,\\frac{E_\\text{tot}}{V} \\allowbreak = \\frac{(3\\pi^2)^{2/3}\\hbar^2}{5m}\\,\\rho^{5/3}"} caption={"Den totale energien og degenerasjonstrykket for $N$ fermioner med spinn ½ uten vekselvirkning i grunntilstanden."} />
+
+Trykket heter <Term name="Degenerasjonstrykk">degenerasjonstrykket</Term>. Det finnes ved null temperatur,
+og det kommer av Pauliprinsippet: uten Pauliprinsippet ville alle elektronene vært i den laveste
+tilstanden, der energien knapt endrer seg med volumet. For kobber er
+${P = \tfrac23E_\text{tot}/V = \tfrac25\rho E_F}$:
+
+$$
+P = \tfrac25\cdot8{,}5\cdot10^{28}\ \text{m}^{-3}\cdot1{,}13\cdot10^{-18}\ \text{J} = 3{,}8\cdot10^{10}\ \text{Pa} .
+$$
+
+Det er trykket fra åpningen. Metallet holder sammen fordi elektronene tiltrekkes av de positive ionene,
+og den tiltrekningen holder trykket i sjakk.
+
+<Callout title="Degenerasjonstrykket">
+
+Mindre volum gir høyere Fermi-energi, så en gass av fermioner presser på veggene også ved null
+temperatur. Trykket er ${P = \tfrac23E_\text{tot}/V}$.
+
+</Callout>
+
+<Derivation title="Hvite dverger">
+
+En hvit dverg er det som er igjen av en stjerne som har brent opp brenselet sitt. Den har omtrent like
+stor masse som Sola og er omtrent på størrelse med Jorda. Tyngdekraften vil trekke den enda mer sammen,
+og degenerasjonstrykket fra elektronene holder igjen.
+
+Jo tyngre stjernen er, jo mer presses den sammen, og jo raskere går elektronene øverst i kula. Når farten
+nærmer seg lysfarten, er energien ${E \approx pc}$ og ikke ${p^2/2m}$, og trykket vokser som $\rho^{4/3}$,
+ikke som $\rho^{5/3}$. Trykket som trengs for å holde stjernen oppe, vokser også som $\rho^{4/3}$, så å
+presse stjernen sammen hjelper ikke lenger. Over Chandrasekhar-grensen, omtrent 1,4 solmasser, kan
+elektronene ikke holde den oppe, og den faller sammen til en nøytronstjerne.
+
+</Derivation>
+
+<Example label="Eksamensoppgave" title="Kraften på et stempel">
+<ExamRef id="2024-aug-kont" task="4 a–b" />
+
+A rectangular box with dimensions $L_x$, $L_y$ and $L_z$ contains a particle with mass $m$. The potential
+is zero inside the box and infinite outside, giving the energy eigenfunctions
+
+$$
+\psi_{n_xn_yn_z} = \sqrt{\frac{8}{L_xL_yL_z}}\,\sin\frac{\pi n_x}{L_x}x\cdot\sin\frac{\pi n_y}{L_y}y\cdot\sin\frac{\pi n_z}{L_z}z,
+$$
+
+and eigenvalues
+
+$$
+E_{n_xn_yn_z} = \frac{\hbar^2\pi^2}{2m}\left[\frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2} + \frac{n_z^2}{L_z^2}\right],
+$$
+
+where $n_x, n_y, n_z = 1, 2, 3, \ldots$.
+
+a) One of the walls of the box is a piston that can move, meaning that $L_x$ can vary while $L_y$ and
+$L_z$ remain fixed. Show that the force onto the piston from the particle is
+
+$$
+F_x = \frac{\hbar^2\pi^2}{mL_x^3}
+$$
+
+when the particle is in the ground state.
+Hint: The formula sheet might be useful.
+
+b) Suppose now that the box instead contains 8 identical non-interacting spin-$\frac32$ particles with
+mass $m$, and the many-particle system is in the ground state. What is the total force from the 8 particles
+onto the piston when $L_y = L_z = L$ and $L_x = 2L$?
+
+<Solution>
+
+a) Flyttes stempelet sakte, beholder partikkelen kvantetallene sine. Når stempelet flytter seg $dL_x$
+utover, gjør partikkelen arbeidet ${F_x\,dL_x}$ på det, og arbeidet tas fra energien:
+${F_x\,dL_x = -dE}$. Bare leddet med $L_x$ endrer seg, så
+
+$$
+F_x = -\frac{\partial E}{\partial L_x} = -\frac{\hbar^2\pi^2n_x^2}{2m}\cdot\frac{d}{dL_x}\Bigl(\frac{1}{L_x^2}\Bigr) = \frac{\hbar^2\pi^2n_x^2}{mL_x^3} .
+$$
+
+Grunntilstanden har ${n_x = 1}$, og det gir ${F_x = \hbar^2\pi^2/mL_x^3}$.
+
+b) Spinn $\tfrac32$ har fire spinntilstander, ${S_z = \pm\tfrac32\hbar, \pm\tfrac12\hbar}$, så hver
+romtilstand har plass til fire partikler. Med ${L_x = 2L}$ og ${K = \hbar^2\pi^2/2mL^2}$ er energien
+${K(n_x^2/4 + n_y^2 + n_z^2)}$: $(1, 1, 1)$ gir $2{,}25K$, $(2, 1, 1)$ gir $3K$, og den neste,
+$(3, 1, 1)$, gir $4{,}25K$. De åtte partiklene fyller $(1, 1, 1)$ og $(2, 1, 1)$ med fire i hver, og
+kraften er summen av kraften fra hver partikkel:
+
+$$
+F_x = \frac{\hbar^2\pi^2}{m(2L)^3}\,(4\cdot1^2 + 4\cdot2^2) = \frac{20\,\hbar^2\pi^2}{8mL^3} = \frac{5\hbar^2\pi^2}{2mL^3} .
+$$
+
+<Answer>a) ${F_x = -\partial E/\partial L_x = \hbar^2\pi^2/mL_x^3}$ for ${n_x = 1}$. b) ${F_x = 5\hbar^2\pi^2/2mL^3}$.</Answer>
+
+</Solution>
+
+</Example>
+
+<KeyTakeaways>
+
+- I en boks er energien en sum av tre ledd ${\pi^2\hbar^2n_i^2/2mL_i^2}$, med ${n_i \ge 1}$. Like sider gir
+  degenerasjon, og en kort side gjør systemet todimensjonalt.
+- Hver tilstand er et punkt i $k$-rommet med volumet ${\pi^3/V}$. Tellingen gir
+  ${g(E) = (V/4\pi^2)(2m/\hbar^2)^{3/2}\sqrt E}$ per spinnretning, også med periodiske grensebetingelser.
+- $N$ fermioner med spinn ½ fyller en kule i $k$-rommet opp til ${k_F = (3\pi^2\rho)^{1/3}}$ og
+  ${E_F = (\hbar^2/2m)(3\pi^2\rho)^{2/3}}$, 7 eV for elektronene i kobber.
+- Gassen har energien ${\tfrac35NE_F}$ og trykket ${P = \tfrac23E_\text{tot}/V}$ også ved null temperatur,
+  fordi Pauliprinsippet holder elektronene oppe i kula.
+
+</KeyTakeaways>
