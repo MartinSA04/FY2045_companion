@@ -1,0 +1,685 @@
+---
+order: 11
+title: "Finstruktur og hyperfinstruktur"
+summary: "Hvorfor nivåene i hydrogen ikke ligger nøyaktig på −13,6 eV/n²: den relativistiske korreksjonen, Darwin-leddet og spinn–bane-koblingen gir finstrukturen, som bare avhenger av n og j, og magnetfeltet fra protonet deler grunntilstanden i to nivåer som gir 21-cm-linjen."
+importance: core
+updated: 2026-12-03
+---
+
+Nivået ${n = 2}$ i hydrogen har åtte tilstander med spinn, og etter ${E_n = -13{,}6\ \text{eV}/n^2}$ har alle
+energien $-3{,}40$ eV. Målt ligger de ikke på én energi. 2p deler seg i to nivåer med $4{,}5\cdot10^{-5}$ eV, eller
+45 μeV, mellom seg, og 2s ligger sammen med det nederste av dem, bare 4,4 μeV over.
+
+Grunntilstanden deler seg også, i to nivåer 5,9 μeV fra hverandre. Et atom som går fra det øverste til det
+nederste, sender ut et foton med bølgelengden 21 cm, og med det kartlegger radioteleskoper hydrogenet i Melkeveien.
+
+Hamiltonoperatoren ${\hat H_0 = \hat p^2/2m_e - e^2/4\pi\varepsilon_0r}$ gir ingen av disse splittingene. Den kinetiske
+energien i den er ikke relativistisk, og verken spinnet til elektronet eller det magnetiske momentet til protonet er
+med. Leddene som mangler, er små, så perturbasjonsteori til første orden gir energiskiftene fra dem. Tre ledd gir
+<Term name="Finstruktur">finstrukturen</Term>, som deler nivået ${n = 2}$, og magnetfeltet fra protonet gir
+<Term name="Hyperfinstruktur">hyperfinstrukturen</Term>, som deler grunntilstanden.
+
+<LearningGoals>
+
+- Forklare hvorfor finstrukturen er rundt $\alpha^2$ ganger nivåene, og hvorfor første orden er nok.
+- Gi den fysiske grunnen til den relativistiske korreksjonen, Darwin-leddet og spinn–bane-koblingen, og si hvilke
+  tilstander hvert av dem flytter mest.
+- Forklare hvorfor $l$, $s$, $j$ og $m_j$ er gode kvantetall med spinn–bane-koblingen, mens $m_l$ og $m_s$ ikke er det.
+- Finne finstrukturnivåene for en gitt $n$ og vise at energien bare avhenger av $n$ og $j$.
+- Regne ut hyperfinsplittingen av grunntilstanden og forklare hvorfor tripletten og singletten er de gode tilstandene.
+
+</LearningGoals>
+
+<ExamText>
+
+$\hat H_0$ for hydrogen mangler tre ledd av størrelsen $\alpha^2E_n$, som til sammen gir finstrukturen, og et
+magnetisk ledd mellom elektronet og protonet, som gir hyperfinstrukturen. Alle er små mot avstanden mellom nivåene,
+så første orden er nok. Nivåene er degenererte, så korreksjonene regnes ut i de gode tilstandene.
+
+</ExamText>
+
+## Den relativistiske korreksjonen
+
+<ExamText>
+
+Den relativistiske kinetiske energien er ${T = \sqrt{p^2c^2 + m_e^2c^4} - m_ec^2 = p^2/2m_e - p^4/8m_e^3c^2 + \dots}$, så
+korreksjonen er ${\hat H_\text{r} = -\hat p^4/8m_e^3c^2}$. I grunntilstanden er farten omtrent ${\alpha c \approx c/137}$,
+så korreksjonen er liten mot avstanden mellom nivåene, og første orden er nok. $\hat H_\text{r}$ kommuterer med $L^2$ og
+$L_z$, så $\psi_{nlm}$ er gode tilstander. Med ${\hat p^2\psi = 2m_e(E_n - V)\,\psi}$ er
+${E^{(1)}_\text{r} = -\langle(E_n - V)^2\rangle/2m_ec^2}$, der ${E_n - V(r)}$ er den kinetiske energien i avstanden $r$.
+Midlet over tilstanden er den kinetiske energien $-E_n$ for alle $l$, men kvadratet teller mest der den er stor, nær
+kjernen.
+
+</ExamText>
+
+Den kinetiske energien $p^2/2m_e$ i $\hat H_0$ er det første leddet i rekken for den relativistiske kinetiske
+energien:
+
+$$
+T = \sqrt{p^2c^2 + m_e^2c^4} - m_ec^2 \allowbreak = \frac{p^2}{2m_e} - \frac{p^4}{8m_e^3c^2} + \dots
+$$
+
+Det neste leddet er negativt. Ved stor impuls vokser den kinetiske energien saktere enn $p^2/2m_e$, så $\hat H_0$ gir
+elektronet for mye kinetisk energi der det går fort. Korreksjonen
+
+$$
+\hat H_\text{r} = -\frac{\hat p^4}{8m_e^3c^2}
+$$
+
+senker derfor alle nivåene, og mest de tilstandene der elektronet ofte går fort.
+
+Simuleringen under viser nivåene i hydrogen med hver korreksjon slått av eller på. Hver kolonne viser
+elektronskyen og nivåene for én verdi av $l$, og hver prikk er én tilstand. Simuleringen starter med ${n = 2}$ og den
+relativistiske korreksjonen slått på.
+
+<Simulation
+  src="/sims/finstruktur.js"
+  title="Finstrukturen i hydrogen"
+  host="dom"
+  height={410}
+  caption="Skyen i hver kolonne er tettheten midlet over retningene, ${\propto |R_{nl}|^2}$, med kjernen som en prikk i midten. Skyene viser den indre delen av atomet, med en lengdeskala som er ulik for ulike $n$. Fargeskalaen er presset sammen, men er den samme for alle $l$ i et nivå. Strekene er nivåene, med én prikk per tilstand, og pilene viser hvor mye hvert ledd flytter nivået fra Bohr-energien $E_n$. Skiftene er i μeV, mens $E_n$ er noen eV."
+/>
+
+2s går ned 147 μeV og 2p bare 26 μeV. Skyene viser hvorfor. 2s-skyen er tettest i kjernen, mens 2p-skyen er tom
+der, fordi ${R_{nl} \propto r^l}$ nær origo. Nær kjernen er den potensielle energien $V(r)$ svært negativ, og den
+kinetiske energien ${E_n - V(r)}$ er stor. Et elektron i 2s er oftere der det går fort, og får den største
+korreksjonen. Velg ${n = 3}$: 3s går mest ned, så 3p, så 3d.
+
+Korreksjonen er liten. I grunntilstanden er ${\langle p^2\rangle = \hbar^2/a_0^2}$, så farten er omtrent
+
+$$
+\frac{\sqrt{\langle p^2\rangle}}{m_ec} = \frac{\hbar}{a_0m_ec} = \frac{e^2}{4\pi\varepsilon_0\hbar c} = \alpha \approx \frac{1}{137} ,
+$$
+
+der $\alpha$ er <Term name="Finstrukturkonstanten">finstrukturkonstanten</Term>. Elektronet går med under en prosent
+av lysfarten. $p^4$-leddet er ${p^2/4m_e^2c^2}$ ganger $p^2$-leddet, så korreksjonen er rundt
+${\alpha^2 \approx 5\cdot10^{-5}}$ ganger $E_n$. For ${n = 1}$ er korreksjonen rundt $10^{-3}$ eV, mens avstanden til nivå 2
+er 10,2 eV. Perturbasjonen er liten mot avstanden mellom nivåene, og første orden er nok.
+
+Nivået $n$ er degenerert, med $n^2$ tilstander uten spinn, så du må først vite hvilke tilstander som er de
+<Term name="Gode tilstander">gode tilstandene</Term>. Når en operator kommuterer med både $\hat H_0$ og
+perturbasjonen, har perturbasjonen ingen matriseelementer mellom tilstander med ulike egenverdier av den.
+$\hat p^4$ endres ikke når atomet dreies, så $\hat H_\text{r}$ kommuterer med $L^2$ og $L_z$. Tilstandene
+$\psi_{nlm}$ i nivået har ulike par av egenverdier for $L^2$ og $L_z$, så de er de gode tilstandene, og skiftet er
+forventningsverdien av $\hat H_\text{r}$ i $\psi_{nlm}$. $\hat H_\text{r}$ virker ikke på spinnet, så skiftet er det
+samme med spinn opp og spinn ned.
+
+En uperturbert tilstand med Bohr-energien $E_n$ oppfyller Schrödingerlikningen ${\hat p^2\psi = 2m_e(E_n - V)\,\psi}$.
+Dermed er forventningsverdien av $\hat p^4$ lik ${4m_e^2\langle(E_n - V)^2\rangle}$ og
+
+$$
+E^{(1)}_\text{r} = -\frac{\langle(E_n - V)^2\rangle}{2m_ec^2} .
+$$
+
+${E_n - V(r)}$ er den kinetiske energien elektronet har i avstanden $r$, så korreksjonen er minus kvadratet av den
+kinetiske energien midlet over tilstanden, delt på $2m_ec^2$. Den kinetiske energien selv, midlet over tilstanden, er
+den samme for alle $l$: med ${\langle 1/r\rangle = 1/n^2a_0}$ er ${\langle V\rangle = 2E_n}$ og
+${\langle E_n - V\rangle = -E_n}$. Kvadratet teller de store verdiene mest, og de store verdiene finnes nær
+kjernen. Med ${\langle 1/r^2\rangle = 2/(2l + 1)\,n^3a_0^2}$, som er størst for ${l = 0}$, blir korreksjonen
+
+<Formula tex={"E^{(1)}_\\text{r} = -\\frac{E_n^2}{2m_ec^2}\\Bigl[\\frac{4n}{l + \\frac12} - 3\\Bigr]"} caption={"Den relativistiske korreksjonen til nivået $n$ med banedreieimpulsen $l$."} />
+
+Klammen er positiv for alle ${l \le n - 1}$, så alle nivåene går ned, og mest for ${l = 0}$. For ${n = 2}$ er
+${E_2^2/2m_ec^2 = 11{,}3}$ μeV, og klammen er 13 for 2s og $\tfrac73$ for 2p. Det gir $-147$ og $-26$ μeV, som i
+simuleringen. Degenerasjonen i $l$ er opphevet, mens de ${2l + 1}$ verdiene av $m$ fortsatt har samme energi.
+
+<Derivation title="Den relativistiske korreksjonen, regnet ut">
+
+$\hat p^2$ er hermitesk, så ${\langle\psi|\hat p^4|\psi\rangle = \langle\hat p^2\psi|\hat p^2\psi\rangle}$. Med
+${\hat p^2\psi = 2m_e(E_n - V)\,\psi}$ er
+
+$$
+E^{(1)}_\text{r} = -\frac{4m_e^2\,\langle(E_n - V)^2\rangle}{8m_e^3c^2} = -\frac{1}{2m_ec^2}\Bigl[E_n^2 - 2E_n\langle V\rangle + \langle V^2\rangle\Bigr] .
+$$
+
+Med ${V = -e^2/4\pi\varepsilon_0r}$ og ${E_n = -(e^2/4\pi\varepsilon_0a_0)/2n^2}$ er
+${e^2/4\pi\varepsilon_0a_0 = -2n^2E_n}$. Forventningsverdiene ${\langle 1/r\rangle = 1/n^2a_0}$ og
+${\langle 1/r^2\rangle = 2/(2l + 1)\,n^3a_0^2}$ gir
+
+$$
+\langle V\rangle = -\frac{e^2}{4\pi\varepsilon_0a_0}\,\frac{1}{n^2} = 2E_n, \allowbreak\qquad
+\langle V^2\rangle = \Bigl(\frac{e^2}{4\pi\varepsilon_0a_0}\Bigr)^2\frac{2}{(2l + 1)\,n^3} = \frac{4n\,E_n^2}{l + \frac12} .
+$$
+
+Satt inn er
+
+$$
+E^{(1)}_\text{r} = -\frac{1}{2m_ec^2}\Bigl[E_n^2 - 4E_n^2 + \frac{4n\,E_n^2}{l + \frac12}\Bigr] = -\frac{E_n^2}{2m_ec^2}\Bigl[\frac{4n}{l + \frac12} - 3\Bigr] .
+$$
+
+</Derivation>
+
+<Callout title="Den relativistiske korreksjonen">
+
+Korreksjonen til den kinetiske energien senker alle nivåene, med rundt $\alpha^2E_n$. Den senker s-tilstandene mest,
+fordi de kommer nærmest kjernen, der elektronet går fortest.
+
+</Callout>
+
+<Quiz
+  question={"Hva er den relativistiske korreksjonen for grunntilstanden 1s? For ${n = 1}$ er ${E_1^2/2m_ec^2 = 181}$ μeV."}
+  options={[
+    "$-905$ μeV",
+    "$-181$ μeV",
+    "$-1990$ μeV",
+    "$+905$ μeV"
+  ]}
+  answer={0}
+  explanation={"Med ${n = 1}$ og ${l = 0}$ er klammen ${4/\\tfrac12 - 3 = 5}$, så korreksjonen er ${-5 \\cdot 181 = -905}$ μeV, rundt $7\\cdot10^{-5}$ ganger $E_1$. $-1990$ μeV får du med $+3$ i klammen, og $-181$ μeV er summen av alle tre leddene i finstrukturen for 1s. Korreksjonen er negativ, fordi den kinetiske energien vokser saktere enn $p^2/2m_e$."}
+/>
+
+## Darwin-leddet
+
+<ExamText>
+
+I Dirac-likningen skjelver elektronet raskt over omtrent $\hbar/m_ec$ (zitterbewegung) og merker potensialet midlet
+over en liten kuleflate. Et $1/r$-potensial midlet over en kuleflate som ikke omslutter kjernen, er verdien i sentrum,
+så midlingen gjør bare potensialet mindre dypt innenfor omtrent $\hbar/m_ec$ fra kjernen, og leddet er et deltaledd i
+kjernen. Nær origo er ${R_{nl} \propto r^l}$, så bare s-tilstandene har ${\psi(0) \ne 0}$. Skiftet er av samme størrelse
+som den relativistiske korreksjonen, med motsatt fortegn.
+
+</ExamText>
+
+Velg ${n = 2}$ og slå på «Darwin» i simuleringen «Finstrukturen i hydrogen». 2s går opp 90 μeV, og 2p står stille.
+<Term name="Darwin-leddet">Darwin-leddet</Term> kommer fra Dirac-likningen, den relativistiske likningen for elektronet. I Dirac-likningen skjelver elektronet raskt fram og tilbake over en avstand omtrent
+${\hbar/m_ec = 3{,}9\cdot10^{-13}}$ m, eller $0{,}0073\,a_0$. Bevegelsen kalles zitterbewegung. Elektronet merker
+derfor potensialet midlet over en liten kuleflate rundt der det er, ikke potensialet i ett punkt.
+
+For coulombpotensialet endrer midlingen ingenting så lenge kuleflaten ikke omslutter kjernen. Potensialet fra en
+punktladning midlet over en kuleflate er verdien i sentrum av kuleflaten når ladningen ligger utenfor. Snittet er det
+samme integralet som potensialet fra et jevnt ladet kuleskall der punktladningen er, og sett utenfra virker kuleskallet
+som en punktladning i sentrum. Bare når kuleflaten omslutter kjernen, endrer midlingen potensialet. Da fjerner
+midlingen den uendelig dype spissen i $-1/r$, så det midlede potensialet er mindre negativt, og energien går opp
+(figur 1).
+
+<Figure
+  src="/figures/fy11-darwin.svg"
+  alt="Coulombpotensialet minus én over r med en spiss ned mot minus uendelig i kjernen, og det midlede potensialet, som er likt utenfor en liten avstand fra kjernen og flatt innenfor. Under er tettheten til en s-tilstand, som er størst i kjernen, og til en p-tilstand, som er null der."
+  caption="Coulombpotensialet og det samme potensialet midlet over en kuleflate med radius omtrent $\hbar/m_ec$. Utenfor den radien er de like, og innenfor er det midlede potensialet flatt. Under er tettheten til 2s og 2p langs en linje gjennom kjernen, hver skalert til samme høyde. Radien er tegnet rundt 50 ganger for stor."
+  number={1}
+/>
+
+Endringen sitter innenfor en avstand omtrent $\hbar/m_ec$ fra kjernen, mye mindre enn atomet, så
+den virker som en deltafunksjon i kjernen:
+
+<Formula tex={"\\hat H_\\text{D} = \\frac{\\pi\\hbar^2}{2m_e^2c^2}\\,\\frac{e^2}{4\\pi\\varepsilon_0}\\,\\delta(\\vec r)"} caption={"Darwin-leddet. Styrken kommer fra Dirac-likningen."} />
+
+Bare tilstander med ${\psi(0) \ne 0}$ merker leddet, og nær origo er ${R_{nl} \propto r^l}$, så det er bare
+s-tilstandene. Leddet er kulesymmetrisk, så de gode tilstandene er de samme som for den relativistiske korreksjonen.
+Med ${|\psi_{n00}(0)|^2 = 1/\pi a_0^3n^3}$ er forventningsverdien
+
+<Formula tex={"E^{(1)}_\\text{D} = \\frac{\\pi\\hbar^2}{2m_e^2c^2}\\,\\frac{e^2}{4\\pi\\varepsilon_0}\\,|\\psi_{n00}(0)|^2 = \\frac{E_n^2}{2m_ec^2}\\cdot4n, \\allowbreak\\qquad l = 0"} caption={"Darwin-leddet løfter bare s-tilstandene."} />
+
+For ${n = 2}$ er skiftet ${8 \cdot 11{,}3 = 90}$ μeV, av samme størrelse som den relativistiske korreksjonen og med
+motsatt fortegn.
+
+<Derivation title="Forventningsverdien av Darwin-leddet">
+
+Med ${|\psi_{n00}(0)|^2 = 1/\pi a_0^3n^3}$ og ${\hbar^2/m_ea_0 = e^2/4\pi\varepsilon_0}$ er
+
+$$
+E^{(1)}_\text{D} = \frac{\pi\hbar^2}{2m_e^2c^2}\,\frac{e^2}{4\pi\varepsilon_0}\,\frac{1}{\pi a_0^3n^3} = \frac{1}{2m_ec^2}\Bigl(\frac{e^2}{4\pi\varepsilon_0a_0}\Bigr)^2\frac{1}{n^3} .
+$$
+
+Med ${e^2/4\pi\varepsilon_0a_0 = -2n^2E_n}$ er parentesen i andre potens ${4n^4E_n^2}$, og
+${E^{(1)}_\text{D} = 4n^4E_n^2/2m_ec^2n^3 = (E_n^2/2m_ec^2)\cdot4n}$.
+
+</Derivation>
+
+<Callout title="Darwin-leddet">
+
+Darwin-leddet løfter bare s-tilstandene. Elektronet merker potensialet midlet over en avstand omtrent $\hbar/m_ec$,
+og midlingen endrer bare potensialet nær kjernen, der bare s-tilstandene har sannsynlighet.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Darwin-leddet">
+<ExamRef id="2025-des" task="2 b" />
+
+Give a short explanation (maximum 2-3 sentences) to only three of the four questions below. If four
+answers are given, the first three will be graded but keep your answers concise.
+
+b) What is the physical origin of the Darwin term in the fine structure of hydrogen atom?
+
+<Solution>
+
+Darwin-leddet kommer fra Dirac-likningen, den relativistiske likningen for elektronet. Der skjelver elektronet raskt
+over en avstand omtrent $\hbar/m_ec$ (zitterbewegung), så det merker coulombpotensialet midlet over en liten kuleflate.
+Midlingen endrer bare potensialet nær kjernen, der den gjør det mindre dypt, og bare s-tilstandene, med
+${\psi(0) \ne 0}$, løftes.
+
+<Answer>En relativistisk effekt fra Dirac-likningen. Elektronet skjelver raskt over omtrent $\hbar/m_ec$ og merker coulombpotensialet midlet, så det er mindre dypt nær kjernen. Leddet løfter bare s-tilstandene.</Answer>
+
+</Solution>
+
+</Example>
+
+## Spinn–bane-koblingen
+
+<ExamText>
+
+Sett fra elektronet går det positive protonet rundt det, og strømmen gir et felt langs $\vec L$ der elektronet er.
+Momentet ${\vec\mu_e = -(e/m_e)\vec S}$ peker motsatt av spinnet, så energien ${-\vec\mu_e\cdot\vec B}$ er proporsjonal
+med ${+\vec L\cdot\vec S}$. Dirac-likningen gir halvparten av det dette bildet gir (Thomas-presesjonen). Leddene
+$L_+S_-$ og $L_-S_+$ i $\vec L\cdot\vec S$ endrer $m_l$ og $m_s$, men ${\vec L\cdot\vec S = \tfrac12(J^2 - L^2 - S^2)}$
+kommuterer med $J^2$, $J_z$, $L^2$ og $S^2$ og er ${\tfrac12\hbar^2l}$ for ${j = l + \tfrac12}$ og
+${-\tfrac12\hbar^2(l + 1)}$ for ${j = l - \tfrac12}$. Middelet står fast, fordi ${(2l + 2)\,l - 2l\,(l + 1) = 0}$.
+
+</ExamText>
+
+Slå av «Relativistisk» og «Darwin», og slå på «Spinn–bane» i simuleringen «Finstrukturen i hydrogen». 2p deler seg i to nivåer: 2p<sub>3/2</sub> med fire tilstander går opp 15 μeV, og
+2p<sub>1/2</sub> med to tilstander går ned 30 μeV. 2s står stille.
+
+Sett fra protonet går elektronet rundt protonet. Sett fra elektronet går protonet rundt elektronet, samme vei rundt,
+og en ladning som går i ring, er en strømsløyfe. Protonet er positivt, så strømmen går samme vei som protonet, og
+feltet der elektronet er, peker langs banedreieimpulsen $\vec L$ (figur 2).
+
+<Figure
+  src="/figures/fy11-spinn-bane.svg"
+  alt="To bilder av samme bane. Til venstre står protonet i ro, og elektronet går rundt mot klokka sett ovenfra, med banedreieimpulsen L opp. Til høyre står elektronet i ro, og protonet går rundt samme vei, med magnetfeltet B opp der elektronet er. Ved elektronet peker spinnet S opp og momentet mu e ned."
+  caption="Banen sett fra protonet og fra elektronet. Sett fra elektronet går protonet rundt samme vei, og feltet $\vec B$ fra den sirkulerende ladningen peker langs $\vec L$. Spinnet $\vec S$ er tegnet langs $\vec L$, og da peker momentet $\vec\mu_e$ motsatt av feltet."
+  number={2}
+/>
+
+Feltet virker på momentet til spinnet, og energien til spinnet i feltet er
+<Term name="Spinn–bane-kobling">spinn–bane-koblingen</Term>. For elektronet er ${\vec\mu_e = -(e/m_e)\vec S}$ med ${g_e = 2}$, så momentet
+peker motsatt av spinnet. Energien ${-\vec\mu_e\cdot\vec B}$ er derfor høyest når spinnet peker langs $\vec L$ og
+lavest når det peker motsatt, og den er proporsjonal med ${\vec L\cdot\vec S}$. Dette bildet gir dobbelt så mye
+energi som Dirac-likningen, fordi referansesystemet til elektronet er akselerert og dreier seg (Thomas-presesjonen).
+Dirac-likningen gir
+
+<Formula tex={"\\hat H_\\text{SO} = \\frac{e^2}{8\\pi\\varepsilon_0}\\,\\frac{1}{m_e^2c^2r^3}\\,\\vec L\\cdot\\vec S"} caption={"Spinn–bane-koblingen i hydrogen."} />
+
+En s-tilstand har ${\vec L = 0}$, og elektronet går ikke rundt, så 2s merker ingen spinn–bane-kobling.
+
+<Derivation title="Feltet sett fra elektronet">
+
+Sett fra elektronet er protonet i $-\vec r$ og har farten $-\vec v$, der $\vec r$ og $\vec v$ er posisjonen og farten
+til elektronet sett fra protonet. Biot–Savart for ladningen $e$ gir feltet der elektronet er:
+
+$$
+\vec B = \frac{\mu_0}{4\pi}\,\frac{e\,(-\vec v)\times\vec r}{r^3} = \frac{\mu_0e}{4\pi m_er^3}\,\vec L = \frac{e}{4\pi\varepsilon_0m_ec^2r^3}\,\vec L ,
+$$
+
+med ${\vec L = m_e\vec r\times\vec v}$ og ${\mu_0 = 1/\varepsilon_0c^2}$. Med ${\vec\mu_e = -(e/m_e)\vec S}$ er
+
+$$
+-\vec\mu_e\cdot\vec B = \frac{e^2}{4\pi\varepsilon_0}\,\frac{1}{m_e^2c^2r^3}\,\vec L\cdot\vec S ,
+$$
+
+dobbelt så mye som $\hat H_\text{SO}$.
+
+</Derivation>
+
+Med spinnet har hver tilstand i nivået kvantetallene $m_l$, som er $m$ fra $\psi_{nlm}$, og $m_s$ for $S_z$.
+$\vec L\cdot\vec S$ har matriseelementer mellom tilstander med ulike $m_l$ og $m_s$. Skrevet med heve- og
+senkeoperatorene er
+
+$$
+\vec L\cdot\vec S = L_zS_z + \tfrac12\bigl(L_+S_- + L_-S_+\bigr) ,
+$$
+
+og de to siste leddene øker $m_l$ med 1 og senker $m_s$ med 1, eller omvendt. Summen ${m_j = m_l + m_s}$ endres
+ikke. $m_l$ og $m_s$ er altså ikke gode kvantetall. Med ${\vec J = \vec L + \vec S}$ er
+${J^2 = L^2 + S^2 + 2\vec L\cdot\vec S}$, så
+
+$$
+\vec L\cdot\vec S = \tfrac12\bigl(J^2 - L^2 - S^2\bigr) ,
+$$
+
+og $\vec L\cdot\vec S$ kommuterer med $J^2$, $J_z$, $L^2$ og $S^2$. De koblede tilstandene $|n, l, j, m_j\rangle$, der
+$\vec L$ og $\vec S$ er lagt sammen til ${j = l \pm \tfrac12}$, har ulike egenverdier for disse operatorene, så de er
+de gode tilstandene. Der er $\vec L\cdot\vec S$ et tall:
+
+<Formula tex={"\\vec L\\cdot\\vec S\\,|n, l, j, m_j\\rangle = \\frac{\\hbar^2}{2}\\Bigl[j(j + 1) - l(l + 1) - \\frac34\\Bigr]|n, l, j, m_j\\rangle"} caption={"Spinn–bane-produktet i de gode tilstandene, med $s = \\tfrac12$."} />
+
+For ${j = l + \tfrac12}$ er klammen $l$, og for ${j = l - \tfrac12}$ er den ${-(l + 1)}$. Nivået med ${j = l + \tfrac12}$
+har ${2l + 2}$ tilstander og går opp, og nivået med ${j = l - \tfrac12}$ har $2l$ tilstander og går ned. Siden
+${(2l + 2)\,l - 2l\,(l + 1) = 0}$, flytter spinn–bane-koblingen ikke energien midlet over alle tilstandene i nivået.
+2p<sub>1/2</sub> går dobbelt så langt ned som 2p<sub>3/2</sub> går opp, fordi det har halvparten så mange tilstander.
+
+De gode tilstandene er blandinger av produkttilstander. Bare den øverste og den nederste tilstanden i stigen med
+${j = l + \tfrac12}$ er produkttilstander. I 2p<sub>3/2</sub> med ${m_j = \tfrac12}$ er tilstanden, med
+Clebsch–Gordan-koeffisientene for ${l = 1}$ og ${s = \tfrac12}$,
+
+$$
+|\tfrac32, \tfrac12\rangle_J = \sqrt{\tfrac23}\,|0, \tfrac12\rangle_S + \sqrt{\tfrac13}\,|1, -\tfrac12\rangle_S ,
+$$
+
+der $|m_l, m_s\rangle_S$ er produkttilstandene. En måling av $L_z$ gir 0 med sannsynligheten $\tfrac23$ og $\hbar$ med
+sannsynligheten $\tfrac13$.
+
+Med ${\langle 1/r^3\rangle = 2/l(2l + 1)(l + 1)\,n^3a_0^3}$ for ${l > 0}$ er skiftet
+
+<Formula tex={"E^{(1)}_\\text{SO} = \\frac{E_n^2}{2m_ec^2}\\cdot\\frac{4n\\bigl[j(j + 1) - l(l + 1) - \\frac34\\bigr]}{l(2l + 1)(l + 1)}, \\allowbreak\\qquad l > 0"} caption={"Spinn–bane-koblingen til første orden. For $l = 0$ er den null."} />
+
+For 2p er brøken $\tfrac86$ for ${j = \tfrac32}$ og $-\tfrac{16}{6}$ for ${j = \tfrac12}$, og med 11,3 μeV gir det
+$+15$ og $-30$ μeV, som i simuleringen.
+
+<Derivation title="Skiftet fra spinn–bane-koblingen">
+
+$$
+E^{(1)}_\text{SO} = \frac{e^2}{8\pi\varepsilon_0m_e^2c^2}\,\frac{\hbar^2}{2}\Bigl[j(j + 1) - l(l + 1) - \frac34\Bigr]\Bigl\langle\frac{1}{r^3}\Bigr\rangle, \allowbreak\qquad \Bigl\langle\frac{1}{r^3}\Bigr\rangle = \frac{2}{l(2l + 1)(l + 1)\,n^3a_0^3} .
+$$
+
+Med ${\hbar^2 = m_ea_0\,e^2/4\pi\varepsilon_0}$ er
+${e^2\hbar^2/8\pi\varepsilon_0m_e^2c^2a_0^3 = \tfrac12(e^2/4\pi\varepsilon_0a_0)^2/m_ec^2 = 2n^4E_n^2/m_ec^2}$, og
+
+$$
+E^{(1)}_\text{SO} = \frac{2n^4E_n^2}{m_ec^2}\cdot\frac{j(j + 1) - l(l + 1) - \frac34}{l(2l + 1)(l + 1)\,n^3} = \frac{E_n^2}{2m_ec^2}\cdot\frac{4n\bigl[j(j + 1) - l(l + 1) - \frac34\bigr]}{l(2l + 1)(l + 1)} .
+$$
+
+</Derivation>
+
+<Callout title="Spinn–bane-koblingen">
+
+Spinn–bane-koblingen deler hvert nivå med ${l \ge 1}$ i ${j = l + \tfrac12}$, som går opp, og ${j = l - \tfrac12}$,
+som går ned, uten å flytte middelet. De gode tilstandene er $|n, l, j, m_j\rangle$, og $m_l$ og $m_s$ er ikke gode
+kvantetall.
+
+</Callout>
+
+<Quiz
+  question={"Spinn–bane-koblingen deler 3d i 3d<sub>5/2</sub> og 3d<sub>3/2</sub> og løfter 3d<sub>5/2</sub> med $\\delta$. Hvor mye flytter den 3d<sub>3/2</sub>?"}
+  options={[
+    "$-\\tfrac32\\delta$",
+    "$-\\delta$",
+    "$-\\tfrac23\\delta$",
+    "$-2\\delta$"
+  ]}
+  answer={0}
+  explanation={"3d<sub>5/2</sub> har seks tilstander og 3d<sub>3/2</sub> fire, og middelet flyttes ikke: ${6\\delta + 4x = 0}$, så ${x = -\\tfrac32\\delta}$. Klammene $l = 2$ og $-(l + 1) = -3$ gir det samme forholdet. $-\\delta$ ville gjelde hvis nivåene hadde like mange tilstander, $-\\tfrac23\\delta$ bytter om vektene, og $-2\\delta$ er forholdet for 2p."}
+/>
+
+## Finstrukturen
+
+<ExamText>
+
+For ${j = l \pm \tfrac12}$ kan $l$ skrives med $j$, og $l$ faller ut av summen av den relativistiske korreksjonen og
+spinn–bane-koblingen. For ${l = 0}$ gir Darwin-leddet det samme som formelen for ${j = l + \tfrac12}$ med ${l = 0}$.
+Klammen i $E^{(1)}_\text{fs}$ er negativ, fordi ${j + \tfrac12 \le n}$. Nivået $n$ deler seg i $n$ nivåer, ett for hver
+${j = \tfrac12, \dots, n - \tfrac12}$, og de gode kvantetallene er $n$, $l$, $s$, $j$ og $m_j$. I ${n = 2}$ ligger
+2p<sub>3/2</sub> 45 μeV over 2s<sub>1/2</sub> og 2p<sub>1/2</sub>.
+
+</ExamText>
+
+Slå på alle tre leddene i simuleringen «Finstrukturen i hydrogen». For ${n = 2}$ havner 2s<sub>1/2</sub> og 2p<sub>1/2</sub> på samme energi,
+$-57$ μeV, og 2p<sub>3/2</sub> på $-11$ μeV. Velg ${n = 3}$: 3s<sub>1/2</sub> og 3p<sub>1/2</sub> havner sammen, og
+3p<sub>3/2</sub> og 3d<sub>3/2</sub> havner sammen. Nivåer med samme $j$ får samme energi, selv om de har ulik $l$ og
+fikk ulike bidrag fra hvert ledd.
+
+Summen viser hvorfor. For ${j = l + \tfrac12}$ og for ${j = l - \tfrac12}$ kan $l$ skrives med $j$, og $l$ faller ut
+av summen av den relativistiske korreksjonen og spinn–bane-koblingen. For ${l = 0}$ gir Darwin-leddet det samme som
+formelen for ${j = l + \tfrac12}$ gir med ${l = 0}$. I alle tilfellene er summen
+
+<Formula tex={"\\begin{aligned} E^{(1)}_\\text{fs} &= \\frac{E_n^2}{2m_ec^2}\\Bigl[3 - \\frac{4n}{j + \\frac12}\\Bigr], \\\\ E_{nj} &= -\\frac{13{,}6\\ \\text{eV}}{n^2}\\Bigl[1 + \\frac{\\alpha^2}{n^2}\\Bigl(\\frac{n}{j + \\frac12} - \\frac34\\Bigr)\\Bigr] \\end{aligned}"} caption={"Finstrukturen i hydrogen til første orden, og nivåene med den."} />
+
+<Derivation title="Summen for $j = l + \tfrac12$, $j = l - \tfrac12$ og $l = 0$">
+
+Skriv ${u = E_n^2/2m_ec^2}$. For ${j = l + \tfrac12}$ er ${l + \tfrac12 = j}$, ${2l + 1 = 2j}$ og
+${l + 1 = j + \tfrac12}$, og spinn–bane-klammen er $l$:
+
+$$
+E^{(1)}_\text{r} + E^{(1)}_\text{SO} = u\Bigl[3 - \frac{4n}{j} + \frac{4n}{2j\,(j + \frac12)}\Bigr] = u\Bigl[3 - \frac{4n}{j}\cdot\frac{j}{j + \frac12}\Bigr] = u\Bigl[3 - \frac{4n}{j + \frac12}\Bigr] .
+$$
+
+For ${j = l - \tfrac12}$ er ${l = j + \tfrac12}$ og spinn–bane-klammen ${-(l + 1)}$:
+
+$$
+E^{(1)}_\text{r} + E^{(1)}_\text{SO} = u\Bigl[3 - \frac{8n}{2l + 1} - \frac{4n}{l(2l + 1)}\Bigr] = u\Bigl[3 - \frac{8nl + 4n}{l\,(2l + 1)}\Bigr] = u\Bigl[3 - \frac{4n}{l}\Bigr] = u\Bigl[3 - \frac{4n}{j + \frac12}\Bigr] .
+$$
+
+For ${l = 0}$ er ${j = \tfrac12}$, og ${E^{(1)}_\text{r} + E^{(1)}_\text{D} = u\,[3 - 8n + 4n] = u\,[3 - 4n]}$, som er
+formelen med ${j + \tfrac12 = 1}$.
+
+</Derivation>
+
+Siden ${j + \tfrac12 \le n}$, er klammen negativ. Alle nivåene går ned, og ${j = \tfrac12}$ går lengst ned. Nivået
+$n$ deler seg i $n$ nivåer, ett for hver ${j = \tfrac12, \tfrac32, \dots, n - \tfrac12}$. For ${n = 2}$ og
+${j = \tfrac32}$ er parentesen ${\tfrac22 - \tfrac34 = \tfrac14}$, og for ${j = \tfrac12}$ er den $\tfrac54$. Med
+${\alpha^2 = 5{,}33\cdot10^{-5}}$ ligger 2p<sub>3/2</sub> altså
+
+$$
+\frac{13{,}6\ \text{eV}}{4}\cdot\frac{\alpha^2}{4}\Bigl(\frac54 - \frac14\Bigr) = 4{,}5\cdot10^{-5}\ \text{eV}
+$$
+
+over 2p<sub>1/2</sub>, som målt, og 2s<sub>1/2</sub> ligger på samme energi som 2p<sub>1/2</sub>. Målt ligger 2s<sub>1/2</sub> 4,4 μeV over 2p<sub>1/2</sub>. Den forskjellen, Lamb-skiftet, kommer av at det
+elektromagnetiske feltet også er kvantisert, og den er rundt ti ganger mindre enn finstrukturen. Dirac-likningen kan
+løses eksakt for hydrogen, og den gir også energier som bare avhenger av $n$ og $j$.
+
+De gode tilstandene for alle tre leddene er $|n, l, j, m_j\rangle$, fordi $\hat H_\text{r}$ og $\hat H_\text{D}$
+kommuterer med alle dreieimpulsene og $\hat H_\text{SO}$ med $J^2$, $J_z$, $L^2$ og $S^2$. De gode kvantetallene er
+$n$, $l$, $s$, $j$ og $m_j$. Hver $j$ har fortsatt ${2j + 1}$ tilstander for hver $l$, én for hver $m_j$.
+
+<Callout title="Finstrukturen">
+
+Finstrukturen avhenger bare av $n$ og $j$. Alle nivåene går ned, mest for ${j = \tfrac12}$, og nivåer med samme $j$
+og ulik $l$, som 2s<sub>1/2</sub> og 2p<sub>1/2</sub>, har samme energi.
+
+</Callout>
+
+<SelfCheck question={"Nivået ${n = 4}$ har 32 tilstander med spinn. Hvor mange ulike energier får det med finstrukturen, hvilken ligger lavest, og hvor mange tilstander har hver av dem?"}>
+
+$j$ går fra $\tfrac12$ til ${n - \tfrac12 = \tfrac72}$, så nivået deler seg i fire. ${j = \tfrac12}$ ligger lavest.
+Hver $j$ kommer fra ${l = j - \tfrac12}$ og ${l = j + \tfrac12}$ når begge finnes, med ${2j + 1}$ tilstander fra
+hver:
+
+- ${j = \tfrac12}$: 4s<sub>1/2</sub> og 4p<sub>1/2</sub>, ${2 + 2 = 4}$ tilstander.
+- ${j = \tfrac32}$: 4p<sub>3/2</sub> og 4d<sub>3/2</sub>, ${4 + 4 = 8}$.
+- ${j = \tfrac52}$: 4d<sub>5/2</sub> og 4f<sub>5/2</sub>, ${6 + 6 = 12}$.
+- ${j = \tfrac72}$: bare 4f<sub>7/2</sub>, 8.
+
+Til sammen er det ${4 + 8 + 12 + 8 = 32}$.
+
+</SelfCheck>
+
+<Example label="Eksamensoppgave" title="Finstrukturen i nivået n = 2">
+<ExamRef id="2025-des" task="1 m" />
+
+The fine-structure energy corrections for an electron in the hydrogen atom (neglecting hyperfine interactions) are
+given by
+
+$$
+\Delta E_\text{FS} = \frac{\alpha^2}{n^3}\Bigl(\frac{1}{j + \frac12} - \frac{3}{4n}\Bigr)E_\text{H}, \qquad (12)
+$$
+
+where $\alpha$ is the fine-structure constant, $n$ is the principal quantum number, $j$ is the total angular momentum
+quantum number of the electron, and $E_\text{H} = 13.6$ eV. For the level $n = 2$, the possible states are
+$2s_{1/2}$, $2p_{1/2}$, and $2p_{3/2}$.
+
+<Quiz
+  question={"Which one of the following statements is correct after including fine-structure corrections?"}
+  options={[
+    "The fine-structure correction makes the $2p_{3/2}$ level higher in energy than the $2p_{1/2}$ level.",
+    "The states $2s_{1/2}$ and $2p_{1/2}$ remain exactly degenerate.",
+    "The fine-structure correction depends only on $l$ and not on $j$.",
+    "Fine structure splits the $n = 2$ level into four distinct energies.",
+    "The fine-structure correction increases the degeneracy of the hydrogen spectrum."
+  ]}
+  answer={1}
+  explanation={"(12) avhenger bare av $n$ og $j$, så 2s<sub>1/2</sub> og 2p<sub>1/2</sub> får samme korreksjon, og B er svaret. Likning (12) mangler et minustegn. Slik den står, med ${E_\\text{H} = 13{,}6}$ eV, er korreksjonen positiv og størst for ${j = \\tfrac12}$, og da er A feil. I hydrogen går alle nivåene ned, ${j = \\tfrac12}$ mest, så 2p<sub>3/2</sub> ligger 45 μeV over 2p<sub>1/2</sub>, og A stemmer for det virkelige atomet. C er feil, fordi korreksjonen avhenger av $j$ og ikke av $l$. D er feil, fordi nivået deler seg i to energier. E er feil, fordi finstrukturen opphever degenerasjon."}
+/>
+
+</Example>
+
+## Hyperfinstrukturen
+
+<ExamText>
+
+Protonet har momentet ${\vec\mu_p = (g_pe/2m_p)\vec S_p}$ med ${g_p \approx 5{,}59}$, rundt 660 ganger mindre enn
+elektronets. Dipolfeltet utenfor protonet er null midlet over en kuleflate rundt det, og inne i protonet peker feltet
+langs $\vec\mu_p$. $\vec\mu_e$ peker motsatt av $\vec S_e$, så energien er lavest når spinnene peker hver sin vei. De
+fire spinntilstandene i 1s er degenererte, og ${\vec S_p\cdot\vec S_e = \tfrac12(S^2 - S_p^2 - S_e^2)}$ kommuterer med
+$S^2$ og $S_z$ for totalspinnet, så tripletten og singletten er de gode tilstandene. Fotonet fra tripletten til
+singletten har bølgelengden 21 cm.
+
+</ExamText>
+
+Protonet har også spinn ½ og et magnetisk moment,
+
+$$
+\vec\mu_p = \frac{g_pe}{2m_p}\,\vec S_p, \qquad g_p \approx 5{,}59 .
+$$
+
+Protonet er 1836 ganger tyngre enn elektronet, og med ${g_p \approx 5{,}59}$ og ${g_e = 2}$ er momentet rundt 660 ganger mindre enn elektronets
+${\vec\mu_e = -(e/m_e)\vec S_e}$. Feltet fra momentet virker på elektronet og gir hyperfinstrukturen. I
+grunntilstanden er splittingen 5,9 μeV, rundt 30 ganger mindre enn finstrukturskiftet i 1s,
+${E_1^2/2m_ec^2\cdot(3 - 4) = -181}$ μeV.
+
+Feltet fra et magnetisk moment er et dipolfelt (figur 3). Over og under protonet peker det langs $\vec\mu_p$, og rundt
+ekvator peker det motsatt. Inne i protonet peker det langs $\vec\mu_p$. Et elektron i 1s er en kulesymmetrisk sky rundt
+protonet, så elektronet merker feltet midlet over kuleflater rundt protonet. Midlet over en kuleflate utenfor
+protonet er dipolfeltet null: bidragene langs $\vec\mu_p$ ved polene og motsatt ved ekvator veier hverandre opp. Bare
+feltet inne i protonet er igjen, og det peker langs $\vec\mu_p$.
+
+<Figure
+  src="/figures/fy11-protonfelt.svg"
+  alt="Protonet som en liten kule med momentet mu p opp, feltlinjene fra det, og 1s-skyen rundt. På en stiplet sirkel rundt protonet peker feltpilene opp ved polene og ned ved ekvator. Inne i protonet går feltlinjene rett opp."
+  caption="Magnetfeltet fra protonet, med 1s-skyen rundt. Pilene viser feltet på en kuleflate rundt protonet, langs $\vec\mu_p$ ved polene og motsatt ved ekvator. Inne i protonet peker feltet langs $\vec\mu_p$. Protonet er tegnet titusenvis av ganger for stort."
+  number={3}
+/>
+
+Feltet fra et moment $\vec\mu$ i origo er
+
+$$
+\vec B = \frac{\mu_0}{4\pi r^3}\bigl[3(\vec\mu\cdot\hat r)\,\hat r - \vec\mu\bigr] + \frac{2\mu_0}{3}\,\vec\mu\,\delta(\vec r) ,
+$$
+
+der det første leddet er dipolfeltet utenfor og det andre feltet inne i protonet, samlet i ett punkt. Energien til
+elektronet i feltet er ${\hat H_\text{hf} = -\vec\mu_e\cdot\vec B}$. Det første leddet gir et ledd med
+${3(\vec S_p\cdot\hat r)(\vec S_e\cdot\hat r) - \vec S_p\cdot\vec S_e}$, som er null midlet over retningene, så for et
+s-elektron gir bare deltaleddet noe. Med momentene satt inn er
+
+<Formula tex={"\\hat H_\\text{hf} = \\frac{\\mu_0g_pe^2}{3m_pm_e}\\,\\vec S_p\\cdot\\vec S_e\\,\\delta(\\vec r), \\allowbreak\\qquad l = 0"} caption={"Hyperfinleddet for et elektron i en s-tilstand. Leddet med $1/r^3$ i feltet gir null for $l = 0$."} />
+
+Koeffisienten er positiv. Inne i protonet peker feltet langs $\vec\mu_p$, altså langs $\vec S_p$, og $\vec\mu_e$ peker
+motsatt av $\vec S_e$. Energien ${-\vec\mu_e\cdot\vec B}$ er derfor lavest når spinnene peker hver sin vei.
+
+I 1s har elektronet og protonet hver to spinntilstander. De fire tilstandene $|{\uparrow\uparrow}\rangle$,
+$|{\uparrow\downarrow}\rangle$, $|{\downarrow\uparrow}\rangle$ og $|{\downarrow\downarrow}\rangle$, der den første pila
+er spinnet til elektronet og den andre spinnet til protonet, har samme energi $E_1$. Perturbasjonen virker altså i et
+degenerert nivå. $\vec S_p\cdot\vec S_e$ endrer spinnene på samme måte som $\vec L\cdot\vec S$, men med totalspinnet
+${\vec S = \vec S_e + \vec S_p}$ er
+
+$$
+\vec S_p\cdot\vec S_e = \tfrac12\bigl(S^2 - S_p^2 - S_e^2\bigr) ,
+$$
+
+som kommuterer med $S^2$ og $S_z$. Her står $\vec S$ for totalspinnet til elektronet og protonet og $s$ for
+kvantetallet til det, mens spinnet til elektronet heter $\vec S_e$. <Term name="Triplett">Tripletten</Term> $|1, m\rangle$ og
+<Term name="Singlett">singletten</Term> $|0, 0\rangle$ har ulike egenverdier for $S^2$ og $S_z$, så de er de gode
+tilstandene. Med ${S_p^2 = S_e^2 = \tfrac34\hbar^2}$ er
+
+$$
+\vec S_p\cdot\vec S_e = \tfrac12\hbar^2\bigl[s(s + 1) - \tfrac32\bigr] = \begin{cases} +\tfrac14\hbar^2, & s = 1, \\ -\tfrac34\hbar^2, & s = 0. \end{cases}
+$$
+
+Singletten ligger lavest, som argumentet med momentene ga. I singletten er summen av spinnene null langs enhver akse.
+Tettheten i origo er ${|\psi_{100}(0)|^2 = 1/\pi a_0^3}$. Med ${\mu_0 = 1/\varepsilon_0c^2}$ og ${e^2/4\pi\varepsilon_0 = \hbar^2/m_ea_0}$ blir
+${\mu_0e^2|\psi_{100}(0)|^2}$ lik ${4\hbar^2/m_ec^2a_0^4}$, og skiftene er
+
+<Formula tex={"\\begin{aligned} E^{(1)}_\\text{hf} &= \\Delta E\\times\\begin{cases} +\\tfrac14, & s = 1, \\\\ -\\tfrac34, & s = 0, \\end{cases} \\\\ \\Delta E &= \\frac{4g_p\\hbar^4}{3m_pm_e^2c^2a_0^4} = 5{,}88\\cdot10^{-6}\\ \\text{eV} \\end{aligned}"} caption={"Hyperfinstrukturen i grunntilstanden."} />
+
+Tripletten har tre tilstander og går opp $\tfrac14\Delta E$, singletten har én og går ned $\tfrac34\Delta E$, så middelet
+over de fire tilstandene flytter seg ikke, som for spinn–bane-koblingen.
+
+Et atom i tripletten kan gå til singletten og sende ut et foton med energien $\Delta E$, frekvensen 1420 MHz og
+bølgelengden ${hc/\Delta E = 21}$ cm. Hydrogen er det vanligste grunnstoffet mellom stjernene, så 21-cm-linjen er overalt
+på himmelen. Dopplerskiftet i linjen gir farten til hydrogenet, og dermed farten til armene i Melkeveien.
+
+<Callout title="Hyperfinstrukturen">
+
+For et s-elektron gir bare feltet inne i protonet noe, og energien er proporsjonal med ${\vec S_p\cdot\vec S_e}$.
+Grunntilstanden deler seg i tripletten, som går opp $\tfrac14\Delta E$, og singletten, som går ned $\tfrac34\Delta E$,
+med ${\Delta E = 5{,}88\cdot10^{-6}}$ eV.
+
+</Callout>
+
+<Quiz
+  question={"Et hydrogenatom i 1s har spinnet til elektronet opp og spinnet til protonet ned, $|{\\uparrow\\downarrow}\\rangle$. Hva er forventningsverdien av $\\hat H_\\text{hf}$?"}
+  options={[
+    "$-\\tfrac14\\Delta E$",
+    "$-\\tfrac34\\Delta E$",
+    "$+\\tfrac14\\Delta E$",
+    "$0$"
+  ]}
+  answer={0}
+  explanation={"${|{\\uparrow\\downarrow}\\rangle = (|1, 0\\rangle + |0, 0\\rangle)/\\sqrt2}$, halvt triplett og halvt singlett, så forventningsverdien er ${\\tfrac12\\cdot\\tfrac14\\Delta E - \\tfrac12\\cdot\\tfrac34\\Delta E = -\\tfrac14\\Delta E}$. $-\\tfrac34\\Delta E$ gjelder bare singletten, der summen av spinnene er null langs enhver akse, ikke bare langs $z$. $|{\\uparrow\\downarrow}\\rangle$ er ingen god tilstand, og den er ikke stasjonær."}
+/>
+
+<Example label="Eksamensoppgave" title="Hyperfinsplittingen av grunntilstanden">
+<ExamRef id="2021-nov" task="3 a–b" />
+
+The proton and the electron that constitute the hydrogen atom are both spin-$\frac12$ particles. Their spins are
+denoted by $\mathbf S_e$ and $\mathbf S_p$, respectively. The Hamiltonian that describes the interaction between the
+spins is given by
+
+$$
+H_\text{hf} = \frac{\mu_0ge^2}{8\pi m_pm_e}\,\frac{[3(\mathbf S_p\cdot\mathbf e_r)(\mathbf S_e\cdot\mathbf e_r) - \mathbf S_p\cdot\mathbf S_e]}{r^3} + \frac{\mu_0ge^2}{3m_pm_e}\,\mathbf S_p\cdot\mathbf S_e\,\delta^3(\mathbf r) , \qquad (6)
+$$
+
+where $g$ is the so-called $g$-factor. The subscript means hyperfine, which indicates that the effect of
+$H_\text{hf}$ is much smaller than the fine structure of the hydrogen spectrum. We will consider $H_\text{hf}$ a
+perturbation in the following.
+
+a) It can be shown that
+
+$$
+I = \int(\mathbf a\cdot\mathbf e_r)(\mathbf b\cdot\mathbf e_r)\,d\Omega = \frac{4\pi}{3}\,\mathbf a\cdot\mathbf b , \qquad (7)
+$$
+
+where the integral is over the unit sphere, and $\mathbf a$, $\mathbf b$ are arbitrary vectors in $\mathbb R$. Explain
+why this implies that the expectation value of the term <em>not</em> involving the $\delta$-function in Eq. (6)
+vanishes for $l = 0$ states.
+
+b) Calculate the first-order energy shift of the ground state of hydrogen due to the perturbation Eq. (6). The spatial
+part of the ground-state wavefunction is $\psi_{100}(r, \theta, \phi) = \frac{1}{\sqrt{\pi a^3}}\,e^{-r/a}$, where $a$
+is the Bohr radius.
+
+<Solution>
+
+a) Komponentene av de to spinnene kommuterer, så (7) kan brukes på operatorene. I en s-tilstand er $|\psi|^2$ kulesymmetrisk, så integralet over retningene kan gjøres for seg ved hver $r$. Med
+${\mathbf a = \mathbf S_p}$ og ${\mathbf b = \mathbf S_e}$ gir (7) at
+${\int 3(\mathbf S_p\cdot\mathbf e_r)(\mathbf S_e\cdot\mathbf e_r)\,d\Omega = 4\pi\,\mathbf S_p\cdot\mathbf S_e}$, og
+${\int\mathbf S_p\cdot\mathbf S_e\,d\Omega = 4\pi\,\mathbf S_p\cdot\mathbf S_e}$. Hakeparentesen er altså null midlet
+over retningene ved hver $r$, og forventningsverdien er null. Hakeparentesen kommer fra dipolfeltet, og (7) sier at dipolfeltet midlet over en kuleflate er null (figur 3).
+
+b) Bare deltaleddet er igjen:
+
+$$
+E^{(1)} = \frac{\mu_0ge^2}{3m_pm_e}\,|\psi_{100}(0)|^2\,\langle\mathbf S_p\cdot\mathbf S_e\rangle, \qquad |\psi_{100}(0)|^2 = \frac{1}{\pi a^3} .
+$$
+
+De fire spinntilstandene er degenererte, og de gode tilstandene er tripletten og singletten, der
+${\mathbf S_p\cdot\mathbf S_e = \tfrac12(S^2 - S_p^2 - S_e^2)}$ er $\tfrac14\hbar^2$ for ${s = 1}$ og $-\tfrac34\hbar^2$
+for ${s = 0}$. Med ${\mu_0 = 1/\varepsilon_0c^2}$ og ${e^2/4\pi\varepsilon_0 = \hbar^2/m_ea}$ er
+${\mu_0e^2/\pi a^3 = 4\hbar^2/m_ec^2a^4}$, og
+
+$$
+E^{(1)} = \frac{4g\hbar^4}{3m_pm_e^2c^2a^4}\times\begin{cases} +\tfrac14, & s = 1, \\ -\tfrac34, & s = 0. \end{cases}
+$$
+
+Med ${g = 5{,}59}$ er avstanden mellom de to nivåene $5{,}9\cdot10^{-6}$ eV.
+
+<Answer>Tripletten (${s = 1}$, tre tilstander) går opp ${g\hbar^4/3m_pm_e^2c^2a^4}$, og singletten (${s = 0}$) går ned ${g\hbar^4/m_pm_e^2c^2a^4}$. Avstanden ${4g\hbar^4/3m_pm_e^2c^2a^4}$ er $5{,}9\cdot10^{-6}$ eV, 21 cm.</Answer>
+
+</Solution>
+
+</Example>
+
+<KeyTakeaways>
+
+- Finstrukturen er rundt $\alpha^2$ ganger nivåene, liten mot avstanden mellom dem, så første orden i de gode
+  tilstandene er nok.
+- Den relativistiske korreksjonen ${-\hat p^4/8m_e^3c^2}$ senker alle nivåene, mest s-tilstandene, som kommer nærmest
+  kjernen.
+- Darwin-leddet løfter bare s-tilstandene. Elektronet merker potensialet midlet over omtrent $\hbar/m_ec$, og midlingen
+  endrer bare potensialet nær kjernen.
+- Spinn–bane-koblingen kommer av feltet fra protonet sett fra elektronet. Den deler hvert nivå med ${l \ge 1}$ i
+  ${j = l \pm \tfrac12}$, og de gode tilstandene er $|n, l, j, m_j\rangle$.
+- Til sammen avhenger finstrukturen bare av $n$ og $j$, ${E^{(1)}_\text{fs} = (E_n^2/2m_ec^2)[3 - 4n/(j + \tfrac12)]}$,
+  så 2s<sub>1/2</sub> og 2p<sub>1/2</sub> har samme energi.
+- I grunntilstanden kommer hyperfinstrukturen av feltet inne i protonet. Den deler grunntilstanden i tripletten og singletten,
+  $5{,}9\cdot10^{-6}$ eV fra hverandre, og gir 21-cm-linjen.
+
+</KeyTakeaways>

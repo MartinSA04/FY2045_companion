@@ -443,6 +443,38 @@ formulas:
     tex: "E_n = \\hbar\\omega\\bigl(n + \\tfrac12\\bigr) - \\frac{F^2}{2m\\omega^2}, \\allowbreak\\qquad x_0 = \\frac{F}{m\\omega^2}"
     label: "Nivåene i en harmonisk oscillator med en konstant kraft $F$, eksakt. Bunnen av brønnen flyttes til $x_0$, og andre orden gir hele skiftet."
     section: "Tidsuavhengig perturbasjonsteori"
+  - id: relativistisk-korreksjon
+    tex: "\\hat H_\\text{r} = -\\frac{\\hat p^4}{8m_e^3c^2}, \\allowbreak\\qquad E^{(1)}_\\text{r} = -\\frac{E_n^2}{2m_ec^2}\\Bigl[\\frac{4n}{l + \\frac12} - 3\\Bigr]"
+    label: "Den relativistiske korreksjonen til nivåene i hydrogen. Den senker alle nivåene, mest for $l = 0$."
+    section: "Finstruktur og hyperfinstruktur"
+  - id: darwin-leddet
+    tex: "\\hat H_\\text{D} = \\frac{\\pi\\hbar^2}{2m_e^2c^2}\\,\\frac{e^2}{4\\pi\\varepsilon_0}\\,\\delta(\\vec r), \\allowbreak\\qquad E^{(1)}_\\text{D} = \\frac{E_n^2}{2m_ec^2}\\cdot4n\\quad (l = 0)"
+    label: "Darwin-leddet. Det løfter bare s-tilstandene, de eneste med $\\psi(0) \\ne 0$."
+    section: "Finstruktur og hyperfinstruktur"
+  - id: spinn-bane-kobling
+    tex: "\\hat H_\\text{SO} = \\frac{e^2}{8\\pi\\varepsilon_0}\\,\\frac{1}{m_e^2c^2r^3}\\,\\vec L\\cdot\\vec S, \\allowbreak\\qquad \\vec L\\cdot\\vec S = \\tfrac12\\bigl(J^2 - L^2 - S^2\\bigr)"
+    label: "Spinn–bane-koblingen i hydrogen. De gode tilstandene er $|n, l, j, m_j\\rangle$."
+    section: "Finstruktur og hyperfinstruktur"
+  - id: spinn-bane-energi
+    tex: "E^{(1)}_\\text{SO} = \\frac{E_n^2}{2m_ec^2}\\cdot\\frac{4n\\bigl[j(j + 1) - l(l + 1) - \\frac34\\bigr]}{l(2l + 1)(l + 1)}\\quad (l > 0)"
+    label: "Spinn–bane-koblingen til første orden. Nivået med $j = l + \\tfrac12$ går opp og nivået med $j = l - \\tfrac12$ ned, og middelet over tilstandene står fast."
+    section: "Finstruktur og hyperfinstruktur"
+  - id: finstruktur
+    tex: "E^{(1)}_\\text{fs} = \\frac{E_n^2}{2m_ec^2}\\Bigl[3 - \\frac{4n}{j + \\frac12}\\Bigr], \\allowbreak\\qquad E_{nj} = -\\frac{13{,}6\\ \\text{eV}}{n^2}\\Bigl[1 + \\frac{\\alpha^2}{n^2}\\Bigl(\\frac{n}{j + \\frac12} - \\frac34\\Bigr)\\Bigr]"
+    label: "Finstrukturen i hydrogen til første orden, summen av de tre leddene. Den avhenger bare av $n$ og $j$."
+    section: "Finstruktur og hyperfinstruktur"
+  - id: hydrogen-forventningsverdier
+    tex: "\\Bigl\\langle\\frac1r\\Bigr\\rangle = \\frac{1}{n^2a_0}, \\allowbreak\\quad \\Bigl\\langle\\frac{1}{r^2}\\Bigr\\rangle = \\frac{2}{(2l + 1)\\,n^3a_0^2}, \\allowbreak\\quad \\Bigl\\langle\\frac{1}{r^3}\\Bigr\\rangle = \\frac{2}{l(2l + 1)(l + 1)\\,n^3a_0^3}, \\allowbreak\\quad |\\psi_{n00}(0)|^2 = \\frac{1}{\\pi a_0^3n^3}"
+    label: "Forventningsverdier i hydrogentilstanden $\\psi_{nlm}$, og tettheten i origo for s-tilstandene. $\\langle 1/r^3\\rangle$ gjelder for $l > 0$."
+    section: "Finstruktur og hyperfinstruktur"
+  - id: hyperfinleddet
+    tex: "\\vec\\mu_p = \\frac{g_pe}{2m_p}\\,\\vec S_p, \\allowbreak\\qquad \\hat H_\\text{hf} = \\frac{\\mu_0g_pe^2}{3m_pm_e}\\,\\vec S_p\\cdot\\vec S_e\\,\\delta(\\vec r)\\quad (l = 0)"
+    label: "Det magnetiske momentet til protonet, med $g_p \\approx 5{,}59$, og hyperfinleddet for et elektron i en s-tilstand."
+    section: "Finstruktur og hyperfinstruktur"
+  - id: hyperfinsplitting
+    tex: "E^{(1)}_\\text{hf} = \\Delta E\\times\\begin{cases} +\\tfrac14, & s = 1 \\\\ -\\tfrac34, & s = 0 \\end{cases} \\allowbreak\\qquad \\Delta E = \\frac{4g_p\\hbar^4}{3m_pm_e^2c^2a_0^4} = 5{,}88\\cdot10^{-6}\\ \\text{eV}"
+    label: "Hyperfinstrukturen i grunntilstanden i hydrogen: tripletten og singletten. Fotonet mellom dem har bølgelengden 21 cm."
+    section: "Finstruktur og hyperfinstruktur"
 
 # ── Symboler ─────────────────────────────────────────────────────────────────
 # Én rad per betydning. Der en bokstav betyr to ting (m, n, α, θ, F, a), sier
@@ -558,11 +590,22 @@ symbols:
   - { tex: "|n^{(1)}\\rangle", meaning: "Korreksjonen til tilstanden av første orden", section: "Tidsuavhengig perturbasjonsteori", formula: forste-orden-tilstand, id: tilstandskorreksjon }
   - { tex: "V_{mn}", meaning: "Matriseelementet $\\langle m|\\hat V|n\\rangle$ til perturbasjonen", unit: "J", section: "Tidsuavhengig perturbasjonsteori", term: "Matriseelement", formula: forste-orden-tilstand, id: matriseelement-v }
   - { tex: "|n, r\\rangle", meaning: "Tilstandene i et degenerert nivå $n$, $r = 1, \\dots, g$", section: "Tidsuavhengig perturbasjonsteori", term: "Degenerasjon", formula: degenerert-perturbasjon, id: degenerert-niva, note: "$g$ er degenerasjonsgraden $g_n$." }
+  # ── Finstruktur og hyperfinstruktur ──
+  - { tex: "\\hat H_\\text{r},\\allowbreak\\ \\hat H_\\text{D},\\allowbreak\\ \\hat H_\\text{SO}", meaning: "Den relativistiske korreksjonen, Darwin-leddet og spinn–bane-koblingen", unit: "J", section: "Finstruktur og hyperfinstruktur", term: "Finstruktur", formula: finstruktur, id: finstrukturledd }
+  - { tex: "E^{(1)}_\\text{fs}", meaning: "Finstrukturskiftet til første orden", unit: "eV", section: "Finstruktur og hyperfinstruktur", term: "Finstruktur", formula: finstruktur, id: finstrukturskift, note: "Summen av $E^{(1)}_\\text{r}$, $E^{(1)}_\\text{D}$ og $E^{(1)}_\\text{SO}$." }
+  - { tex: "j,\\allowbreak\\ m_j", meaning: "Kvantetallene til den totale dreieimpulsen $\\vec J = \\vec L + \\vec S$ for ett elektron", section: "Finstruktur og hyperfinstruktur", term: "Spinn–bane-kobling", formula: spinn-bane-kobling, id: j-elektron, note: "$j = l \\pm \\tfrac12$. I 2p<sub>3/2</sub> er $l = 1$ og $j = \\tfrac32$." }
+  - { tex: "m_l,\\allowbreak\\ m_s", meaning: "Kvantetallene til $L_z$ og $S_z$ for ett elektron", section: "Finstruktur og hyperfinstruktur", formula: spinn-bane-kobling, id: ml-ms, note: "Ikke gode kvantetall når spinn–bane-koblingen er med." }
+  - { tex: "\\hat H_\\text{hf}", meaning: "Hyperfinleddet, energien til elektronet i magnetfeltet fra protonet", unit: "J", section: "Finstruktur og hyperfinstruktur", term: "Hyperfinstruktur", formula: hyperfinleddet }
+  - { tex: "\\vec\\mu_p,\\allowbreak\\ g_p", meaning: "Det magnetiske momentet og g-faktoren til protonet", unit: "J/T", section: "Finstruktur og hyperfinstruktur", term: "Hyperfinstruktur", formula: hyperfinleddet, id: protonmoment, note: "$g_p \\approx 5{,}59$. Momentet er rundt 660 ganger mindre enn elektronets." }
+  - { tex: "\\Delta E", meaning: "Hyperfinsplittingen av grunntilstanden i hydrogen", unit: "eV", section: "Finstruktur og hyperfinstruktur", term: "Hyperfinstruktur", formula: hyperfinsplitting, id: hyperfinsplittingen, note: "$5{,}88\\cdot10^{-6}$ eV, fotonet har bølgelengden 21 cm. Ikke energiskiftet $\\Delta E_n^{(1)}$ i perturbasjonsteori." }
   # ── Konstanter ──
   - { tex: "h,\\ \\hbar", meaning: "Plancks konstant og $\\hbar = h/2\\pi$", unit: "J·s", section: "Konstanter", id: hbar }
   - { tex: "e", meaning: "Elementærladningen", unit: "C", section: "Konstanter", note: "Hydrogenpotensialet er $V(r) = -e^2/4\\pi\\varepsilon_0 r$." }
   - { tex: "\\varepsilon_0", meaning: "Permittiviteten i vakuum", unit: "F/m", section: "Konstanter" }
   - { tex: "m_e", meaning: "Elektronmassen", unit: "kg", section: "Konstanter", note: "Radiallikningen skriver massen $m$; for hydrogen er den $m_e$." }
+  - { tex: "m_p", meaning: "Protonmassen", unit: "kg", section: "Konstanter", note: "$1836\\,m_e$." }
+  - { tex: "c", meaning: "Lysfarten", unit: "m/s", section: "Konstanter", id: lysfarten }
+  - { tex: "\\mu_0", meaning: "Permeabiliteten i vakuum", unit: "T·m/A", section: "Konstanter", note: "$\\mu_0 = 1/\\varepsilon_0c^2$." }
   - { tex: "a_0", meaning: "Bohrradien", unit: "Å", section: "Konstanter", term: "Bohrradius", note: "$0{,}529$ Å." }
   - { tex: "\\alpha", meaning: "Finstrukturkonstanten", section: "Konstanter", term: "Finstrukturkonstanten", id: finstrukturkonstanten, note: "$\\alpha \\approx 1/137$, dimensjonsløs. Ikke egenverdien $\\alpha$ til en koherent tilstand." }
   - { tex: "k_B", meaning: "Boltzmanns konstant", unit: "J/K", section: "Konstanter", note: "Den termiske energien $k_BT$ er omtrent $0{,}026$ eV ved romtemperatur." }
@@ -814,6 +857,18 @@ glossary:
   - term: "Gode tilstander"
     definition: "I et degenerert nivå: de kombinasjonene av tilstandene i nivået som de eksakte tilstandene går mot når perturbasjonen skrus av. De er egenvektorene til matrisen for perturbasjonen i nivået."
     section: "Tidsuavhengig perturbasjonsteori"
+  - term: "Finstruktur"
+    definition: "Skiftet og splittingen av nivåene i hydrogen fra den relativistiske korreksjonen, Darwin-leddet og spinn–bane-koblingen, rundt $\\alpha^2$ ganger nivåene. Til første orden avhenger den bare av $n$ og $j$."
+    section: "Finstruktur og hyperfinstruktur"
+  - term: "Darwin-leddet"
+    definition: "Et relativistisk ledd fra Dirac-likningen, proporsjonalt med $\\delta(\\vec r)$. Elektronet merker potensialet midlet over omtrent $\\hbar/m_ec$, og leddet løfter bare s-tilstandene."
+    section: "Finstruktur og hyperfinstruktur"
+  - term: "Spinn–bane-kobling"
+    definition: "Energien til spinnet i magnetfeltet fra protonet, som sett fra elektronet går rundt det. Den er proporsjonal med $\\vec L\\cdot\\vec S$ og deler et nivå med $l \\ge 1$ i $j = l + \\tfrac12$ og $j = l - \\tfrac12$."
+    section: "Finstruktur og hyperfinstruktur"
+  - term: "Hyperfinstruktur"
+    definition: "Splittingen fra magnetfeltet til det magnetiske momentet i kjernen. I grunntilstanden i hydrogen deler den nivået i tripletten og singletten, $5{,}88\\cdot10^{-6}$ eV fra hverandre."
+    section: "Finstruktur og hyperfinstruktur"
 features:
   progress: true
   search: true
