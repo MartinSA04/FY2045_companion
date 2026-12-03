@@ -386,6 +386,32 @@ formulas:
     label: "Den totale energien og degenerasjonstrykket for $N$ fermioner med spinn ½ uten vekselvirkning i grunntilstanden."
     section: "Tredimensjonal boks"
 
+  - id: addisjon-av-dreieimpulser
+    tex: "j = j_1 + j_2,\\ j_1 + j_2 - 1,\\ \\dots,\\ |j_1 - j_2|, \\allowbreak\\qquad m = m_1 + m_2"
+    label: "De mulige kvantetallene for summen $\\vec J = \\vec J_1 + \\vec J_2$ av to dreieimpulser. Hver $j$ forekommer én gang, og $\\sum_j(2j + 1) = (2j_1 + 1)(2j_2 + 1)$."
+    section: "Addisjon av dreieimpulser"
+  - id: triplett-og-singlett
+    tex: "|1, 1\\rangle = |{\\uparrow\\uparrow}\\rangle, \\allowbreak\\quad |1, 0\\rangle = \\dfrac{|{\\uparrow\\downarrow}\\rangle + |{\\downarrow\\uparrow}\\rangle}{\\sqrt2}, \\allowbreak\\quad |1, -1\\rangle = |{\\downarrow\\downarrow}\\rangle, \\allowbreak\\qquad |0, 0\\rangle = \\dfrac{|{\\uparrow\\downarrow}\\rangle - |{\\downarrow\\uparrow}\\rangle}{\\sqrt2}"
+    label: "Tripletten med totalspinn $s = 1$ og singletten med $s = 0$ for to spinn ½."
+    section: "Addisjon av dreieimpulser"
+  - id: j-kvadrat-produkttilstander
+    tex: "J^2 = J_1^2 + J_2^2 + 2J_{1z}J_{2z} \\allowbreak + J_{1+}J_{2-} + J_{1-}J_{2+}"
+    label: "Kvadratet av summen av to dreieimpulser. De to siste leddene hever den ene $m$-verdien med 1 og senker den andre med 1, så $J^2$ kommuterer med $J_z$, men ikke med $J_{1z}$ og $J_{2z}$."
+    section: "Addisjon av dreieimpulser"
+
+  - id: clebsch-gordan
+    tex: "|j, m\\rangle_J = \\sum_{m_1 + m_2 = m} C^{\\,j_1 j_2 j}_{m_1 m_2 m}\\,|m_1, m_2\\rangle_S"
+    label: "En koblet tilstand utviklet i produkttilstandene med samme $m$. Koeffisientene er reelle, så de samme tallene gir $|m_1, m_2\\rangle_S = \\sum_j C^{\\,j_1 j_2 j}_{m_1 m_2 m}\\,|j, m\\rangle_J$."
+    section: "Addisjon av dreieimpulser"
+  - id: helium-hamiltonoperator
+    tex: "\\hat H = \\Bigl(-\\dfrac{\\hbar^2}{2m_e}\\nabla_1^2 - \\dfrac{2e^2}{4\\pi\\varepsilon_0 r_1}\\Bigr) \\allowbreak + \\Bigl(-\\dfrac{\\hbar^2}{2m_e}\\nabla_2^2 - \\dfrac{2e^2}{4\\pi\\varepsilon_0 r_2}\\Bigr) \\allowbreak + \\dfrac{e^2}{4\\pi\\varepsilon_0|\\vec r_1 - \\vec r_2|}"
+    label: "Hamiltonoperatoren for helium. Uten det siste leddet, frastøtningen $\\hat H_{12}$, er grunntilstanden $-108{,}8$ eV. Den målte energien er $-79{,}0$ eV."
+    section: "Addisjon av dreieimpulser"
+  - id: termsymbol
+    tex: "{}^{2S+1}L_J"
+    label: "Termsymbolet for et atom: totalspinnet $S$, den totale banedreieimpulsen $L$, skrevet S, P, D og F for $L = 0, 1, 2, 3$, og $J$ fra $\\vec J = \\vec L + \\vec S$."
+    section: "Addisjon av dreieimpulser"
+
 # ── Symboler ─────────────────────────────────────────────────────────────────
 # Én rad per betydning. Der en bokstav betyr to ting (m, n, α, θ, F, a), sier
 # notatet hvilken den andre er.
@@ -482,6 +508,16 @@ symbols:
   - { tex: "E_F", meaning: "Fermi-energien, den høyeste fylte énpartikkelenergien i grunntilstanden", unit: "J", section: "Tredimensjonal boks", term: "Fermi-energi", formula: fermi-energi, note: "$7{,}0$ eV for kobber." }
   - { tex: "E_\\text{tot}", meaning: "Den totale energien til alle partiklene", unit: "J", section: "Tredimensjonal boks", formula: degenerasjonstrykk, note: "$\\tfrac35NE_F$ i grunntilstanden for fermioner med spinn ½." }
   - { tex: "P", meaning: "Trykket", unit: "Pa", section: "Tredimensjonal boks", term: "Degenerasjonstrykk", formula: degenerasjonstrykk, note: "Ikke sannsynligheten $P_n$." }
+  # ── Addisjon av dreieimpulser ──
+  - { tex: "\\vec J_1,\\allowbreak\\ \\vec J_2", meaning: "To dreieimpulser som legges sammen til $\\vec J = \\vec J_1 + \\vec J_2$", unit: "J·s", section: "Addisjon av dreieimpulser", formula: addisjon-av-dreieimpulser, note: "For to spinn skrives de $\\vec S_1$ og $\\vec S_2$." }
+  - { tex: "j_1,\\allowbreak\\ j_2,\\allowbreak\\ m_1,\\allowbreak\\ m_2", meaning: "Kvantetallene til de to dreieimpulsene som legges sammen", section: "Addisjon av dreieimpulser", formula: addisjon-av-dreieimpulser, note: "$j$ og $m$ uten indeks hører til summen." }
+  - { tex: "s", meaning: "Kvantetallet for totalspinnet $\\vec S = \\vec S_1 + \\vec S_2$ til to spinn ½", section: "Addisjon av dreieimpulser", term: "Triplett", formula: triplett-og-singlett, id: totalspinn, note: "$s = 1$ i tripletten og $s = 0$ i singletten. Ikke spinnkvantetallet $s = \\tfrac12$ til ett elektron." }
+  - { tex: "|m_1, m_2\\rangle_S,\\allowbreak\\ |j, m\\rangle_J", meaning: "En produkttilstand og en koblet tilstand", section: "Addisjon av dreieimpulser", term: "Koblet tilstand", formula: clebsch-gordan, note: "For to spinn ½ skrives produkttilstandene med piler, som $|{\\uparrow\\downarrow}\\rangle$, og de koblede uten merke, som $|1, 0\\rangle$." }
+  - { tex: "C^{\\,j_1 j_2 j}_{m_1 m_2 m}", meaning: "Clebsch–Gordan-koeffisienten", section: "Addisjon av dreieimpulser", term: "Clebsch–Gordan-koeffisient", formula: clebsch-gordan, note: "Reell. Fortegnet er valgt slik at koeffisienten med $m_1 = j_1$ er positiv i toppen av hver stige." }
+  - { tex: "Z", meaning: "Atomnummeret, antall protoner i kjernen", section: "Addisjon av dreieimpulser", note: "Et nøytralt atom har $Z$ elektroner. Helium har $Z = 2$." }
+  - { tex: "\\hat H_{12}", meaning: "Frastøtningen mellom de to elektronene i helium", unit: "J", section: "Addisjon av dreieimpulser", formula: helium-hamiltonoperator }
+  - { tex: "\\psi_{nlm}", meaning: "En énpartikkeltilstand i et atom med kvantetallene $n$, $l$ og $m$, et orbital", section: "Addisjon av dreieimpulser", term: "Orbital" }
+  - { tex: "S,\\allowbreak\\ L,\\allowbreak\\ J", meaning: "Kvantetallene for totalspinnet, den totale banedreieimpulsen og den totale dreieimpulsen til elektronene i et atom", section: "Addisjon av dreieimpulser", term: "Termsymbol", formula: termsymbol, id: atom-kvantetall, note: "I termsymbolet skrives $L$ med bokstaver, og bokstaven S står for $L = 0$, ikke for totalspinnet." }
   # ── Konstanter ──
   - { tex: "h,\\ \\hbar", meaning: "Plancks konstant og $\\hbar = h/2\\pi$", unit: "J·s", section: "Konstanter", id: hbar }
   - { tex: "e", meaning: "Elementærladningen", unit: "C", section: "Konstanter", note: "Hydrogenpotensialet er $V(r) = -e^2/4\\pi\\varepsilon_0 r$." }
@@ -679,7 +715,7 @@ glossary:
     definition: "At identiske bosoner oftere og identiske fermioner sjeldnere er nær hverandre enn skjelnbare partikler i de samme tilstandene. På samme sted er tettheten dobbelt så stor for to bosoner i forskjellige tilstander og null for fermioner i samme spinntilstand, og $\\langle(x_1 - x_2)^2\\rangle$ endres med $\\mp2|\\langle x\\rangle_{ab}|^2$. Ingen kraft virker. Forskjellen kommer av symmetrikravet og krever at bølgefunksjonene overlapper."
     section: "Identiske partikler"
   - term: "Singlett"
-    definition: "Den antisymmetriske spinntilstanden $(|{\\uparrow\\downarrow}\\rangle - |{\\downarrow\\uparrow}\\rangle)/\\sqrt2$ for to spinn ½. To elektroner i samme romtilstand har spinnene i singletten."
+    definition: "Den antisymmetriske spinntilstanden $(|{\\uparrow\\downarrow}\\rangle - |{\\downarrow\\uparrow}\\rangle)/\\sqrt2$ for to spinn ½. To elektroner i samme romtilstand har spinnene i singletten. Totalspinnet er $s = 0$."
     section: "Identiske partikler"
   - term: "Fritt-elektron-modellen"
     definition: "Modell av et metall der ledningselektronene er partikler uten vekselvirkning i en boks på størrelse med metallbiten."
@@ -699,6 +735,33 @@ glossary:
   - term: "Degenerasjonstrykk"
     definition: "Trykket $P = \\tfrac23E_\\text{tot}/V$ fra en gass av fermioner i grunntilstanden. Trykket kommer av Pauliprinsippet og finnes også ved $T = 0$."
     section: "Tredimensjonal boks"
+  - term: "Produkttilstand"
+    definition: "En tilstand $|j_1, m_1\\rangle|j_2, m_2\\rangle$ der hver av to dreieimpulser har bestemt $m$. Summen $m = m_1 + m_2$ er skarp, men $J^2$ er bare skarp i $|j_1, j_2\\rangle_S$ og $|{-j_1}, {-j_2}\\rangle_S$."
+    section: "Addisjon av dreieimpulser"
+  - term: "Koblet tilstand"
+    definition: "En egentilstand $|j, m\\rangle_J$ for $J^2$ og $J_z$, der $\\vec J = \\vec J_1 + \\vec J_2$. Den er en kombinasjon av produkttilstandene med samme $m$, og $m_1$ og $m_2$ er ikke skarpe i den, unntatt i den øverste og den nederste."
+    section: "Addisjon av dreieimpulser"
+  - term: "Triplett"
+    definition: "De tre tilstandene med totalspinn $s = 1$ for to spinn ½: $|{\\uparrow\\uparrow}\\rangle$, $(|{\\uparrow\\downarrow}\\rangle + |{\\downarrow\\uparrow}\\rangle)/\\sqrt2$ og $|{\\downarrow\\downarrow}\\rangle$. De er symmetriske når spinnene bytter plass."
+    section: "Addisjon av dreieimpulser"
+  - term: "Clebsch–Gordan-koeffisient"
+    definition: "Koeffisienten $C^{\\,j_1 j_2 j}_{m_1 m_2 m}$ til produkttilstanden $|m_1, m_2\\rangle_S$ i den koblede tilstanden $|j, m\\rangle_J$. Kvadratet er sannsynligheten for å måle $m_1$ og $m_2$ i den koblede tilstanden, og for å måle $j$ i produkttilstanden."
+    section: "Addisjon av dreieimpulser"
+  - term: "Parahelium"
+    definition: "Helium med totalspinn $s = 0$: spinnet i singletten og en symmetrisk romdel. Grunntilstanden er parahelium."
+    section: "Addisjon av dreieimpulser"
+  - term: "Ortohelium"
+    definition: "Helium med totalspinn $s = 1$: spinnet i tripletten og en antisymmetrisk romdel. Elektronene er lenger fra hverandre enn i parahelium med de samme orbitalene, så frastøtningen er mindre og nivåene ligger lavere."
+    section: "Addisjon av dreieimpulser"
+  - term: "Orbital"
+    definition: "En énpartikkeltilstand $\\psi_{nlm}$ for et elektron i et atom. Pauliprinsippet gir plass til to elektroner i hvert, med motsatt spinn."
+    section: "Addisjon av dreieimpulser"
+  - term: "Skjerming"
+    definition: "At de indre elektronene i et atom dekker en del av kjerneladningen for de ytre. Orbitaler med stor $l$ holdes lenger fra kjernen og skjermes mer, så de ligger høyere i energi."
+    section: "Addisjon av dreieimpulser"
+  - term: "Termsymbol"
+    definition: "${}^{2S+1}L_J$, tilstanden til et atom angitt med totalspinnet $S$, den totale banedreieimpulsen $L$, skrevet S, P, D og F for $L = 0, 1, 2, 3$, og den totale dreieimpulsen $J$."
+    section: "Addisjon av dreieimpulser"
 features:
   progress: true
   search: true

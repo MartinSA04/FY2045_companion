@@ -1,0 +1,732 @@
+---
+order: 9
+title: "Addisjon av dreieimpulser"
+summary: "Hvordan to dreieimpulser legges sammen: tripletten og singletten for to spinn ½, de mulige j fra |j₁ − j₂| til j₁ + j₂, flere dreieimpulser to om gangen og Clebsch–Gordan-koeffisientene fra J₋ og ortogonalitet. Totalspinnet bestemmer nivåene i helium, og skjermingen gir radene i periodesystemet."
+importance: core
+updated: 2026-12-03
+---
+
+Helium har to elektroner. Med det ene i 1s og det andre i 2s har atomet fire tilstander, fordi hvert
+elektron kan ha spinn opp eller spinn ned. Tre av tilstandene ligger 19,82 eV over grunntilstanden, og
+den fjerde ligger 20,62 eV over. I et magnetfelt deler det nederste nivået seg i tre, mens det øverste
+blir liggende. Hamiltonoperatoren for helium har bare kinetisk energi og Coulomb-energi i seg, og ingen
+av leddene virker på spinnet. Likevel avhenger energien av spinnene, med 0,80 eV. Den magnetiske
+energien mellom to elektronspinn en ångström fra hverandre er høyst rundt $10^{-4}$ eV, flere tusen
+ganger mindre.
+
+Tre og én er tallene du får når to spinn ½ legges sammen. Den totale dreieimpulsen har da enten
+kvantetallet 1, med tre tilstander, eller 0, med én. Den samme regelen for å legge sammen
+dreieimpulser gjelder for banedreieimpulsen og spinnet til ett elektron og for alle elektronene i et
+atom.
+
+<LearningGoals>
+
+- Forklare hvorfor summen av to dreieimpulser er en dreieimpuls, og hvorfor $m = m_1 + m_2$ er skarp i
+  en produkttilstand mens $J^2$ bare er det i den øverste og den nederste.
+- Sette sammen to spinn ½ til tripletten og singletten.
+- Finne de mulige $j$ for summen av to dreieimpulser og telle tilstandene.
+- Skrive de koblede tilstandene som kombinasjoner av produkttilstander med $J_-$ og ortogonalitet, og
+  regne ut sannsynligheter med Clebsch–Gordan-koeffisientene.
+- Legge sammen flere dreieimpulser, to om gangen.
+- Forklare grunntilstanden og de laveste eksiterte nivåene i helium, og hvor mange grunnstoffer hver
+  rad i periodesystemet har.
+
+</LearningGoals>
+
+<ExamText>
+
+To dreieimpulser legges sammen til ${\vec J = \vec J_1 + \vec J_2}$, som selv er en dreieimpuls.
+$J_z$ er summen av komponentene, så ${m = m_1 + m_2}$, men lengden av $\vec J$ avhenger av hvordan
+$\vec J_1$ og $\vec J_2$ står i forhold til hverandre, og $J^2$ er bare skarp i den øverste og den
+nederste produkttilstanden. Kvantetallet $j$ går i steg på 1 fra $|j_1 - j_2|$ til $j_1 + j_2$. De
+koblede tilstandene
+$|j, m\rangle_J$ er kombinasjoner av produkttilstandene med samme $m$, og vektene er
+Clebsch–Gordan-koeffisientene. For to elektroner avgjør totalspinnet om romdelen er symmetrisk, og
+dermed hvor nær hverandre elektronene kommer.
+
+</ExamText>
+
+## To spinn ½
+
+<ExamText>
+
+To spinn ½ har fire produkttilstander med ${m = m_1 + m_2}$ lik 1, 0, 0 og −1. $|{\uparrow\uparrow}\rangle$
+er toppen av en stige med ${s = 1}$, og $S_-$ gir de to andre trinnene. Den andre tilstanden med
+${m = 0}$ står ortogonalt på $|1, 0\rangle$ og har ${s = 0}$. $S^2$ inneholder
+${S_{1+}S_{2-} + S_{1-}S_{2+}}$, som hever det ene spinnet og senker det andre og gjør
+$|{\uparrow\downarrow}\rangle$ til $|{\downarrow\uparrow}\rangle$. Derfor har
+$|{\uparrow\downarrow}\rangle$ ikke noe bestemt totalspinn, mens summen og differansen har det. I
+singletten er summen av spinnene null langs enhver akse.
+
+</ExamText>
+
+Skriv $|{\uparrow\downarrow}\rangle$ for tilstanden der elektron 1 har spinn opp og elektron 2 spinn
+ned. De fire tilstandene $|{\uparrow\uparrow}\rangle$, $|{\uparrow\downarrow}\rangle$,
+$|{\downarrow\uparrow}\rangle$ og $|{\downarrow\downarrow}\rangle$ er en basis for de to spinnene. Hver
+av dem er et produkt av én tilstand for hvert spinn, og kalles en
+<Term name="Produkttilstand">produkttilstand</Term>.
+
+Det totale spinnet er summen ${\vec S = \vec S_1 + \vec S_2}$. Komponentene av to forskjellige spinn
+kommuterer, ${[S_{1i}, S_{2j}] = 0}$, fordi hver av dem virker på sitt eget elektron. Da er
+
+$$
+[S_x, S_y] = [S_{1x}, S_{1y}] + [S_{2x}, S_{2y}] \allowbreak = i\hbar S_{1z} + i\hbar S_{2z} \allowbreak = i\hbar S_z ,
+$$
+
+og de to andre kommutatorene følger på samme måte. $\vec S$ er altså en dreieimpuls, og alt som følger
+av kommutatorene, gjelder for den: $S^2$ har egenverdiene $\hbar^2 s(s+1)$, og $S_z$ har $\hbar m$ med
+${m = -s, \dots, s}$. Her er $s$ kvantetallet for totalspinnet til begge elektronene. For hvert elektron
+alene er ${s = \tfrac12}$.
+
+$S_z$ er bare en sum. På en produkttilstand gir den summen av de to komponentene, for eksempel
+${S_z|{\uparrow\downarrow}\rangle = (\hbar/2 - \hbar/2)|{\uparrow\downarrow}\rangle = 0}$. I hver
+produkttilstand er altså ${m = m_1 + m_2}$. $|{\uparrow\uparrow}\rangle$ har ${m = 1}$,
+$|{\downarrow\downarrow}\rangle$ har ${m = -1}$, og $|{\uparrow\downarrow}\rangle$ og
+$|{\downarrow\uparrow}\rangle$ har begge ${m = 0}$.
+
+<Simulation
+  src="/sims/koblede-tilstander.js"
+  title="Produkttilstander og koblede tilstander"
+  host="dom"
+  height={400}
+  caption="Produkttilstandene $|m_1, m_2\rangle$ står i rader etter $m = m_1 + m_2$, og de svake linjene binder sammen tilstander med samme $m_1$ eller samme $m_2$. De koblede tilstandene $|j, m\rangle$ står som én stige for hver $j$, med $J_-$ mellom trinnene og ⊥ fra toppen av hver ny stige til trinnene ved siden av. Tallene ved tilstandene i samme rad som den valgte er koeffisientene i utviklingen av den valgte tilstanden; fargen viser fortegnet og fyllingen kvadratet."
+/>
+
+Simuleringen ordner de fire produkttilstandene i rader etter $m$. Raden ${m = 0}$ har to tilstander,
+de andre radene én. Stigene i simuleringen er tilstandene med bestemt totalspinn. $|{\uparrow\uparrow}\rangle$ har
+${m = 1}$, og ingen tilstand har større $m$, så $S_+$ gir null på den. Den er toppen av en stige, og
+toppen har ${m = s}$, så ${s = 1}$. En stige med ${s = 1}$ har ett trinn i hver av radene
+${m = 1}$, 0 og −1. I raden ${m = 0}$ bruker den bare én kombinasjon av de to produkttilstandene. Den
+andre kombinasjonen er en tilstand til med ${m = 0}$, og den hører til en stige med bare ett trinn,
+altså ${s = 0}$.
+
+Resten av stigen med ${s = 1}$ får du med senkeoperatoren ${S_- = S_{1-} + S_{2-}}$. Bruk den på begge
+sider av ${|1, 1\rangle = |{\uparrow\uparrow}\rangle}$. På venstre side gir formelen for $J_-|j, m\rangle$
+roten ${\sqrt{1 \cdot 2 - 1 \cdot 0} = \sqrt2}$. På høyre side senker $S_{1-}$ det første spinnet og
+$S_{2-}$ det andre, og for spinn ½ er ${S_-|{\uparrow}\rangle = \hbar|{\downarrow}\rangle}$:
+
+$$
+\sqrt2\,\hbar\,|1, 0\rangle = \hbar|{\downarrow\uparrow}\rangle + \hbar|{\uparrow\downarrow}\rangle
+\quad\Rightarrow\quad
+|1, 0\rangle = \frac{|{\uparrow\downarrow}\rangle + |{\downarrow\uparrow}\rangle}{\sqrt2} .
+$$
+
+$S_-$ en gang til gir ${|1, -1\rangle = |{\downarrow\downarrow}\rangle}$. Den fjerde tilstanden har
+${m = 0}$ og må stå ortogonalt på $|1, 0\rangle$, fordi egentilstander for $S^2$ med forskjellige
+egenverdier er ortogonale. Den eneste normerte kombinasjonen av $|{\uparrow\downarrow}\rangle$ og
+$|{\downarrow\uparrow}\rangle$ som gjør det, er differansen. Velg $|1, 0\rangle$ og $|0, 0\rangle$ i
+simuleringen. Begge er laget av $|{\uparrow\downarrow}\rangle$ og $|{\downarrow\uparrow}\rangle$ med
+like store vekter, men $|0, 0\rangle$ har minus foran $|{\downarrow\uparrow}\rangle$.
+
+$S^2$ skrevet med komponentene viser at $|{\uparrow\downarrow}\rangle$ ikke har noe bestemt
+totalspinn. Komponentene av de to spinnene kommuterer, så
+${S^2 = S_1^2 + S_2^2 + 2\vec S_1\cdot\vec S_2}$, og med
+${S_{1x}S_{2x} + S_{1y}S_{2y} = \tfrac12(S_{1+}S_{2-} + S_{1-}S_{2+})}$ er
+
+$$
+S^2 = S_1^2 + S_2^2 + 2S_{1z}S_{2z} \allowbreak + S_{1+}S_{2-} + S_{1-}S_{2+} .
+$$
+
+De to siste leddene hever det ene spinnet og senker det andre. De endrer ikke $m$, men de gjør
+$|{\uparrow\downarrow}\rangle$ til $|{\downarrow\uparrow}\rangle$, og omvendt:
+
+$$
+S^2|{\uparrow\downarrow}\rangle = \hbar^2\bigl(|{\uparrow\downarrow}\rangle + |{\downarrow\uparrow}\rangle\bigr), \qquad
+S^2|{\downarrow\uparrow}\rangle = \hbar^2\bigl(|{\downarrow\uparrow}\rangle + |{\uparrow\downarrow}\rangle\bigr) .
+$$
+
+Summen av de to tilstandene har egenverdien ${2\hbar^2 = \hbar^2 \cdot 1 \cdot 2}$, altså ${s = 1}$, og
+differansen har egenverdien 0, altså ${s = 0}$.
+
+<Derivation title="$S^2$ på produkttilstandene, ledd for ledd">
+
+For spinn ½ er ${S_i^2 = \tfrac34\hbar^2}$ på enhver tilstand, ${S_{z}|{\uparrow}\rangle = \tfrac\hbar2|{\uparrow}\rangle}$,
+${S_+|{\downarrow}\rangle = \hbar|{\uparrow}\rangle}$, ${S_-|{\uparrow}\rangle = \hbar|{\downarrow}\rangle}$, og
+$S_+|{\uparrow}\rangle$ og $S_-|{\downarrow}\rangle$ er null. På $|{\uparrow\downarrow}\rangle$ gir leddene
+
+$$
+\begin{aligned}
+(S_1^2 + S_2^2)\,|{\uparrow\downarrow}\rangle &= \tfrac32\hbar^2\,|{\uparrow\downarrow}\rangle, \\
+2S_{1z}S_{2z}\,|{\uparrow\downarrow}\rangle &= 2\cdot\tfrac\hbar2\cdot\bigl(-\tfrac\hbar2\bigr)|{\uparrow\downarrow}\rangle = -\tfrac12\hbar^2\,|{\uparrow\downarrow}\rangle, \\
+S_{1+}S_{2-}\,|{\uparrow\downarrow}\rangle &= 0, \\
+S_{1-}S_{2+}\,|{\uparrow\downarrow}\rangle &= \hbar|{\downarrow}\rangle\,\hbar|{\uparrow}\rangle = \hbar^2\,|{\downarrow\uparrow}\rangle .
+\end{aligned}
+$$
+
+Summen er ${\hbar^2|{\uparrow\downarrow}\rangle + \hbar^2|{\downarrow\uparrow}\rangle}$. For
+$|{\downarrow\uparrow}\rangle$ bytter de to elektronene rolle, og resultatet er det samme med pilene
+byttet. På $|{\uparrow\uparrow}\rangle$ gir begge de siste leddene null, og
+${S^2|{\uparrow\uparrow}\rangle = (\tfrac32 + \tfrac12)\hbar^2|{\uparrow\uparrow}\rangle = 2\hbar^2|{\uparrow\uparrow}\rangle}$.
+
+</Derivation>
+
+De tre tilstandene med ${s = 1}$ heter <Term name="Triplett">tripletten</Term>, og den ene med
+${s = 0}$ er <Term name="Singlett">singletten</Term>:
+
+<Formula tex={"\\begin{aligned} &|1, 1\\rangle = |{\\uparrow\\uparrow}\\rangle, \\quad |1, 0\\rangle = \\frac{|{\\uparrow\\downarrow}\\rangle + |{\\downarrow\\uparrow}\\rangle}{\\sqrt2}, \\quad |1, -1\\rangle = |{\\downarrow\\downarrow}\\rangle, \\\\ &|0, 0\\rangle = \\frac{|{\\uparrow\\downarrow}\\rangle - |{\\downarrow\\uparrow}\\rangle}{\\sqrt2} \\end{aligned}"} caption={"Tripletten med $s = 1$ og singletten med $s = 0$ for to spinn ½."} />
+
+Tripletten er de tre spinntilstandene for to elektroner som er symmetriske når elektronene bytter
+plass, og singletten er den antisymmetriske.
+
+Forskjellen mellom $|1, 0\rangle$ og $|0, 0\rangle$ synes når du måler langs en annen akse. Singletten
+har ${s = 0}$, så summen av spinnene har komponenten null langs enhver akse. Måler du spinnet til begge
+elektronene langs samme akse, får du alltid motsatte verdier. I $|1, 0\rangle$ er summen null langs
+$z$, men langs $x$ er $|1, 0\rangle = (|{\uparrow\uparrow}\rangle_x - |{\downarrow\downarrow}\rangle_x)/\sqrt2$,
+der $|{\uparrow\uparrow}\rangle_x$ er begge spinnene opp langs $x$. Summen langs $x$ gir derfor $\hbar$
+eller $-\hbar$, med like stor sannsynlighet.
+
+I helium med ett elektron i 1s og ett i 2s har altså tre av de fire tilstandene totalspinn 1, og den
+fjerde har totalspinn 0. Et magnetfelt gir hver verdi av $m$ sin egen energi, så nivået med
+${s = 1}$ deler seg i tre, med ${m = 1}$, 0 og −1. Nivået med ${s = 0}$ har bare ${m = 0}$ og blir
+liggende. Hvilket av de to nivåene som ligger lavest, avgjøres av romdelen som hører til hver verdi
+av $s$.
+
+<Callout title="Triplett og singlett">
+
+To spinn ½ har totalspinn ${s = 1}$ i tre tilstander, tripletten, eller ${s = 0}$ i én, singletten.
+Tripletten er symmetrisk og singletten antisymmetrisk når spinnene bytter plass.
+
+</Callout>
+
+## To vilkårlige dreieimpulser
+
+<ExamText>
+
+Produkttilstandene med samme ${m = m_1 + m_2}$ ligger i én rad. Den øverste raden har én tilstand, og
+hver rad nedover har én mer, helt til den korteste av de to rekkene av $m$-verdier er brukt opp. Hver
+rad som har én tilstand mer enn raden over, starter en ny stige, så $j$ går fra $j_1 + j_2$ ned til
+$|j_1 - j_2|$. Klassisk kan lengden av summen ha enhver verdi i det samme intervallet.
+
+</ExamText>
+
+To vilkårlige dreieimpulser $\vec J_1$ og $\vec J_2$ med kvantetallene $j_1$ og $j_2$ legges sammen på
+samme måte, for eksempel banedreieimpulsen og spinnet til ett elektron. Komponentene av $\vec J_1$
+kommuterer med komponentene av $\vec J_2$, så ${\vec J = \vec J_1 + \vec J_2}$ er en dreieimpuls, og
+${J_z = J_{1z} + J_{2z}}$ gir ${m = m_1 + m_2}$. Produkttilstandene er de
+${(2j_1 + 1)(2j_2 + 1)}$ tilstandene ${|j_1, m_1\rangle|j_2, m_2\rangle}$. Når $j_1$ og $j_2$ er gitt,
+skrives de kort $|m_1, m_2\rangle_S$, og tilstandene med bestemt $j$ og $m$ skrives $|j, m\rangle_J$
+og kalles <Term name="Koblet tilstand">koblede tilstander</Term>. Merkene $S$ og $J$ trengs, fordi
+$|\tfrac12, \tfrac12\rangle$ kan være begge deler.
+
+Sett ${j_1 = 1}$ og ${j_2 = \tfrac12}$ i simuleringen «Produkttilstander og koblede tilstander».
+Innstillingen svarer til et elektron med ${l = 1}$ og spinn ½. Produkttilstandene danner et rutenett med $m_1$ langs den ene
+skrå retningen og $m_2$ langs den andre, og radene har 1, 2, 2 og 1 tilstand. Den øverste,
+$|1, \tfrac12\rangle_S$, har den største $m$, $\tfrac32$, og er toppen av en stige med
+${j = \tfrac32}$ og fire trinn. Stigen har ett trinn i hver rad, så i radene ${m = \tfrac12}$ og
+${m = -\tfrac12}$ er én tilstand til overs. De to er en stige med ${j = \tfrac12}$. Til sammen er det
+${4 + 2 = 6}$ tilstander, like mange som produkttilstandene.
+
+Sett så ${j_1 = 2}$ og ${j_2 = 1}$. Radene har 1, 2, 3, 3, 3, 2 og 1 tilstand. Rutenettet er et
+rektangel med sidene ${2j_1 + 1 = 5}$ og ${2j_2 + 1 = 3}$, og radene går på skrå gjennom det. Hver
+rad nedover har én tilstand mer, helt til alle tre verdiene av $m_2$ er med, og der stopper veksten.
+En rad med én tilstand mer enn raden over starter en ny stige: ${j = 3}$ i raden ${m = 3}$,
+${j = 2}$ i raden ${m = 2}$ og ${j = 1}$ i raden ${m = 1}$. Nedenfor ${m = 1}$ starter ingen ny
+stige, så ${j = 1}$ er den minste.
+
+Generelt blir radene lengre ${2\min(j_1, j_2)}$ ganger, så det er ${2\min(j_1, j_2) + 1}$ stiger, og den
+minste $j$ er ${j_1 + j_2 - 2\min(j_1, j_2) = |j_1 - j_2|}$:
+
+<Statement kind="theorem" name="Addisjon av to dreieimpulser" id="addisjon-av-to-dreieimpulser">
+
+Summen ${\vec J = \vec J_1 + \vec J_2}$ av to dreieimpulser med kvantetallene $j_1$ og $j_2$ har
+
+$$
+j = j_1 + j_2,\ j_1 + j_2 - 1,\ \dots,\ |j_1 - j_2| , \qquad m = m_1 + m_2 ,
+$$
+
+og hver $j$ forekommer én gang. Det er like mange koblede tilstander som produkttilstander:
+
+$$
+\sum_{j} (2j + 1) = (2j_1 + 1)(2j_2 + 1) .
+$$
+
+</Statement>
+
+For to spinn ½ gir regelen ${j = 1}$ og 0. Klassisk kan lengden av ${\vec J_1 + \vec J_2}$ ha enhver
+verdi mellom $|J_1 - J_2|$ og $J_1 + J_2$, avhengig av vinkelen mellom de to. Kvantemekanisk ligger $j$
+i det samme intervallet, men bare i steg på 1.
+
+<Quiz
+  question={"Et elektron i en d-tilstand har ${l = 2}$ og spinn ½. Hvilke verdier kan $j$ ha, og hvor mange tilstander har hver?"}
+  options={[
+    "$j = \\tfrac52$ med 6 tilstander og $j = \\tfrac32$ med 4",
+    "$j = \\tfrac52$, $\\tfrac32$ og $\\tfrac12$ med 6, 4 og 2 tilstander",
+    "$j = \\tfrac52$ med 5 tilstander og $j = \\tfrac32$ med 5",
+    "Bare $j = \\tfrac52$, med alle 10 tilstandene"
+  ]}
+  answer={0}
+  explanation={"$j$ går fra ${l + \\tfrac12 = \\tfrac52}$ ned til ${|l - \\tfrac12| = \\tfrac32}$, og hver $j$ har ${2j + 1}$ tilstander: ${6 + 4 = 10 = 5 \\cdot 2}$. En stige med ${j = \\tfrac12}$ ville kreve en rad med tre produkttilstander, men $m_2$ har bare to verdier, så ingen rad har mer enn to. Fem tilstander til hver $j$ kan ikke stemme, fordi en stige med $j$ har ${2j + 1}$ trinn. Med bare ${j = \\tfrac52}$ ville de ti tilstandene trengt ti verdier av $m$, og ${j = \\tfrac52}$ har seks."}
+/>
+
+## Clebsch–Gordan-koeffisientene
+
+<ExamText>
+
+$J_-$ virker likt på begge sider av en likning mellom tilstander, så det gir resten av stigen fra
+toppen. $J^2$ er hermitesk, så egentilstander med forskjellig $j$ er ortogonale, og det bestemmer toppen
+av hver ny stige. Fortegnet på en hel tilstand er et valg. Koeffisientene er reelle, så de samme tallene
+gir produkttilstandene uttrykt ved de koblede.
+
+</ExamText>
+
+Stigene sier hvor mange koblede tilstander det er. For å regne med dem må hver av dem skrives som en
+kombinasjon av produkttilstandene i sin rad. Det går med senkeoperatoren og ortogonalitet, som for to
+spinn:
+
+<Steps>
+<Step title="Toppen">
+Den øverste raden har bare $|j_1, j_2\rangle_S$, så ${|j_1 + j_2,\, j_1 + j_2\rangle_J = |j_1, j_2\rangle_S}$.
+</Step>
+<Step title="Ned stigen">
+Bruk ${J_- = J_{1-} + J_{2-}}$ på begge sider. På venstre side gir formelen for $J_-|j, m\rangle$ neste
+trinn ganger en rot. På høyre side senker $J_{1-}$ kvantetallet $m_1$ og $J_{2-}$ kvantetallet $m_2$. Del
+på roten.
+</Step>
+<Step title="Neste stige">
+Toppen av stigen med ${j = j_1 + j_2 - 1}$ er den normerte kombinasjonen av produkttilstandene i raden
+${m = j_1 + j_2 - 1}$ som står ortogonalt på trinnet som alt er funnet der. Velg fortegnet slik at
+koeffisienten med ${m_1 = j_1}$ er positiv.
+</Step>
+<Step title="Gjenta">
+Senk den nye stigen med $J_-$. Toppen av hver stige etter den står ortogonalt på alle trinnene som alt
+er funnet i raden.
+</Step>
+</Steps>
+
+$J_-$ virker på den samme tilstanden på begge sider, så begge sidene gir den samme tilstanden. Toppen
+av en ny stige må stå ortogonalt på trinnene ved siden av, fordi $J^2$ er hermitesk og egentilstander
+med forskjellig $j$ derfor er ortogonale. Fortegnet på hele toppen er et valg, siden en tilstand ganget
+med −1 er den samme tilstanden. Tabeller over koeffisientene bruker valget i det tredje steget, og det
+gjør simuleringen også.
+
+For elektronet med ${l = 1}$ og spinn ½ er toppen ${|\tfrac32, \tfrac32\rangle_J = |1, \tfrac12\rangle_S}$.
+På venstre side gir $J_-$ roten ${\sqrt{\tfrac{15}{4} - \tfrac34} = \sqrt3}$. På høyre side senker $J_{1-}$
+${m_1 = 1}$ til 0 med roten ${\sqrt{2 - 0} = \sqrt2}$, og $J_{2-}$ senker spinnet med roten 1:
+
+$$
+\sqrt3\,\hbar\,|\tfrac32, \tfrac12\rangle_J = \sqrt2\,\hbar\,|0, \tfrac12\rangle_S + \hbar\,|1, -\tfrac12\rangle_S
+\quad\Rightarrow\quad
+|\tfrac32, \tfrac12\rangle_J = \sqrt{\tfrac23}\,|0, \tfrac12\rangle_S + \tfrac{1}{\sqrt3}\,|1, -\tfrac12\rangle_S .
+$$
+
+Toppen av stigen med ${j = \tfrac12}$ er en kombinasjon ${a\,|1, -\tfrac12\rangle_S + b\,|0, \tfrac12\rangle_S}$
+som står ortogonalt på $|\tfrac32, \tfrac12\rangle_J$, så ${a/\sqrt3 + \sqrt{2/3}\,b = 0}$. Med
+$a$ positiv og tilstanden normert er
+
+$$
+|\tfrac12, \tfrac12\rangle_J = \sqrt{\tfrac23}\,|1, -\tfrac12\rangle_S - \tfrac{1}{\sqrt3}\,|0, \tfrac12\rangle_S .
+$$
+
+Velg $|\tfrac32, \tfrac12\rangle$ og $|\tfrac12, \tfrac12\rangle$ i simuleringen «Produkttilstander og
+koblede tilstander» med ${j_1 = 1}$ og ${j_2 = \tfrac12}$. Koeffisientene står over de to
+produkttilstandene i raden ${m = \tfrac12}$, og den uthevede pila eller ⊥-linja viser hvilket steg som
+ga tilstanden.
+
+Koeffisientene i slike utviklinger heter
+<Term name="Clebsch–Gordan-koeffisient">Clebsch–Gordan-koeffisienter</Term>:
+
+<Formula tex={"|j, m\\rangle_J = \\sum_{m_1 + m_2 = m} C^{\\,j_1 j_2 j}_{m_1 m_2 m}\\,|m_1, m_2\\rangle_S"} caption={"En koblet tilstand utviklet i produkttilstandene i samme rad. Koeffisientene står i tabeller for de vanligste $j_1$ og $j_2$."} />
+
+Koeffisientene er sannsynlighetsamplituder. Er elektronet i $|\tfrac32, \tfrac12\rangle_J$ og du
+måler spinnet langs $z$, får du $\hbar/2$, altså ${m_2 = \tfrac12}$, med sannsynligheten $\tfrac23$, og
+$-\hbar/2$ med sannsynligheten $\tfrac13$. Koeffisientene er reelle, og
+${\langle m_1, m_2|j, m\rangle = \langle j, m|m_1, m_2\rangle}$, så de samme tallene gir
+produkttilstandene uttrykt ved de koblede:
+
+$$
+|0, \tfrac12\rangle_S = \sqrt{\tfrac23}\,|\tfrac32, \tfrac12\rangle_J - \tfrac{1}{\sqrt3}\,|\tfrac12, \tfrac12\rangle_J .
+$$
+
+Er elektronet i $|0, \tfrac12\rangle_S$ og du måler $J^2$, får du ${j = \tfrac32}$ med sannsynligheten
+$\tfrac23$ og ${j = \tfrac12}$ med $\tfrac13$. Velg $|0, \tfrac12\rangle$ blant produkttilstandene i
+simuleringen, så står de to koeffisientene ved de koblede tilstandene i raden ${m = \tfrac12}$.
+
+<Callout title="Amplituder begge veier">
+
+$|C|^2$ er sannsynligheten for å måle $m_1$ og $m_2$ i en koblet tilstand, og for å måle $j$ i en
+produkttilstand.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Spinn 2 og spinn ½, og spinn 3/2 og spinn ½">
+<ExamRef id="2025-des" task="1 h–i" />
+
+h) We couple a spin-2 particle with a spin-$\frac12$ particle. Let us consider the coupled state
+$|j = \frac52, m = \frac32\rangle = |\frac52, \frac32\rangle_J$. Express this state in terms of the
+uncoupled (old) basis $|j_1, j_2, m_1, m_2\rangle = |m_1, m_2\rangle_S$.
+
+<Quiz
+  question={"Which of the following expansions is correct?"}
+  options={[
+    "$|\\frac52, \\frac32\\rangle_J = \\frac{2}{\\sqrt5}|1, \\frac12\\rangle_S + \\frac{1}{\\sqrt5}|2, -\\frac12\\rangle_S$",
+    "$|\\frac52, \\frac32\\rangle_J = \\frac{1}{\\sqrt2}|2, -\\frac12\\rangle_S + \\frac{1}{\\sqrt2}|1, \\frac12\\rangle_S$",
+    "$|\\frac52, \\frac32\\rangle_J = |2, -\\frac12\\rangle_S$",
+    "$|\\frac52, \\frac32\\rangle_J = \\frac{1}{\\sqrt3}|0, \\frac32\\rangle_S + \\sqrt{\\frac23}|2, -\\frac12\\rangle_S$",
+    "$|\\frac52, \\frac32\\rangle_J = \\frac{1}{\\sqrt5}|1, -\\frac12\\rangle_S + \\frac{2}{\\sqrt5}|2, \\frac12\\rangle_S$"
+  ]}
+  answer={0}
+  explanation={"Toppen er ${|\\tfrac52, \\tfrac52\\rangle_J = |2, \\tfrac12\\rangle_S}$. $J_-$ gir på venstre side ${\\sqrt{\\tfrac{35}{4} - \\tfrac{15}{4}}\\,\\hbar = \\sqrt5\\,\\hbar}$ ganger $|\\tfrac52, \\tfrac32\\rangle_J$, og på høyre side ${2\\hbar\\,|1, \\tfrac12\\rangle_S + \\hbar\\,|2, -\\tfrac12\\rangle_S}$, der $2$ er ${\\sqrt{6 - 2}}$ fra $J_{1-}$. Delt på $\\sqrt5\\,\\hbar$ gir det vektene $2/\\sqrt5$ og $1/\\sqrt5$. Like vekter er riktige tilstander med feil koeffisienter, og bare $|2, -\\tfrac12\\rangle_S$ mangler den ene av de to produkttilstandene med ${m = \\tfrac32}$. Med $|0, \\tfrac32\\rangle_S$ har spinn ½-partikkelen ${m_2 = \\tfrac32}$, som er umulig, og i det siste alternativet har ingen av tilstandene ${m = \\tfrac32}$."}
+/>
+
+i) Let us consider the coupled angular momentum state $|j_1, j_2, j = 1, m = 1\rangle = |1, 1\rangle_J$.
+We are given prior information that another coupled state can be expressed as
+
+$$
+|2, 1\rangle_J = \frac{\sqrt3}{2}|\tfrac12, \tfrac12\rangle_S + \frac12|\tfrac32, -\tfrac12\rangle_S. \qquad (5)
+$$
+
+<Quiz
+  question={"Which of the following linear combinations of uncoupled states corresponds to the coupled state $|1, 1\\rangle_J$?"}
+  options={[
+    "$\\frac{\\sqrt3}{2}|\\frac12, \\frac12\\rangle_S + \\frac12|\\frac32, -\\frac12\\rangle_S$",
+    "$\\frac{1}{\\sqrt2}|\\frac12, \\frac12\\rangle_S - \\frac{1}{\\sqrt2}|\\frac32, -\\frac12\\rangle_S$",
+    "$\\frac12|\\frac12, \\frac12\\rangle_S - \\frac{\\sqrt3}{2}|\\frac32, -\\frac12\\rangle_S$",
+    "$\\frac{1}{\\sqrt2}|-\\frac12, \\frac12\\rangle_S + \\frac{1}{\\sqrt2}|\\frac12, -\\frac12\\rangle_S$",
+    "$\\frac{\\sqrt3}{2}|\\frac12, \\frac12\\rangle_S - \\frac12|\\frac32, -\\frac12\\rangle_S$"
+  ]}
+  answer={2}
+  explanation={"Produkttilstanden $|\\tfrac32, -\\tfrac12\\rangle_S$ viser at ${j_1 = \\tfrac32}$ og ${j_2 = \\tfrac12}$, så ${j = 2}$ eller 1. $|1, 1\\rangle_J$ er toppen av stigen med ${j = 1}$ og står i raden ${m = 1}$ sammen med $|2, 1\\rangle_J$. Den er altså laget av de samme to produkttilstandene og står ortogonalt på (5): ${\\tfrac{\\sqrt3}{2}\\cdot\\tfrac12 + \\tfrac12\\cdot\\bigl(-\\tfrac{\\sqrt3}{2}\\bigr) = 0}$. Det første alternativet er (5) selv. Med fortegnet på det andre leddet byttet i stedet blir skalarproduktet $\\tfrac12$, og like vekter gir heller ikke null. Det fjerde har ${m = 0}$. Tabellene skriver tilstanden med motsatt fortegn, ${\\tfrac{\\sqrt3}{2}|\\tfrac32, -\\tfrac12\\rangle_S - \\tfrac12|\\tfrac12, \\tfrac12\\rangle_S}$, og det er den samme tilstanden."}
+/>
+
+</Example>
+
+<Example label="Eksamensoppgave" title="Spinn 2 og spinn 1">
+<ExamRef id="2025-aug-kont" task="4 a–d" />
+
+Consider two particles, one with spin-2 and the other with spin-1, corresponding to states
+$|2, m_1\rangle$ and $|1, m_2\rangle$, respectively. We shall next consider their coupled angular
+momentum states.
+
+a) Instead of using the quantum numbers $m_1$, and $m_2$, we can make a change of basis and label the
+energy eigenstates by $j$ and $m_j$. These are denoted by $|j, m_j\rangle$, corresponding to an
+eigenstate of $\mathbf J^2$. What are the possible values for $j$ and how many $m_j$-values there are
+for each $j$?
+
+b) Express the state $|jm_j\rangle$ for $j = j_{max}$ and $m_j = j_{max}$ in terms of the old states
+$|m_1m_2\rangle$. (We have omitted the quantum numbers 2 and 1 for individual spins because they are
+fixed and repeat on both sides of the equations, i.e. $|m_1m_2\rangle = |21m_1m_2\rangle$ and so on.)
+
+c) Solve the state $|jm_j\rangle$ for $j = j_{max}$ and $m_j = j_{max} - 1$ in terms of $|m_1m_2\rangle$
+by using ladder operators.
+
+d) Solve the state $|jm_j\rangle$ for $j = j_{max} - 1$ and $m_j = j_{max} - 1$ in terms of
+$|m_1m_2\rangle$.
+
+<Solution>
+
+a) Med ${j_1 = 2}$ og ${j_2 = 1}$ går $j$ fra 3 ned til 1: ${j = 3}$ med 7 verdier av $m_j$,
+${j = 2}$ med 5 og ${j = 1}$ med 3. Til sammen ${7 + 5 + 3 = 15 = 5 \cdot 3}$ tilstander.
+
+b) Bare én produkttilstand har ${m = 3}$, så ${|3, 3\rangle_J = |2, 1\rangle_S}$.
+
+c) $J_-$ gir på venstre side ${\hbar\sqrt{12 - 6}\,|3, 2\rangle_J = \sqrt6\,\hbar\,|3, 2\rangle_J}$. På
+høyre side gir $J_{1-}$ roten ${\sqrt{6 - 2} = 2}$ og $J_{2-}$ roten ${\sqrt{2 - 0} = \sqrt2}$:
+
+$$
+\sqrt6\,\hbar\,|3, 2\rangle_J = 2\hbar\,|1, 1\rangle_S + \sqrt2\,\hbar\,|2, 0\rangle_S
+\quad\Rightarrow\quad
+|3, 2\rangle_J = \sqrt{\tfrac23}\,|1, 1\rangle_S + \tfrac{1}{\sqrt3}\,|2, 0\rangle_S .
+$$
+
+d) $|2, 2\rangle_J$ er toppen av stigen med ${j = 2}$ og er en kombinasjon
+${a\,|2, 0\rangle_S + b\,|1, 1\rangle_S}$ som står ortogonalt på $|3, 2\rangle_J$:
+${a/\sqrt3 + \sqrt{2/3}\,b = 0}$, så ${b = -a/\sqrt2}$. Med $a$ positiv gir normeringen
+${a = \sqrt{2/3}}$:
+
+$$
+|2, 2\rangle_J = \sqrt{\tfrac23}\,|2, 0\rangle_S - \tfrac{1}{\sqrt3}\,|1, 1\rangle_S .
+$$
+
+<Answer>$j = 3, 2, 1$ med 7, 5 og 3 verdier av $m_j$. ${|3, 3\rangle_J = |2, 1\rangle_S}$, og $|3, 2\rangle_J$ og $|2, 2\rangle_J$ er tilstandene i c) og d), der $|2, 2\rangle_J$ også kan ha motsatt fortegn.</Answer>
+
+</Solution>
+
+</Example>
+
+## To basiser
+
+<ExamText>
+
+Begge basisene har skarp $m$, fordi leddene i $J^2$ som blander produkttilstandene, beholder $m$. Bare
+den øverste og den nederste tilstanden er felles for dem. I helium med ett elektron i 1s og ett i 2s
+avhenger energien av $s$, så de stasjonære spinntilstandene er tripletten og singletten.
+
+</ExamText>
+
+Produkttilstandene og de koblede tilstandene er to ortonormale basiser for de samme
+${(2j_1 + 1)(2j_2 + 1)}$ tilstandene. Begge er egentilstander for $J_1^2$, $J_2^2$ og $J_z$. Resten skiller
+dem:
+
+<Table
+  columns={["", "Produkttilstander", "Koblede tilstander"]}
+  rows={[
+    ["Skarpe", "$J_{1z}$, $J_{2z}$, $J_z$", "$J^2$, $J_z$"],
+    ["Ikke skarpe", "$J^2$", "$J_{1z}$, $J_{2z}$"],
+    ["Lages ved å måle", "$J_{1z}$ og $J_{2z}$", "$J^2$ og $J_z$"],
+  ]}
+  rowHeader={false}
+  caption="Hva som er skarpt i de to basisene, i tillegg til $J_1^2$ og $J_2^2$. Den øverste og den nederste tilstanden er felles for begge basisene og har alt skarpt."
+/>
+
+Som for to spinn er ${J^2 = J_1^2 + J_2^2 + 2\vec J_1\cdot\vec J_2}$, og med
+${2\vec J_1\cdot\vec J_2 = 2J_{1z}J_{2z} + J_{1+}J_{2-} + J_{1-}J_{2+}}$ blir det
+
+<Formula tex={"J^2 = J_1^2 + J_2^2 + 2J_{1z}J_{2z} \\allowbreak + J_{1+}J_{2-} + J_{1-}J_{2+}"} caption={"Kvadratet av summen skrevet med operatorer som virker på produkttilstandene. De to siste leddene hever den ene $m$-verdien med 1 og senker den andre med 1."} />
+
+De to siste leddene hever $m_1$ med 1 og senker $m_2$ med 1, eller omvendt. De beholder $m$, men
+endrer $m_1$ og $m_2$. Derfor kommuterer $J^2$ med $J_z$, men ikke med $J_{1z}$ og $J_{2z}$. I den
+øverste produkttilstanden $|j_1, j_2\rangle_S$ gir begge leddene null, fordi $J_{1+}$ og $J_{2+}$ gir
+null der, og i den nederste gir senkeoperatorene null. De to er de eneste produkttilstandene med
+bestemt $j$.
+
+Hvilken basis som passer, avhenger av hva som er skarpt i de stasjonære tilstandene. I helium med ett
+elektron i 1s og ett i 2s har de tre tilstandene med ${s = 1}$ en annen energi enn den med ${s = 0}$.
+Da er de stasjonære spinntilstandene tripletten og singletten. Et elektron med spinn opp i 1s og et med
+spinn ned i 2s er en blanding av en tilstand med ${s = 1}$ og en med ${s = 0}$, med like store vekter.
+De to har forskjellig energi, så den tilstanden er ikke stasjonær.
+
+<Callout title="To basiser">
+
+$J^2$ kan ikke være skarp samtidig med $J_{1z}$ og $J_{2z}$, fordi leddene $J_{1+}J_{2-}$ og
+$J_{1-}J_{2+}$ i $J^2$ endrer $m_1$ og $m_2$.
+
+</Callout>
+
+## Flere dreieimpulser
+
+<ExamText>
+
+Tre eller flere dreieimpulser legges sammen to om gangen, fordi summen av de to første er en
+dreieimpuls som kommuterer med den tredje. En $j$ som kan nås på flere måter, forekommer like mange
+ganger, i stiger som er ortogonale. Å legge til ½ gjør en heltallig $j$ halvtallig og omvendt, en
+heltallig dreieimpuls beholder typen, og banedreieimpulser er heltallige.
+
+</ExamText>
+
+Tre eller flere dreieimpulser legges sammen to om gangen. Først legges $\vec J_1$ og $\vec J_2$
+sammen til $\vec J_{12}$, med $j_{12}$ fra $|j_1 - j_2|$ til $j_1 + j_2$. $\vec J_{12}$ er selv en
+dreieimpuls, og komponentene kommuterer med komponentene av $\vec J_3$, så regelen for to gjelder
+igjen. $\vec J_3$ legges til hver mulig $j_{12}$, og så videre.
+
+<Simulation
+  src="/sims/flere-dreieimpulser.js"
+  title="Én dreieimpuls om gangen"
+  host="dom"
+  height={360}
+  caption="Hver kolonne viser de mulige $j$ for summen av dreieimpulsene som er lagt til så langt, med én prikk for hver stige. Linjene viser hvilken $j$ i kolonnen før hver stige kommer fra. Under hver kolonne står antall tilstander, $\sum(2j + 1)$ over prikkene."
+/>
+
+Simuleringen starter med to spinn ½: ${j = 1}$ og ${j = 0}$, tripletten og singletten. Trykk «Legg til
+½». Stigen med ${j = 1}$ gir ${j = \tfrac32}$ og $\tfrac12$, og stigen med ${j = 0}$ gir
+${j = \tfrac12}$. Tre spinn ½ har altså én stige med ${j = \tfrac32}$ og to med ${j = \tfrac12}$, og
+${4 + 2 + 2 = 8 = 2^3}$ tilstander. De to stigene med ${j = \tfrac12}$ er ortogonale, fordi den ene har
+${j_{12} = 1}$ og den andre ${j_{12} = 0}$, og egentilstander for $J_{12}^2$ med forskjellig $j_{12}$ er
+ortogonale.
+
+I hydrogen har elektronet banedreieimpulsen $l$ og spinn ½, og protonet har spinn ½. Elektronet alene
+har ${j_e = l \pm \tfrac12}$ når ${l \ge 1}$, og protonets spinn legges til hver av dem: ${j = l + 1}$,
+$l$ (to ganger) og ${l - 1}$. Trykk «Start på nytt», «Legg til 1» og «Legg til ½» for ${l = 1}$.
+Simuleringen viser ${j = 2}$, to stiger med ${j = 1}$ og én med ${j = 0}$. Rekkefølgen
+dreieimpulsene legges til i, endrer ikke hvilke $j$ som finnes.
+
+Etter et partall av spinn ½ er alle $j$ heltallige, etter et oddetall halvtallige. Å legge til ½
+flytter $j$ med ½ opp eller ned, så en heltallig $j$ blir halvtallig og omvendt, mens en
+heltallig dreieimpuls beholder typen. Banedreieimpulser er alltid heltallige. Et helium-4-atom består
+av to protoner, to nøytroner og to elektroner, seks partikler med spinn ½. Den totale dreieimpulsen er
+derfor heltallig, og atomet er et boson. Et helium-3-atom har ett nøytron mindre, fem partikler med
+spinn ½, og er et fermion. Trykk «Start på nytt» og «Legg til ½» fem ganger, så seks spinn ½ er lagt
+sammen. Da er $j$ 0, 1, 2 og 3, og ingen er halvtallig.
+
+<Callout title="Partall og oddetall">
+
+Et partall av partikler med spinn ½ gir heltallig total dreieimpuls og et oddetall halvtallig, uansett
+banedreieimpulsene.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Totalspinnet til tre partikler">
+<ExamRef id="2025-des" task="1 f" />
+
+f) Consider a system consisting of three particles, one of them with spin $\frac12$ and the other two
+with spin 1.
+
+<Quiz
+  question={"Which option below lists <em>all</em> the possible values for the total spin of the system?"}
+  options={[
+    "$-1$, 0 and 1",
+    "$\\frac12$, $\\frac32$, $\\frac52$",
+    "1 and 2",
+    "$\\frac12$, 1 and $\\frac32$",
+    "0, 1 and 2"
+  ]}
+  answer={1}
+  explanation={"½ og 1 gir $\\tfrac32$ og $\\tfrac12$. Den andre partikkelen med spinn 1 gir $\\tfrac52$, $\\tfrac32$ og $\\tfrac12$ fra $\\tfrac32$, og $\\tfrac32$ og $\\tfrac12$ fra $\\tfrac12$. Ett spinn ½ gjør alle verdiene halvtallige, så 1 kan ikke være med, og heltallene 0, 1 og 2 hører til et partall av spinn ½. $-1$, 0 og 1 er verdiene av $m$ for ${j = 1}$, ikke verdier av totalspinnet."}
+/>
+
+</Example>
+
+## Helium
+
+<ExamText>
+
+Uten frastøtningen $\hat H_{12}$ er hvert elektron i et hydrogenliknende atom med kjerneladningen $2e$, og
+grunntilstanden får $-108{,}8$ eV mot de målte $-79{,}0$ eV. Med begge elektronene i 1s er romdelen
+symmetrisk, så spinnet er i singletten. Med ett elektron i 1s og ett høyere opp er romdelen symmetrisk
+med singletten (parahelium, ${s = 0}$) eller antisymmetrisk med tripletten (ortohelium, ${s = 1}$). Den
+antisymmetriske romdelen er null der ${\vec r_1 = \vec r_2}$, så elektronene er lenger fra hverandre
+og frastøter hverandre mindre.
+
+</ExamText>
+
+Hamiltonoperatoren for helium har et ledd for hvert elektron med kinetisk energi og tiltrekning til
+kjernen. Det siste leddet er frastøtningen mellom elektronene:
+
+<Formula tex={"\\hat H = \\Bigl(-\\frac{\\hbar^2}{2m_e}\\nabla_1^2 - \\frac{2e^2}{4\\pi\\varepsilon_0 r_1}\\Bigr) \\allowbreak + \\Bigl(-\\frac{\\hbar^2}{2m_e}\\nabla_2^2 - \\frac{2e^2}{4\\pi\\varepsilon_0 r_2}\\Bigr) \\allowbreak + \\frac{e^2}{4\\pi\\varepsilon_0|\\vec r_1 - \\vec r_2|} \\allowbreak = \\hat H_1 + \\hat H_2 + \\hat H_{12}"} caption={"Hamiltonoperatoren for helium. Ingen av leddene virker på spinnet."} />
+
+Uten det siste leddet er hvert elektron i et hydrogenliknende atom med kjerneladningen $2e$, og en
+stasjonær tilstand er et produkt av to hydrogentilstander $\psi_{nlm}$ med ${Z = 2}$. Energiene er
+${Z^2 = 4}$ ganger hydrogennivåene, $-54{,}4\ \text{eV}/n^2$. Med begge elektronene i 1s er energien
+${2 \cdot (-54{,}4\ \text{eV}) = -108{,}8}$ eV. Den målte energien er $-79{,}0$ eV. Frastøtningen er
+positiv og løfter grunntilstanden med 30 eV. Med frastøtningen tatt med kan likningen ikke løses
+eksakt.
+
+I grunntilstanden er begge elektronene i 1s, og romdelen ${\psi_{100}(\vec r_1)\,\psi_{100}(\vec r_2)}$
+er symmetrisk. Hele tilstanden må være antisymmetrisk, så spinndelen er singletten. Grunntilstanden har
+altså ${s = 0}$, og med begge i 1s finnes det ingen tilstand med ${s = 1}$.
+
+Med ett elektron i 1s og ett i en høyere tilstand $\psi_{nlm}$ er det to romdeler,
+
+$$
+\psi_\pm = \frac{1}{\sqrt2}\bigl[\psi_{100}(\vec r_1)\,\psi_{nlm}(\vec r_2) \pm \psi_{nlm}(\vec r_1)\,\psi_{100}(\vec r_2)\bigr] ,
+$$
+
+med samme energi så lenge $\hat H_{12}$ er utelatt. Den symmetriske $\psi_+$ hører sammen med
+singletten, og helium med ${s = 0}$ heter <Term name="Parahelium">parahelium</Term>. Den antisymmetriske
+$\psi_-$ hører sammen med tripletten, og helium med ${s = 1}$ heter
+<Term name="Ortohelium">ortohelium</Term>.
+
+Frastøtningen skiller de to. $\psi_-$ er null der ${\vec r_1 = \vec r_2}$, og med tripletten er
+elektronene lenger fra hverandre i middel, som to fermioner i samme spinntilstand. Med større avstand
+er frastøtningen mindre, så nivået med ${s = 1}$ ligger lavere enn nivået med ${s = 0}$ og de samme
+orbitalene. Figur 1 viser de laveste nivåene.
+
+<Figure
+  src="/figures/fy09-helium.svg"
+  alt="De laveste nivåene i helium. Grunntilstanden 1s² finnes bare med totalspinn 0. For 1s2s og 1s2p ligger nivået med totalspinn 1 lavere enn nivået med totalspinn 0."
+  caption="De laveste nivåene i helium, målt fra grunntilstanden, i eV. Nivåene med totalspinn 1 er tegnet som tre streker, én for hver spinntilstand, og de stiplede linjene binder sammen nivåene med de samme orbitalene. Energiaksen er brutt under 19,5 eV."
+  number={1}
+/>
+
+Med ett elektron i 1s og ett i 2s ligger ortohelium 19,82 eV over grunntilstanden og parahelium
+20,62 eV over, og med 2p i stedet for 2s er forskjellen 0,25 eV. Forskjellen kommer av
+Coulomb-frastøtningen, ikke av en magnetisk kraft mellom spinnene. Spinnet bestemmer energien bare
+gjennom symmetrien. Totalspinnet avgjør om romdelen er symmetrisk eller antisymmetrisk, og romdelen
+avgjør hvor nær hverandre elektronene kommer.
+
+<Callout title="Totalspinnet og energien">
+
+Hamiltonoperatoren for helium har ikke spinn i seg, men energien avhenger av $s$ gjennom symmetrien til
+romdelen. Med de samme orbitalene ligger ortohelium (${s = 1}$) under parahelium (${s = 0}$).
+
+</Callout>
+
+## Periodesystemet
+
+<ExamText>
+
+I et atom med mange elektroner er hvert elektron omtrent i et orbital $\psi_{nlm}$, med to elektroner
+med motsatt spinn i hvert, så skall $n$ har plass til $2n^2$. De indre elektronene skjermer kjernen.
+Radialfunksjonen går som $r^l$ nær kjernen, så bare en s-tilstand kommer helt inn til kjernen og ser
+mer av ladningen, mens orbitaler med større $l$ ser en mer skjermet kjerne og ligger høyere. Derfor ligger
+4s under 3d. Termsymbolet ${}^{2S+1}L_J$ gir totalspinnet $S$, den totale banedreieimpulsen $L$ og den
+totale dreieimpulsen $J$ til elektronene.
+
+</ExamText>
+
+Med $Z$ elektroner har Hamiltonoperatoren et ledd som i helium for hvert elektron. I tillegg er det en
+frastøtning for hvert par:
+
+$$
+\hat H = \sum_{i=1}^{Z}\Bigl(-\frac{\hbar^2}{2m_e}\nabla_i^2 - \frac{Ze^2}{4\pi\varepsilon_0 r_i}\Bigr) \allowbreak + \frac12\sum_{i \ne k}\frac{e^2}{4\pi\varepsilon_0|\vec r_i - \vec r_k|} ,
+$$
+
+der $\tfrac12$ hindrer at hvert par telles to ganger. Likningen kan bare løses eksakt for hydrogen. I
+den enkleste tilnærmingen er hvert elektron i en énpartikkeltilstand $\psi_{nlm}$, et
+<Term name="Orbital">orbital</Term>, i feltet fra kjernen og et gjennomsnitt av de andre elektronene.
+Pauliprinsippet tillater to elektroner i hvert orbital, med motsatt spinn. Skall $n$ har $n^2$
+orbitaler og dermed plass til $2n^2$ elektroner: 2, 8, 18, 32.
+
+Radene i periodesystemet har 2, 8, 8, 18, 18 og 32 grunnstoffer. I hydrogen avhenger energien bare av
+$n$, men med flere elektroner <Term name="Skjerming">skjermer</Term> de indre elektronene kjernen.
+Radialfunksjonen går som $r^l$ nær kjernen, så bare en s-tilstand er forskjellig fra null der. Et
+elektron i 3s er derfor en del av tiden innenfor elektronene i 1s, 2s og 2p og ser mer av
+kjerneladningen. Et elektron i 3d holdes utenfor av sentrifugalpotensialet og ser en kjerne som er mer
+skjermet. Jo større $l$ er, jo høyere ligger orbitalet i samme skall. For 3d er løftet så stort at 3d
+havner over 4s. Figur 2 viser rekkefølgen.
+
+<Figure
+  src="/figures/fy09-orbitaler.svg"
+  alt="Orbitalene i et atom med mange elektroner, i kolonner etter l: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p. 4s ligger under 3d. Båndene er radene i periodesystemet med 2, 8, 8, 18 og 18 grunnstoffer. Pilene er de 19 elektronene i kalium."
+  caption="Orbitalene i et atom med mange elektroner, i kolonner etter $l$, med energien oppover. Hver rute er ett orbital, og pilene er de 19 elektronene i kalium. De grå feltene er radene i periodesystemet, med antall grunnstoffer i hver. Energiene er ikke i skala."
+  number={2}
+/>
+
+Kalium har 19 elektroner. De 18 første fyller 1s, 2s, 2p, 3s og 3p, som i argon, og det siste går i
+4s, fordi 4s ligger under 3d. En rad slutter når 1s eller et p-nivå er fullt, fordi avstanden opp til
+neste nivå da er stor. Grunnstoffene der en rad slutter, er edelgassene. Rad 4 har 4s, 3d og 4p, med
+plass til ${2 + 10 + 6 = 18}$ elektroner.
+
+Elektronkonfigurasjonen skrives $(nl)^k$, der $k$ er antall elektroner i orbitalene $nl$. Karbon er
+$(1\text{s})^2(2\text{s})^2(2\text{p})^2$, og kalium er
+$(1\text{s})^2(2\text{s})^2(2\text{p})^6(3\text{s})^2(3\text{p})^6(4\text{s})^1$.
+
+Tilstanden til et helt atom angis med de totale dreieimpulsene til elektronene: totalspinnet, den
+totale banedreieimpulsen og summen av dem. Kvantetallene skrives med store bokstaver, $S$, $L$ og $J$,
+og for helium er $S$ den samme som $s$ ovenfor. <Term name="Termsymbol">Termsymbolet</Term> er
+
+$$
+{}^{2S+1}L_J ,
+$$
+
+der $L$ skrives med bokstavene S, P, D og F for ${L = 0}$, 1, 2 og 3, som for orbitalene. Bokstaven S
+for ${L = 0}$ er altså ikke totalspinnet. Hydrogen i grunntilstanden har ${L = 0}$ og ${S = \tfrac12}$,
+så ${J = \tfrac12}$ og termsymbolet er ${}^2\text{S}_{1/2}$. Helium i grunntilstanden er
+${}^1\text{S}_0$, og ortohelium med ett elektron i 1s og ett i 2s er ${}^3\text{S}_1$.
+
+<Callout title="Skjerming">
+
+Skjermingen løfter orbitaler med stor $l$, så 4s fylles før 3d, og radene i periodesystemet har 2, 8,
+8, 18 og 18 grunnstoffer.
+
+</Callout>
+
+<Quiz
+  question={"Helium har ett elektron i 1s og ett i 2p, med totalspinn ${S = 1}$. Hvilke termsymboler kan tilstanden ha?"}
+  options={[
+    "${}^3\\text{P}_0$, ${}^3\\text{P}_1$ og ${}^3\\text{P}_2$",
+    "Bare ${}^3\\text{P}_1$",
+    "${}^2\\text{P}_{1/2}$ og ${}^2\\text{P}_{3/2}$",
+    "Bare ${}^3\\text{P}_2$"
+  ]}
+  answer={0}
+  explanation={"1s har ${l = 0}$ og 2p har ${l = 1}$, så ${L = 1}$, som skrives P. Med ${S = 1}$ er ${2S + 1 = 3}$, og ${\\vec J = \\vec L + \\vec S}$ gir ${J = 0}$, 1 og 2, med ${1 + 3 + 5 = 9 = 3 \\cdot 3}$ tilstander. Bare ${}^3\\text{P}_1$ setter ${J = L}$ og glemmer at $S$ legges til, og bare ${}^3\\text{P}_2$ tar bare med den største $J$. ${}^2\\text{P}$ bruker spinnet ½ til ett elektron i stedet for totalspinnet til begge."}
+/>
+
+<KeyTakeaways>
+
+- ${\vec J = \vec J_1 + \vec J_2}$ er en dreieimpuls med ${m = m_1 + m_2}$ og $j$ fra $j_1 + j_2$ ned
+  til $|j_1 - j_2|$, hver $j$ én gang.
+- To spinn ½ gir tripletten med ${s = 1}$, tre tilstander som er symmetriske når spinnene bytter
+  plass, og singletten med ${s = 0}$, som er antisymmetrisk.
+- Toppen av den lengste stigen er en produkttilstand, $J_-$ gir resten av stigen, og toppen av hver ny
+  stige står ortogonalt på trinnene som alt er funnet. Clebsch–Gordan-koeffisientene gir
+  sannsynlighetene begge veier.
+- $J^2$ er bare skarp i den øverste og den nederste produkttilstanden, fordi leddene $J_{1+}J_{2-}$ og
+  $J_{1-}J_{2+}$ endrer $m_1$ og $m_2$.
+- Flere dreieimpulser legges sammen to om gangen. Et partall av spinn ½ gir heltallig total
+  dreieimpuls.
+- Grunntilstanden i helium er en singlett. Med ett elektron eksitert ligger ortohelium (${s = 1}$) under
+  parahelium (${s = 0}$), fordi den antisymmetriske romdelen holder elektronene fra hverandre.
+- Skjermingen løfter orbitaler med stor $l$, så 4s fylles før 3d.
+
+</KeyTakeaways>
