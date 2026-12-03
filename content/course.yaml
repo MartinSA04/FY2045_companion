@@ -475,6 +475,30 @@ formulas:
     tex: "E^{(1)}_\\text{hf} = \\Delta E\\times\\begin{cases} +\\tfrac14, & s = 1 \\\\ -\\tfrac34, & s = 0 \\end{cases} \\allowbreak\\qquad \\Delta E = \\frac{4g_p\\hbar^4}{3m_pm_e^2c^2a_0^4} = 5{,}88\\cdot10^{-6}\\ \\text{eV}"
     label: "Hyperfinstrukturen i grunntilstanden i hydrogen: tripletten og singletten. Fotonet mellom dem har bølgelengden 21 cm."
     section: "Finstruktur og hyperfinstruktur"
+  - id: variasjonsprinsippet
+    tex: "E_0 \\le \\langle H\\rangle = \\frac{\\langle\\psi|\\hat H|\\psi\\rangle}{\\langle\\psi|\\psi\\rangle}"
+    label: "Variasjonsprinsippet: forventningsverdien av energien i enhver tilstand er minst grunntilstandsenergien $E_0$."
+    section: "Variasjonsmetoden"
+  - id: kinetisk-energi-forstederivert
+    tex: "\\langle\\psi|\\hat T|\\psi\\rangle = \\frac{\\hbar^2}{2m}\\int\\Bigl|\\frac{d\\psi}{dx}\\Bigr|^2\\,dx"
+    label: "Den kinetiske energien med bare den førstederiverte, fordi $\\hat p$ er hermitesk. Den gjelder når $\\psi$ er null i endene, også for en prøvefunksjon med knekk."
+    section: "Variasjonsmetoden"
+  - id: variasjon-oscillator
+    tex: "\\langle H\\rangle(b) = \\frac{\\hbar^2b}{2m} + \\frac{m\\omega^2}{8b}, \\allowbreak\\qquad b = \\frac{m\\omega}{2\\hbar}, \\allowbreak\\quad \\langle H\\rangle = \\tfrac12\\hbar\\omega"
+    label: "Oscillatoren med prøvefunksjonen $e^{-bx^2}$. Minimumet er nøyaktig, fordi familien inneholder grunntilstanden."
+    section: "Variasjonsmetoden"
+  - id: variasjon-eksitert
+    tex: "\\langle\\psi_k|\\psi\\rangle = 0 \\ \\text{for alle}\\ E_k < E_N \\quad\\Rightarrow\\quad \\langle H\\rangle \\ge E_N"
+    label: "En øvre grense for nivået $E_N$, med en prøvefunksjon som er ortogonal på alle tilstandene under det."
+    section: "Variasjonsmetoden"
+  - id: variasjon-helium
+    tex: "\\langle H\\rangle(Z) = \\Bigl(2Z^2 - \\frac{27}{4}Z\\Bigr)\\cdot13{,}6\\ \\text{eV}, \\allowbreak\\qquad Z = \\frac{27}{16}, \\allowbreak\\quad \\langle H\\rangle = -77{,}5\\ \\text{eV}"
+    label: "Helium med prøvefunksjonen $(Z^3/\\pi a_0^3)\\,e^{-Z(r_1 + r_2)/a_0}$. Den målte energien er $-79{,}0$ eV."
+    section: "Variasjonsmetoden"
+  - id: lcao-h2-ion
+    tex: "\\psi = A\\bigl[\\psi_0(r) + \\psi_0(r')\\bigr], \\allowbreak\\quad |A|^2 = \\frac{1}{2(1 + I)}, \\allowbreak\\quad I = e^{-R/a_0}\\Bigl[1 + \\frac{R}{a_0} + \\frac13\\Bigl(\\frac{R}{a_0}\\Bigr)^2\\Bigr]"
+    label: "Prøvefunksjonen for $\\mathrm{H}_2^+$, summen av en 1s-tilstand rundt hvert proton, og overlappintegralet $I$. Minimumet av energien ligger 1,8 eV under $-13{,}6$ eV, ved $R = 1{,}32$ Å."
+    section: "Variasjonsmetoden"
 
 # ── Symboler ─────────────────────────────────────────────────────────────────
 # Én rad per betydning. Der en bokstav betyr to ting (m, n, α, θ, F, a), sier
@@ -598,6 +622,13 @@ symbols:
   - { tex: "\\hat H_\\text{hf}", meaning: "Hyperfinleddet, energien til elektronet i magnetfeltet fra protonet", unit: "J", section: "Finstruktur og hyperfinstruktur", term: "Hyperfinstruktur", formula: hyperfinleddet }
   - { tex: "\\vec\\mu_p,\\allowbreak\\ g_p", meaning: "Det magnetiske momentet og g-faktoren til protonet", unit: "J/T", section: "Finstruktur og hyperfinstruktur", term: "Hyperfinstruktur", formula: hyperfinleddet, id: protonmoment, note: "$g_p \\approx 5{,}59$. Momentet er rundt 660 ganger mindre enn elektronets." }
   - { tex: "\\Delta E", meaning: "Hyperfinsplittingen av grunntilstanden i hydrogen", unit: "eV", section: "Finstruktur og hyperfinstruktur", term: "Hyperfinstruktur", formula: hyperfinsplitting, id: hyperfinsplittingen, note: "$5{,}88\\cdot10^{-6}$ eV, fotonet har bølgelengden 21 cm. Ikke energiskiftet $\\Delta E_n^{(1)}$ i perturbasjonsteori." }
+  # ── Variasjonsmetoden ──
+  - { tex: "E_0", meaning: "Grunntilstandsenergien, den minste egenverdien til $\\hat H$", unit: "J", section: "Variasjonsmetoden", formula: variasjonsprinsippet, id: grunntilstandsenergien, note: "I boksen og i hydrogen er grunntilstanden nivå $n = 1$, med energien $E_1$. For oscillatoren er $E_0 = \\tfrac12\\hbar\\omega$." }
+  - { tex: "\\langle H\\rangle", meaning: "Forventningsverdien av energien i prøvefunksjonen, $\\langle\\psi|\\hat H|\\psi\\rangle/\\langle\\psi|\\psi\\rangle$", unit: "J", section: "Variasjonsmetoden", term: "Variasjonsmetoden", formula: variasjonsprinsippet, id: forventet-energi }
+  - { tex: "b", meaning: "Parameteren i gaussfunksjonen $e^{-bx^2}$", unit: "m⁻²", section: "Variasjonsmetoden", formula: variasjon-oscillator, id: b-gauss, note: "Bredden av $|\\psi|^2$ er $\\Delta x = 1/2\\sqrt b$." }
+  - { tex: "Z", meaning: "Ladningen i 1s-funksjonene i prøvefunksjonen for helium, en variasjonsparameter", section: "Variasjonsmetoden", formula: variasjon-helium, id: z-variasjon, note: "Ikke atomnummeret $Z = 2$. Minimumet er ved $Z = 27/16 \\approx 1{,}69$." }
+  - { tex: "R", meaning: "Avstanden mellom protonene i $\\mathrm{H}_2^+$", unit: "Å", section: "Variasjonsmetoden", formula: lcao-h2-ion, id: protonavstand, note: "Ikke radialfunksjonen $R(r)$." }
+  - { tex: "I", meaning: "Overlappintegralet $\\langle\\psi_0(r)|\\psi_0(r')\\rangle$ mellom 1s-tilstandene rundt de to protonene", section: "Variasjonsmetoden", formula: lcao-h2-ion, id: overlappintegralet, note: "1 når protonene ligger oppå hverandre, 0 langt fra hverandre." }
   # ── Konstanter ──
   - { tex: "h,\\ \\hbar", meaning: "Plancks konstant og $\\hbar = h/2\\pi$", unit: "J·s", section: "Konstanter", id: hbar }
   - { tex: "e", meaning: "Elementærladningen", unit: "C", section: "Konstanter", note: "Hydrogenpotensialet er $V(r) = -e^2/4\\pi\\varepsilon_0 r$." }
@@ -843,7 +874,7 @@ glossary:
     definition: "En énpartikkeltilstand $\\psi_{nlm}$ for et elektron i et atom. Pauliprinsippet gir plass til to elektroner i hvert, med motsatt spinn."
     section: "Addisjon av dreieimpulser"
   - term: "Skjerming"
-    definition: "At de indre elektronene i et atom dekker en del av kjerneladningen for de ytre. Orbitaler med stor $l$ holdes lenger fra kjernen og skjermes mer, så de ligger høyere i energi."
+    definition: "At andre elektroner dekker en del av kjerneladningen, så et elektron merker en mindre ladning enn kjernens. De indre elektronene skjermer de ytre mest. Orbitaler med stor $l$ holdes lenger fra kjernen og skjermes mer, så de ligger høyere i energi."
     section: "Addisjon av dreieimpulser"
   - term: "Termsymbol"
     definition: "${}^{2S+1}L_J$, tilstanden til et atom angitt med totalspinnet $S$, den totale banedreieimpulsen $L$, skrevet S, P, D og F for $L = 0, 1, 2, 3$, og den totale dreieimpulsen $J$."
@@ -869,6 +900,15 @@ glossary:
   - term: "Hyperfinstruktur"
     definition: "Splittingen fra magnetfeltet til det magnetiske momentet i kjernen. I grunntilstanden i hydrogen deler den nivået i tripletten og singletten, $5{,}88\\cdot10^{-6}$ eV fra hverandre."
     section: "Finstruktur og hyperfinstruktur"
+  - term: "Variasjonsmetoden"
+    definition: "En metode for grunntilstandsenergien. Forventningsverdien av $\\hat H$ i en prøvefunksjon er en øvre grense, og minimumet over parametrene i prøvefunksjonen er den beste grensen. Metoden trenger ingen liten perturbasjon."
+    section: "Variasjonsmetoden"
+  - term: "Prøvefunksjon"
+    definition: "En tilstand du gjetter i variasjonsmetoden, ofte med parametre. Den må oppfylle randbetingelsene og bør ha formen til grunntilstanden."
+    section: "Variasjonsmetoden"
+  - term: "Kovalent binding"
+    definition: "En binding der elektroner deles av to atomkjerner. I $\\mathrm{H}_2^+$ holder ett delt elektron de to protonene sammen."
+    section: "Variasjonsmetoden"
 features:
   progress: true
   search: true

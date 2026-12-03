@@ -1,0 +1,809 @@
+---
+order: 12
+title: "Variasjonsmetoden"
+summary: "Hvordan en tilstand du gjetter, gir en øvre grense for grunntilstandsenergien: forventningsverdien av energien er et vektet gjennomsnitt av nivåene, en prøvefunksjon med parametre minimeres, og metoden gir en grense for grunntilstandsenergien i helium, viser at hydrogenmolekylionet er bundet og gir grenser for eksiterte tilstander gjennom symmetri."
+importance: core
+updated: 2026-12-03
+---
+
+Hydrogenmolekylionet $\mathrm{H}_2^+$ er to protoner og ett elektron. Hvis protonene holdes i ro, har ionet lavest
+energi når de er 1,06 Å fra hverandre. Der er energien 2,8 eV lavere enn for et hydrogenatom og et fritt proton langt
+fra hverandre. Elektronet holder altså sammen to protoner som frastøter hverandre.
+
+Perturbasjonsteori gir ikke dette tallet. Den starter fra et system du har løst, og legger til et lite ledd. Hvis
+hydrogenatomet rundt det ene protonet er det løste systemet, er perturbasjonen tiltrekningen fra det andre protonet og
+frastøtningen mellom protonene. Til første orden gir den ingen binding, fordi tiltrekningen fra det andre protonet,
+midlet over 1s-skyen, aldri veier opp frastøtningen. Det andre protonet flytter halvparten av sannsynligheten over til
+seg, og en liten korreksjon til 1s-tilstanden rundt det første protonet kan ikke beskrive en slik endring.
+
+<Term name="Variasjonsmetoden">Variasjonsmetoden</Term> trenger ingen slik oppdeling. Du gjetter en tilstand og regner
+ut forventningsverdien av energien i den, og svaret ligger aldri under energien til grunntilstanden. En gjetning laget
+av to 1s-tilstander, én rundt hvert proton, gir en energi under $-13{,}6$ eV, og det er nok til å vise at ionet holder
+sammen.
+
+<LearningGoals>
+
+- Forklare hvorfor forventningsverdien av energien i enhver tilstand er minst grunntilstandsenergien, og hvorfor en
+  grov prøvefunksjon likevel kan gi en god energi.
+- Finne en øvre grense for grunntilstandsenergien ved å minimere $\langle H\rangle$ over parametrene i en
+  prøvefunksjon.
+- Vurdere en prøvefunksjon ut fra randbetingelsene og formen til grunntilstanden.
+- Finne en øvre grense for en eksitert tilstand med en prøvefunksjon som symmetrien gjør ortogonal på de lavere
+  tilstandene.
+- Bruke ladningen i 1s-tilstandene som parameter for helium, og forklare hvorfor den beste verdien er under 2.
+- Forklare hvordan en prøvefunksjon av to 1s-tilstander viser at hydrogenmolekylionet er bundet.
+
+</LearningGoals>
+
+<ExamText>
+
+Variasjonsmetoden gir en øvre grense for grunntilstandsenergien uten å dele $\hat H$ i et løst system og en liten
+perturbasjon. Forventningsverdien av $\hat H$ i en tilstand du gjetter, er aldri under grunntilstandsenergien $E_0$,
+så du velger en familie av tilstander med parametre og minimerer. En prøvefunksjon som er ortogonal på de lavere
+tilstandene, gir en grense for et eksitert nivå. For $\mathrm{H}_2^+$ ligger grensen under energien til et
+hydrogenatom og et fritt proton, så ionet er bundet.
+
+</ExamText>
+
+## Variasjonsprinsippet
+
+<ExamText>
+
+Skriv prøvefunksjonen i egentilstandene til $\hat H$, ${|\psi\rangle = \sum_n c_n|\psi_n\rangle}$. Da er
+${\langle H\rangle = \sum_n |c_n|^2E_n/\sum_n |c_n|^2}$, et gjennomsnitt av nivåene der hvert nivå teller med vekten
+$|c_n|^2$, og et slikt gjennomsnitt er aldri under det laveste nivået. En skarp knekk kan bare bygges av sinuser med
+kort bølgelengde, og derfor legger den vekt på høye nivåer. Grensen sier ikke hvor nær $E_0$ den er. For en
+prøvefunksjon med knekk regnes den kinetiske energien ut med ${|d\psi/dx|^2}$, fordi $\hat p$ er hermitesk.
+
+</ExamText>
+
+En partikkel i en boks med bredde $L$ har nivåene ${E_n = n^2E_1}$, med grunntilstandsenergien
+${E_1 = \pi^2\hbar^2/2mL^2}$ og grunntilstanden ${\psi_1 = \sqrt{2/L}\,\sin(\pi x/L)}$. Gjett en annen tilstand, en
+<Term name="Prøvefunksjon">prøvefunksjon</Term>, for eksempel en trekant som stiger jevnt fra veggen til midten av boksen
+og faller jevnt til den andre veggen:
+
+$$
+\psi(x) = \begin{cases} x, & 0 \le x \le L/2 , \\ L - x, & L/2 \le x \le L . \end{cases}
+$$
+
+Den er null ved veggene, som en tilstand i boksen må være, men den er ikke normert. Forventningsverdien av energien i
+en tilstand som ikke er normert, er
+
+$$
+\langle H\rangle = \frac{\langle\psi|\hat H|\psi\rangle}{\langle\psi|\psi\rangle} .
+$$
+
+I boksen er ${\hat H = \hat p^2/2m}$. Trekanten har en knekk på midten, så den andrederiverte er en deltafunksjon der.
+Du slipper den ved å la den ene $\hat p$ virke mot venstre. $\hat p$ er hermitesk, så
+${\langle\psi|\hat p^2|\psi\rangle = \langle\hat p\psi|\hat p\psi\rangle}$, og
+
+<Formula tex={"\\langle\\psi|\\hat T|\\psi\\rangle = \\frac{\\hbar^2}{2m}\\int \\Bigl|\\frac{d\\psi}{dx}\\Bigr|^2\\,dx"} caption={"Den kinetiske energien med bare den førstederiverte. Den gjelder når $\\psi$ er null i endene, også for en prøvefunksjon med knekk."} />
+
+Trekanten har stigningstallet $+1$ i venstre halvdel og $-1$ i høyre, så integralet er $L$. Normen er
+${\langle\psi|\psi\rangle = 2\int_0^{L/2}x^2\,dx = L^3/12}$, og
+
+$$
+\langle H\rangle = \frac{\hbar^2}{2m}\cdot\frac{L}{L^3/12} = \frac{12\hbar^2}{2mL^2} = \frac{12}{\pi^2}\,E_1 = 1{,}22\,E_1 .
+$$
+
+Trekanten gir en energi 22 % over grunntilstandsenergien. Simuleringen under viser trekanten i boksen, med
+grunntilstanden stiplet, og den samme tilstanden fordelt på nivåene. Streken på nivå $n$ er vekten $|c_n|^2$, der
+${c_n = \langle\psi_n|\psi\rangle}$ for den normerte tilstanden.
+
+<Simulation
+  src="/sims/prove-boks.js"
+  title="Prøvefunksjoner i en boks"
+  host="dom"
+  height={410}
+  caption="Grunntilstanden $\psi_1$ er stiplet med den samme normen som prøvefunksjonen $\psi$. Nivåene er $E_n = n^2E_1$, og over bruddet ved $9E_1$ står de med lik avstand, ikke i skala."
+/>
+
+Trekanten har 98,6 % av vekten på ${n = 1}$, 1,2 % på ${n = 3}$ og 0,2 % på ${n = 5}$. En energimåling gir $E_n$ med
+sannsynligheten $|c_n|^2$, så forventningsverdien er gjennomsnittet av nivåene, der hvert nivå teller med
+sannsynligheten sin:
+
+$$
+\langle H\rangle = \sum_n |c_n|^2E_n , \qquad \sum_n |c_n|^2 = 1 .
+$$
+
+Hvert nivå er minst $E_1$, så gjennomsnittet er også minst $E_1$. Dra punktene og prøv å få $\langle H\rangle$ under
+$E_1$. Det går ikke, uansett form.
+
+<Statement kind="theorem" name="Variasjonsprinsippet" id="variasjonsprinsippet-grense">
+
+For enhver tilstand $|\psi\rangle$ er
+
+$$
+\frac{\langle\psi|\hat H|\psi\rangle}{\langle\psi|\psi\rangle} \ge E_0 ,
+$$
+
+der $E_0$ er grunntilstandsenergien til $\hat H$. Likhet gjelder bare når $|\psi\rangle$ er en egentilstand med
+energien $E_0$.
+
+</Statement>
+
+I boksen er $E_0$ nivået $E_1$, fordi nivåene der er nummerert fra ${n = 1}$.
+
+<Derivation title="Variasjonsprinsippet">
+
+Egentilstandene $|\psi_n\rangle$ til $\hat H$ er en fullstendig, ortonormal basis, så
+${|\psi\rangle = \sum_n c_n|\psi_n\rangle}$ med ${c_n = \langle\psi_n|\psi\rangle}$. Med
+${\hat H|\psi_n\rangle = E_n|\psi_n\rangle}$ og ${\langle\psi_m|\psi_n\rangle = \delta_{mn}}$ er
+
+$$
+\langle\psi|\psi\rangle = \sum_{m,n} c_m^*c_n\,\delta_{mn} = \sum_n |c_n|^2 , \allowbreak\qquad
+\langle\psi|\hat H|\psi\rangle = \sum_{m,n} c_m^*E_nc_n\,\delta_{mn} = \sum_n |c_n|^2E_n .
+$$
+
+Grunntilstandsenergien er den minste egenverdien, så ${E_n \ge E_0}$ for alle $n$, og
+
+$$
+\langle\psi|\hat H|\psi\rangle = \sum_n |c_n|^2E_n \ge E_0\sum_n |c_n|^2 = E_0\,\langle\psi|\psi\rangle .
+$$
+
+Del på ${\langle\psi|\psi\rangle > 0}$. Likhet krever ${|c_n|^2(E_n - E_0) = 0}$ for alle $n$, altså at all vekten
+ligger på tilstander med energien $E_0$.
+
+</Derivation>
+
+Den samme regningen gir et uttrykk for feilen. For en normert tilstand er
+
+$$
+\langle H\rangle - E_0 = \sum_n |c_n|^2\,(E_n - E_0) .
+$$
+
+Bare tilstandene over grunntilstanden bidrar, hver med vekten sin. Vektene er kvadrater av amplituder. En
+prøvefunksjon som har amplituden 0,1 langs en annen egentilstand, har vekten 0,01 der, så en liten feil i tilstanden
+gir en mye mindre feil i energien. Derfor kan en prøvefunksjon som bare likner grunntilstanden, gi en god energi.
+
+Trekanten viser når en liten feil i tilstanden likevel gir en stor feil i energien. Den har bare 1,4 % av vekten utenfor ${n = 1}$, men den vekten ligger på nivåer
+med stor energi, ${E_3 = 9E_1}$, ${E_5 = 25E_1}$ og høyere. En skarp knekk kan bare bygges av sinuser med kort
+bølgelengde, altså av høye nivåer, og de løfter gjennomsnittet med $0{,}22E_1$. Velg «Sinus» i simuleringen «Prøvefunksjoner i en boks». Punktene
+ligger da på sinuskurven, knekkene er små, nesten all vekten ligger på ${n = 1}$, og ${\langle H\rangle = 1{,}01E_1}$.
+
+Grensen sier ikke hvor nær $E_0$ den er. Uten den eksakte løsningen vet du bare at $E_0$ ligger et sted under.
+
+<Callout title="Feilen i energien">
+
+Feilen ${\langle H\rangle - E_0 = \sum_n |c_n|^2(E_n - E_0)}$ består av kvadratene av de små amplitudene, så en
+prøvefunksjon som likner grunntilstanden, gir en god energi. En knekk legger vekt på høye nivåer og koster mye.
+
+</Callout>
+
+<Quiz
+  question={"Med en prøvefunksjon i boksen som ikke er normert, finner du ${\\langle\\psi|\\hat H|\\psi\\rangle = 0{,}8\\,E_1}$ og ${\\langle\\psi|\\psi\\rangle = 0{,}5}$. Hva er den øvre grensen for grunntilstandsenergien?"}
+  options={[
+    "$0{,}4\\,E_1$",
+    "$0{,}8\\,E_1$",
+    "$1{,}1\\,E_1$",
+    "$1{,}6\\,E_1$"
+  ]}
+  answer={3}
+  explanation={"${\\langle H\\rangle = \\langle\\psi|\\hat H|\\psi\\rangle/\\langle\\psi|\\psi\\rangle = 0{,}8\\,E_1/0{,}5 = 1{,}6\\,E_1}$. $0{,}8\\,E_1$ glemmer normeringen, og $0{,}4\\,E_1$ ganger med ${\\langle\\psi|\\psi\\rangle}$ i stedet for å dele. Begge ligger under $E_1$, og det kan ingen tilstand gi, så et svar under grunntilstandsenergien er et tegn på en regnefeil. $1{,}1\\,E_1$ deler på normen ${\\sqrt{\\langle\\psi|\\psi\\rangle}}$, men $\\psi$ står to ganger i ${\\langle\\psi|\\hat H|\\psi\\rangle}$."}
+/>
+
+## Prøvefunksjoner med parametre
+
+<ExamText>
+
+For oscillatoren gir ${e^{-bx^2}}$ ${\langle H\rangle(b) = \hbar^2b/2m + m\omega^2/8b}$, med minimum nøyaktig
+${\tfrac12\hbar\omega}$ ved ${b = m\omega/2\hbar}$, fordi gaussfunksjonen med den $b$-en er grunntilstanden. Ved samme
+bredde har ${e^{-\kappa\lvert x\rvert}}$ den samme potensielle energien, men dobbelt så stor kinetisk energi, fordi
+spissen i midten er en knekk. Minimumet blir $0{,}71\hbar\omega$.
+
+</ExamText>
+
+Punktene i simuleringen «Prøvefunksjoner i en boks» er sju parametre, og å dra dem er å lete etter den laveste
+$\langle H\rangle$. Variasjonsmetoden gjør det samme med en formel. Du velger en familie av prøvefunksjoner med
+parametre, regner ut $\langle H\rangle$ som funksjon av parametrene og finner minimumet. Hver verdi av parametrene gir
+en øvre grense, så den laveste er den beste grensen familien kan gi.
+
+Ta oscillatoren, ${\hat H = \hat p^2/2m + \tfrac12m\omega^2x^2}$, og gaussfunksjonene
+
+$$
+\psi(x) = e^{-bx^2} , \qquad b > 0 .
+$$
+
+Parameteren $b$ bestemmer bredden. Sannsynlighetstettheten ${e^{-2bx^2}}$ har bredden ${\Delta x = 1/2\sqrt b}$, så en
+stor $b$ gir en smal funksjon. En smal funksjon krummer kraftig og har stor kinetisk energi. En bred funksjon når
+langt opp i parabelen og har stor potensiell energi. Simuleringen under viser begge mot bredden.
+
+<Simulation
+  src="/sims/oscillator-bredde.js"
+  title="Bredden på prøvefunksjonen"
+  host="dom"
+  height={400}
+  caption="Parabelen er potensialet ${V = \tfrac12m\omega^2x^2}$, og prøvefunksjonen er tegnet på nivået $\langle H\rangle$, med grunntilstandsenergien $E_0$ stiplet. Høyden til prøvefunksjonen over nivået viser bare formen, ikke en energi. $\Delta x$ er bredden av $\lvert\psi\rvert^2$."
+/>
+
+Gjør funksjonen smal, og $\langle T\rangle$ vokser. Gjør den bred, og $\langle V\rangle$ vokser. Summen har et minimum
+ved ${\Delta x = 0{,}71\sqrt{\hbar/m\omega}}$, der ${\langle T\rangle = \langle V\rangle}$, og der er
+$\langle H\rangle$ nøyaktig ${E_0 = \tfrac12\hbar\omega}$.
+
+Gaussintegralene gir de to leddene som funksjon av $b$:
+
+$$
+\langle H\rangle(b) = \frac{\hbar^2b}{2m} + \frac{m\omega^2}{8b} .
+$$
+
+Det første leddet er $\langle T\rangle$, som vokser med $b$, og det andre er $\langle V\rangle$, som avtar. Minimumet
+ligger der den deriverte er null:
+
+$$
+\frac{d\langle H\rangle}{db} = \frac{\hbar^2}{2m} - \frac{m\omega^2}{8b^2} = 0 \quad\Rightarrow\quad b = \frac{m\omega}{2\hbar} , \qquad \langle H\rangle = \frac{\hbar\omega}{4} + \frac{\hbar\omega}{4} = \frac12\hbar\omega .
+$$
+
+Grensen er nøyaktig fordi familien inneholder grunntilstanden. ${\psi_0 \propto e^{-m\omega x^2/2\hbar}}$ er
+gaussfunksjonen med ${b = m\omega/2\hbar}$.
+
+<Derivation title="Gaussintegralene">
+
+Med ${\int_{-\infty}^\infty e^{-ax^2}\,dx = \sqrt{\pi/a}}$ og
+${\int_{-\infty}^\infty x^2e^{-ax^2}\,dx = \tfrac{1}{2a}\sqrt{\pi/a}}$, med ${a = 2b}$, er
+
+$$
+\langle\psi|\psi\rangle = \sqrt{\frac{\pi}{2b}} , \allowbreak\qquad
+\langle\psi|\hat T|\psi\rangle = \frac{\hbar^2}{2m}\int 4b^2x^2e^{-2bx^2}\,dx = \frac{\hbar^2b}{2m}\sqrt{\frac{\pi}{2b}} , \allowbreak\qquad
+\langle\psi|\hat V|\psi\rangle = \frac12m\omega^2\cdot\frac{1}{4b}\sqrt{\frac{\pi}{2b}} .
+$$
+
+Del på normen, så er ${\langle T\rangle = \hbar^2b/2m}$ og ${\langle V\rangle = m\omega^2/8b}$.
+
+</Derivation>
+
+Formen bestemmer hvor nær grensen kommer. Velg ${e^{-\kappa\lvert x\rvert}}$ i simuleringen «Bredden på
+prøvefunksjonen» og bytt mellom de to. $\langle V\rangle$ er den samme kurven, fordi
+${\langle V\rangle = \tfrac12m\omega^2(\Delta x)^2}$ bare avhenger av bredden når ${\langle x\rangle = 0}$. Men
+$\langle T\rangle$ er dobbelt så stor, fordi spissen i midten er en knekk. Minimumet er $0{,}71\hbar\omega$, 41 % for
+høyt.
+
+<Steps>
+<Step title="Velg familien">
+
+Prøvefunksjonen må oppfylle randbetingelsene, og den bør ha formen til grunntilstanden.
+
+</Step>
+<Step title="Regn ut $\langle H\rangle$">
+
+Regn ut ${\langle\psi|\hat H|\psi\rangle/\langle\psi|\psi\rangle}$ som funksjon av parametrene. Har prøvefunksjonen en
+knekk, regner du ut den kinetiske energien med ${|d\psi/dx|^2}$.
+
+</Step>
+<Step title="Minimer">
+
+Sett de deriverte av $\langle H\rangle$ med hensyn på parametrene lik null.
+
+</Step>
+<Step title="Les av grensen">
+
+Minimumet er den beste øvre grensen for $E_0$ som familien gir. Den er lik $E_0$ bare når familien inneholder
+grunntilstanden.
+
+</Step>
+</Steps>
+
+<Callout title="Prøvefunksjoner med parametre">
+
+En smal prøvefunksjon har stor kinetisk energi og en bred stor potensiell energi. Minimumet av $\langle H\rangle$
+balanserer dem, og det er lik $E_0$ bare når familien inneholder grunntilstanden.
+
+</Callout>
+
+### Formen på prøvefunksjonen
+
+<ExamText>
+
+En prøvefunksjon blir god når den har formen til grunntilstanden. Den er null der potensialet er uendelig, har ellers
+ingen nullpunkter og er symmetrisk når potensialet er symmetrisk. Den er glatt der potensialet er endelig, har en spiss
+i kjernen der potensialet går som $-1/r$ og avtar langt ute slik potensialet bestemmer. Gaussfunksjoner er populære
+fordi integralene med dem kan regnes ut.
+
+</ExamText>
+
+En prøvefunksjon blir god når den har formen til grunntilstanden. Den må være null der potensialet er uendelig, som ved
+veggene i en boks. Grunntilstanden har ellers ingen nullpunkter, og den er symmetrisk når potensialet er symmetrisk. Der
+potensialet er endelig, er grunntilstanden glatt, så en knekk koster kinetisk energi uten å gi noe tilbake.
+
+Der potensialet går som $-1/r$, som i hydrogen, har grunntilstanden likevel en spiss. Langs en linje gjennom kjernen er
+${e^{-r/a_0}}$ en spiss som ${e^{-\kappa\lvert x\rvert}}$ i oscillatoren. Spissen koster kinetisk energi, men den legger
+mer sannsynlighet der potensialet er mest negativt. Langt ute avtar grunntilstanden slik potensialet bestemmer,
+eksponentielt i hydrogen og som ${e^{-m\omega x^2/2\hbar}}$ i oscillatoren.
+
+Gaussfunksjoner er populære prøvefunksjoner, også når de ikke likner grunntilstanden, fordi integralene med dem kan
+regnes ut. Kvantekjemien bruker summer av mange gaussfunksjoner, med mange parametre, og kommer svært nær
+grunntilstandsenergien til molekyler.
+
+<Example label="Eksamensoppgave" title="En parabel som prøvefunksjon">
+<ExamRef id="2025-des" task="4" />
+
+Let us assume a 1D harmonic oscillator with a Hamiltonian
+
+$$
+\hat H = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + \frac12m\omega^2x^2 \qquad (22)
+$$
+
+and an initial wavefunction defined as:
+
+$$
+\psi(x) = \begin{cases} A\left(1 - \dfrac{x^2}{L^2}\right), & |x| \le L, \\ 0, & |x| > L, \end{cases} \qquad (23)
+$$
+
+The ground state and the first excited state wavefunctions of the harmonic oscillator are
+
+$$
+\phi_0(x) = \left(\frac{\alpha}{\pi}\right)^{1/4}e^{-\alpha x^2/2} \qquad (24)
+$$
+
+and
+
+$$
+\phi_1(x) = \left(\frac{\alpha}{\pi}\right)^{1/4}\sqrt{2\alpha}\,xe^{-\alpha x^2/2}. \qquad (25)
+$$
+
+a) Normalize the initial wavefunction.
+
+b) Let us use the notation $\alpha = \frac{m\omega}{\hbar}$ and set $L^2 = \frac{1}{\alpha}$. Evaluate the probability
+of measuring $E_0$ and $E_1$ for $L^2 = 1/\alpha$.
+
+c) Treat Eq. (23) as a trial wavefunction and use the variational principle. Evaluate the expectation value of the
+Hamiltonian as function of $L$ and find out its optimal value and the corresponding ground state energy. Compare with
+the true ground state energy. How has the wavefunction changed with respect to the original assumption in **(b)**?
+
+*Hint:* As a general rule, **think** before you integrate. You may also want to use $A$ before final substitutions
+(simpler expressions).
+
+<Solution>
+
+a) ${\int_{-L}^{L}(1 - x^2/L^2)^2\,dx = 2L\bigl(1 - \tfrac23 + \tfrac15\bigr) = 16L/15}$, så ${A = \sqrt{15/16L}}$.
+
+b) $\psi$ er symmetrisk og $\phi_1$ antisymmetrisk, så ${c_1 = \langle\phi_1|\psi\rangle = 0}$ og ${P(E_1) = 0}$. Med
+${L^2 = 1/\alpha}$ er integranden i $c_0$ proporsjonal med ${(1 - \alpha x^2)\,e^{-\alpha x^2/2}}$, som er den deriverte
+av ${xe^{-\alpha x^2/2}}$. Dermed er
+
+$$
+c_0 = A\Bigl(\frac{\alpha}{\pi}\Bigr)^{1/4}\Bigl[xe^{-\alpha x^2/2}\Bigr]_{-L}^{L} = A\Bigl(\frac{\alpha}{\pi}\Bigr)^{1/4}2Le^{-1/2} = \frac{\sqrt{15}}{2\pi^{1/4}}\,e^{-1/2} ,
+$$
+
+og ${P(E_0) = |c_0|^2 = 15/4\sqrt\pi\,e = 0{,}78}$.
+
+c) $\psi$ har en knekk ved ${x = \pm L}$, så den kinetiske energien regnes ut med ${|\psi'|^2}$:
+
+$$
+\langle T\rangle = \frac{\hbar^2}{2m}A^2\int_{-L}^{L}\frac{4x^2}{L^4}\,dx = \frac{\hbar^2}{2m}\cdot\frac{15}{16L}\cdot\frac{8}{3L} = \frac{5\hbar^2}{4mL^2} , \allowbreak\qquad
+\langle V\rangle = \frac12m\omega^2A^2\int_{-L}^{L}x^2\Bigl(1 - \frac{x^2}{L^2}\Bigr)^2dx = \frac{m\omega^2L^2}{14} .
+$$
+
+${\langle H\rangle(L) = 5\hbar^2/4mL^2 + m\omega^2L^2/14}$. Den deriverte med hensyn på $L$ er null ved
+${L^4 = 35\hbar^2/2m^2\omega^2}$, altså ${L^2 = \sqrt{35/2}\,\hbar/m\omega = 4{,}18/\alpha}$, og der er
+
+$$
+\langle H\rangle = 2\sqrt{\frac{5\hbar^2}{4m}\cdot\frac{m\omega^2}{14}} = \sqrt{\frac{5}{14}}\,\hbar\omega = 0{,}598\,\hbar\omega ,
+$$
+
+20 % over ${E_0 = \tfrac12\hbar\omega}$. Parabelen mangler halene til grunntilstanden. Den beste funksjonen er mye
+bredere enn i b), med ${L^2 = 4{,}18/\alpha}$ mot $1/\alpha$, og lavere på midten, siden normen er den samme. I b) var
+den for smal, og bare 78 % av vekten lå på grunntilstanden.
+
+<Answer>a) ${A = \sqrt{15/16L}}$. b) ${P(E_0) = 15/4\sqrt\pi\,e = 0{,}78}$, ${P(E_1) = 0}$. c) ${L^2 = \sqrt{35/2}\,\hbar/m\omega}$ og ${\langle H\rangle = \sqrt{5/14}\,\hbar\omega = 0{,}598\,\hbar\omega}$, 20 % over $\tfrac12\hbar\omega$; funksjonen er bredere og lavere enn i b).</Answer>
+
+</Solution>
+</Example>
+
+<Example label="Eksamensoppgave" title="Hydrogen med en gaussfunksjon">
+<ExamRef id="2024-des" task="5" />
+
+Our task is to find the upper bound for the ground state energy of hydrogen atom described by the Hamiltonian
+
+$$
+H = -\frac{\hbar}{2m}\nabla^2 - \frac{e^2}{4\pi\epsilon_0r} \qquad (9)
+$$
+
+by using a Gaussian trial wave function
+
+$$
+\psi(r) = Ae^{-br^2}, \qquad (10)
+$$
+
+where $A$ is a real normalisation constant and $b > 0$ is an adjustable parameter. Let us split the problem in tasks.
+
+a) Normalize the wave function, that is solve $A$.
+
+b) Calculate the expectation value for the potential energy. (Hint: You may find it convenient to use the original
+$A$ until the final substitution.)
+
+c) Calculate the expectation value of the kinetic energy.
+
+d) Optimize the total energy to find an upper bound $E_\text{min}$ for the ground state energy. Here, you should
+provide the analytical solution. The numerical value follows in the next point.
+
+e) Calculate the numerical value for $E_\text{min}$ in electron volts (eV). Compare with the exact result -13.6 eV.
+Discuss the ”goodness” of the trial function for this system. Consider qualitative arguments in comparison with the
+analytical solution of hydrogen atom.
+
+<Solution>
+
+Likning (9) skal ha ${\hbar^2/2m}$ foran $\nabla^2$, og regningen under bruker det.
+
+a) I kulekoordinater er
+
+$$
+\int|\psi|^2\,d^3r = 4\pi A^2\int_0^\infty r^2e^{-2br^2}\,dr = 4\pi A^2\,\frac{\sqrt\pi}{4(2b)^{3/2}} = A^2\Bigl(\frac{\pi}{2b}\Bigr)^{3/2} = 1 ,
+$$
+
+så ${A = (2b/\pi)^{3/4}}$.
+
+b) Med ${\int_0^\infty re^{-2br^2}\,dr = 1/4b}$ er
+
+$$
+\langle V\rangle = -\frac{e^2}{4\pi\varepsilon_0}\,4\pi A^2\int_0^\infty re^{-2br^2}\,dr = -\frac{e^2}{4\pi\varepsilon_0}\,\frac{\pi A^2}{b} = -\frac{e^2}{4\pi\varepsilon_0}\,2\sqrt{\frac{2b}{\pi}} .
+$$
+
+c) Som i én dimensjon er ${\langle T\rangle = (\hbar^2/2m)\int|\nabla\psi|^2\,d^3r}$, fordi $\hat p$ er hermitesk. Med
+${|\nabla\psi|^2 = 4b^2r^2A^2e^{-2br^2}}$ og ${\int_0^\infty r^4e^{-2br^2}\,dr = 3\sqrt\pi/8(2b)^{5/2}}$ er
+
+$$
+\langle T\rangle = \frac{\hbar^2}{2m}\int|\nabla\psi|^2\,d^3r = \frac{\hbar^2}{2m}\,4\pi A^2\cdot4b^2\,\frac{3\sqrt\pi}{8(2b)^{5/2}} = \frac{3\hbar^2b}{2m} .
+$$
+
+d) ${E(b) = 3\hbar^2b/2m - (e^2/4\pi\varepsilon_0)\,2\sqrt{2b/\pi}}$. Den deriverte er null når
+
+$$
+\frac{3\hbar^2}{2m} = \frac{e^2}{4\pi\varepsilon_0}\sqrt{\frac{2}{\pi b}} \quad\Rightarrow\quad b = \frac{8}{9\pi}\Bigl(\frac{me^2}{4\pi\varepsilon_0\hbar^2}\Bigr)^2 = \frac{8}{9\pi a_0^2} .
+$$
+
+Der er ${\langle V\rangle = -2\langle T\rangle}$, og
+
+$$
+E_\text{min} = -\langle T\rangle = -\frac{4\hbar^2}{3\pi ma_0^2} = -\frac{me^4}{12\pi^3\varepsilon_0^2\hbar^2} .
+$$
+
+e) ${\hbar^2/2ma_0^2 = 13{,}6}$ eV, så ${E_\text{min} = -\tfrac{8}{3\pi}\cdot13{,}6\ \text{eV} = -11{,}5}$ eV, 15 % over
+$-13{,}6$ eV. Grunntilstanden ${e^{-r/a_0}}$ har en spiss ved kjernen, mens gaussfunksjonen er flat der. Den holder
+elektronet for lite nær kjernen, der potensialet er mest negativt, og avtar for raskt langt ute. Gaussfunksjoner
+brukes likevel mye, fordi integralene kan regnes ut, og summer av mange av dem kan få formen nær riktig.
+
+<Answer>a) ${A = (2b/\pi)^{3/4}}$. b) ${\langle V\rangle = -(e^2/4\pi\varepsilon_0)\,2\sqrt{2b/\pi}}$. c) ${\langle T\rangle = 3\hbar^2b/2m}$. d) ${b = 8/9\pi a_0^2}$, ${E_\text{min} = -me^4/12\pi^3\varepsilon_0^2\hbar^2}$. e) $-11{,}5$ eV, 15 % for høyt; gaussfunksjonen mangler spissen ved kjernen og avtar for raskt.</Answer>
+
+</Solution>
+</Example>
+
+## Eksiterte tilstander
+
+<ExamText>
+
+De lavere tilstandene er sjelden kjent eksakt, og en prøvefunksjon som bare er ortogonal på et anslag for
+grunntilstanden, har litt vekt på den eksakte. Kommuterer en hermitesk operator $\hat A$ med $\hat H$, har de felles
+egentilstander, og egentilstander med ulike egenverdier av $\hat A$ er ortogonale. En prøvefunksjon med egenverdien $a$
+gir derfor en grense for det laveste nivået med egenverdien $a$. I et symmetrisk potensial i én dimensjon er
+grunntilstanden symmetrisk, så en antisymmetrisk prøvefunksjon gir en grense for den første eksiterte tilstanden.
+
+</ExamText>
+
+Variasjonsprinsippet gir en grense for grunntilstanden. Velg «Antisymmetrisk» i simuleringen «Prøvefunksjoner i en
+boks». Prøvefunksjonen er en trekant opp i venstre halvdel av boksen og en ned i høyre. Vekten på ${n = 1, 3, 5, \dots}$
+er null, og ${\langle H\rangle = 4{,}86E_1}$, over ${E_2 = 4E_1}$. Tilstandene $\psi_1, \psi_3, \psi_5, \dots$ er
+symmetriske om midten av boksen, og produktet av en symmetrisk og en antisymmetrisk funksjon integrerer til null over
+boksen.
+
+Uten vekt på grunntilstanden starter gjennomsnittet ${\sum_n |c_n|^2E_n}$ på ${n = 2}$, og $\langle H\rangle$ er minst
+$E_2$. Hver halvdel er trekanten fra før i en boks som er halvparten så bred, med grunntilstandsenergien $4E_1$, og
+${4{,}86E_1 = 1{,}22\cdot4E_1}$. Dra punktet midt i boksen opp. Da kommer vekten på ${n = 1}$ tilbake. $\langle H\rangle$ stiger, men med
+vekt på ${n = 1}$ er den bare en grense for $E_1$.
+
+Med flere nivåer under gjelder det samme. En prøvefunksjon som er ortogonal på alle tilstandene under et nivå, gir en
+$\langle H\rangle$ som er minst energien til det nivået:
+
+<Formula tex={"\\langle\\psi_k|\\psi\\rangle = 0 \\ \\text{for alle}\\ E_k < E_N \\quad\\Rightarrow\\quad \\langle H\\rangle \\ge E_N"} caption={"En øvre grense for nivået $E_N$, med en prøvefunksjon som er ortogonal på alle tilstandene under det."} />
+
+Men du må kjenne de lavere tilstandene for å gjøre prøvefunksjonen ortogonal på dem. Ofte er grunntilstanden selv et
+anslag fra variasjonsmetoden, og en prøvefunksjon som er ortogonal på anslaget, har litt vekt på den eksakte grunntilstanden. Da
+er $\langle H\rangle$ ikke lenger sikkert over neste nivå.
+
+Symmetri gir ortogonaliteten uten at du kjenner tilstandene. Hvis en hermitesk operator $\hat A$ kommuterer med
+$\hat H$, har de et fullstendig sett felles egentilstander. Egentilstander av en hermitesk operator med ulike
+egenverdier er ortogonale. En prøvefunksjon som er en egentilstand av $\hat A$ med egenverdien $a$, har derfor null
+vekt på alle de felles egentilstandene med andre egenverdier, og $\langle H\rangle$ er en øvre grense for det laveste
+nivået med egenverdien $a$.
+
+I et symmetrisk potensial i én dimensjon er $\hat A$ speilingen ${x \to -x}$. Grunntilstanden har ingen nullpunkter og
+er symmetrisk, så en antisymmetrisk prøvefunksjon gir en grense for den laveste antisymmetriske tilstanden, som er den
+første eksiterte. I hydrogen kommuterer $L^2$ med $\hat H$, og en prøvefunksjon med ${l = 1}$ gir en grense for det
+laveste nivået med ${l = 1}$.
+
+<Example label="Eksamensoppgave" title="Eksiterte tilstander">
+<ExamRef id="2024-des" task="2 b" />
+
+b) Is it possible to use the variational method for estimating eigenstate energies above the ground state (excited
+states)?
+
+<Solution>
+
+Ja. Hvis prøvefunksjonen er ortogonal på alle tilstandene under et nivå, er $\langle H\rangle$ en øvre grense for
+energien til det nivået. De lavere tilstandene er sjelden kjent eksakt, men symmetri kan gi ortogonaliteten: i et
+symmetrisk potensial gir en antisymmetrisk prøvefunksjon en grense for den første eksiterte tilstanden.
+
+<Answer>Ja, med en prøvefunksjon som er ortogonal på alle de lavere tilstandene, for eksempel gjennom symmetri.</Answer>
+
+</Solution>
+</Example>
+
+<Quiz
+  question={"I hydrogen bruker du prøvefunksjonen ${\\psi = z\\,e^{-\\beta r}}$ og minimerer $\\langle H\\rangle$ over ${\\beta > 0}$. Hva blir minimumet?"}
+  options={[
+    "$-13{,}6$ eV",
+    "$-3{,}4$ eV",
+    "Litt over $-3{,}4$ eV",
+    "$-1{,}5$ eV"
+  ]}
+  answer={1}
+  explanation={"${z = r\\cos\\theta}$ er proporsjonal med ${rY_{10}}$, så $\\psi$ er en egentilstand av $L^2$ med ${l = 1}$. Den skifter fortegn når ${z \\to -z}$ og er derfor ortogonal på 1s og de andre s-tilstandene. $\\langle H\\rangle$ er minst energien til det laveste nivået med ${l = 1}$, 2p med ${-13{,}6/4 = -3{,}4}$ eV. Med ${\\beta = 1/2a_0}$ er $\\psi$ nøyaktig $\\psi_{210}$, så minimumet er $-3{,}4$ eV, ikke bare litt over. $-13{,}6$ eV krever vekt på 1s, og $-1{,}5$ eV er nivået ${n = 3}$, som ligger over minimumet."}
+/>
+
+<Callout title="Eksiterte tilstander">
+
+En prøvefunksjon med null vekt på alle tilstandene under et nivå gir en øvre grense for det nivået. Symmetri gir
+nullvekten uten at du kjenner de lavere tilstandene.
+
+</Callout>
+
+## Helium
+
+<ExamText>
+
+Prøvefunksjonen med begge elektronene i 1s med ${Z = 2}$ er grunntilstanden uten frastøtningen, og $\langle H\rangle$ i
+den er energien til første orden i perturbasjonsteori. Med ladningen $Z$ som parameter,
+${\psi_Z = (Z^3/\pi a_0^3)\,e^{-Z(r_1 + r_2)/a_0}}$, skrives $\hat H$ som to hydrogenatomer med ladningen $Z$, som $\psi_Z$
+er grunntilstanden til, pluss ${(Z - 2)e^2/4\pi\varepsilon_0r}$ for hvert elektron og frastøtningen. Hamiltonoperatoren er
+den samme. Med ${\langle 1/r\rangle = Z/a_0}$ og frastøtningen ${\tfrac58Z\,e^2/4\pi\varepsilon_0a_0}$ gir det
+$\langle H\rangle(Z)$ med minimum ved ${Z = 27/16}$, 2 % over den målte energien.
+
+</ExamText>
+
+Helium har Hamiltonoperatoren
+
+$$
+\hat H = -\frac{\hbar^2}{2m}\bigl(\nabla_1^2 + \nabla_2^2\bigr) - \frac{e^2}{4\pi\varepsilon_0}\Bigl[\frac{2}{r_1} + \frac{2}{r_2} - \frac{1}{|\vec r_1 - \vec r_2|}\Bigr] .
+$$
+
+Uten det siste leddet, frastøtningen mellom elektronene, er hvert elektron i et hydrogenliknende atom med
+kjerneladningen $2e$. Grunntilstanden har da begge elektronene i 1s, med energien ${8\cdot(-13{,}6\ \text{eV}) = -108{,}8}$
+eV. Bruk den tilstanden som prøvefunksjon:
+
+$$
+\psi(\vec r_1, \vec r_2) = \frac{8}{\pi a_0^3}\,e^{-2(r_1 + r_2)/a_0} .
+$$
+
+Den er normert. Alt unntatt frastøtningen gir $-108{,}8$ eV, og frastøtningen midlet over de to 1s-skyene gir
+34,0 eV, så ${\langle H\rangle = -74{,}8}$ eV. Den målte energien er $-79{,}0$ eV.
+
+$-74{,}8$ eV er energien til første orden i perturbasjonsteori. Energien til første orden for en grunntilstand er
+forventningsverdien av hele $\hat H$ i den uperturberte grunntilstanden, så variasjonsprinsippet sier at den alltid
+ligger over den eksakte energien.
+
+Prøvefunksjonen holder hvert elektron like tett inntil kjernen som om det andre elektronet ikke var der. Men det andre
+elektronet er ofte nærmere kjernen og dekker da en del av kjerneladningen. Hvert elektron merker i middel en ladning
+mindre enn $2e$, og skyen burde være større. At andre elektroner dekker en del av kjerneladningen, kalles
+<Term name="Skjerming">skjerming</Term>. La derfor ladningen i
+1s-tilstandene være en parameter $Z$:
+
+$$
+\psi_Z(\vec r_1, \vec r_2) = \frac{Z^3}{\pi a_0^3}\,e^{-Z(r_1 + r_2)/a_0} .
+$$
+
+${Z = 2}$ er prøvefunksjonen over, og en mindre $Z$ gir en større sky. For å regne ut $\langle H\rangle$ skriver du
+$\hat H$ slik at $\psi_Z$ er en egentilstand av en del av den. Legg til og trekk fra $Z/r$ for hvert elektron:
+
+$$
+\hat H = \underbrace{-\frac{\hbar^2}{2m}\bigl(\nabla_1^2 + \nabla_2^2\bigr) - \frac{e^2}{4\pi\varepsilon_0}\Bigl[\frac{Z}{r_1} + \frac{Z}{r_2}\Bigr]}_{\text{to hydrogenatomer med ladningen } Z} + \frac{e^2}{4\pi\varepsilon_0}\Bigl[\frac{Z - 2}{r_1} + \frac{Z - 2}{r_2} + \frac{1}{|\vec r_1 - \vec r_2|}\Bigr] .
+$$
+
+Hamiltonoperatoren er den samme, bare med leddene ordnet på en ny måte. $\psi_Z$ er grunntilstanden til den første
+delen, to hydrogenatomer med ladningen $Z$, så den delen gir ${2Z^2\cdot(-13{,}6\ \text{eV})}$. Med forventningsverdiene
+av resten, regnet ut i utledningen under, blir
+
+<Formula tex={"\\langle H\\rangle(Z) = \\Bigl(2Z^2 - \\frac{27}{4}Z\\Bigr)\\cdot13{,}6\\ \\text{eV}"} caption={"Forventningsverdien av energien i helium med prøvefunksjonen $\\psi_Z$."} />
+
+Figur 1 viser kurven. Den deriverte ${(4Z - 27/4)\cdot13{,}6}$ eV er null ved ${Z = 27/16 \approx 1{,}69}$, og der er
+${\langle H\rangle = -77{,}5}$ eV. Grensen har gått ned 2,7 eV og ligger 2 % over den målte energien.
+
+<Figure
+  src="/figures/fy12-helium.svg"
+  alt="Kurven for forventningsverdien av energien i helium mot ladningen Z i prøvefunksjonen. Den har minimum −77,5 eV ved Z = 1,69, ligger på −74,8 eV ved Z = 2, og den målte energien −79,0 eV er en stiplet linje under minimumet."
+  caption="$\langle H\rangle$ i helium mot ladningen $Z$ i prøvefunksjonen $\psi_Z$. Punktet ved $Z = 2$ er energien til første orden i perturbasjonsteori, og den stiplede linjen er den målte energien."
+  number={1}
+  width={600}
+  height={310}
+/>
+
+${Z = 27/16}$ er ${2 - 5/16}$. Hvert elektron dekker i middel ${5/16}$ av en protonladning for det andre, og skyen er
+${2/1{,}69 = 1{,}18}$ ganger så stor som uten frastøtningen.
+
+<Derivation title="Forventningsverdien med ladningen $Z$">
+
+$\psi_Z$ er produktet av to 1s-tilstander for et hydrogenliknende atom med ladningen $Z$, og hver har energien
+${-Z^2\cdot13{,}6}$ eV. Den første delen av $\hat H$ gir derfor ${-2Z^2\cdot13{,}6}$ eV.
+
+For 1s med ladningen $Z$ er ${\langle 1/r\rangle = Z/a_0}$, og ${e^2/4\pi\varepsilon_0a_0 = 27{,}2}$ eV ${= 2\cdot13{,}6}$
+eV. Leddene med ${Z - 2}$ gir
+
+$$
+2(Z - 2)\,\frac{e^2}{4\pi\varepsilon_0}\,\frac{Z}{a_0} = 4Z(Z - 2)\cdot13{,}6\ \text{eV} .
+$$
+
+Frastøtningen mellom to 1s-skyer med ladningen $Z$ er ${\tfrac58Z\,e^2/4\pi\varepsilon_0a_0 = \tfrac54Z\cdot13{,}6}$ eV,
+den samme regningen som for ${Z = 2}$. Summen er
+
+$$
+\langle H\rangle(Z) = \Bigl[-2Z^2 + 4Z(Z - 2) + \tfrac54Z\Bigr]\cdot13{,}6\ \text{eV} = \Bigl(2Z^2 - \frac{27}{4}Z\Bigr)\cdot13{,}6\ \text{eV} .
+$$
+
+Ved ${Z = 27/16}$ er ${2Z^2 - 27Z/4 = -729/128}$, og ${\langle H\rangle = -5{,}70\cdot13{,}6\ \text{eV} = -77{,}5}$ eV.
+
+</Derivation>
+
+Prøvefunksjoner med flere parametre gir den målte energien. Den norske fysikeren Egil Hylleraas gjorde slike regninger
+sent på 1920-tallet, og de viste at kvantemekanikken klarer et atom med mer enn ett elektron.
+
+<Callout title="Helium">
+
+Energien til første orden for en grunntilstand er en øvre grense. Med ladningen i 1s-tilstandene som parameter faller
+grensen for helium fra $-74{,}8$ til $-77{,}5$ eV ved ${Z = 1{,}69}$, fordi hvert elektron dekker en del av
+kjerneladningen for det andre.
+
+</Callout>
+
+<SelfCheck question={"Litiumionet $\\mathrm{Li}^+$ har to elektroner og kjerneladningen $3e$. Bruk prøvefunksjonen $\\psi_Z$. Hvilken $Z$ gir minimum, og hva er den øvre grensen for grunntilstandsenergien? Den målte energien er $-198{,}1$ eV."}>
+
+Med $3/r$ i stedet for $2/r$ blir leddene med ${Z - 3}$ til ${4Z(Z - 3)\cdot13{,}6}$ eV, og
+
+$$
+\langle H\rangle(Z) = \Bigl[-2Z^2 + 4Z(Z - 3) + \tfrac54Z\Bigr]\cdot13{,}6\ \text{eV} = \Bigl(2Z^2 - \frac{43}{4}Z\Bigr)\cdot13{,}6\ \text{eV} .
+$$
+
+Minimumet er ved ${Z = 43/16 = 3 - 5/16 = 2{,}69}$, og der er ${43/4 = 4Z}$, så ${\langle H\rangle = (2Z^2 - 4Z^2)\cdot13{,}6\ \text{eV} = -196{,}5}$ eV,
+0,8 % over den målte energien. Skjermingen er den samme, $5/16$, og den relative feilen er mindre fordi
+tiltrekningen fra kjernen er større sammenliknet med frastøtningen.
+
+</SelfCheck>
+
+## Hydrogenmolekylionet
+
+<ExamText>
+
+Prøvefunksjonen for $\mathrm{H}_2^+$ med protonene i ro i avstanden $R$ er ${\psi = A[\psi_0(r) + \psi_0(r')]}$, der $r$
+og $r'$ er avstandene fra elektronet til de to protonene og $\psi_0$ er 1s-tilstanden i hydrogen. Når protonene er langt
+fra hverandre, gir den $-13{,}6$ eV, et hydrogenatom og et fritt proton. Nærmere hverandre samles skyen mellom
+protonene, der elektronet trekkes av begge, og energien synker, til frastøtningen mellom protonene vinner. Bindingen
+blir for svak, fordi prøvefunksjonen er eksakt når protonene er langt fra hverandre og gir en energi over den eksakte
+ved hver avstand. Elektronet deles av de to protonene, en kovalent binding.
+
+</ExamText>
+
+Tilbake til $\mathrm{H}_2^+$. Protonene er rundt 1800 ganger tyngre enn elektronet og beveger seg mye saktere, så
+hold dem i ro i avstanden $R$, og la $r$ og $r'$ være avstandene fra elektronet til
+hvert av dem. Hamiltonoperatoren for elektronet er
+
+$$
+\hat H = -\frac{\hbar^2}{2m}\nabla^2 - \frac{e^2}{4\pi\varepsilon_0}\Bigl(\frac1r + \frac{1}{r'}\Bigr) .
+$$
+
+Nær det ene protonet merker elektronet nesten bare det, og tilstanden bør likne grunntilstanden i hydrogen,
+${\psi_0(r) = e^{-r/a_0}/\sqrt{\pi a_0^3}}$. De to protonene er like, så elektronet bør være like mye ved begge. Det gir
+prøvefunksjonen
+
+$$
+\psi = A\bigl[\psi_0(r) + \psi_0(r')\bigr] ,
+$$
+
+summen av en 1s-tilstand rundt hvert proton. En slik sum kalles en lineærkombinasjon av atomorbitaler, LCAO, og er
+utgangspunktet i kvantekjemien.
+
+<Simulation
+  src="/sims/h2-ion.js"
+  title="Hydrogenmolekylionet"
+  host="dom"
+  height={410}
+  caption="To protoner i ro i avstanden $R$ og elektronskyen $\lvert\psi\rvert^2$ for prøvefunksjonen, i planet gjennom begge protonene, med en sammenpresset fargeskala. Protonene er tegnet mye større enn de er. Grafen viser energien til prøvefunksjonen, med frastøtningen mellom protonene, mot $R$. «H + p» er et hydrogenatom og et fritt proton langt fra hverandre, og den stiplede linjen er den målte energien, med en strek ved den målte avstanden."
+/>
+
+Simuleringen starter med protonene 3 Å fra hverandre. Skyen er nesten to 1s-skyer, én rundt hvert proton, og
+energien ligger litt under $-13{,}6$ eV, energien til et hydrogenatom og et fritt proton langt fra hverandre. Dra
+protonene mot hverandre. Skyen fylles inn mellom dem, der elektronet trekkes av begge, og energien synker. Lavest er den
+ved ${R = 1{,}32}$ Å, 1,8 eV under $-13{,}6$ eV. Nærmere vinner frastøtningen mellom protonene, og energien stiger
+bratt. Ved 0,81 Å er den tilbake på $-13{,}6$ eV.
+
+Grensen ligger under $-13{,}6$ eV, og den eksakte grunntilstanden ligger enda lavere. Ionet er altså bundet: å dele
+det i et hydrogenatom og et fritt proton krever energi. Elektronet deles av de to protonene, og en slik binding kalles
+en <Term name="Kovalent binding">kovalent binding</Term>. Den målte bindingen er 2,8 eV ved 1,06 Å. Prøvefunksjonen gir
+for svak binding, 1,8 mot 2,8 eV, slik den må. Når protonene er langt fra hverandre, er prøvefunksjonen eksakt, og ved
+hver avstand gir den en energi over den eksakte. En bedre prøvefunksjon gjør brønnen dypere.
+
+Regningen trenger normen og forventningsverdien. Normen inneholder overlappintegralet ${I = \langle\psi_0(r)|\psi_0(r')\rangle}$,
+som er 1 når protonene ligger oppå hverandre og går mot null når de er langt fra hverandre. Forventningsverdien
+inneholder to integraler til, $D$ og $X$, regnet ut i utledningen under. Med ${x = R/a_0}$ og frastøtningen mellom
+protonene er energien
+
+<Formula tex={"E(R) = \\Bigl[-1 + \\frac{2}{x} - 2\\,\\frac{D + X}{1 + I}\\Bigr]\\cdot13{,}6\\ \\text{eV}"} caption={"Energien til $\\mathrm{H}_2^+$ med prøvefunksjonen ${A[\\psi_0(r) + \\psi_0(r')]}$, med $x = R/a_0$, $D = 1/x - (1 + 1/x)\\,e^{-2x}$, $X = (1 + x)\\,e^{-x}$ og $I = e^{-x}(1 + x + x^2/3)$."} />
+
+$-1$ er hydrogenatomet, ${2/x}$ er frastøtningen mellom protonene, og det siste leddet er tiltrekningen fra det andre
+protonet, der $X$ kommer av at elektronet deles mellom dem. Ionet er bundet der det siste leddet er større enn ${2/x}$.
+Når $x$ blir stor, går $I$ og $X$ mot null og $D$ mot ${1/x}$, så de to siste leddene opphever hverandre, og energien går
+mot $-13{,}6$ eV. Minimumet er ${-1{,}13\cdot13{,}6\ \text{eV} = -15{,}4}$ eV ved ${x = 2{,}49}$, altså ${R = 1{,}32}$ Å.
+
+<Derivation title="Energien til prøvefunksjonen">
+
+Normen er
+
+$$
+1 = |A|^2\Bigl[\langle\psi_0(r)|\psi_0(r)\rangle + \langle\psi_0(r')|\psi_0(r')\rangle + 2\langle\psi_0(r)|\psi_0(r')\rangle\Bigr] = 2|A|^2(1 + I) ,
+$$
+
+med overlappintegralet
+
+$$
+I = \frac{1}{\pi a_0^3}\int e^{-(r + r')/a_0}\,d^3r = e^{-x}\Bigl(1 + x + \frac{x^2}{3}\Bigr) .
+$$
+
+Hver 1s-tilstand er en egentilstand av hydrogen rundt sitt eget proton, med energien ${E_1 = -13{,}6}$ eV, så
+
+$$
+\hat H\psi = E_1\psi - A\,\frac{e^2}{4\pi\varepsilon_0}\Bigl[\frac{1}{r'}\,\psi_0(r) + \frac1r\,\psi_0(r')\Bigr] .
+$$
+
+Forventningsverdien inneholder to integraler, som her er tatt som gitt:
+
+$$
+D = a_0\Bigl\langle\psi_0(r)\Bigl|\frac{1}{r'}\Bigr|\psi_0(r)\Bigr\rangle = \frac1x - \Bigl(1 + \frac1x\Bigr)e^{-2x} , \allowbreak\qquad
+X = a_0\Bigl\langle\psi_0(r)\Bigl|\frac1r\Bigr|\psi_0(r')\Bigr\rangle = (1 + x)\,e^{-x} .
+$$
+
+$D$ er tiltrekningen fra det andre protonet på en 1s-sky, og $X$ kommer av at skyen deles mellom protonene. Med
+${e^2/4\pi\varepsilon_0a_0 = -2E_1}$ er
+
+$$
+\langle\psi|\hat H|\psi\rangle = \Bigl[1 + 2\,\frac{D + X}{1 + I}\Bigr]E_1 .
+$$
+
+Frastøtningen mellom protonene er ${e^2/4\pi\varepsilon_0R = -(2/x)\,E_1}$. Summen, delt på ${-E_1 = 13{,}6}$ eV, er klammen i
+uttrykket over. Med $D$, $X$ og $I$ satt inn er den
+
+$$
+-1 + \frac{2}{x}\,\frac{\bigl(1 - \frac23x^2\bigr)e^{-x} + (1 + x)\,e^{-2x}}{1 + \bigl(1 + x + \frac13x^2\bigr)e^{-x}} .
+$$
+
+</Derivation>
+
+<Callout title="Hydrogenmolekylionet">
+
+En øvre grense under energien til de adskilte delene beviser at systemet er bundet. For $\mathrm{H}_2^+$ gir summen av
+to 1s-tilstander 1,8 eV binding ved 1,32 Å, mot målt 2,8 eV ved 1,06 Å.
+
+</Callout>
+
+<Quiz
+  question={"En annen prøvefunksjon for $\\mathrm{H}_2^+$ gir en kurve med minimum 0,5 eV over $-13{,}6$ eV. Hva sier det om ionet?"}
+  options={[
+    "At ionet ikke er bundet",
+    "Ingenting om ionet er bundet",
+    "At ionet er bundet, men svakere enn målt",
+    "At ionet er bundet, fordi kurven har et minimum"
+  ]}
+  answer={1}
+  explanation={"En øvre grense sier bare at grunntilstanden ligger et sted under den. Når grensen ligger over $-13{,}6$ eV, kan grunntilstanden ligge både over og under $-13{,}6$ eV, så bare en grense under $-13{,}6$ eV beviser at ionet er bundet. Et minimum i kurven er ikke nok når hele kurven ligger over $-13{,}6$ eV. Denne prøvefunksjonen er bare dårligere enn summen av to 1s-tilstander."}
+/>
+
+<KeyTakeaways>
+
+- For enhver tilstand er ${\langle H\rangle = \langle\psi|\hat H|\psi\rangle/\langle\psi|\psi\rangle \ge E_0}$, fordi
+  $\langle H\rangle$ er et gjennomsnitt av nivåene der hvert nivå teller med vekten $|c_n|^2$.
+- Feilen ${\sum_n |c_n|^2(E_n - E_0)}$ inneholder kvadratene av de små amplitudene, så en prøvefunksjon som likner
+  grunntilstanden, gir en god energi. En knekk legger vekt på høye nivåer.
+- Velg en familie med riktige randbetingelser og grunntilstandens form, regn ut $\langle H\rangle$ som funksjon av
+  parametrene og minimer. For oscillatoren gir ${e^{-bx^2}}$ nøyaktig $\tfrac12\hbar\omega$.
+- En prøvefunksjon som er ortogonal på alle de lavere tilstandene, gir en grense for et eksitert nivå. Symmetri gir
+  ortogonaliteten, for eksempel en antisymmetrisk prøvefunksjon i et symmetrisk potensial.
+- I helium gir ladningen i 1s-tilstandene som parameter ${Z = 27/16}$ og $-77{,}5$ eV, mot målt $-79{,}0$ eV, fordi
+  elektronene skjermer kjernen for hverandre.
+- For $\mathrm{H}_2^+$ ligger grensen fra to 1s-tilstander 1,8 eV under $-13{,}6$ eV, og det beviser at ionet er bundet.
+
+</KeyTakeaways>
