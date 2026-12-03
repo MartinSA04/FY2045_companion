@@ -27,6 +27,12 @@ exam:
   durationMinutes: 240
   format: Skriftlig skoleeksamen
   aids: "Kode C: bestemt, enkel kalkulator og spesifiserte trykte/håndskrevne hjelpemidler tillatt"
+  # Eksamensfokus-boksen på Eksamen-siden. Ingen sett fra 2003 til sommeren 2026
+  # har oppgaver om sammenfiltring, som er nytt pensum i år.
+  focus:
+    items:
+      - label: "Sammenfiltring"
+        text: "nytt pensum i år, så ingen tidligere eksamen har oppgaver om det. Øv med oppgavene i modulen og med øving 13."
 
 # ── Tidligere eksamener → Eksamen-siden ──────────────────────────────────────
 # Lenker rett til PDF-ene hos NTNU; guiden hoster dem ikke selv. Datoene er lest
@@ -87,11 +93,6 @@ exams:
 examArchive:
   url: "https://www.ntnu.no/fysikk/eksamen/landing/-/asset_publisher/uwSAlUJoweyy/content/fy2045-kvantemekanikk-i"
   label: "Hele eksamensarkivet hos Institutt for fysikk"
-
-# Merknaden over eksamenslista: standardteksten, pluss at sammenfiltring er nytt
-# pensum i år. Ingen sett fra 2003 til sommeren 2026 har oppgaver om det.
-ui:
-  examArchiveNote: "Utvalget under er de mest relevante settene. Eldre eksamener finnes i det fullstendige arkivet. Sammenfiltring er nytt pensum i år, så ingen tidligere eksamen har oppgaver om det. Øv med oppgavene i modulen Sammenfiltring og med øving 13."
 
 # ── Formelsamling ────────────────────────────────────────────────────────────
 # Hvilke formler som står på årets vedlegg til eksamen er ikke verifisert, så
