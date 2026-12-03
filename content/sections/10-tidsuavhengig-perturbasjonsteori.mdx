@@ -1,0 +1,983 @@
+---
+order: 10
+title: "Tidsuavhengig perturbasjonsteori"
+summary: "Hvordan nivåene og tilstandene endrer seg når en liten perturbasjon legges til et system du har løst: energien til første orden er forventningsverdien av perturbasjonen, tilstanden blander inn de andre tilstandene, andre orden skyver nivåene fra hverandre, og i et degenerert nivå velger perturbasjonen tilstandene selv. Brukt på grunntilstanden i helium."
+importance: core
+updated: 2026-12-03
+---
+
+Helium har ingen eksakt løsning. Uten frastøtningen mellom de to elektronene er hvert av dem i et
+hydrogenliknende atom med kjerneladningen $2e$, og grunntilstanden har energien $-108{,}8$ eV. Den målte
+energien er $-79{,}0$ eV, så frastøtningen løfter grunntilstanden med 29,8 eV.
+
+Likevel gir ett integral et godt anslag for løftet. <Term name="Forventningsverdi">Forventningsverdien</Term> av
+frastøtningen ${e^2/4\pi\varepsilon_0|\vec r_1 - \vec r_2|}$ i tilstanden uten frastøtning, der begge
+elektronene er i 1s, er 34,0 eV, og ${-108{,}8 + 34{,}0 = -74{,}8}$ eV ligger 4,2 eV fra den målte energien.
+
+Metoden bak tallet er perturbasjonsteori. Når Hamiltonoperatoren er den til et system du har løst, pluss et lite
+ekstra ledd, gir perturbasjonsteori energiene og tilstandene som en rekke av korreksjoner. Den første
+korreksjonen til energien er forventningsverdien av det ekstra leddet.
+
+<LearningGoals>
+
+- Regne ut energiskiftet til første orden som forventningsverdien av perturbasjonen i den uperturberte
+  tilstanden, og forklare hvorfor endringen av tilstanden ikke gir noe energiskift til første orden.
+- Finne tilstanden til første orden, og bruke symmetri til å se hvilke tilstander som blandes inn.
+- Regne ut energien til andre orden og forklare hvorfor andre orden alltid senker grunntilstanden.
+- Avgjøre når perturbasjonsteori gjelder, og sjekke resultatet mot en eksakt løsning.
+- Finne energiskiftene og de gode tilstandene i et degenerert nivå ved å diagonalisere perturbasjonen i
+  nivået, og finne de gode tilstandene direkte fra en symmetri.
+
+</LearningGoals>
+
+<ExamText>
+
+Perturbasjonsteori gir energiene og tilstandene til ${\hat H = \hat H_0 + \hat V}$ som en rekke av korreksjoner,
+når egentilstandene $|n\rangle$ og energiene $E_n^0$ til $\hat H_0$ er kjent og perturbasjonen $\hat V$ er liten.
+Første orden gir energiskiftet og den nye tilstanden, og andre orden gir det neste energiskiftet. I et degenerert
+nivå må perturbasjonen først diagonaliseres i nivået.
+
+</ExamText>
+
+## Energien til første orden
+
+<ExamText>
+
+Skriv ${\hat H = \hat H_0 + \lambda\hat V}$, der $\lambda$ skrur perturbasjonen på fra 0 til 1, og utvikle
+energien og tilstanden i potenser av $\lambda$. Når ${\lambda \to 0}$, må nivået gå mot $E_n^0$ og tilstanden
+mot $|n\rangle$, den eneste tilstanden med energien $E_n^0$ når nivået ikke er degenerert. Leddene med $\lambda$ i
+første potens, multiplisert med $\langle n|$, gir energiskiftet, fordi ${\langle n|(\hat H_0 - E_n^0) = 0}$.
+Endringen av tilstanden endrer derfor ikke $\langle\hat H_0\rangle$ til første orden. For en barriere med høyden
+$V_0$ er skiftet $V_0$ ganger sannsynligheten for å være under barrieren. Første orden er god når perturbasjonen,
+bortsett fra en konstant del, er liten mot avstanden til nabonivåene.
+
+</ExamText>
+
+En partikkel i en boks med bredde $L$ har nivåene ${E_n^0 = n^2E_1^0}$, med
+${E_1^0 = \pi^2\hbar^2/2mL^2}$, og tilstandene ${\psi_n^0(x) = \sqrt{2/L}\,\sin(n\pi x/L)}$. Legg en rektangulær
+barriere med høyden $V_0$ i venstre halvdel av boksen. Barrieren er en <Term name="Perturbasjon">perturbasjon</Term>, et lite
+ekstra ledd i potensialet, og boksen uten barrieren er det uperturberte systemet. Simuleringen under viser boksen med barrieren og
+sannsynlighetstettheten $|\psi_n^0|^2$ uten barrieren. Grafen viser energien til nivåene mot $V_0$, regnet ut
+eksakt.
+
+<Simulation
+  src="/sims/boks-perturbasjon.js"
+  title="En boks med en perturbasjon"
+  host="dom"
+  height={400}
+  caption="Den fylte kurven er $|\psi_n^0|^2$ uten barrieren, og den fargede delen under barrieren har arealet $P$. Den heltrukne kurven er den eksakte tettheten med barrieren. Grafen viser de eksakte nivåene og første og andre orden for det valgte nivået. Barrieren er ikke tegnet i samme skala som tettheten."
+/>
+
+For små $V_0$ stiger nivå 1 langs en rett linje med stigningstallet ½, så energien øker med $V_0/2$. Velg
+${n = 2}$ og ${n = 3}$, og stigningstallet er ½ for dem også.
+
+Stigningstallet er sannsynligheten $P$ for å finne partikkelen under barrieren. $|\psi_n^0|^2$ er symmetrisk om
+midten av boksen, så ${P = \tfrac12}$ for alle $n$, og den ekstra potensielle energien er i middel $V_0/2$.
+Dra barrieren til midten av boksen. For ${n = 1}$ blir $P$ lik 0,82, fordi $\psi_1^0$ er størst midt i boksen,
+og nivået stiger raskere. For ${n = 3}$ er $P$ lik 0,39. For ${n = 2}$ er $P$ lik ½ uansett hvor barrieren står:
+$|\psi_2^0|^2$ gjentar seg med perioden $L/2$, og en barriere som er $L/2$ bred, dekker alltid én hel periode.
+
+For en liten perturbasjon $V(x)$ med en hvilken som helst form flytter nivået seg på samme måte, med $V$
+midlet over sannsynlighetstettheten i den uperturberte tilstanden:
+
+<Formula tex={"E_n \\approx E_n^0 + \\langle n|\\hat V|n\\rangle, \\allowbreak\\qquad \\langle n|\\hat V|n\\rangle = \\int |\\psi_n^0(x)|^2\\,V(x)\\,dx"} caption={"Energien til første orden. Skiftet er forventningsverdien av perturbasjonen i den uperturberte tilstanden $|n\\rangle$."} />
+
+For barrieren er ${\langle n|\hat V|n\rangle = V_0P}$. En konstant $V_0$ i hele boksen gir
+${\langle n|\hat V|n\rangle = V_0}$, og det er det eksakte svaret, fordi hele potensialet og alle nivåene
+løftes like mye.
+
+Formelen kommer fra en rekke. Skriv Hamiltonoperatoren som
+
+$$
+\hat H = \hat H_0 + \lambda\hat V ,
+$$
+
+der $\hat H_0$ er systemet du har løst, med ${\hat H_0|n\rangle = E_n^0|n\rangle}$, og $\hat V$ er
+perturbasjonen. Tallet $\lambda$ skrur perturbasjonen på: ${\lambda = 0}$ gir
+det uperturberte systemet og ${\lambda = 1}$ det fulle. Når $\lambda$ går mot null, må energien $E_n$ gå mot
+$E_n^0$ og tilstanden $|\psi_n\rangle$ mot $|n\rangle$, fordi $|n\rangle$ er den eneste tilstanden med energien
+$E_n^0$ når nivået ikke er degenerert. For små $\lambda$ skrives energien og tilstanden som rekker i $\lambda$:
+
+$$
+E_n = E_n^0 + \lambda E_n^{(1)} + \lambda^2E_n^{(2)} + \dots, \allowbreak\qquad |\psi_n\rangle = |n\rangle + \lambda\,|n^{(1)}\rangle + \lambda^2\,|n^{(2)}\rangle + \dots
+$$
+
+$E_n^{(1)}$ er energiskiftet til første orden og $|n^{(1)}\rangle$ korreksjonen til tilstanden, og $E_n^{(2)}$ er
+energiskiftet til andre orden. Å øke $V_0$ i simuleringen er det samme som å øke $\lambda$, så grafen viser energien som funksjon av
+$\lambda$. Første orden er den rette linjen som kurven starter langs, og andre orden gir krumningen.
+
+Settes rekkene inn i ${\hat H|\psi_n\rangle = E_n|\psi_n\rangle}$, må leddene med $\lambda$ i første potens
+stemme for seg. Det gir en likning med både $E_n^{(1)}$ og den ukjente $|n^{(1)}\rangle$. Multipliseres den
+med $\langle n|$ fra venstre, står $|n^{(1)}\rangle$ bare i leddet
+${\langle n|(\hat H_0 - E_n^0)|n^{(1)}\rangle}$, og det leddet er null, fordi
+${\langle n|\hat H_0 = E_n^0\langle n|}$ når $\hat H_0$ er hermitesk og $|n\rangle$ er en egentilstand. Det som står
+igjen, er
+${E_n^{(1)} = \langle n|\hat V|n\rangle}$.
+
+<Derivation title="Leddene i første og andre potens av $\lambda$">
+
+Sett rekkene inn i ${(\hat H_0 + \lambda\hat V)|\psi_n\rangle = E_n|\psi_n\rangle}$. Likningen må gjelde for
+alle $\lambda$, så leddene med samme potens av $\lambda$ må være like hver for seg:
+
+$$
+\begin{aligned}
+\lambda^0:&\quad \hat H_0|n\rangle = E_n^0|n\rangle, \\
+\lambda^1:&\quad \hat H_0|n^{(1)}\rangle + \hat V|n\rangle = E_n^0|n^{(1)}\rangle + E_n^{(1)}|n\rangle, \\
+\lambda^2:&\quad \hat H_0|n^{(2)}\rangle + \hat V|n^{(1)}\rangle = E_n^0|n^{(2)}\rangle + E_n^{(1)}|n^{(1)}\rangle + E_n^{(2)}|n\rangle .
+\end{aligned}
+$$
+
+Den første er oppfylt, fordi $|n\rangle$ er en egentilstand av $\hat H_0$. Skriv den andre som
+
+$$
+(\hat H_0 - E_n^0)\,|n^{(1)}\rangle + (\hat V - E_n^{(1)})\,|n\rangle = 0
+$$
+
+og multipliser med $\langle n|$ fra venstre. $\hat H_0$ er hermitesk, så
+${\langle n|\hat H_0|n^{(1)}\rangle = \langle n^{(1)}|\hat H_0|n\rangle^* = E_n^0\,\langle n|n^{(1)}\rangle}$, og det
+første leddet er null. Med ${\langle n|n\rangle = 1}$ står igjen
+
+$$
+\langle n|\hat V|n\rangle - E_n^{(1)} = 0 \quad\Rightarrow\quad E_n^{(1)} = \langle n|\hat V|n\rangle .
+$$
+
+</Derivation>
+
+Partikkelen trekker seg også litt unna barrieren, så tilstanden endrer seg. Endringen av tilstanden gir ikke noe
+energiskift til første orden. Steget over viser hvorfor. En liten endring av en egentilstand endrer
+$\langle\hat H_0\rangle$ bare til andre orden. En kule i bunnen av en skål er i samme situasjon. Flyttes den et lite stykke $d$, øker den
+potensielle energien med noe som er proporsjonalt med $d^2$, ikke med $d$. Bunnen svarer til egentilstanden og høyden i skålen til $\langle\hat H_0\rangle$. For et eksitert nivå er
+egentilstanden et sadelpunkt i stedet for en bunn, men $\langle\hat H_0\rangle$ er like flat der.
+
+Første orden er god så lenge perturbasjonen, bortsett fra en konstant del, er liten mot avstanden til
+nabonivåene. En konstant løfter alle nivåene like mye og endrer ingen tilstand. For ${n = 1}$ er avstanden til
+nivå 2 lik $3E_1^0$. Med barrieren i venstre halvdel og ${V_0 = 3E_1^0}$ ligger den rette linjen $0{,}5E_1^0$
+over den eksakte kurven, og ved ${V_0 = E_1^0}$ er avstanden $0{,}06E_1^0$.
+
+I helium er $\hat H_0$ de to elektronene uten frastøtningen, med begge i 1s, og $\hat V$ er frastøtningen.
+Forventningsverdien er frastøtningen mellom to ladningsskyer med tettheten $|\psi_{100}|^2$ for ${Z = 2}$:
+
+<Formula tex={"\\Bigl\\langle \\frac{e^2}{4\\pi\\varepsilon_0|\\vec r_1 - \\vec r_2|}\\Bigr\\rangle = \\frac58\\,\\frac{Ze^2}{4\\pi\\varepsilon_0a_0} \\allowbreak = \\frac58\\cdot2\\cdot27{,}2\\ \\text{eV} \\allowbreak = 34{,}0\\ \\text{eV}"} caption={"Frastøtningen midlet over to elektroner i 1s med $Z = 2$. Her er $e^2/(4\\pi\\varepsilon_0a_0) = 27{,}2$ eV."} />
+
+To punktladninger $0{,}42$ Å fra hverandre har den samme frastøtningen, og et 1s-elektron med ${Z = 2}$ er i
+middel ${3a_0/2Z = 0{,}40}$ Å fra kjernen. Frastøtningen er altså som om elektronene i middel var omtrent like
+langt fra hverandre som fra kjernen. Til første orden er energien ${-108{,}8 + 34{,}0 = -74{,}8}$ eV, mot målt
+$-79{,}0$ eV.
+
+Frastøtningen er ingen liten perturbasjon. Den er av størrelsen 34 eV, nesten like mye som avstanden
+$40{,}8$ eV til det nærmeste nivået i $\hat H_0$ som den kan blande inn, et nivå med ett elektron i 2s. Svaret
+er likevel bare 4,2 eV, rundt 5 %, fra den målte energien.
+
+<Derivation title="Forventningsverdien av frastøtningen i grunntilstanden">
+
+Elektron 2 i 1s er en kulesymmetrisk ladningssky med tettheten ${-e|\psi_{100}(r)|^2}$, der
+${|\psi_{100}|^2 = e^{-2r/a}/\pi a^3}$ og ${a = a_0/Z}$. I avstanden $r_1$ fra kjernen virker delen av skyen
+innenfor $r_1$ som en punktladning i sentrum, og hvert kuleskall utenfor gir et konstant potensial. Den
+potensielle energien til elektron 1 er derfor
+
+$$
+U(r_1) = \frac{e^2}{4\pi\varepsilon_0}\Bigl[\frac{q(r_1)}{r_1} + \int_{r_1}^\infty \frac{4\pi r^2|\psi_{100}(r)|^2}{r}\,dr\Bigr], \allowbreak\qquad q(r_1) = \int_0^{r_1} 4\pi r^2|\psi_{100}(r)|^2\,dr ,
+$$
+
+der $q(r_1)$ er andelen av skyen innenfor $r_1$. Integralene gir
+
+$$
+U(r_1) = \frac{e^2}{4\pi\varepsilon_0}\Bigl[\frac1{r_1} - e^{-2r_1/a}\Bigl(\frac1{r_1} + \frac1a\Bigr)\Bigr] .
+$$
+
+Midlet over elektron 1, som også er i 1s, er ${\langle 1/r\rangle = 1/a}$,
+${\langle e^{-2r/a}/r\rangle = 1/4a}$ og ${\langle e^{-2r/a}\rangle = 1/8}$, så
+
+$$
+\langle U\rangle = \frac{e^2}{4\pi\varepsilon_0}\Bigl(\frac1a - \frac1{4a} - \frac1{8a}\Bigr) = \frac58\,\frac{e^2}{4\pi\varepsilon_0a} = \frac58\,\frac{Ze^2}{4\pi\varepsilon_0a_0} .
+$$
+
+</Derivation>
+
+<Callout title="Første orden">
+
+Til første orden flytter et nivå seg med forventningsverdien av perturbasjonen i den uperturberte tilstanden,
+${\langle n|\hat V|n\rangle}$, altså perturbasjonen midlet over $|\psi_n^0|^2$.
+
+</Callout>
+
+<Quiz
+  question={"En smal barriere ${\\hat V = V_0L\\,\\delta(x - L/2)}$ legges midt i boksen. Hva er energiskiftet til første orden for nivå 2?"}
+  options={[
+    "$0$",
+    "$V_0/2$",
+    "$V_0$",
+    "$2V_0$"
+  ]}
+  answer={0}
+  explanation={"Skiftet er ${V_0L\\,|\\psi_2^0(L/2)|^2}$, og $\\psi_2^0$ har en node midt i boksen, så skiftet er null. $2V_0$ er svaret for ${n = 1}$ og ${n = 3}$, der ${|\\psi_n^0(L/2)|^2 = 2/L}$. $V_0/2$ gjelder for en barriere som dekker halve boksen, og $V_0$ for en konstant $V_0$ i hele boksen."}
+/>
+
+<Example label="Eksamensoppgave" title="En skrå bunn i boksen">
+<ExamRef id="2025-des" task="1 q" />
+
+Consider a particle in an infinite square well of width $L$ with unperturbed eigenstates
+
+$$
+\psi_n(x) = \sqrt{\frac{2}{L}}\sin\Bigl(\frac{n\pi}{L}x\Bigr), \qquad (16)
+$$
+
+and corresponding energies
+
+$$
+E_n^{(0)} = \frac{\hbar^2\pi^2}{2mL^2}n^2, \quad n = 1, 2, 3, \dots, \qquad (17)
+$$
+
+for $x \in [0, L]$. A weak perturbation is applied:
+
+$$
+H' = V_0\frac{x}{L}. \qquad (18)
+$$
+
+<Quiz
+  question={"Using perturbation theory, what is the first-order energy correction $\\Delta E_n^{(1)}$?"}
+  options={[
+    "$\\Delta E_n^{(1)} = \\dfrac{V_0}{2}$",
+    "$\\Delta E_n^{(1)} = 0$",
+    "$\\Delta E_n^{(1)} = \\dfrac{V_0}{n\\pi}$",
+    "$\\Delta E_n^{(1)} = \\dfrac{V_0}{L}$",
+    "$\\Delta E_n^{(1)} = \\dfrac{V_0}{2}\\Bigl(1 - \\dfrac{1}{n^2}\\Bigr)$"
+  ]}
+  answer={0}
+  explanation={"Skiftet er ${\\langle n|V_0x/L|n\\rangle = V_0\\langle x\\rangle/L}$. $|\\psi_n|^2$ er symmetrisk om midten, så ${\\langle x\\rangle = L/2}$ i hver tilstand og ${\\Delta E_n^{(1)} = V_0/2}$ for alle $n$. Bunnen ligger $V_0/2$ høyere i middel, og partikkelen er like mye i hver halvdel. Null ville gjelde for en perturbasjon som er antisymmetrisk om midten, og $V_0/L$ har ikke engang enheten energi."}
+/>
+
+</Example>
+
+## Tilstanden til første orden
+
+<ExamText>
+
+Vekten til $|m\rangle$ i tilstanden til første orden er matriseelementet ${V_{mn} = \langle m|\hat V|n\rangle}$
+delt på ${E_n^0 - E_m^0}$. Å blande inn en tilstand som ligger langt unna i energi, endrer
+$\langle\hat H_0\rangle$ mye, og derfor står avstanden mellom nivåene i nevneren. I boksen er
+$\psi_1^0, \psi_3^0, \dots$ symmetriske om midten og $\psi_2^0, \psi_4^0, \dots$ antisymmetriske, så en
+perturbasjon som er symmetrisk om midten, kopler bare tilstander med samme symmetri, og en antisymmetrisk bare
+tilstander med motsatt symmetri. Rekken krever ${|V_{mn}| \ll |E_n^0 - E_m^0|}$, og den kan ikke brukes når et
+annet nivå har samme energi.
+
+</ExamText>
+
+Velg ${n = 1}$ med barrieren i venstre halvdel i simuleringen «En boks med en perturbasjon», og sett ${V_0 = 2E_1^0}$.
+Den eksakte tettheten er mindre under barrieren og større til høyre for den. Partikkelen trekker seg unna barrieren.
+
+Den nye tilstanden er en kombinasjon av de gamle, fordi $\psi_1^0, \psi_2^0, \psi_3^0, \dots$ er en basis.
+Hovedbidraget er $\psi_2^0$, som er positiv i venstre halvdel og negativ i høyre. Trekkes litt av $\psi_2^0$ fra
+$\psi_1^0$, blir summen mindre til venstre og større til høyre.
+
+Hvor mye av en tilstand $|m\rangle$ som blandes inn, avhenger av to ting. Det ene er hvor sterkt perturbasjonen
+kopler de to tilstandene, <Term name="Matriseelement">matriseelementet</Term>
+${V_{mn} = \langle m|\hat V|n\rangle}$. Det andre er hvor langt fra hverandre nivåene ligger. Å blande inn en
+tilstand som ligger langt unna i energi, endrer $\langle\hat H_0\rangle$ mye, så den blandes inn lite. Til første orden er
+vekten forholdet mellom de to:
+
+<Formula tex={"|n^{(1)}\\rangle = \\sum_{m \\ne n} \\frac{\\langle m|\\hat V|n\\rangle}{E_n^0 - E_m^0}\\,|m\\rangle"} caption={"Tilstanden til første orden. Hver av de andre tilstandene blandes inn med matriseelementet delt på avstanden mellom nivåene."} />
+
+$|n\rangle$ selv er ikke med i summen. Et ledd langs $|n\rangle$ ville bare endre normeringen og fasen til
+tilstanden, og det velges bort.
+
+<Derivation title="Vektene fra leddene i første potens av $\lambda$">
+
+Multipliser likningen for $\lambda^1$,
+${(\hat H_0 - E_n^0)\,|n^{(1)}\rangle + (\hat V - E_n^{(1)})\,|n\rangle = 0}$, med $\langle m|$ fra venstre, der
+${m \ne n}$. $\hat H_0$ er hermitesk, så ${\langle m|\hat H_0 = E_m^0\langle m|}$, og ${\langle m|n\rangle = 0}$.
+Det gir
+
+$$
+(E_m^0 - E_n^0)\,\langle m|n^{(1)}\rangle + \langle m|\hat V|n\rangle = 0 \quad\Rightarrow\quad \langle m|n^{(1)}\rangle = \frac{\langle m|\hat V|n\rangle}{E_n^0 - E_m^0} ,
+$$
+
+som krever at ${E_m^0 \ne E_n^0}$. Med fullstendighetsrelasjonen er
+${|n^{(1)}\rangle = \sum_m |m\rangle\langle m|n^{(1)}\rangle}$. Leddet med ${m = n}$ er ikke bestemt av likningene.
+Normeringen ${\langle\psi_n|\psi_n\rangle = 1}$ krever til første orden at realdelen av ${\langle n|n^{(1)}\rangle}$
+er null, og imaginærdelen er bare en fase, så ${\langle n|n^{(1)}\rangle = 0}$ kan velges.
+
+</Derivation>
+
+For barrieren i venstre halvdel er
+
+$$
+V_{21} = \frac{2V_0}{L}\int_0^{L/2}\sin\frac{\pi x}{L}\,\sin\frac{2\pi x}{L}\,dx = \frac{4V_0}{3\pi} = 0{,}42\,V_0 ,
+$$
+
+og vekten til $|2\rangle$ er
+
+$$
+\frac{V_{21}}{E_1^0 - E_2^0} = \frac{0{,}42\,V_0}{-3E_1^0} = -0{,}14\,\frac{V_0}{E_1^0} .
+$$
+
+Vekten er negativ, så $\psi_2^0$ trekkes fra, slik simuleringen viste.
+
+Mange matriseelementer er null av symmetri. Barrieren i venstre halvdel er en konstant $V_0/2$ i hele boksen pluss
+en del som er $+V_0/2$ i venstre halvdel og $-V_0/2$ i høyre. Den konstante delen kopler ingen tilstander, fordi
+tilstandene er ortogonale. Den andre delen er antisymmetrisk om midten av boksen. $\psi_1^0, \psi_3^0, \dots$ er
+symmetriske om midten og $\psi_2^0, \psi_4^0, \dots$ antisymmetriske. Når $\psi_m^0$ og $\psi_n^0$ har samme
+symmetri, er produktet av dem og den antisymmetriske delen antisymmetrisk om midten, og integralet er null.
+Barrieren kopler derfor bare tilstander med motsatt symmetri, og bare $\psi_2^0, \psi_4^0, \dots$ blandes inn i
+$\psi_1^0$.
+
+Tilstanden til første orden er god når hver vekt er liten:
+
+$$
+|V_{mn}| \ll |E_n^0 - E_m^0| .
+$$
+
+For $\psi_1$ med barrieren i venstre halvdel er vekten til $\psi_2^0$ lik $-0{,}14$ ved ${V_0 = E_1^0}$ og
+$-0{,}57$ ved ${V_0 = 4E_1^0}$, og der har den rette linjen i grafen forlatt den eksakte kurven. Når et annet nivå har samme
+energi som $|n\rangle$, er nevneren null, og formelen kan ikke brukes.
+
+<Callout title="Tilstanden til første orden">
+
+Perturbasjonen blander inn de andre tilstandene, hver med vekten ${\langle m|\hat V|n\rangle/(E_n^0 - E_m^0)}$:
+mye av en tilstand som perturbasjonen kopler sterkt og som ligger nær i energi, og ingenting av en tilstand som
+matriseelementet er null for.
+
+</Callout>
+
+<Quiz
+  question={"Barrieren står midt i boksen, fra $L/4$ til $3L/4$. Hvilke tilstander blandes inn i $\\psi_1$ til første orden?"}
+  options={[
+    "Bare $\\psi_2^0$",
+    "$\\psi_3^0, \\psi_5^0, \\psi_7^0, \\dots$",
+    "$\\psi_2^0, \\psi_4^0, \\psi_6^0, \\dots$",
+    "Alle $\\psi_m^0$ med ${m \\ne 1}$"
+  ]}
+  answer={1}
+  explanation={"Barrieren er symmetrisk om midten, så den kopler bare tilstander med samme symmetri. $\\psi_1^0$ er symmetrisk, og det er $\\psi_3^0, \\psi_5^0, \\dots$ også. $\\psi_2^0$ ligger nærmest i energi, men ${V_{21} = 0}$. $\\psi_2^0, \\psi_4^0, \\dots$ er svaret for barrieren i venstre halvdel, som er antisymmetrisk om midten bortsett fra en konstant."}
+/>
+
+## Energien til andre orden
+
+<ExamText>
+
+Andre orden er ${E_n^{(2)} = \langle n|\hat V|n^{(1)}\rangle}$, matriseelementet av perturbasjonen mellom den gamle
+tilstanden og det som er blandet inn. I summen er telleren $|V_{mn}|^2$ aldri negativ, så fortegnet til hvert ledd
+kommer fra ${E_n^0 - E_m^0}$. $E_n^{(2)}$ er halvparten av endringen i $\langle\hat V\rangle$ når tilstanden
+endres, så med ${E_n^{(2)} < 0}$ flytter tilstanden sannsynlighet bort fra der $V$ er stor. En harmonisk
+oscillator med en konstant kraft $F$, ${\hat V = -F\hat x}$, har ${E_n^{(1)} = 0}$ og
+${E_n^{(2)} = -F^2/2m\omega^2}$, og det er det eksakte skiftet, fordi kraften flytter bunnen av brønnen til
+${x_0 = F/m\omega^2}$ og senker den med $F^2/2m\omega^2$.
+
+</ExamText>
+
+Til andre orden kommer endringen av tilstanden med i energien. Multipliseres leddene med $\lambda^2$ med
+$\langle n|$ på samme måte som før, står ${E_n^{(2)} = \langle n|\hat V|n^{(1)}\rangle}$ igjen, matriseelementet
+av perturbasjonen mellom den gamle tilstanden og det som er blandet inn. Med tilstanden til første orden satt inn
+er
+
+<Formula tex={"E_n^{(2)} = \\sum_{m \\ne n} \\frac{|\\langle m|\\hat V|n\\rangle|^2}{E_n^0 - E_m^0}"} caption={"Energien til andre orden."} />
+
+<Derivation title="Andre orden fra leddene i $\lambda^2$">
+
+Skriv likningen for $\lambda^2$ som
+${(\hat H_0 - E_n^0)\,|n^{(2)}\rangle + (\hat V - E_n^{(1)})\,|n^{(1)}\rangle - E_n^{(2)}|n\rangle = 0}$ og multipliser
+med $\langle n|$. Det første leddet er null som før, og ${\langle n|n^{(1)}\rangle = 0}$ fjerner leddet med
+$E_n^{(1)}$. Da er ${E_n^{(2)} = \langle n|\hat V|n^{(1)}\rangle}$, og med $|n^{(1)}\rangle$ satt inn er
+
+$$
+E_n^{(2)} = \sum_{m \ne n} \frac{\langle n|\hat V|m\rangle\langle m|\hat V|n\rangle}{E_n^0 - E_m^0} = \sum_{m \ne n} \frac{|\langle m|\hat V|n\rangle|^2}{E_n^0 - E_m^0} ,
+$$
+
+fordi $\hat V$ er hermitesk: ${\langle n|\hat V|m\rangle = \langle m|\hat V|n\rangle^*}$.
+
+</Derivation>
+
+Telleren er aldri negativ, så fortegnet kommer fra nevneren. Et nivå $m$ over nivå $n$ gir et negativt ledd og
+skyver nivå $n$ ned. Et nivå under gir et positivt ledd og skyver det opp. Nivå $m$ får det samme leddet med
+motsatt fortegn, så to nivåer som perturbasjonen kopler, skyver hverandre fra hverandre, og mest når de ligger
+nær hverandre.
+
+For grunntilstanden ligger alle de andre nivåene over, og hvert ledd er negativt. Andre orden senker alltid
+grunntilstanden. I helium trekker derfor andre orden energien ned fra $-74{,}8$ eV, mot den målte verdien.
+Grunntilstanden blander inn tilstander der elektronene er lenger fra hverandre, og frastøtningen blir mindre enn
+forventningsverdien med begge i 1s.
+
+${E_n^{(2)} = \langle n|\hat V|n^{(1)}\rangle}$ sier også hvilken vei tilstanden flytter seg. Når $|n\rangle$ blir til
+${|n\rangle + |n^{(1)}\rangle}$, endrer $\langle\hat V\rangle$ seg til laveste orden med
+${\langle n|\hat V|n^{(1)}\rangle + \langle n^{(1)}|\hat V|n\rangle = 2E_n^{(2)}}$. Med ${E_n^{(2)} < 0}$ flytter
+tilstanden altså sannsynlighet bort fra der $V$ er stor. I simuleringen «En boks med en
+perturbasjon» er andre orden den prikkede kurven. For ${n = 1}$ bøyer den nedover og følger den eksakte kurven
+mye lenger enn den rette linjen. Velg ${n = 2}$ med barrieren i venstre halvdel. Nivå 1 under skyver
+nivå 2 opp, sterkere enn nivåene over skyver det ned, så kurven bøyer oppover, og den eksakte tettheten er
+større under barrieren enn uten barrieren.
+
+<Callout title="Andre orden">
+
+To nivåer som perturbasjonen kopler, skyver hverandre fra hverandre med ${|V_{mn}|^2/|E_n^0 - E_m^0|}$.
+Grunntilstanden har bare nivåer over seg og går alltid ned til andre orden.
+
+</Callout>
+
+<Quiz
+  question={"Et system har tre nivåer, $0$, $E$ og $3E$. Perturbasjonen kopler det midterste nivået til hvert av de to andre med ${|V_{mn}| = v}$, og har ingen andre matriseelementer. Hvilken vei flytter det midterste nivået seg til andre orden?"}
+  options={[
+    "Opp med $v^2/2E$, fordi nivået under ligger nærmest",
+    "Ned med $v^2/2E$, fordi andre orden alltid senker energien",
+    "Ned med $v^2/2E$, fordi nivået over ligger lengst unna",
+    "Ingen vei, fordi de to bidragene er like store"
+  ]}
+  answer={0}
+  explanation={"Nivået under ligger $E$ unna og gir ${v^2/(E - 0) = v^2/E}$. Nivået over ligger $2E$ unna og gir ${v^2/(E - 3E) = -v^2/2E}$. Summen er ${+v^2/2E}$: nivået under skyver hardest, fordi det ligger nærmest. Det er bare grunntilstanden som alltid går ned, og de to bidragene er like store bare når nivåene ligger like langt unna."}
+/>
+
+### Oscillatoren med en konstant kraft
+
+En harmonisk oscillator med en konstant kraft $F$ langs $x$ har perturbasjonen ${\hat V = -F\hat x}$. Første
+orden gir null: $|\psi_n^0|^2$ er symmetrisk om ${x = 0}$ og $x$ er antisymmetrisk, så
+${\langle n|\hat x|n\rangle = 0}$. Kraften senker den potensielle energien på den ene siden av ${x = 0}$ like mye
+som den løfter den på den andre.
+
+$\hat x$ kopler bare nabonivåer, med ${\langle n - 1|\hat x|n\rangle = \sqrt{\hbar/2m\omega}\,\sqrt n}$ og
+${\langle n + 1|\hat x|n\rangle = \sqrt{\hbar/2m\omega}\,\sqrt{n + 1}}$, så andre orden har to ledd:
+
+$$
+E_n^{(2)} = \frac{F^2\hbar}{2m\omega}\Bigl[\frac{n}{\hbar\omega} + \frac{n + 1}{-\hbar\omega}\Bigr] = -\frac{F^2}{2m\omega^2} .
+$$
+
+Nivået under gir leddet $n$ og skyver opp, nivået over gir ${-(n + 1)}$ og skyver ned, og summen er $-1$ for alle
+$n$. Alle nivåene senkes like mye.
+
+Oscillatoren med kraften kan også løses eksakt. Fullføres kvadratet, er
+
+$$
+\hat H = \frac{\hat p^2}{2m} + \tfrac12m\omega^2(\hat x - x_0)^2 - \frac{F^2}{2m\omega^2}, \allowbreak\qquad x_0 = \frac{F}{m\omega^2} ,
+$$
+
+den samme oscillatoren med bunnen flyttet til $x_0$ og senket med $F^2/2m\omega^2$ (figur 1). Nivåene er
+${\hbar\omega(n + \tfrac12) - F^2/2m\omega^2}$, så andre orden gir hele skiftet. En klassisk kule i bunnen av
+brønnen viser det samme. I ${x = 0}$ er ${-Fx}$ null, så energien endrer seg ikke til første orden. Kula ruller
+til $x_0$ og får $F^2/2m\omega^2$ lavere potensiell energi, det samme skiftet.
+
+<Figure
+  src="/figures/fy10-kraft.svg"
+  alt="Potensialet til en harmonisk oscillator uten kraft, en parabel med bunnen i origo, og med en konstant kraft F, den samme parabelen med bunnen flyttet til x0 og senket med F²/2mω². Grunntilstanden er tegnet på sitt nivå i begge, flyttet og senket like mye."
+  caption="Oscillatoren uten kraft og med kraften $F$. Bunnen flyttes til $x_0 = F/m\omega^2$ og senkes med $F^2/2m\omega^2$, og grunntilstanden flytter seg like mye. Tetthetene står på nivåene sine, og høyden deres er ikke i skala."
+  number={1}
+/>
+
+Tilstanden til første orden er ${(1 - i\hat px_0/\hbar)\,|n\rangle}$, og i posisjonsbasisen
+${\psi_n^0(x) - x_0\,d\psi_n^0/dx}$. Det er de to første leddene i Taylorrekken for ${\psi_n^0(x - x_0)}$, den
+samme tilstanden flyttet $x_0$ i retning av kraften.
+
+<Derivation title="Tilstanden til første orden med kraften">
+
+Bare ${m = n \pm 1}$ bidrar, med ${E_n^0 - E_{n \mp 1}^0 = \pm\hbar\omega}$:
+
+$$
+|n^{(1)}\rangle = -F\sqrt{\frac{\hbar}{2m\omega}}\Bigl[\frac{\sqrt n}{\hbar\omega}\,|n - 1\rangle - \frac{\sqrt{n + 1}}{\hbar\omega}\,|n + 1\rangle\Bigr] = -\frac{F}{\hbar\omega}\sqrt{\frac{\hbar}{2m\omega}}\,(a - a^\dagger)\,|n\rangle .
+$$
+
+Med ${\hat p = i\sqrt{m\hbar\omega/2}\,(a^\dagger - a)}$ er ${a - a^\dagger = i\hat p/\sqrt{m\hbar\omega/2}}$, og
+
+$$
+|n^{(1)}\rangle = -\frac{iF}{m\omega^2}\,\frac{\hat p}{\hbar}\,|n\rangle = -\frac{i\hat px_0}{\hbar}\,|n\rangle .
+$$
+
+I posisjonsbasisen er ${\hat p = (\hbar/i)\,d/dx}$, så ${-i\hat px_0/\hbar}$ blir ${-x_0\,d/dx}$.
+
+</Derivation>
+
+## To nivåer
+
+<ExamText>
+
+Et spinn med ${\hat H_0 = -(2\varepsilon/\hbar)S_z}$ og ${\hat V = -(2\kappa/\hbar)S_x}$ har to nivåer $\mp\varepsilon$
+som kopler med ${|V_{12}| = \kappa}$. Første orden er null, og andre orden gir
+${\mp(\varepsilon + \kappa^2/2\varepsilon)}$. Eksakt beskriver $\hat H$ det samme spinnet i et felt langs en skrå
+retning med lengden ${\sqrt{\varepsilon^2 + \kappa^2}}$, så nivåene er ${\mp\sqrt{\varepsilon^2 + \kappa^2}}$, og
+rekken for kvadratroten gir andre orden igjen. Ved ${\varepsilon = 0}$ er nivåene $\pm\kappa$, av første orden i
+$\kappa$.
+
+</ExamText>
+
+Et system med to nivåer kan løses eksakt, og det viser både hvor godt rekken virker og hvor den slutter å virke.
+Ta et spinn ½ med
+
+$$
+\hat H_0 = -\frac{2\varepsilon}{\hbar}\,S_z ,
+$$
+
+som har nivåene $-\varepsilon$ for spinn opp og $+\varepsilon$ for spinn ned. Det er et spinn i et magnetfelt
+langs $z$. Partikkelen har positivt gyromagnetisk forhold, så energien er lavest med spinnet langs feltet, og
+$\varepsilon$ er feltet målt i energi. Perturbasjonen er et svakt felt langs $x$:
+
+$$
+\hat V = -\frac{2\kappa}{\hbar}\,S_x .
+$$
+
+Med ${S_x = \tfrac\hbar2\sigma_x}$ er ${\langle\uparrow|\hat V|\uparrow\rangle = \langle\downarrow|\hat V|\downarrow\rangle = 0}$
+og ${\langle\downarrow|\hat V|\uparrow\rangle = -\kappa}$. Første orden gir derfor null, og andre orden gir for
+grunntilstanden
+
+$$
+E^{(2)} = \frac{\kappa^2}{-\varepsilon - \varepsilon} = -\frac{\kappa^2}{2\varepsilon} .
+$$
+
+Den eksakte løsningen følger av at ${\hat H = -(2/\hbar)(\varepsilon S_z + \kappa S_x)}$ har samme form som
+$\hat H_0$, men med feltet langs en skrå retning $\hat n$ i $xz$-planet og med lengden
+${\sqrt{\varepsilon^2 + \kappa^2}}$. Nivåene er derfor
+
+$$
+E = \mp\sqrt{\varepsilon^2 + \kappa^2} = \mp\Bigl(\varepsilon + \frac{\kappa^2}{2\varepsilon} + \dots\Bigr) ,
+$$
+
+og grunntilstanden er spinn opp langs $\hat n$. Rekken for kvadratroten, ${\sqrt{1 + u} \approx 1 + u/2}$ med
+${u = \kappa^2/\varepsilon^2}$, gir andre orden igjen.
+
+<Simulation
+  src="/sims/spinn-skratt-felt.js"
+  title="Spinn i et skrått felt"
+  host="dom"
+  height={380}
+  caption="Feltet består av $\varepsilon$ langs $z$ og $\kappa$ langs $x$, og pilen i sirkelen er spinnretningen i grunntilstanden, eksakt og til første orden. Grafen viser de to nivåene mot $\varepsilon$ med $\kappa$ fast: eksakt, første orden $\mp\varepsilon$ og andre orden $\mp(\varepsilon + \kappa^2/2\varepsilon)$."
+/>
+
+Simuleringen starter med ${\varepsilon = 0{,}8}$ og ${\kappa = 0{,}2}$. Andre orden ligger oppå de eksakte
+kurvene, og spinnet heller 14° fra $z$-aksen, omtrent ${\kappa/\varepsilon}$ radianer. Gjør $\varepsilon$
+mindre. Når $\varepsilon$ nærmer seg $\kappa$, heller spinnet til første orden mer enn det eksakte, og når
+$\varepsilon$ blir mindre enn $\kappa$, skiller den prikkede kurven lag med den eksakte. Rekken krever at matriseelementet $\kappa$ er lite mot avstanden
+$2\varepsilon$ mellom nivåene, ${\kappa \ll 2\varepsilon}$.
+
+Ved ${\varepsilon = 0}$ går andre orden mot uendelig, mens de eksakte nivåene er $\pm\kappa$ og spinnet ligger
+langs $x$. Uten $\kappa$ ville de rette linjene $\mp\varepsilon$ krysse hverandre der. Med $\kappa$ krysser de
+eksakte nivåene aldri, og avstanden mellom dem er minst $2\kappa$.
+
+<Callout title="To nivåer">
+
+Andre orden følger den eksakte løsningen så lenge matriseelementet er lite mot avstanden mellom nivåene. To
+nivåer som kopler, krysser aldri.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Spinn med en perturbasjon på tvers">
+<ExamRef id="2024-aug-kont" task="6" />
+
+Consider a system described by the Hamiltonian
+
+$$
+\hat H = \hat H_0 + \lambda\hat U ,
+$$
+
+for which we cannot find an exact solution of the Schrödinger equation, but for which we do know the exact
+solution for the unperturbed system described by the Hamiltonian $\hat H_0$. Namely, we know the solutions to
+
+$$
+\hat H_0|\phi_n\rangle = \epsilon_n|\phi_n\rangle ,
+$$
+
+but we are not able to find the exact solutions of
+
+$$
+\hat H|\psi_n\rangle = E_n|\psi_n\rangle ,
+$$
+
+where the index $n$ labels the energy levels, assuming non-degenerate states throughout. The parameter
+$\lambda$ is a book-keeping device used to turn the perturbation on ($\lambda > 0$) and off ($\lambda = 0$).
+Assuming that the perturbing potential is sufficiently weak, the exact solutions can be expanded in powers of
+the perturbation strength $\lambda$:
+
+$$
+\begin{aligned}
+|\psi_n\rangle &= |\psi_n^{(0)}\rangle + \lambda|\psi_n^{(1)}\rangle + \lambda^2|\psi_n^{(2)}\rangle + \dots , \\
+E_n &= E_n^{(0)} + \lambda E_n^{(1)} + \lambda^2E_n^{(2)} + \dots .
+\end{aligned}
+$$
+
+These expansions can be used to derive expressions for the corrections to the state vectors and energies to
+some power $\lambda^n$.
+
+a) What is the simple argument for arriving at the identities
+
+$$
+|\psi_n^{(0)}\rangle = |\phi_n\rangle, \qquad E_n^{(0)} = \epsilon_n
+$$
+
+for a non-degenerate state?
+
+b) We now consider the spin system in Eq. (4) perturbed by the potential
+
+$$
+\hat U = \frac{2\kappa}{\hbar}\hat S_x ,
+$$
+
+such that the total system Hamiltonian can be written
+
+$$
+\hat H = \hat H_0 + \lambda\hat U = -\frac{2\epsilon}{\hbar}\hat S_z + \lambda\frac{2\kappa}{\hbar}\hat S_x . \qquad (12)
+$$
+
+The two states of the system are labeled $|\chi_-\rangle$ and $|\chi_+\rangle$, where $|\chi_-\rangle$ is the ground
+state. We then have
+
+$$
+|\chi_-^{(0)}\rangle = |{\uparrow}\rangle, \qquad |\chi_+^{(0)}\rangle = |{\downarrow}\rangle, \qquad E_\mp^{(0)} = \mp\epsilon .
+$$
+
+The first and second order corrections to the energy due to the perturbing potential is
+
+$$
+E_n^{(1)} = \langle\phi_n|\hat U|\phi_n\rangle, \qquad E_n^{(2)} = \sum_{k \ne n} \frac{|\langle\phi_k|\hat U|\phi_n\rangle|^2}{\epsilon_n - \epsilon_k} ,
+$$
+
+while the first-order correction to the state vector is given by
+
+$$
+|\psi_n^{(1)}\rangle = \sum_{k \ne n} \frac{\langle\phi_k|\hat U|\phi_n\rangle}{\epsilon_n - \epsilon_k}|\phi_k\rangle ,
+$$
+
+where the sums run over all states $k \ne n$ of the system. For the system in Eq. (12) the first-order
+corrections to the energies, $E_\mp^{(1)}$, are zero.
+
+Calculate the first-order <em>state</em> correction $|\chi_-^{(1)}\rangle$ and second-order <em>energy</em>
+correction $E_-^{(2)}$ for the ground state of the system. Write down the state $|\chi_-\rangle$ and energy $E_-$
+to first and second order in $\lambda$, respectively.
+
+<em>Hint:</em> Use either the algebraic formulation, see the ladder operators in Eqs. (8) and (9), or the matrix
+formulation for spin $\frac12$, where
+
+$$
+|{\uparrow}\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad |{\downarrow}\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix},
+$$
+
+and $\hat S_i = \frac\hbar2\sigma_i$ with $i = x, y, z$.
+
+c) Rewrite the full Hamiltonian Eq. (12) to read
+
+$$
+\hat H = -\frac{2\xi}{\hbar}\hat{\mathbf S}\cdot\hat n ,
+$$
+
+where $\hat{\mathbf S} = \hat S_x\hat e_x + \hat S_y\hat e_y + \hat S_z\hat e_z$ and $\hat n$ is a vector depending on
+the relative size of $\epsilon$ and $\kappa$. Use this to show that the exact eigenenergies are
+
+$$
+E_\mp = \mp\sqrt{\epsilon^2 + \lambda^2\kappa^2} \equiv \mp\xi .
+$$
+
+Does this agree with the results from perturbation theory for small $\lambda$?
+
+<Solution>
+
+a) Ved ${\lambda = 0}$ er ${\hat H = \hat H_0}$, og rekkene er bare de første leddene. De må derfor være en
+egentilstand og en egenverdi av $\hat H_0$ for nivå $n$. Når nivået ikke er degenerert, er $|\phi_n\rangle$ den
+eneste tilstanden med energien $\epsilon_n$, så ${|\psi_n^{(0)}\rangle = |\phi_n\rangle}$ og
+${E_n^{(0)} = \epsilon_n}$.
+
+b) ${\hat H_0 = -(2\epsilon/\hbar)\hat S_z}$, det første leddet i (12), er spinnsystemet oppgaven kaller
+Eq. (4). $|{\uparrow}\rangle$ har energien
+$-\epsilon$ og $|{\downarrow}\rangle$ energien $+\epsilon$. Med ${\hat S_x = \tfrac\hbar2\sigma_x}$ er
+${\langle{\downarrow}|\hat U|{\uparrow}\rangle = \tfrac{2\kappa}{\hbar}\cdot\tfrac\hbar2 = \kappa}$, og summene har
+bare leddet ${k = {\downarrow}}$:
+
+$$
+|\chi_-^{(1)}\rangle = \frac{\kappa}{-\epsilon - \epsilon}\,|{\downarrow}\rangle = -\frac{\kappa}{2\epsilon}\,|{\downarrow}\rangle, \allowbreak\qquad E_-^{(2)} = \frac{\kappa^2}{-2\epsilon} = -\frac{\kappa^2}{2\epsilon} .
+$$
+
+Med $\lambda$ satt inn er ${|\chi_-\rangle \approx |{\uparrow}\rangle - (\lambda\kappa/2\epsilon)\,|{\downarrow}\rangle}$ og
+${E_- \approx -\epsilon - \lambda^2\kappa^2/2\epsilon}$. Perturbasjonen har $+\kappa$ her, der simuleringen har
+$-\kappa$, så spinnet heller mot $-x$.
+
+c) Skriv
+
+$$
+\hat H = -\frac2\hbar\bigl(\epsilon\hat S_z - \lambda\kappa\hat S_x\bigr) = -\frac{2\xi}{\hbar}\,\hat{\mathbf S}\cdot\hat n, \allowbreak\qquad \xi = \sqrt{\epsilon^2 + \lambda^2\kappa^2}, \quad \hat n = \frac{-\lambda\kappa\,\hat e_x + \epsilon\,\hat e_z}{\xi} .
+$$
+
+$\hat n$ er en enhetsvektor, og ${\hat{\mathbf S}\cdot\hat n}$ har egenverdiene $\pm\hbar/2$, som $\hat S_z$. Da er
+${E_\mp = \mp\xi}$. For små $\lambda$ er
+${\xi = \epsilon\sqrt{1 + \lambda^2\kappa^2/\epsilon^2} \approx \epsilon + \lambda^2\kappa^2/2\epsilon}$, så
+${E_- \approx -\epsilon - \lambda^2\kappa^2/2\epsilon}$, det samme som i b.
+
+<Answer>${|\chi_-\rangle \approx |{\uparrow}\rangle - \dfrac{\lambda\kappa}{2\epsilon}\,|{\downarrow}\rangle}$ og ${E_- \approx -\epsilon - \dfrac{\lambda^2\kappa^2}{2\epsilon}}$. Eksakt er ${E_\mp = \mp\sqrt{\epsilon^2 + \lambda^2\kappa^2}}$, som stemmer med perturbasjonsteorien til andre orden i $\lambda$.</Answer>
+
+</Solution>
+
+</Example>
+
+## Degenererte nivåer
+
+<ExamText>
+
+I et degenerert nivå med tilstandene $|n, r\rangle$, ${r = 1, \dots, g}$, har alle kombinasjonene samme energi
+uten perturbasjonen. $\hat H_0$ velger ingen av dem, så perturbasjonen bestemmer hvilke kombinasjoner de eksakte
+tilstandene går mot når den skrus av. Leddene med $\lambda$ i første potens, multiplisert med $\langle n, s|$, gir
+egenverdiproblemet for matrisen ${V_{sr} = \langle n, s|\hat V|n, r\rangle}$. I et nivå med to tilstander er de
+gode tilstandene kombinasjonene der $\langle\hat V\rangle$ er størst og minst. Er alle egenverdiene ulike, er
+degenerasjonen helt opphevet. Er matrisen allerede diagonal, er skiftene diagonalelementene.
+
+</ExamText>
+
+Sett ${\varepsilon = 0}$ i simuleringen «Spinn i et skrått felt». Da har $\hat H_0$ ingen energi for spinnet, og
+spinn opp og spinn ned har samme energi. Nevneren ${E_n^0 - E_m^0}$ er null, og formlene for tilstanden og for
+andre orden kan ikke brukes. Det eksakte svaret er likevel enkelt. Nivåene er $\pm\kappa$, av første orden i
+$\kappa$, og spinnet ligger langs $x$ uansett hvor liten $\kappa$ er.
+
+Alle tilstandene i et degenerert nivå har samme energi uten perturbasjonen, så $\hat H_0$ velger ingen av
+kombinasjonene foran de andre. Når $\lambda$ går mot null, går den eksakte tilstanden derfor mot en kombinasjon
+som perturbasjonen bestemmer. For spinnet er det spinn opp og ned langs $x$, egentilstandene til
+$\hat V$. Den eksakte tilstanden ligger ikke nær $|{\uparrow}\rangle$ eller $|{\downarrow}\rangle$ selv for en
+svært liten perturbasjon, og en rekke som starter fra dem, kan ikke virke.
+
+En todimensjonal oscillator har nivået $2\hbar\omega$ med de to tilstandene $|10\rangle$ og $|01\rangle$, én
+eksitasjon langs $x$ eller langs $y$. Hver kombinasjon ${\cos\varphi\,|10\rangle + \sin\varphi\,|01\rangle}$ har
+samme energi, og bølgefunksjonen er to lober langs retningen $\varphi$. Legg til perturbasjonen
+
+$$
+\hat V = \varepsilon m\omega^2\,\hat x\hat y ,
+$$
+
+der $\varepsilon$ er et lite tall uten enhet, ikke energien $\varepsilon$ fra spinnet. Med ${\varepsilon > 0}$ er $\hat V$ positiv der $x$ og $y$ har samme fortegn
+og negativ der de har motsatt fortegn, så brønnen blir brattere langs diagonalen ${x = y}$ og slakere langs
+${x = -y}$.
+
+<Simulation
+  src="/sims/oscillator-xy.js"
+  title="Todimensjonal oscillator med et xy-ledd"
+  host="dom"
+  height={380}
+  caption="Brønnen sett ovenfra, med linjer der potensialet ${\tfrac12m\omega^2(x^2 + y^2) + \varepsilon m\omega^2xy}$ er konstant. Fargen viser $|\psi|^2$ for ${\cos\varphi\,|10\rangle + \sin\varphi\,|01\rangle}$, og grafen viser forventningsverdien av $\hat V$ i denne tilstanden mot $\varphi$."
+/>
+
+Dra håndtaket rundt. Langs $x$ og langs $y$, i $|10\rangle$ og $|01\rangle$, er $\langle\hat V\rangle$ null.
+Langs ${x = y}$ er den størst, ${+\tfrac12\hbar\omega\varepsilon}$, fordi lobene ligger der brønnen er brattest,
+og langs ${x = -y}$ er den minst, ${-\tfrac12\hbar\omega\varepsilon}$. Sett $\varepsilon$ til null, og kurven
+blir flat. Ingen retning har lavere energi enn en annen.
+
+Til første orden er det tilstandene langs diagonalene,
+
+$$
+|\pm\rangle = \frac{\pm|10\rangle + |01\rangle}{\sqrt2} ,
+$$
+
+som perturbasjonen velger, med energiskiftene ${\pm\tfrac12\hbar\omega\varepsilon}$, den største og den minste
+forventningsverdien. $|\pm\rangle$ og ${\pm\tfrac12\hbar\omega\varepsilon}$ er egenvektorene og egenverdiene til
+matrisen for $\hat V$ i nivået, med $|10\rangle$ som tilstand 1 og $|01\rangle$ som tilstand 2. Med
+${\hat x\hat y = \tfrac{\hbar}{2m\omega}(a_x + a_x^\dagger)(a_y + a_y^\dagger)}$ endrer $\hat V$ både $n_x$ og $n_y$
+med én, så ${\langle 10|\hat V|10\rangle = \langle 01|\hat V|01\rangle = 0}$ og
+
+$$
+\langle 10|\hat V|01\rangle = \varepsilon m\omega^2\cdot\frac{\hbar}{2m\omega}\,\langle 1|a_x^\dagger|0\rangle\langle 0|a_y|1\rangle = \tfrac12\hbar\omega\varepsilon ,
+\allowbreak\qquad
+\begin{pmatrix} V_{11} & V_{12} \\ V_{21} & V_{22} \end{pmatrix} = \frac{\hbar\omega\varepsilon}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} .
+$$
+
+For en hermitesk matrise $V$ er ${\langle u|V|u\rangle}$ over normerte vektorer $u$ størst og minst i
+egenvektorene, og derfor er ytterpunktene i grafen egenvektorene.
+
+I et nivå med $g$ tilstander $|n, r\rangle$, ${r = 1, \dots, g}$, er oppskriften den samme. Skriv perturbasjonen som
+en ${g \times g}$-matrise ${V_{sr} = \langle n, s|\hat V|n, r\rangle}$ i nivået. Egenverdiene er energiskiftene til
+første orden, og egenvektorene er <Term name="Gode tilstander">de gode tilstandene</Term>, de som de eksakte
+tilstandene går mot når perturbasjonen skrus av. Egenverdiene er løsningene av
+
+<Formula tex={"\\det\\bigl(V_{sr} - E^{(1)}\\delta_{sr}\\bigr) = 0, \\allowbreak\\qquad V_{sr} = \\langle n, s|\\hat V|n, r\\rangle"} caption={"Energiskiftene til første orden i et nivå med $g$ tilstander: en likning av grad $g$ i $E^{(1)}$."} />
+
+For to tilstander gir determinanten
+
+<Formula tex={"E^{(1)}_\\pm = \\frac{V_{11} + V_{22}}{2} \\pm \\frac12\\sqrt{(V_{11} - V_{22})^2 + 4|V_{12}|^2}"} caption={"Energiskiftene i et dobbelt degenerert nivå."} />
+
+Er alle egenverdiene ulike, er degenerasjonen helt opphevet. Er noen like, er nivået fortsatt delvis degenerert
+til første orden. Er matrisen allerede diagonal, er tilstandene du startet med, de gode tilstandene, og
+skiftene er diagonalelementene ${\langle n, r|\hat V|n, r\rangle}$, som for et nivå som ikke er degenerert.
+
+<Derivation title="Matriselikningen fra leddene i første potens av $\lambda$">
+
+Ved ${\lambda = 0}$ er tilstanden en kombinasjon ${\sum_r U_r|n, r\rangle}$ av tilstandene i nivået. Likningen for
+$\lambda^1$ er
+
+$$
+(\hat H_0 - E_n^0)\,|\psi^{(1)}\rangle + (\hat V - E^{(1)})\sum_r U_r|n, r\rangle = 0 .
+$$
+
+Multipliser med $\langle n, s|$. Det første leddet er null, fordi ${\langle n, s|\hat H_0 = E_n^0\langle n, s|}$, og
+med ${\langle n, s|n, r\rangle = \delta_{sr}}$ står igjen
+
+$$
+\sum_r \bigl(V_{sr} - E^{(1)}\delta_{sr}\bigr)\,U_r = 0, \qquad s = 1, \dots, g .
+$$
+
+Det er egenverdiproblemet for matrisen $V_{sr}$, og det har en løsning med ${U \ne 0}$ bare når determinanten er
+null.
+
+</Derivation>
+
+Oscillatoren kan også løses eksakt ved å dreie aksene 45°. Med ${x' = (x + y)/\sqrt2}$ og
+${y' = (x - y)/\sqrt2}$ er potensialet ${\tfrac12m\omega^2[(1 + \varepsilon)x'^2 + (1 - \varepsilon)y'^2]}$, to
+uavhengige oscillatorer med frekvensene ${\omega\sqrt{1 \pm \varepsilon}}$. Med én eksitasjon langs $x'$ er
+energien ${\tfrac32\hbar\omega\sqrt{1 + \varepsilon} + \tfrac12\hbar\omega\sqrt{1 - \varepsilon} \approx 2\hbar\omega + \tfrac12\hbar\omega\varepsilon}$,
+og med én langs $y'$ er den ${2\hbar\omega - \tfrac12\hbar\omega\varepsilon}$, som første orden ga.
+
+<Callout title="Degenererte nivåer">
+
+I et degenerert nivå velger perturbasjonen tilstandene: diagonaliser $\hat V$ i nivået. Egenverdiene er
+energiskiftene til første orden, og egenvektorene er de gode tilstandene.
+
+</Callout>
+
+<Example label="Eksamensoppgave" title="Et system med tre nivåer">
+<ExamRef id="2025-des" task="3" />
+
+We consider a quantum system described by the Hamiltonian
+
+$$
+\hat H = V_0\begin{pmatrix} 1 - \epsilon & 0 & \epsilon \\ 0 & 1 & 0 \\ \epsilon & 0 & 2 \end{pmatrix}, \qquad (20)
+$$
+
+where $V_0$ is a constant energy scale and $\epsilon$ is a small dimensionless parameter ($\epsilon \ll 1$).
+
+a) Set $\epsilon = 0$. Find the eigenvalues and eigenvectors of $\hat H$. Identify which eigenstates are degenerate
+and which are non-degenerate.
+
+b) Treat $\epsilon$ as a small perturbation. Write the Hamiltonian as
+
+$$
+\hat H = \hat H_0 + \epsilon\hat H', \qquad (21)
+$$
+
+clearly identifying $\hat H_0$ and $\hat H'$. Explain why perturbation theory is applicable here, and specify which
+eigenstates require degenerate perturbation theory and which require non-degenerate perturbation theory.
+
+c) For the non-degenerate eigenstate(s):
+
+- Compute the first-order and second-order corrections to the energy.
+- Compute the first-order correction to the eigenvector and the resulting eigenvector.
+
+Further, comment on the physical meaning of these corrections (e.g., how the state mixes with other basis
+states).
+
+d) For the degenerate subspace:
+
+- Set up the effective Hamiltonian within the degenerate subspace using degenerate perturbation theory.
+- Find the corrected energies to first order in $\epsilon$ by diagonalizing this effective Hamiltonian.
+
+Describe qualitatively how the degeneracy is lifted.
+
+e) Perform exact diagonalization of the full Hamiltonian (i.e., find its eigenvalues). Compare the energies with
+the above perturbative corrections up to second order in $\epsilon$. Discuss the agreement of perturbation theory
+in this case.
+
+<em>Hint:</em> Use the Taylor expansion to be able to compare the energies.
+
+<Solution>
+
+a) Med ${\epsilon = 0}$ er ${\hat H = V_0\,\mathrm{diag}(1, 1, 2)}$. Egenverdiene er $V_0$, $V_0$ og $2V_0$, og
+egenvektorene er basisvektorene $|1\rangle$, $|2\rangle$ og $|3\rangle$. $|1\rangle$ og $|2\rangle$ har samme
+energi og er degenererte, $|3\rangle$ er ikke degenerert.
+
+b)
+
+$$
+\hat H_0 = V_0\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}, \allowbreak\qquad \hat H' = V_0\begin{pmatrix} -1 & 0 & 1 \\ 0 & 0 & 0 \\ 1 & 0 & 0 \end{pmatrix} .
+$$
+
+Matriseelementene til ${\epsilon\hat H'}$ er av størrelsen $\epsilon V_0$, små mot avstanden $V_0$ mellom nivåene
+$V_0$ og $2V_0$, så perturbasjonsteori gjelder. $|3\rangle$ behandles med perturbasjonsteori for et nivå som ikke
+er degenerert, og $|1\rangle$ og $|2\rangle$ med perturbasjonsteori for et degenerert nivå.
+
+c) ${E_3^{(1)} = \langle 3|\epsilon\hat H'|3\rangle = 0}$. Bare $|1\rangle$ kopler til $|3\rangle$, med
+${\langle 1|\epsilon\hat H'|3\rangle = \epsilon V_0}$, så
+
+$$
+E_3^{(2)} = \frac{(\epsilon V_0)^2}{2V_0 - V_0} = \epsilon^2V_0, \allowbreak\qquad |3^{(1)}\rangle = \frac{\epsilon V_0}{2V_0 - V_0}\,|1\rangle = \epsilon\,|1\rangle .
+$$
+
+Til andre orden er ${E_3 \approx V_0(2 + \epsilon^2)}$, og tilstanden er ${|3\rangle + \epsilon\,|1\rangle}$.
+$|3\rangle$ blander inn litt av $|1\rangle$, den eneste tilstanden perturbasjonen kopler den til, og nivå 1 under
+skyver nivå 3 opp.
+
+d) I rommet utspent av $|1\rangle$ og $|2\rangle$ er matrisen til ${\epsilon\hat H'}$
+
+$$
+V_0\begin{pmatrix} -\epsilon & 0 \\ 0 & 0 \end{pmatrix} .
+$$
+
+Den er allerede diagonal, så $|1\rangle$ og $|2\rangle$ er de gode tilstandene, med skiftene $-\epsilon V_0$ og
+0. Til første orden er ${E_1 \approx V_0(1 - \epsilon)}$ og ${E_2 \approx V_0}$. Degenerasjonen er opphevet ved at
+$|1\rangle$ går ned og $|2\rangle$ blir liggende.
+
+e) $|2\rangle$ kopler ikke til noe, så ${E_2 = V_0}$ eksakt. De to andre er egenverdiene til blokken for
+$|1\rangle$ og $|3\rangle$:
+
+$$
+V_0\begin{pmatrix} 1 - \epsilon & \epsilon \\ \epsilon & 2 \end{pmatrix} \quad\Rightarrow\quad E_\pm = \frac{V_0}{2}\Bigl[(3 - \epsilon) \pm \sqrt{(1 + \epsilon)^2 + 4\epsilon^2}\Bigr] .
+$$
+
+Med ${\sqrt{(1 + \epsilon)^2 + 4\epsilon^2} = \sqrt{1 + 2\epsilon + 5\epsilon^2} \approx 1 + \epsilon + 2\epsilon^2}$ er
+${E_+ \approx V_0(2 + \epsilon^2)}$ og ${E_- \approx V_0(1 - \epsilon - \epsilon^2)}$. Perturbasjonsteorien gir
+$E_3$ riktig til andre orden og $E_1$ og $E_2$ riktig til første orden. Leddet ${-\epsilon^2V_0}$ i $E_1$ er
+andre orden for nivå 1, som nivå 3 over skyver ned.
+
+<Answer>${E_1 \approx V_0(1 - \epsilon)}$, ${E_2 = V_0}$ og ${E_3 \approx V_0(2 + \epsilon^2)}$, med ${|3\rangle + \epsilon\,|1\rangle}$ for tilstand 3. Eksakt er ${E_\pm = \tfrac{V_0}{2}\bigl[(3 - \epsilon) \pm \sqrt{(1 + \epsilon)^2 + 4\epsilon^2}\bigr] \approx V_0(2 + \epsilon^2)}$ og ${V_0(1 - \epsilon - \epsilon^2)}$, i samsvar med perturbasjonsteorien.</Answer>
+
+</Solution>
+
+</Example>
+
+### Gode tilstander fra en symmetri
+
+<ExamText>
+
+Kommuterer en hermitesk operator $\hat F$ med både $\hat H_0$ og $\hat V$, og er
+${\hat F|n, r\rangle = f_r|n, r\rangle}$, er ${(f_r - f_s)V_{rs} = \langle n, r|[\hat F, \hat V]|n, s\rangle = 0}$. $\hat V$
+kopler da ikke tilstander med ulike egenverdier av $\hat F$, og matrisen er diagonal. For oscillatoren med
+xy-leddet bytter operatoren $\hat D$ om på $x$ og $y$, og egentilstandene er
+${|\pm\rangle = (\pm|10\rangle + |01\rangle)/\sqrt2}$ med egenverdiene $\pm1$.
+
+</ExamText>
+
+De gode tilstandene kan ofte finnes uten matrisen. Oscillatoren med xy-leddet er uforandret når $x$ og $y$ bytter
+plass. La $\hat D$ være operatoren som bytter dem. $\hat D$ kommuterer med både $\hat H_0$ og $\hat V$, og den gjør
+$|10\rangle$ til $|01\rangle$, så ingen av dem er egentilstander av $\hat D$. Det er $|\pm\rangle$:
+${\hat D|\pm\rangle = \pm|\pm\rangle}$.
+
+<Statement kind="theorem" name="Symmetri og gode tilstander" id="symmetri-og-gode-tilstander">
+
+La $\hat F$ være en hermitesk operator som kommuterer med både $\hat H_0$ og $\hat V$. Er tilstandene $|n, r\rangle$ i
+et degenerert nivå egentilstander av $\hat F$ med ulike egenverdier, er $|n, r\rangle$ de gode tilstandene, og
+energiskiftene til første orden er ${\langle n, r|\hat V|n, r\rangle}$.
+
+</Statement>
+
+Med ${\hat F|n, r\rangle = f_r|n, r\rangle}$ er
+
+$$
+\langle n, r|[\hat F, \hat V]|n, s\rangle = (f_r - f_s)\,V_{rs} = 0 ,
+$$
+
+så ${V_{rs} = 0}$ når ${f_r \ne f_s}$, og matrisen er allerede diagonal. For oscillatoren gir $\hat D$ at
+$|+\rangle$ og $|-\rangle$ ikke kopler, og ${\langle\pm|\hat V|\pm\rangle = \pm\tfrac12\hbar\omega\varepsilon}$ direkte.
+
+<SelfCheck question={"Perturbasjonen på den todimensjonale oscillatoren er i stedet ${\\hat V = \\varepsilon m\\omega^2\\hat x^2}$. Finn de gode tilstandene i nivået $2\\hbar\\omega$ og energiskiftene til første orden."}>
+
+$\hat V$ og $\hat H_0$ er uforandret når $x$ skifter fortegn. $|10\rangle$ er antisymmetrisk i $x$ og $|01\rangle$
+symmetrisk, så speilingen ${x \to -x}$ har ulike egenverdier på dem, og $|10\rangle$ og $|01\rangle$ er de gode
+tilstandene. Med ${\langle n|\hat x^2|n\rangle = \tfrac{\hbar}{2m\omega}(2n + 1)}$ er
+
+$$
+\langle 10|\hat V|10\rangle = \varepsilon m\omega^2\cdot\frac{3\hbar}{2m\omega} = \tfrac32\hbar\omega\varepsilon, \allowbreak\qquad \langle 01|\hat V|01\rangle = \tfrac12\hbar\omega\varepsilon .
+$$
+
+Eksakt er frekvensen langs $x$ ${\omega\sqrt{1 + 2\varepsilon} \approx \omega(1 + \varepsilon)}$, og skiftet er
+${\hbar\omega\varepsilon(n_x + \tfrac12)}$, det samme.
+
+</SelfCheck>
+
+<KeyTakeaways>
+
+- Perturbasjonsteori skriver ${\hat H = \hat H_0 + \lambda\hat V}$ og utvikler energiene og tilstandene i potenser
+  av $\lambda$, med utgangspunkt i et system $\hat H_0$ du har løst.
+- Til første orden flytter et nivå seg med ${\langle n|\hat V|n\rangle}$, perturbasjonen midlet over
+  $|\psi_n^0|^2$. Endringen av tilstanden gir ikke noe energiskift til første orden.
+- Tilstanden blander inn $|m\rangle$ med vekten ${V_{mn}/(E_n^0 - E_m^0)}$. Symmetri gjør mange $V_{mn}$ null.
+  Rekken krever ${|V_{mn}| \ll |E_n^0 - E_m^0|}$.
+- Andre orden, ${\sum_m |V_{mn}|^2/(E_n^0 - E_m^0)}$, skyver nivåer som kopler, fra hverandre, og grunntilstanden
+  går alltid ned. For oscillatoren med en konstant kraft er andre orden hele skiftet, $-F^2/2m\omega^2$.
+- I et degenerert nivå velger perturbasjonen tilstandene. Diagonaliser $V_{sr}$ i nivået: egenverdiene er
+  skiftene til første orden og egenvektorene de gode tilstandene. En symmetri som kommuterer med $\hat H_0$ og
+  $\hat V$, gir dem direkte.
+
+</KeyTakeaways>

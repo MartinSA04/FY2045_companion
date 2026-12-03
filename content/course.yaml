@@ -411,13 +411,45 @@ formulas:
     tex: "{}^{2S+1}L_J"
     label: "Termsymbolet for et atom: totalspinnet $S$, den totale banedreieimpulsen $L$, skrevet S, P, D og F for $L = 0, 1, 2, 3$, og $J$ fra $\\vec J = \\vec L + \\vec S$."
     section: "Addisjon av dreieimpulser"
+  - id: perturbasjon-rekke
+    tex: "\\hat H = \\hat H_0 + \\lambda\\hat V, \\allowbreak\\qquad E_n = E_n^0 + \\lambda E_n^{(1)} + \\lambda^2E_n^{(2)} + \\dots"
+    label: "Perturbasjonen $\\hat V$ legges til Hamiltonoperatoren $\\hat H_0$ til et system med kjente tilstander $|n\\rangle$ og energier $E_n^0$. Tallet $\\lambda$ skrur den på fra 0 til 1, og energien utvikles i potenser av $\\lambda$."
+    section: "Tidsuavhengig perturbasjonsteori"
+  - id: forste-orden-energi
+    tex: "E_n^{(1)} = \\langle n|\\hat V|n\\rangle = \\int |\\psi_n^0(x)|^2\\,V(x)\\,dx"
+    label: "Energiskiftet til første orden: forventningsverdien av perturbasjonen i den uperturberte tilstanden."
+    section: "Tidsuavhengig perturbasjonsteori"
+  - id: forste-orden-tilstand
+    tex: "|n^{(1)}\\rangle = \\sum_{m \\ne n} \\frac{\\langle m|\\hat V|n\\rangle}{E_n^0 - E_m^0}\\,|m\\rangle"
+    label: "Tilstanden til første orden. Krever $|\\langle m|\\hat V|n\\rangle| \\ll |E_n^0 - E_m^0|$ for alle $m \\ne n$."
+    section: "Tidsuavhengig perturbasjonsteori"
+  - id: andre-orden-energi
+    tex: "E_n^{(2)} = \\sum_{m \\ne n} \\frac{|\\langle m|\\hat V|n\\rangle|^2}{E_n^0 - E_m^0}"
+    label: "Energien til andre orden. Hvert ledd skyver nivå $n$ bort fra nivå $m$, og for grunntilstanden er summen aldri positiv."
+    section: "Tidsuavhengig perturbasjonsteori"
+  - id: degenerert-perturbasjon
+    tex: "\\det\\bigl(V_{sr} - E^{(1)}\\delta_{sr}\\bigr) = 0, \\allowbreak\\qquad V_{sr} = \\langle n, s|\\hat V|n, r\\rangle"
+    label: "Energiskiftene til første orden i et degenerert nivå med tilstandene $|n, r\\rangle$, $r = 1, \\dots, g$, er egenverdiene til matrisen $V_{sr}$. Egenvektorene er de gode tilstandene."
+    section: "Tidsuavhengig perturbasjonsteori"
+  - id: degenerert-to-tilstander
+    tex: "E^{(1)}_\\pm = \\frac{V_{11} + V_{22}}{2} \\pm \\frac12\\sqrt{(V_{11} - V_{22})^2 + 4|V_{12}|^2}"
+    label: "Energiskiftene til første orden i et dobbelt degenerert nivå."
+    section: "Tidsuavhengig perturbasjonsteori"
+  - id: helium-forste-orden
+    tex: "\\Bigl\\langle \\frac{e^2}{4\\pi\\varepsilon_0|\\vec r_1 - \\vec r_2|}\\Bigr\\rangle = \\frac58\\,\\frac{Ze^2}{4\\pi\\varepsilon_0a_0} = 34{,}0\\ \\text{eV}"
+    label: "Frastøtningen midlet over to elektroner i 1s med $Z = 2$. Til første orden er grunntilstanden i helium $-108{,}8 + 34{,}0 = -74{,}8$ eV, mot målt $-79{,}0$ eV."
+    section: "Tidsuavhengig perturbasjonsteori"
+  - id: oscillator-konstant-kraft
+    tex: "E_n = \\hbar\\omega\\bigl(n + \\tfrac12\\bigr) - \\frac{F^2}{2m\\omega^2}, \\allowbreak\\qquad x_0 = \\frac{F}{m\\omega^2}"
+    label: "Nivåene i en harmonisk oscillator med en konstant kraft $F$, eksakt. Bunnen av brønnen flyttes til $x_0$, og andre orden gir hele skiftet."
+    section: "Tidsuavhengig perturbasjonsteori"
 
 # ── Symboler ─────────────────────────────────────────────────────────────────
 # Én rad per betydning. Der en bokstav betyr to ting (m, n, α, θ, F, a), sier
 # notatet hvilken den andre er.
 symbols:
   # ── Postulatene, måling og impulsrommet ──
-  - { tex: "\\lambda", meaning: "Bølgelengden", unit: "m", section: "Postulatene, måling og impulsrommet", term: "de Broglie-bølgelengde", formula: de-broglie-relasjonene, note: "For en partikkel med impuls $p$ er $\\lambda = h/p$." }
+  - { tex: "\\lambda", meaning: "Bølgelengden", unit: "m", section: "Postulatene, måling og impulsrommet", term: "de Broglie-bølgelengde", formula: de-broglie-relasjonene, note: "For en partikkel med impuls $p$ er $\\lambda = h/p$. Ikke tallet $\\lambda$ som skrur på en perturbasjon." }
   - { tex: "\\Psi(x, t)", meaning: "Bølgefunksjonen som funksjon av posisjon og tid", section: "Postulatene, måling og impulsrommet", term: "Bølgefunksjon", formula: schrodingerlikningen, id: bolgefunksjonen, note: "$|\\Psi|^2$ er sannsynlighetstettheten. $\\Psi$ selv kan ikke måles." }
   - { tex: "\\psi(x),\\allowbreak\\ \\psi_n(x)", meaning: "Bølgefunksjonen når tida ikke er skrevet ut, og egenfunksjonen med indeks $n$", section: "Postulatene, måling og impulsrommet", formula: komponenter-tre-basiser, note: "$\\psi_n(x) = \\langle x|n\\rangle$. Bølgefunksjonen til en tilstand $|\\Psi\\rangle$ er $\\Psi(x) = \\langle x|\\Psi\\rangle$." }
   - { tex: "L", meaning: "Bredden på boksen", unit: "m", section: "Postulatene, måling og impulsrommet", formula: boks-energier, id: bredde, note: "Ikke banedreieimpulsen $\\vec L$." }
@@ -518,6 +550,14 @@ symbols:
   - { tex: "\\hat H_{12}", meaning: "Frastøtningen mellom de to elektronene i helium", unit: "J", section: "Addisjon av dreieimpulser", formula: helium-hamiltonoperator }
   - { tex: "\\psi_{nlm}", meaning: "En énpartikkeltilstand i et atom med kvantetallene $n$, $l$ og $m$, et orbital", section: "Addisjon av dreieimpulser", term: "Orbital" }
   - { tex: "S,\\allowbreak\\ L,\\allowbreak\\ J", meaning: "Kvantetallene for totalspinnet, den totale banedreieimpulsen og den totale dreieimpulsen til elektronene i et atom", section: "Addisjon av dreieimpulser", term: "Termsymbol", formula: termsymbol, id: atom-kvantetall, note: "I termsymbolet skrives $L$ med bokstaver, og bokstaven S står for $L = 0$, ikke for totalspinnet." }
+  # ── Tidsuavhengig perturbasjonsteori ──
+  - { tex: "\\hat H_0,\\allowbreak\\ \\hat V", meaning: "Hamiltonoperatoren til det uperturberte systemet og perturbasjonen", unit: "J", section: "Tidsuavhengig perturbasjonsteori", term: "Perturbasjon", formula: perturbasjon-rekke, id: uperturbert-og-perturbasjon }
+  - { tex: "\\lambda", meaning: "Tallet som skrur perturbasjonen på, fra 0 til 1", section: "Tidsuavhengig perturbasjonsteori", formula: perturbasjon-rekke, id: perturbasjon-lambda, note: "Dimensjonsløst. Ikke bølgelengden $\\lambda$." }
+  - { tex: "E_n^0", meaning: "Energien til den uperturberte tilstanden $|n\\rangle$", unit: "J", section: "Tidsuavhengig perturbasjonsteori", formula: perturbasjon-rekke, id: uperturbert-energi, note: "Eksamensoppgavene skriver $E_n^{(0)}$." }
+  - { tex: "E_n^{(1)},\\allowbreak\\ E_n^{(2)}", meaning: "Korreksjonene til energien av første og andre orden", unit: "J", section: "Tidsuavhengig perturbasjonsteori", formula: andre-orden-energi, id: energikorreksjoner }
+  - { tex: "|n^{(1)}\\rangle", meaning: "Korreksjonen til tilstanden av første orden", section: "Tidsuavhengig perturbasjonsteori", formula: forste-orden-tilstand, id: tilstandskorreksjon }
+  - { tex: "V_{mn}", meaning: "Matriseelementet $\\langle m|\\hat V|n\\rangle$ til perturbasjonen", unit: "J", section: "Tidsuavhengig perturbasjonsteori", term: "Matriseelement", formula: forste-orden-tilstand, id: matriseelement-v }
+  - { tex: "|n, r\\rangle", meaning: "Tilstandene i et degenerert nivå $n$, $r = 1, \\dots, g$", section: "Tidsuavhengig perturbasjonsteori", term: "Degenerasjon", formula: degenerert-perturbasjon, id: degenerert-niva, note: "$g$ er degenerasjonsgraden $g_n$." }
   # ── Konstanter ──
   - { tex: "h,\\ \\hbar", meaning: "Plancks konstant og $\\hbar = h/2\\pi$", unit: "J·s", section: "Konstanter", id: hbar }
   - { tex: "e", meaning: "Elementærladningen", unit: "C", section: "Konstanter", note: "Hydrogenpotensialet er $V(r) = -e^2/4\\pi\\varepsilon_0 r$." }
@@ -616,6 +656,9 @@ glossary:
     section: "Diracnotasjon og representasjoner"
   - term: "Posisjonsrepresentasjonen"
     definition: "Kvantemekanikken med egenvektorene $|x'\\rangle$ til $\\hat x$ som basis. Der er $\\Psi(x) = \\langle x|\\Psi\\rangle$ bølgefunksjonen og $(\\hbar/i)\\,\\partial/\\partial x$ impulsoperatoren."
+    section: "Diracnotasjon og representasjoner"
+  - term: "Matriseelement"
+    definition: "Tallet $\\langle m|\\hat A|n\\rangle$, elementet i rad $m$ og kolonne $n$ når operatoren $\\hat A$ skrives som en matrise i basisen $\\{|n\\rangle\\}$. For en perturbasjon $\\hat V$ sier det hvor sterkt $\\hat V$ kopler tilstandene $|n\\rangle$ og $|m\\rangle$."
     section: "Diracnotasjon og representasjoner"
 
   - term: "Algebraisk metode"
@@ -762,6 +805,15 @@ glossary:
   - term: "Termsymbol"
     definition: "${}^{2S+1}L_J$, tilstanden til et atom angitt med totalspinnet $S$, den totale banedreieimpulsen $L$, skrevet S, P, D og F for $L = 0, 1, 2, 3$, og den totale dreieimpulsen $J$."
     section: "Addisjon av dreieimpulser"
+  - term: "Perturbasjonsteori"
+    definition: "Metoden som gir energiene og tilstandene til $\\hat H = \\hat H_0 + \\hat V$ som en rekke av korreksjoner, når $\\hat H_0$ er løst og perturbasjonen $\\hat V$ er liten."
+    section: "Tidsuavhengig perturbasjonsteori"
+  - term: "Perturbasjon"
+    definition: "Et lite ledd $\\hat V$ som legges til Hamiltonoperatoren $\\hat H_0$ til et system som er løst. Tilstandene og energiene til $\\hat H_0$ kalles uperturberte."
+    section: "Tidsuavhengig perturbasjonsteori"
+  - term: "Gode tilstander"
+    definition: "I et degenerert nivå: de kombinasjonene av tilstandene i nivået som de eksakte tilstandene går mot når perturbasjonen skrus av. De er egenvektorene til matrisen for perturbasjonen i nivået."
+    section: "Tidsuavhengig perturbasjonsteori"
 features:
   progress: true
   search: true
