@@ -33,7 +33,9 @@ const SIGMA = 1 / 30; // spissens bredde, i enheter av L
 const NAX_SMALL = 4;
 const NAX_BIG = 24;
 
-export default function init({ ctx, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ ctx, controls, getSize, onResize, signal, mathLabels, tex }) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduced;
   let t = 0; // fs, felles klokke
@@ -167,7 +169,9 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
   // ── kontroller ──────────────────────────────────────────────────────────────
   const nb = (v, d = 2) => v.toFixed(d).replace(".", ",");
   const sLabel = document.createElement("label");
-  sLabel.append("|c₂|² ");
+  const sName = document.createElement("span");
+  sName.innerHTML = tex("|c_2|^2");
+  sLabel.append(sName, " ");
   const sOut = document.createElement("output");
   sOut.textContent = nb(w2);
   const sInput = document.createElement("input");
@@ -241,25 +245,6 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
   // ── tegning ─────────────────────────────────────────────────────────────────
   const cssVar = (name, fallback) =>
     getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
-  const subFont = (i, size, family) => `${i % 2 ? Math.round(size * 0.75) : size}px ${family}`;
-  function subWidth(text, size, family) {
-    let width = 0;
-    text.split(/_(\S+)/).forEach((p, i) => {
-      ctx.font = subFont(i, size, family);
-      width += ctx.measureText(p).width;
-    });
-    ctx.font = subFont(0, size, family);
-    return width;
-  }
-  function subText(text, x, y, size, family) {
-    let cx = x;
-    text.split(/_(\S+)/).forEach((p, i) => {
-      ctx.font = subFont(i, size, family);
-      ctx.fillText(p, cx, i % 2 ? y + 0.3 * size : y);
-      cx += ctx.measureText(p).width;
-    });
-    ctx.font = subFont(0, size, family);
-  }
 
   const RHO_MAX = 3.3; // |Ψ|²·L som når taket i hver boks; spissene kuttes der
 
@@ -267,6 +252,8 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     const { w, h } = getSize();
     if (w < 80 || h < 80) return;
     ctx.clearRect(0, 0, w, h);
+    mathLabels.clear();
+    const math = (x, y, s, color, anchor = "middle", size = 13) => mathLabels.add(x, y, s, { color, anchor, size, halo: true });
     const accent = cssVar("--accent", "#9b2d6f");
     const orange = cssVar("--orange", "#c2410c");
     const muted = cssVar("--muted", "#6b7280");
@@ -327,12 +314,7 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
 
       // siste måleverdi
       if (cp.mark?.kind === "E") {
-        const lab = `E_${cp.mark.n}`;
-        const size = narrow ? 12 : 13;
-        const lw = subWidth(lab, size, mono);
-        ctx.fillStyle = flash > 0 ? accent : fg;
-        ctx.textAlign = "left";
-        subText(lab, x0 + bw - lw - 5, yT + 8, size, mono);
+        math(x0 + bw - 5, yT + 8, `E_{${cp.mark.n}}`, flash > 0 ? accent : fg, "end", narrow ? 13 : 14);
       } else if (cp.mark?.kind === "x") {
         ctx.fillStyle = fg;
         ctx.beginPath();
@@ -373,7 +355,7 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
       ctx.fillText(String(n), x, hyB + 21);
     }
     ctx.textAlign = "left";
-    ctx.fillText("n", pad, hyB + 21);
+    math(pad, hyB + 21, "n", muted, "start");
 
     if (round) {
       const counts = new Array(NAX_BIG + 2).fill(0);
@@ -425,9 +407,7 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     ctx.lineTo(xe + 6, hyB + 11);
     ctx.closePath();
     ctx.fill();
-    ctx.font = `12px ${mono}`;
-    ctx.textAlign = "left";
-    ctx.fillText("⟨E⟩", xe + 8, hyB + 8);
+    math(xe + 8, hyB + 8, "\\langle E\\rangle", orange, "start");
   }
 
   onResize(draw);

@@ -33,7 +33,9 @@ const PRESETS = {
   rundt: { label: "Rundt", a: [Math.SQRT1_2, 0], b: [0, Math.SQRT1_2] },
 };
 
-export default function init({ ctx, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ ctx, controls, getSize, onResize, signal, mathLabels, tex }) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduced;
   let preset = "skra";
@@ -92,13 +94,13 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "sim-btn";
-    b.textContent = text;
+    b.innerHTML = text;
     b.addEventListener("click", onClick, { signal });
     return b;
   }
   const presetBtns = {};
   for (const key of Object.keys(PRESETS)) {
-    presetBtns[key] = makeBtn(PRESETS[key].label, () => {
+    presetBtns[key] = makeBtn(PRESETS[key].label.replace(/ x$/, ` ${tex("x")}`), () => {
       preset = key;
       prepare();
     });
@@ -217,6 +219,10 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     const { w, h } = getSize();
     if (w < 80 || h < 80) return;
     ctx.clearRect(0, 0, w, h);
+    mathLabels.clear();
+    const math = (x, y, s, color, anchor = "middle", size = 13) => mathLabels.add(x, y, s, { color, anchor, size, halo: true });
+    // Gjennomsiktig farge for de svake nivåene og tilstandene, som linjene under dem.
+    const faded = (color, a) => (a >= 1 ? color : `color-mix(in srgb, ${color} ${Math.round(a * 100)}%, transparent)`);
     const accent = cssVar("--accent", "#9b2d6f");
     const muted = cssVar("--muted", "#6b7280");
     const border = cssVar("--border", "#d0d5dc");
@@ -258,13 +264,8 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(img, sx0, sy0, S, S);
 
-    ctx.font = `12px ${mono}`;
-    ctx.fillStyle = muted;
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "right";
-    ctx.fillText("x", sx0 + S - 2, cy + 11);
-    ctx.textAlign = "left";
-    ctx.fillText("y", cx + 6, sy0 + 8);
+    math(sx0 + S - 2, cy + 11, "x", muted, "end");
+    math(cx + 6, sy0 + 8, "y", muted, "start");
 
     // ── nivåene ──
     const lx0 = stacked ? pad : sx0 + S + 2 * pad;
@@ -280,9 +281,9 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
       "01": Math.hypot(...c.b) > 0,
     };
     const levels = [
-      { e: 1, lab: "ħω", st: [[0, 0]] },
-      { e: 2, lab: "2ħω", st: [[1, 0], [0, 1]] },
-      { e: 3, lab: "3ħω", st: [[2, 0], [1, 1], [0, 2]] },
+      { e: 1, lab: "\\hbar\\omega", st: [[0, 0]] },
+      { e: 2, lab: "2\\hbar\\omega", st: [[1, 0], [0, 1]] },
+      { e: 3, lab: "3\\hbar\\omega", st: [[2, 0], [1, 1], [0, 2]] },
     ];
     for (const L of levels) {
       const y = ly(L.e);
@@ -294,11 +295,12 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
       ctx.moveTo(lx0, y);
       ctx.lineTo(lx1, y);
       ctx.stroke();
-      ctx.fillStyle = hit ? accent : muted;
-      ctx.textAlign = "left";
-      ctx.font = `12px ${mono}`;
-      ctx.fillText(L.lab, lx0, y + 11);
+      const levelAlpha = L.e === 3 ? 0.5 : 1;
+      math(lx0, y + 11, L.lab, faded(hit ? accent : muted, levelAlpha), "start");
       if (hit) {
+        ctx.font = `12px ${mono}`;
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = accent;
         ctx.textAlign = "right";
         ctx.fillText("målt", lx1, y + 11);
       }
@@ -312,17 +314,11 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
         ctx.lineWidth = 1;
         ctx.strokeRect(tx, y - tw - 3, tw, tw);
         ctx.drawImage(thumb(nx, ny, rgb), tx, y - tw - 3, tw, tw);
-        ctx.fillStyle = muted;
-        ctx.textAlign = "center";
-        ctx.font = `11px ${mono}`;
-        ctx.fillText(`ψ${"₀₁₂"[nx]}${"₀₁₂"[ny]}`, tx + tw / 2, y + 11);
+        math(tx + tw / 2, y + 11, `\\psi_{${nx}${ny}}`, faded(muted, on ? 1 : 0.28), "middle", 12);
       });
       ctx.globalAlpha = 1;
     }
-    ctx.textAlign = "left";
-    ctx.fillStyle = muted;
-    ctx.font = `12px ${mono}`;
-    ctx.fillText("E", lx0, yTop - 10);
+    math(lx0, yTop - 10, "E", muted, "start");
   }
 
   syncPresets();

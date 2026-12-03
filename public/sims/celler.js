@@ -21,7 +21,9 @@ const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke
 const P = (x) => x.toFixed(1);
 const NS = [1, 2, 4, 8, 16, 32, 64];
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   let idx = 2; // N = 4
 
   // ── kontroll ────────────────────────────────────────────────────────────────
@@ -59,6 +61,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
     const N = NS[idx];
     const dx = 1 / N;
     const c = comps(N);
@@ -116,14 +119,17 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     }
     s += `<path d="${d}" style="fill:none;stroke:var(--accent);stroke-width:3"/>`;
 
-    // Merker.
-    const ck = `c<tspan dy="4" font-size="0.78em">k</tspan><tspan dy="-4">`;
-    s += text(xPx(0) + 8, 10, `${ck} = ⟨k|Ψ⟩</tspan>`, "var(--green)", "start", "font-weight:700");
-    s += text(xPx(1) - 8, 10, `Σ ${ck}²</tspan> = ${nb(Math.floor(sum2 * 1000) / 1000, 3)}`, "var(--muted)", "end");
-    s += text(xPx(0) + 8, topH + gap + 6, `${ck}/√Δx</tspan>`, "var(--green)", "start", "font-weight:700");
-    s += text(xPx(0) + 92, topH + gap + 6, "Ψ(x)", "var(--accent)", "start", "font-weight:700");
-    s += text(xPx(0), h - 4, "0", "var(--muted)");
-    s += text(xPx(1), h - 4, "L", "var(--muted)");
+    // Merker, satt med KaTeX.
+    const math = (x, y, t, color, anchor = "middle") => mathLabels.add(x, y, t, { color, anchor, size: 14, halo: true });
+    const sumTex = `\\textstyle\\sum_k c_k^2 = ${nb(Math.floor(sum2 * 1000) / 1000, 3).replace(",", "{,}")}`;
+    math(xPx(0) + 8, 12, "c_k = \\langle k|\\Psi\\rangle", "var(--green)", "start");
+    math(xPx(1) - 8, 12, sumTex, "var(--muted)", "end");
+    const lowY = topH + gap + 6;
+    const ckTex = "c_k/\\sqrt{\\Delta x}";
+    math(xPx(0) + 8, lowY, ckTex, "var(--green)", "start");
+    math(xPx(0) + 8 + mathLabels.width(ckTex, 14) + 18, lowY, "\\Psi(x)", "var(--accent)", "start");
+    math(xPx(0), h - 4, "0", "var(--muted)");
+    math(xPx(1), h - 4, "L", "var(--muted)");
 
     const aria = `Boksen delt i ${N} celler. Hver komponent er omtrent ψ ganger kvadratroten av cellebredden; summen av kvadratene er ${nb(sum2)}.`;
     stage.innerHTML =

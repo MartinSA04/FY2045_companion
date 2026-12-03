@@ -23,9 +23,9 @@ const XI = 4.8; // ξ ∈ [−XI, XI]
 const EBOT = -0.35;
 const ETOP = 7.35;
 const AMP = 0.78; // ħω per enhet bølgefunksjon
-const SUB = "₀₁₂₃₄₅₆₇₈₉";
-const sub = (n) => String(n).split("").map((d) => SUB[Number(d)]).join("");
-const ROOT = { 1: "", 2: "√2", 3: "√3", 4: "2", 5: "√5", 6: "√6" };
+const ROOT = { 1: "", 2: "\\sqrt2\\,", 3: "\\sqrt3\\,", 4: "2", 5: "\\sqrt5\\,", 6: "\\sqrt6\\," };
+
+export const usesMath = true;
 
 /** ψ_0 … ψ_{nmax+1} i punktet ξ. */
 function psiAll(xi, nmax) {
@@ -41,7 +41,7 @@ function dpsi(n, xi) {
   return (n > 0 ? Math.sqrt(n / 2) * p[n - 1] : 0) - Math.sqrt((n + 1) / 2) * p[n + 1];
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   // last: { op: "up" | "down", from, to } eller null
   const state = { n: 0, last: null };
 
@@ -49,19 +49,19 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "sim-btn";
-    b.textContent = text;
+    b.innerHTML = text;
     if (label) b.setAttribute("aria-label", label);
     b.addEventListener("click", onClick, { signal });
     return b;
   }
-  const upBtn = makeBtn("Bruk a†", () => {
+  const upBtn = makeBtn(`Bruk ${tex("a^\\dagger")}`, () => {
     if (state.n >= NMAX) return;
     state.last = { op: "up", from: state.n, to: state.n + 1 };
     state.n += 1;
     sync();
     render();
   }, "Bruk heveoperatoren a dagger");
-  const downBtn = makeBtn("Bruk a", () => {
+  const downBtn = makeBtn(`Bruk ${tex("a")}`, () => {
     if (state.n === 0) state.last = { op: "down", from: 0, to: null };
     else {
       state.last = { op: "down", from: state.n, to: state.n - 1 };
@@ -90,6 +90,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const xPx = (xi) => left + ((xi + XI) / (2 * XI)) * (right - left);
     const yPx = (E) => bot - ((E - EBOT) / (ETOP - EBOT)) * (bot - top);
     let s = "";
+    mathLabels.clear();
+    const math = (x, y, t, color, anchor = "middle") => mathLabels.add(x, y, t, { color, anchor, size: 14, halo: true });
     const text = (x, y, t, color, anchor = "middle", extra = "") =>
       `<text x="${P(x)}" y="${P(y)}" text-anchor="${anchor}" dominant-baseline="middle" style="font-family:var(--font-mono);font-size:var(--text-sm);fill:${color};${HALO};${extra}">${t}</text>`;
     const line = (x1, y1, x2, y2, style) =>
@@ -124,7 +126,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       s += line(xPx(-xw), yPx(E), xPx(xw), yPx(E), `stroke:${strong ? "var(--muted)" : "var(--border-strong)"};stroke-width:${strong ? 1.4 : 1}`);
       s += text(left - 8, yPx(E), String(n), n === state.n ? "var(--accent)" : "var(--muted)", "end", n === state.n ? "font-weight:700" : "");
     }
-    s += text(left - 8, top - 14, "n", "var(--muted)", "end", "font-style:italic");
+    math(left - 8, top - 14, "n", "var(--muted)", "end");
 
     const L = state.last;
     if (L) {
@@ -141,25 +143,24 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       if (L.to !== null) s += curve((xi) => psi(L.to, xi), base, "stroke:var(--accent);stroke-width:3");
       else s += line(xPx(-XI), yPx(base), xPx(XI), yPx(base), "stroke:var(--accent);stroke-width:3");
       // Forklaringen øverst: hvilke ledd.
-      const mS = sub(m);
-      const t1 = `ξψ${mS}`;
-      const t2 = `${sign < 0 ? "−" : "+"}dψ${mS}/dξ`;
+      const t1 = `\\xi\\psi_${m}`;
+      const t2 = `${sign < 0 ? "-" : "+"}d\\psi_${m}/d\\xi`;
       const lx = left + 4;
       const ly = 12;
       s += line(lx, ly, lx + 22, ly, "stroke:var(--green);stroke-width:2;stroke-dasharray:6 4");
-      s += text(lx + 28, ly, t1, "var(--green)", "start", "font-weight:600");
-      const lx2 = lx + 28 + t1.length * 8.4 + 18;
+      math(lx + 28, ly, t1, "var(--green)", "start");
+      const lx2 = lx + 28 + mathLabels.width(t1, 14) + 18;
       s += line(lx2, ly, lx2 + 22, ly, "stroke:var(--violet);stroke-width:2;stroke-dasharray:2 4;stroke-linecap:round");
-      s += text(lx2 + 28, ly, t2, "var(--violet)", "start", "font-weight:600");
+      math(lx2 + 28, ly, t2, "var(--violet)", "start");
       // Resultatet ved summen.
       let res;
-      if (L.op === "up") res = `a†|${L.from}⟩ = ${ROOT[L.to]}|${L.to}⟩`;
-      else if (L.to === null) res = "a|0⟩ = 0";
-      else res = `a|${L.from}⟩ = ${ROOT[L.from]}|${L.to}⟩`;
-      s += text(lx, 36, res, "var(--accent)", "start", "font-weight:700");
+      if (L.op === "up") res = `a^\\dagger|${L.from}\\rangle = ${ROOT[L.to]}|${L.to}\\rangle`;
+      else if (L.to === null) res = "a|0\\rangle = 0";
+      else res = `a|${L.from}\\rangle = ${ROOT[L.from]}|${L.to}\\rangle`;
+      math(lx, 38, res, "var(--accent)", "start");
     } else {
       s += curve((xi) => psi(state.n, xi), state.n + 0.5, "stroke:var(--accent);stroke-width:3");
-      s += text(left + 4, 36, `ψ${sub(state.n)}`, "var(--accent)", "start", "font-weight:700");
+      math(left + 4, 38, `\\psi_${state.n}`, "var(--accent)", "start");
     }
 
     let aria;

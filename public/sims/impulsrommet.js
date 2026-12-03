@@ -27,7 +27,9 @@ const SPEED = 1.2;
 const RHO_X = 0.85; // |Ψ|² som når toppen av øverste felt
 const RHO_P = 2.1; // |Φ|² som når toppen av nederste felt
 
-export default function init({ ctx, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ ctx, controls, getSize, onResize, signal, mathLabels, tex }) {
   let playing = false;
   let sigma = 1.5;
   let p0 = 2;
@@ -74,9 +76,11 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
 
   // ── kontroller ──────────────────────────────────────────────────────────────
   const nb = (v, d = 1) => v.toFixed(d).replace(".", ",");
-  function slider(text, min, max, step, value, aria, onInput) {
+  function slider(html, min, max, step, value, aria, onInput) {
     const label = document.createElement("label");
-    label.append(text + " ");
+    const name = document.createElement("span");
+    name.innerHTML = html;
+    label.append(name, " ");
     const out = document.createElement("output");
     out.textContent = nb(value);
     const input = document.createElement("input");
@@ -108,8 +112,8 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     b.addEventListener("click", onClick, { signal });
     return b;
   }
-  const wLabel = slider("Bredde Δx", 0.5, 2.5, 0.1, sigma, "Bredden Δx til pakken ved start", (v) => (sigma = v));
-  const pLabel = slider("⟨p⟩", 0, 3, 0.1, p0, "Den midlere impulsen ⟨p⟩", (v) => (p0 = v));
+  const wLabel = slider(`Bredde ${tex("\\Delta x")}`, 0.5, 2.5, 0.1, sigma, "Bredden Δx til pakken ved start", (v) => (sigma = v));
+  const pLabel = slider(tex("\\langle p\\rangle"), 0, 3, 0.1, p0, "Den midlere impulsen ⟨p⟩", (v) => (p0 = v));
   const playBtn = makeBtn("Spill av", () => {
     if (!playing && t >= tStop()) t = 0;
     playing = !playing;
@@ -182,6 +186,8 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     const { w, h } = getSize();
     if (w < 80 || h < 80) return;
     ctx.clearRect(0, 0, w, h);
+    mathLabels.clear();
+    const math = (x, y, s, color, anchor = "middle", size = 13) => mathLabels.add(x, y, s, { color, anchor, size, halo: true });
     const accent = cssVar("--accent", "#9b2d6f");
     const orange = cssVar("--orange", "#c2410c");
     const muted = cssVar("--muted", "#6b7280");
@@ -229,16 +235,11 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     ctx.stroke();
     const mx = pxX(X0 + p0 * t); // ⟨x⟩ = x₀ + ⟨p⟩t/m, eksakt
     triangle(mx, xB + 40, orange);
-    ctx.textAlign = "center";
-    ctx.fillStyle = orange;
-    ctx.fillText("⟨x⟩", mx, xB + 52);
-    ctx.textAlign = "left";
-    ctx.fillStyle = accent;
-    ctx.fillText("|Ψ(x,t)|²", pad, 10);
-    ctx.fillStyle = muted;
-    ctx.fillText("Re Ψ", pad + 86, 10);
-    ctx.textAlign = "right";
-    ctx.fillText("x", w - pad, xB + 12);
+    math(mx, xB + 52, "\\langle x\\rangle", orange);
+    const rho = "|\\Psi(x,t)|^2";
+    math(pad, 11, rho, accent, "start");
+    math(pad + mathLabels.width(rho, 13) + 16, 11, "\\operatorname{Re}\\Psi", muted, "start");
+    math(w - pad, xB + 12, "x", muted, "end");
 
     // skillelinje
     ctx.strokeStyle = cssVar("--border", "#d0d5dc");
@@ -269,18 +270,11 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     ctx.lineTo(pxP(0), pB + 5);
     ctx.stroke();
     const mp = pxP(p0);
-    ctx.fillStyle = muted;
-    ctx.textAlign = "center";
-    if (Math.abs(mp - pxP(0)) > 22) ctx.fillText("0", pxP(0), pB + 14);
+    if (Math.abs(mp - pxP(0)) > 22) math(pxP(0), pB + 14, "0", muted);
     triangle(mp, pB, orange);
-    ctx.fillStyle = orange;
-    ctx.fillText("⟨p⟩", mp, pB + 14);
-    ctx.textAlign = "left";
-    ctx.fillStyle = accent;
-    ctx.fillText("|Φ(p,t)|²", pad, split + 12);
-    ctx.fillStyle = muted;
-    ctx.textAlign = "right";
-    ctx.fillText("p", w - pad, pB + 14);
+    math(mp, pB + 14, "\\langle p\\rangle", orange);
+    math(pad, split + 13, "|\\Phi(p,t)|^2", accent, "start");
+    math(w - pad, pB + 14, "p", muted, "end");
   }
 
   onResize(draw);

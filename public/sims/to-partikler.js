@@ -67,6 +67,17 @@ function formula(kind, n1, n2) {
   return `ψ = [ψ${SUB[a]}(x₁)ψ${SUB[b]}(x₂) ${s} ψ${SUB[b]}(x₁)ψ${SUB[a]}(x₂)]/√2`;
 }
 
+/** Formelen for ψ i TeX, til etiketten over kvadratet. */
+function formulaTex(kind, n1, n2) {
+  const p = (n, x) => `\\psi_{${n}}(x_${x})`;
+  if (kind === "skjelnbare") return `\\psi = ${p(n1, 1)}\\,${p(n2, 2)}`;
+  const a = Math.min(n1, n2);
+  const b = Math.max(n1, n2);
+  if (a === b) return kind === "bosoner" ? `\\psi = ${p(a, 1)}\\,${p(a, 2)}` : "\\psi = 0";
+  const sg = kind === "bosoner" ? "+" : "-";
+  return `\\psi = \\bigl[${p(a, 1)}${p(b, 2)} ${sg} ${p(b, 1)}${p(a, 2)}\\bigr]/\\sqrt2`;
+}
+
 /** Den største |ψ|² for de tre typene med de samme nivåene, så fargestyrken kan sammenlignes. */
 function peak(n1, n2) {
   let m = 0;
@@ -83,7 +94,9 @@ function peak(n1, n2) {
   return m || 1;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { kind: "skjelnbare", n1: 1, n2: 2 };
   let geo = null; // nivåenes y-koordinater og prikkenes plass, fra siste tegning
   let drag = null; // "1" eller "2" mens en prikk dras
@@ -162,6 +175,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h: hProp } = getSize();
     if (w < 60) return;
+    mathLabels.clear();
+    const math = (x, y, t, color = "var(--fg)", anchor = "middle", size = 14) => mathLabels.add(x, y, t, { color, anchor, size, halo: true });
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     const wide = w >= WIDE_MIN;
     let h;
     let box; // { x0, x1, yTop, yFloor }
@@ -199,8 +215,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     svg += text(x0 - 30, 36, "dra partiklene mellom nivåene", TXT("var(--muted)", "var(--text-xs)"), "start");
     // Veggene og gulvet.
     svg += `<path d="M${P(x0)} ${P(yTop - 8)}V${P(yFloor)}H${P(x1)}V${P(yTop - 8)}" style="fill:none;stroke:var(--fg);stroke-width:2.2"/>`;
-    svg += text(x0, yFloor + 16, "0", TXT("var(--muted)", "var(--text-xs)"));
-    svg += text(x1, yFloor + 16, "L", TXT("var(--muted)", "var(--text-xs)"));
+    math(x0, yFloor + 16, "0", "var(--muted)", "middle", 12);
+    math(x1, yFloor + 16, "L", "var(--muted)", "middle", 12);
     // Nivåene med ψ_n.
     const amp = Math.min(13, H * 0.045);
     for (let n = 1; n <= NLEV; n++) {
@@ -212,12 +228,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         d += `${i ? "L" : "M"}${P(x0 + u * (x1 - x0))} ${P(y - amp * Math.sin(n * Math.PI * u))}`;
       }
       svg += `<path d="${d}" style="fill:none;stroke:var(--muted);stroke-width:1;opacity:0.55"/>`;
-      svg += text(x1 + 8, y, `n = ${n}`, TXT("var(--muted)", "var(--text-xs)"), "start");
+      math(x1 + 8, y, `n = ${n}`, "var(--muted)", "start", 12);
     }
     // Energien.
     const E = n1 * n1 + n2 * n2;
     const noState = !f;
-    svg += text(x1 + 6, 16, noState ? "ingen tilstand" : `E = ${E}K`, TXT(noState ? "var(--red)" : "var(--fg)") + ";font-weight:700", "end");
+    if (noState) svg += text(x1 + 6, 16, "ingen tilstand", TXT("var(--red)") + ";font-weight:700", "end");
+    else math(x1 + 6, 16, `E = ${E}K`, "var(--fg)", "end", 15);
     // Prikkene.
     const dotR = 10;
     const dots = [];
@@ -250,37 +267,34 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
 
     // ── kvadratet ──
     const { x0: qx, y0: qy, s } = sq;
-    svg += text(qx - (wide ? 40 : 40), qy - 42, "Bølgefunksjonen ψ(x₁, x₂)", TXT("var(--muted)"), "start");
-    svg += text(qx + s / 2, qy - 18, formula(kind, n1, n2), TXT("var(--fg)", "var(--text-xs)") + ";font-weight:700");
+    // Ordet i SVG (IBM Plex Mono går 0,6 em per tegn), funksjonen i KaTeX rett etter.
+    svg += text(qx - 40, qy - 42, "Bølgefunksjonen", TXT("var(--muted)"), "start");
+    math(qx - 40 + 15 * 0.6 * 0.84 * rem + 6, qy - 42, "\\psi(x_1, x_2)", "var(--muted)", "start");
+    math(qx + s / 2, qy - 18, formulaTex(kind, n1, n2), "var(--fg)", "middle", 13);
     if (f) {
       svg += `<image href="${mapImage(f, peak(n1, n2))}" x="${P(qx)}" y="${P(qy)}" width="${P(s)}" height="${P(s)}" preserveAspectRatio="none"/>`;
     } else {
-      svg += text(qx + s / 2, qy + s / 2 - 12, "ψ = 0 overalt:", TXT("var(--red)") + ";font-weight:700");
+      math(qx + s / 2, qy + s / 2 - 12, "\\psi = 0\\text{ overalt:}", "var(--red)", "middle", 15);
       svg += text(qx + s / 2, qy + s / 2 + 12, "tilstanden finnes ikke", TXT("var(--red)") + ";font-weight:700");
     }
     svg += `<rect x="${P(qx)}" y="${P(qy)}" width="${P(s)}" height="${P(s)}" style="fill:none;stroke:var(--fg);stroke-width:1.4"/>`;
     // Diagonalen.
     svg += line(qx, qy + s, qx + s, qy, "stroke:var(--fg);stroke-width:1.3;stroke-dasharray:5 5;opacity:0.75");
-    {
-      // Etiketten langs diagonalen, litt over den og et stykke fra hjørnet.
-      const u = 0.8;
-      const lx = qx + u * s - 9;
-      const ly0 = qy + (1 - u) * s - 9;
-      svg += `<text x="${P(lx)}" y="${P(ly0)}" text-anchor="middle" transform="rotate(-45 ${P(lx)} ${P(ly0)})" style="font-family:var(--font-mono);font-size:var(--text-xs);fill:var(--fg)">x₁ = x₂</text>`;
-    }
+    // Etiketten står vannrett like over diagonalen, et stykke fra hjørnet (KaTeX kan ikke dreies).
+    math(qx + 0.85 * s - 8, qy + 0.15 * s - 2, "x_1 = x_2", "var(--fg)", "end", 12);
     // Aksene.
-    svg += text(qx, qy + s + 14, "0", TXT("var(--muted)", "var(--text-xs)"));
-    svg += text(qx + s, qy + s + 14, "L", TXT("var(--muted)", "var(--text-xs)"));
-    svg += text(qx + s / 2, qy + s + 16, "x₁", TXT("var(--fg)") + ";font-style:italic");
-    svg += text(qx - 12, qy + s, "0", TXT("var(--muted)", "var(--text-xs)"));
-    svg += text(qx - 12, qy, "L", TXT("var(--muted)", "var(--text-xs)"));
-    svg += text(qx - 16, qy + s / 2, "x₂", TXT("var(--fg)") + ";font-style:italic");
+    math(qx, qy + s + 14, "0", "var(--muted)", "middle", 12);
+    math(qx + s, qy + s + 14, "L", "var(--muted)", "middle", 12);
+    math(qx + s / 2, qy + s + 16, "x_1");
+    math(qx - 12, qy + s, "0", "var(--muted)", "middle", 12);
+    math(qx - 12, qy, "L", "var(--muted)", "middle", 12);
+    math(qx - 18, qy + s / 2, "x_2");
     // Fortegnet.
     const ly = qy + s + 38;
     svg += `<rect x="${P(qx)}" y="${P(ly - 6)}" width="12" height="12" style="fill:${POS};opacity:0.85"/>`;
-    svg += text(qx + 18, ly, "ψ > 0", TXT("var(--fg)", "var(--text-xs)"), "start");
+    math(qx + 18, ly, "\\psi > 0", "var(--fg)", "start", 12);
     svg += `<rect x="${P(qx + 82)}" y="${P(ly - 6)}" width="12" height="12" style="fill:${NEG};opacity:0.85"/>`;
-    svg += text(qx + 100, ly, "ψ < 0", TXT("var(--fg)", "var(--text-xs)"), "start");
+    math(qx + 100, ly, "\\psi < 0", "var(--fg)", "start", 12);
 
     const focused = stage.querySelector("[data-dot]:focus")?.getAttribute("data-dot");
     const kindName = KINDS.find((k) => k.key === kind).label.toLowerCase();

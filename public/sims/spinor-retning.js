@@ -30,7 +30,9 @@ function proj([x, y, z]) {
 }
 const wrap = (a) => ((a % 360) + 360) % 360;
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { theta: 90, phi: 0, gamma: 0, field: false };
 
   function slider(name, min, max, step, value, aria, onInput) {
@@ -43,16 +45,18 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     input.step = String(step);
     input.value = String(value);
     input.setAttribute("aria-label", aria);
-    label.append(`${name} `, out, input);
+    const nameEl = document.createElement("span");
+    nameEl.innerHTML = tex(name);
+    label.append(nameEl, " ", out, input);
     input.addEventListener("input", () => onInput(Number(input.value)), { signal });
     return { label, out, input };
   }
-  const th = slider("θ", 0, 180, 5, state.theta, "Vinkelen theta mellom spinnretningen og z-aksen", (v) => {
+  const th = slider("\\theta", 0, 180, 5, state.theta, "Vinkelen theta mellom spinnretningen og z-aksen", (v) => {
     state.theta = v;
     sync();
     render();
   });
-  const ph = slider("φ", 0, 355, 5, state.phi, "Den relative fasen phi mellom a pluss og a minus", (v) => {
+  const ph = slider("\\varphi", 0, 355, 5, state.phi, "Den relative fasen phi mellom a pluss og a minus", (v) => {
     state.phi = v;
     sync();
     render();
@@ -82,6 +86,22 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    const math = (x, y, t, color, anchor = "middle", size = 15) => mathLabels.add(x, y, t, { color, anchor, size, halo: true });
+    // En overskrift med ord i SVG og symboler i KaTeX etter hverandre. IBM Plex Mono går 0,6 em per tegn.
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const seq = (x, y, parts, color) => {
+      let xx = x;
+      for (const p of parts) {
+        if (p.m) {
+          math(xx, y, p.m, color, "start", 14);
+          xx += mathLabels.width(p.m, 14);
+        } else {
+          s += text(xx, y, p.t.replace(/ /g, "\u00a0"), color, "start");
+          xx += p.t.length * 0.6 * 0.84 * rem;
+        }
+      }
+    };
     const side = w >= 470;
     const t = state.theta * D2R;
     const f = wrap(state.phi) * D2R;
@@ -119,13 +139,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       dial = { cx: lw / 2 + 4, cy: h / 2 + 10, R: Math.min(lw / 2 - 30, h / 2 - 40) };
       const rx0 = lw + 10;
       ball = { cx: rx0 + (w - rx0) / 2, cy: h / 2 + 12, R: Math.min((w - rx0) / 2 - 40, h / 2 - 46) };
-      s += text(8, 12, "a₊ og a₋ i det komplekse planet", "var(--muted)", "start");
+      seq(8, 12, [{ m: "a_+" }, { t: " og " }, { m: "a_-" }, { t: " i det komplekse planet" }], "var(--muted)");
       s += text(rx0 + 4, 12, "Spinnretningen", "var(--muted)", "start");
     } else {
       const top = Math.round(h * 0.4);
       dial = { cx: w / 2, cy: top / 2 + 8, R: Math.min(top / 2 - 22, w / 2 - 40) };
       ball = { cx: w / 2, cy: top + (h - top) / 2 + 8, R: Math.min((h - top) / 2 - 30, w / 2 - 50) };
-      s += text(8, 12, "a₊ og a₋ i det komplekse planet", "var(--muted)", "start");
+      seq(8, 12, [{ m: "a_+" }, { t: " og " }, { m: "a_-" }, { t: " i det komplekse planet" }], "var(--muted)");
       s += text(8, top + 6, "Spinnretningen", "var(--muted)", "start");
     }
 
@@ -147,7 +167,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         const big = f > Math.PI ? 1 : 0;
         s += `<path d="M${P(cx + r * Math.cos(a0))} ${P(cy - r * Math.sin(a0))}A${P(r)} ${P(r)} 0 ${big} 0 ${P(cx + r * Math.cos(a1))} ${P(cy - r * Math.sin(a1))}" style="fill:none;stroke:${PHI};stroke-width:2"/>`;
         const am2 = g + f / 2;
-        s += text(cx + (r + 11) * Math.cos(am2), cy - (r + 11) * Math.sin(am2), "φ", PHI, "middle", "font-weight:700;font-style:italic");
+        math(cx + (r + 11) * Math.cos(am2), cy - (r + 11) * Math.sin(am2), "\\varphi", PHI);
       }
       s += arrow(cx, cy, tipP[0], tipP[1], "var(--accent)", 5);
       s += arrow(cx, cy, tipM[0], tipM[1], "var(--cyan)", 2.6);
@@ -157,11 +177,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         const r = R * len - 6;
         const x = cx + r * Math.cos(ang) + side * 13 * Math.cos(ang + Math.PI / 2);
         const y = cy - r * Math.sin(ang) - side * 13 * Math.sin(ang + Math.PI / 2);
-        s += text(x, y, txt, color, "middle", "font-weight:700");
+        math(x, y, txt, color);
       };
       const side = wrap(state.phi) > 180 ? -1 : 1;
-      labAt(lenP, g, -side, "a₊", "var(--accent)");
-      labAt(lenM, g + f, side, "a₋", "var(--cyan)");
+      labAt(lenP, g, -side, "a_+", "var(--accent)");
+      labAt(lenM, g + f, side, "a_-", "var(--cyan)");
     }
 
     // ---- Kula ----
@@ -195,7 +215,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         s += line(x1, y1, x2, y2, "stroke:var(--muted);stroke-width:1.2");
         s += arrowHead(x1, y1, x2, y2, "var(--muted)", 7);
         const [x3, y3] = S(p.map((v) => v * 1.38));
-        s += text(x3, y3, lab, "var(--muted)", "middle", "font-style:italic");
+        math(x3, y3, lab, "var(--muted)");
       };
       axis([1, 0, 0], "x");
       axis([0, 1, 0], "y");
@@ -206,7 +226,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         const [x2, y2] = S([0, 0, 1.36]);
         s += line(x0, y0, x2, y2, "stroke:var(--fg);stroke-width:2");
         s += arrowHead(x0, y0, x2, y2, "var(--fg)", 9);
-        s += text(x2 + 10, y2 + 4, "B₀", "var(--fg)", "start", "font-weight:700");
+        math(x2 + 10, y2 + 4, "B_0", "var(--fg)", "start");
         // Breddesirkelen pilspissen går på.
         let lat = "";
         for (let i = 0; i <= 72; i++) {
@@ -235,7 +255,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
           }
           s += `<path d="${arc}" style="fill:none;stroke:${PHI};stroke-width:2"/>`;
           const [lx, ly] = S([(r + 0.16) * Math.cos(f / 2), (r + 0.16) * Math.sin(f / 2), 0]);
-          s += text(lx, ly, "φ", PHI, "middle", "font-weight:700;font-style:italic");
+          math(lx, ly, "\\varphi", PHI);
         }
       }
       // Vinkelen θ fra z-aksen.
@@ -249,7 +269,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         }
         s += `<path d="${arc}" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>`;
         const [lx, ly] = S([0.48 * Math.sin(t / 2) * Math.cos(f), 0.48 * Math.sin(t / 2) * Math.sin(f), 0.48 * Math.cos(t / 2)]);
-        s += text(lx, ly, "θ", "var(--muted)", "middle", "font-style:italic");
+        math(lx, ly, "\\theta", "var(--muted)");
       }
       // Pilen.
       s += arrow(ox, oy, tx, ty, "var(--accent)", 3.6);

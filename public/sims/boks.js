@@ -21,7 +21,9 @@ const T1 = 10.998; // h/E₁ i fs for L = 1 nm
 const ELEV = [0.376, 1.504, 3.384]; // E₁, E₂, E₃ i eV
 const NS = 220; // punkter langs boksen
 
-export default function init({ ctx, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ ctx, controls, getSize, onResize, signal, mathLabels, tex }) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduced;
   let t = 0; // fs
@@ -32,7 +34,9 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
   // ── kontroller ──────────────────────────────────────────────────────────────
   const nb = (v, d = 2) => v.toFixed(d).replace(".", ",");
   const sLabel = document.createElement("label");
-  sLabel.append("|c₂|² ");
+  const sName = document.createElement("span");
+  sName.innerHTML = tex("|c_2|^2");
+  sLabel.append(sName, " ");
   const sOut = document.createElement("output");
   sOut.textContent = nb(w2);
   const sInput = document.createElement("input");
@@ -91,40 +95,20 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
   const cssVar = (name, fallback) =>
     getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
-  // "E_1" tegnes som E med 1 senket i mindre skrift.
-  const subFont = (i, size, family) => `${i % 2 ? Math.round(size * 0.75) : size}px ${family}`;
-  function subWidth(text, size, family) {
-    let width = 0;
-    text.split(/_(\S)/).forEach((p, i) => {
-      ctx.font = subFont(i, size, family);
-      width += ctx.measureText(p).width;
-    });
-    ctx.font = subFont(0, size, family);
-    return width;
-  }
-  function subText(text, x, y, size, family) {
-    let cx = x;
-    text.split(/_(\S)/).forEach((p, i) => {
-      ctx.font = subFont(i, size, family);
-      ctx.fillText(p, cx, i % 2 ? y + 0.3 * size : y);
-      cx += ctx.measureText(p).width;
-    });
-    ctx.font = subFont(0, size, family);
-  }
-
   const RHO_MAX = 3.15; // største |Ψ|² (i enheter 1/L) som får plass
 
   function draw() {
     const { w, h } = getSize();
     if (w < 80 || h < 80) return;
     ctx.clearRect(0, 0, w, h);
+    mathLabels.clear();
+    const math = (x, y, s, color, anchor = "middle", size = 13) => mathLabels.add(x, y, s, { color, anchor, size, halo: true });
     const accent = cssVar("--accent", "#9b2d6f");
     const orange = cssVar("--orange", "#c2410c");
     const muted = cssVar("--muted", "#6b7280");
     const border = cssVar("--border", "#d0d5dc");
     const strong = cssVar("--border-strong", "#b0b7c1");
     const bg = cssVar("--canvas-bg", cssVar("--bg-elevated", "#ffffff"));
-    const mono = cssVar("--font-mono", "ui-monospace, monospace");
     const a = amps();
 
     // Boksen og energistigen side om side på brede lerreter, boksen over stigen på
@@ -217,22 +201,11 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     ctx.closePath();
     ctx.fill();
 
-    ctx.font = `12px ${mono}`;
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "center";
-    ctx.fillText("⟨x⟩", mx, yF + 15);
-    ctx.fillStyle = muted;
-    ctx.textAlign = "left";
-    ctx.fillText("0", bx0 - 3, yF + 15);
-    ctx.textAlign = "right";
-    ctx.fillText("L", bx1 + 3, yF + 15);
-    ctx.textAlign = "left";
-    ctx.fillStyle = accent;
-    ctx.fillText("|Ψ(x,t)|²", bx0 + 7, yT + 9);
-    ctx.fillStyle = muted;
-    ctx.textAlign = "right";
-    ctx.fillText(`t = ${nb(t, 1)} fs`, bx1 - 6, yT + 9);
-    ctx.textAlign = "left";
+    math(mx, yF + 15, "\\langle x\\rangle", orange);
+    math(bx0 - 3, yF + 15, "0", muted, "start");
+    math(bx1 + 3, yF + 15, "L", muted, "end");
+    math(bx0 + 7, yT + 9, "|\\Psi(x,t)|^2", accent, "start");
+    math(bx1 - 6, yT + 9, `t = ${nb(t, 1).replace(",", "{,}")}\\,\\mathrm{fs}`, muted, "end");
 
     // ── energistigen ──
     const EMAX = 10.4; // i enheter av E₁
@@ -250,8 +223,7 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     ctx.lineTo(lx0 + 4, lyT + 4);
     ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = muted;
-    ctx.fillText("E", lx0 + 8, lyT + 2);
+    math(lx0 + 8, lyT + 2, "E", muted, "start");
 
     // Viseren har radius R; skissen av ψ_n står mellom viseren og merkelappen.
     const R = Math.max(10, Math.min(16, (ly(1) - ly(4)) / 3.2));
@@ -282,18 +254,16 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
         else ctx.moveTo(skX0, yy);
       }
       ctx.stroke();
-      ctx.font = `11px ${mono}`;
-      ctx.fillStyle = muted;
-      ctx.textAlign = "left";
-      subText(`ψ_${k + 1}`, skX0 + skW + 5, y + 8, 11, mono);
+      // Det svake nivået får en halvt gjennomsiktig farge, som linja.
+      const labCol = faint ? `color-mix(in srgb, ${muted} 50%, transparent)` : muted;
+      math(skX0 + skW + 5, y + 8, `\\psi_${k + 1}`, labCol, "start", 12);
 
       // merkelapp over linja, høyrejustert
-      const lab = `E_${k + 1} = ${nb(ELEV[k])} eV`;
-      const lw = subWidth(lab, 12, mono);
+      const lab = `E_${k + 1} = ${nb(ELEV[k]).replace(",", "{,}")}\\,\\mathrm{eV}`;
+      const lw = mathLabels.width(lab, 13);
       ctx.fillStyle = bg;
       ctx.fillRect(lx1 - lw - 3, y - 17, lw + 3, 15);
-      ctx.fillStyle = muted;
-      subText(lab, lx1 - lw, y - 9, 12, mono);
+      math(lx1, y - 9, lab, labCol, "end");
 
       // viseren c_n e^(−iE_n t/ħ)
       if (!faint) {

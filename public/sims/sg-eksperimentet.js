@@ -22,7 +22,7 @@ const P = (x) => x.toFixed(1);
 const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke-linejoin:round";
 const MODES = [
   { key: "klassisk", label: "Klassisk", aria: "Klassiske magnetiske momenter i alle retninger" },
-  { key: "l1", label: "Bane, l = 1", aria: "Banedreieimpuls med l lik 1" },
+  { key: "l1", label: "Bane, l = 1", tex: "l = 1", aria: "Banedreieimpuls med l lik 1" },
   { key: "solv", label: "Sølv", aria: "Sølvatomer" },
 ];
 const RATE = 120; // atomer per sekund
@@ -56,7 +56,9 @@ function shape(y) {
   return (1 + (2 * (y - Y_M2)) / L) / total;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const state = { mode: "solv", hits: [], flying: [], spawnAcc: 0 };
 
@@ -64,7 +66,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "sim-btn";
-    b.textContent = m.label;
+    if (m.tex) b.innerHTML = m.label.replace("l = 1", tex(m.tex));
+    else b.textContent = m.label;
     b.setAttribute("aria-label", m.aria);
     b.addEventListener("click", () => {
       state.mode = m.key;
@@ -98,6 +101,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function build() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    const math = (x, y, t, color, anchor = "middle", size = 14) => mathLabels.add(x, y, t, { color, anchor, size, halo: true });
     const narrow = w < 520;
     const pad = 10;
     // Sidebildet.
@@ -167,8 +172,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // Etiketter på stripene.
     const lx = XP(1) + 16;
     if (state.mode === "solv") {
-      s += text(lx, ZP(pD), "+ħ/2", "var(--accent)", "start", "font-weight:700");
-      s += text(lx, ZP(-pD), "−ħ/2", "var(--accent)", "start", "font-weight:700");
+      math(lx, ZP(pD), "+\\hbar/2", "var(--accent)", "start", 15);
+      math(lx, ZP(-pD), "-\\hbar/2", "var(--accent)", "start", 15);
     } else if (state.mode === "l1") {
       s += text(lx, ZP(pD), "m = 1", "var(--accent)", "start", "font-weight:700");
       s += text(lx, ZP(0), "m = 0", "var(--accent)", "start", "font-weight:700");

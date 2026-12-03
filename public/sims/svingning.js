@@ -76,7 +76,9 @@ function coeffs(kind, N, x0) {
   return c;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const state = { kind: "to", N: 1, x0: 2.5, t: 0, playing: !reduced };
   let c = coeffs(state.kind, state.N, state.x0);
@@ -86,14 +88,14 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "sim-btn";
-    b.textContent = text;
+    b.innerHTML = text;
     if (label) b.setAttribute("aria-label", label);
     b.addEventListener("click", onClick, { signal });
     return b;
   }
   const kinds = [
     ["ett", "Ett nivå", "Ett energinivå"],
-    ["to", "3|0⟩ + 4|1⟩", "Superposisjonen tre ganger null pluss fire ganger en, delt på fem"],
+    ["to", tex("3|0\\rangle + 4|1\\rangle"), "Superposisjonen tre ganger null pluss fire ganger en, delt på fem"],
     ["koh", "Koherent", "Koherent tilstand"],
     ["smal", "Smal pakke", "Smal gausspakke"],
   ];
@@ -135,7 +137,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     }
     sLabel.style.visibility = "visible";
     if (state.kind === "ett") {
-      sName.textContent = "n";
+      sName.innerHTML = tex("n");
       sInput.min = "0";
       sInput.max = "6";
       sInput.step = "1";
@@ -143,7 +145,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       sOut.textContent = String(state.N);
       sInput.setAttribute("aria-label", "Nivået n");
     } else {
-      sName.textContent = "x₀";
+      sName.innerHTML = tex("x_0");
       sInput.min = "0";
       sInput.max = "3";
       sInput.step = "0.1";
@@ -169,6 +171,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    const math = (x, y, t, color, anchor = "middle") => mathLabels.add(x, y, t, { color, anchor, size: 14, halo: true });
     const left = 24;
     const colR = w - 6;
     const colW = Math.max(80, Math.min(150, Math.round((w - left) * 0.24)));
@@ -227,21 +231,21 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       if (wgt > 0.002) s += line(colL, yPx(E), colL + wgt * colW, yPx(E), "stroke:var(--green);stroke-width:7;stroke-linecap:butt");
       if (n % 5 === 0) s += text(left - 6, yPx(E), String(n), "var(--muted)", "end");
     }
-    s += text(left - 6, top - 14, "n", "var(--muted)", "end", "font-style:italic");
+    math(left - 6, top - 14, "n", "var(--muted)", "end");
     s += line(colL, top - 4, colL, floorY, "stroke:var(--border-strong);stroke-width:1");
     s += line(colR, floorY - 4, colR, floorY + 4, "stroke:var(--border-strong);stroke-width:1");
     s += text(colL, floorY + 14, "0", "var(--muted)");
     s += text(colR, floorY + 14, "1", "var(--muted)", "end");
-    s += text(colL + 4, top - 14, "|cₙ|²", "var(--green)", "start", "font-weight:600");
+    math(colL + 4, top - 14, "|c_n|^2", "var(--green)", "start");
     // Gulvet og ⟨x⟩.
     s += line(xPx(-XV), floorY, xPx(XV), floorY, "stroke:var(--fg);stroke-width:1.2");
     let mx = 0;
     for (let n = 0; n < NL - 1; n++) mx += Math.SQRT2 * Math.sqrt(n + 1) * c[n] * c[n + 1] * Math.cos(t);
     const tx = xPx(mx);
     s += `<path d="M${P(tx)} ${P(floorY + 3)}L${P(tx - 7)} ${P(floorY + 15)}L${P(tx + 7)} ${P(floorY + 15)}Z" style="fill:var(--orange)"/>`;
-    s += text(tx, floorY + 28, "⟨x⟩", "var(--orange)", "middle", "font-weight:600");
+    math(tx, floorY + 28, "\\langle x\\rangle", "var(--orange)");
     // Tida.
-    s += text(xPx(0), top - 14, `t = ${nb(t / (2 * Math.PI), 2)} T`, "var(--fg)", "middle");
+    math(xPx(0), top - 14, `t = ${nb(t / (2 * Math.PI), 2).replace(",", "{,}")}\\,T`, "var(--fg)");
 
     const names = { ett: `nivå ${state.N}`, to: "tre null pluss fire en", koh: "koherent tilstand", smal: "smal pakke" };
     stage.innerHTML =

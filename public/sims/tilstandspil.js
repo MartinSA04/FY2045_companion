@@ -26,7 +26,9 @@ const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke
 const P = (x) => x.toFixed(1);
 const R2 = Math.SQRT1_2;
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { th: Math.PI / 4, basis: "e", showH: false };
 
   // ── kontroller ──────────────────────────────────────────────────────────────
@@ -34,21 +36,21 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "sim-btn";
-    b.textContent = text;
+    b.innerHTML = text;
     b.addEventListener("click", onClick, { signal });
     return b;
   }
-  const eBtn = makeBtn("|1⟩ og |2⟩", () => {
+  const eBtn = makeBtn(`${tex("|1\\rangle")} og ${tex("|2\\rangle")}`, () => {
     state.basis = "e";
     sync();
     render();
   });
-  const pBtn = makeBtn("|+⟩ og |−⟩", () => {
+  const pBtn = makeBtn(`${tex("|{+}\\rangle")} og ${tex("|{-}\\rangle")}`, () => {
     state.basis = "pm";
     sync();
     render();
   });
-  const hBtn = makeBtn("Vis Ĥ|Ψ⟩", () => {
+  const hBtn = makeBtn(`Vis ${tex("\\hat H|\\Psi\\rangle")}`, () => {
     state.showH = !state.showH;
     sync();
     render();
@@ -75,13 +77,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function basisVectors() {
     if (state.basis === "e") {
       return [
-        { v: [1, 0], name: "|1⟩", fn: (x) => psiN(1, x), cname: "c₁ψ₁", color: "var(--green)" },
-        { v: [0, 1], name: "|2⟩", fn: (x) => psiN(2, x), cname: "c₂ψ₂", color: "var(--violet)" },
+        { v: [1, 0], name: "|1⟩", tn: "|1\\rangle", fn: (x) => psiN(1, x), cname: "c_1\\psi_1", color: "var(--green)" },
+        { v: [0, 1], name: "|2⟩", tn: "|2\\rangle", fn: (x) => psiN(2, x), cname: "c_2\\psi_2", color: "var(--violet)" },
       ];
     }
     return [
-      { v: [R2, R2], name: "|+⟩", fn: (x) => R2 * (psiN(1, x) + psiN(2, x)), cname: "c₊ψ₊", color: "var(--green)" },
-      { v: [R2, -R2], name: "|−⟩", fn: (x) => R2 * (psiN(1, x) - psiN(2, x)), cname: "c₋ψ₋", color: "var(--violet)" },
+      { v: [R2, R2], name: "|+⟩", tn: "|{+}\\rangle", fn: (x) => R2 * (psiN(1, x) + psiN(2, x)), cname: "c_+\\psi_+", color: "var(--green)" },
+      { v: [R2, -R2], name: "|−⟩", tn: "|{-}\\rangle", fn: (x) => R2 * (psiN(1, x) - psiN(2, x)), cname: "c_-\\psi_-", color: "var(--violet)" },
     ];
   }
 
@@ -90,6 +92,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    const math = (x, y, t, color, anchor = "middle", size = 14) => mathLabels.add(x, y, t, { color, anchor, size, halo: true });
+    const fmtTex = (v) => fmt(v).replace("−", "-").replace(",", "{,}");
     const wide = w >= 560;
     // Planet: kvadrat til venstre (bredt) eller øverst (smalt).
     let pw, ph, bx0, by0, bw, bh;
@@ -143,8 +148,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     s += line(ox - ext, oy, ox + ext, oy, "stroke:var(--border-strong);stroke-width:1");
     s += line(ox, oy + ext, ox, oy - ext, "stroke:var(--border-strong);stroke-width:1");
     if (state.basis !== "e") {
-      s += text(ox + ext + 4, oy, "|1⟩", "var(--muted)", "start");
-      s += text(ox, oy - ext - 9, "|2⟩", "var(--muted)");
+      math(ox + ext + 4, oy, "|1\\rangle", "var(--muted)", "start");
+      math(ox, oy - ext - 11, "|2\\rangle", "var(--muted)");
     }
     // Den valgte basisen: aksene i farge.
     B.forEach((b) => {
@@ -160,7 +165,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         nx = ox + b.v[0] * (ext + 4) + n[0] * 20;
         ny = oy - b.v[1] * (ext + 4) + n[1] * 20;
       }
-      s += text(nx, ny, b.name, b.color, b.v[0] >= 0.99 && cosA <= 0.9 ? "start" : "middle", "font-weight:600");
+      math(nx, ny, b.tn, b.color, b.v[0] >= 0.99 && cosA <= 0.9 ? "start" : "middle");
     });
     // Projeksjonene: stiplet normal fra spissen, komponenten som tykt stykke.
     const tip = toPx(c);
@@ -180,7 +185,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const off = 17 + 12 * Math.abs(perp[0]); // breiere tall trenger mer plass ved siden av en loddrett akse
       const lx = mx + side * perp[0] * off;
       const ly = my - side * perp[1] * off;
-      s += text(lx, ly, fmt(comps[i]), b.color, "middle", "font-weight:600");
+      math(lx, ly, fmtTex(comps[i]), b.color);
     });
     // |Ψ⟩ med håndtak.
     s += arrow(c, "var(--accent)", 3.2);
@@ -200,13 +205,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         const [lx, ly] = near
           ? [ox + u[0] * 0.8 * Lh - n[0] * 28, oy + u[1] * 0.8 * Lh - n[1] * 28]
           : [hx + u[0] * 14 + n[0] * 16, hy + u[1] * 14 + n[1] * 16];
-        s += text(lx, ly, "Ĥ|Ψ⟩", "var(--orange)", "middle", "font-weight:600");
+        math(lx, ly, "\\hat H|\\Psi\\rangle", "var(--orange)");
       }
     }
     {
       const lx = ox + c[0] * (R + 8) - c[1] * 24;
       const ly = oy - c[1] * (R + 8) - c[0] * 24;
-      s += text(lx, ly, "|Ψ⟩", "var(--accent)", "middle", "font-weight:700");
+      math(lx, ly, "|\\Psi\\rangle", "var(--accent)");
     }
     s += `<circle data-handle="tip" cx="${P(tip[0])}" cy="${P(tip[1])}" r="22" style="fill:transparent;cursor:grab;touch-action:none"/>`;
 
@@ -234,16 +239,16 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     });
     const psi = (x) => c[0] * psiN(1, x) + c[1] * psiN(2, x);
     s += curve(psi, "stroke:var(--accent);stroke-width:3");
-    s += text(xPx(0) + 8, by0 + 8, "Ψ(x)", "var(--accent)", "start", "font-weight:700");
+    math(xPx(0) + 8, by0 + 8, "\\Psi(x)", "var(--accent)", "start");
     // Navnene på de vektede basisfunksjonene, under tittelen.
     let lx = xPx(0) + 8;
     B.forEach((b, i) => {
       if (Math.abs(comps[i]) <= 0.004) return;
-      s += text(lx, by0 + 28, b.cname, b.color, "start");
-      lx += 58;
+      math(lx, by0 + 30, b.cname, b.color, "start");
+      lx += mathLabels.width(b.cname, 14) + 18;
     });
-    s += text(xPx(0), by0 + bh + 2, "0", "var(--muted)");
-    s += text(xPx(1), by0 + bh + 2, "L", "var(--muted)");
+    math(xPx(0), by0 + bh + 2, "0", "var(--muted)");
+    math(xPx(1), by0 + bh + 2, "L", "var(--muted)");
 
     const aria = `Tilstanden er en pil med komponentene ${fmt(comps[0])} langs ${B[0].name} og ${fmt(comps[1])} langs ${B[1].name}.`;
     stage.innerHTML =

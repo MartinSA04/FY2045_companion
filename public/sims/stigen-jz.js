@@ -19,21 +19,27 @@ const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke
 const AMAX = 9;
 const YTOP = 3.35;
 const YBOT = -3.75;
-const nb = (v, d = 2) => v.toFixed(d).replace(".", ",").replace("-", "−");
 const HALVES = { 1: "½", 3: "3/2", 5: "5/2" };
 const jName = (j) => {
   const twice = Math.round(2 * j);
   return twice % 2 === 0 ? String(twice / 2) : HALVES[twice] ?? `${twice}/2`;
 };
-const mName = (b) => {
+const COUNT = ["en", "to", "tre", "fire", "fem", "seks"];
+/** The same in TeX: \\tfrac{3}{2}, -\\tfrac{1}{2}, 2, and a decimal with a TeX comma. */
+const jTex = (j) => {
+  const twice = Math.round(2 * j);
+  return twice % 2 === 0 ? String(twice / 2) : `\\tfrac{${twice}}{2}`;
+};
+const mTex = (b) => {
   const twice = Math.round(2 * b);
   if (twice === 0) return "0";
-  const sign = twice < 0 ? "−" : "";
-  return sign + jName(Math.abs(twice) / 2);
+  return (twice < 0 ? "-" : "") + jTex(Math.abs(twice) / 2);
 };
-const COUNT = ["en", "to", "tre", "fire", "fem", "seks"];
+const nbTex = (v, d = 2) => v.toFixed(d).replace(".", "{,}");
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { a: 3 };
 
   const sLabel = document.createElement("label");
@@ -45,14 +51,16 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   sInput.step = "0.05";
   sInput.value = String(state.a);
   sInput.setAttribute("aria-label", "Egenverdien a til J i andre, i enheter av h-strek i andre");
-  sLabel.append("a ", sOut, sInput);
+  const aName = document.createElement("span");
+  aName.innerHTML = tex("a");
+  sLabel.append(aName, " ", sOut, sInput);
   sInput.addEventListener("input", () => {
     state.a = Math.round(Number(sInput.value) * 20) / 20;
     sync();
     render();
   }, { signal });
   function sync() {
-    sOut.textContent = `${nb(state.a)} ħ²`;
+    sOut.innerHTML = tex(`${nbTex(state.a)}\\,\\hbar^2`);
   }
   controls.append(sLabel);
   sync();
@@ -73,6 +81,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    const math = (x, y, t, color, anchor = "middle", size = 14) => mathLabels.add(x, y, t, { color, anchor, size, halo: true });
     const a = state.a;
     const R = Math.sqrt(a);
     const { top, rungs, closed, next } = ladder(a);
@@ -93,7 +103,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const half = Math.min((w / 2 - 16) / unit, 3.4);
     s += line(X(-half), Y(0), X(half), Y(0), "stroke:var(--border-strong);stroke-width:1");
     s += line(X(0), Y(YBOT + 0.05), X(0), Y(YTOP - 0.05), "stroke:var(--border-strong);stroke-width:1");
-    s += text(X(0) + 6, Y(YTOP) + 2, "J<tspan baseline-shift='sub' font-size='75%'>z</tspan>", "var(--muted)", "start", "font-style:italic");
+    math(X(0) + 6, Y(YTOP) + 2, "J_z", "var(--muted)", "start");
 
     // Sirkelen |J|.
     if (R > 0.01) {
@@ -105,11 +115,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const band = (v, lab) => {
       s += line(X(-half), Y(v), X(half), Y(v), "stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4");
       // Etiketten får plass til høyre for pilene på en bred skjerm; på en smal dropper den.
-      if (arrowX + 14 + 80 <= w - 4) s += text(arrowX + 14, Y(v), lab, "var(--muted)", "start");
+      if (arrowX + 14 + 80 <= w - 4) math(arrowX + 14, Y(v), lab, "var(--muted)", "start");
     };
     if (top > 0.02) {
-      band(top, "J<tspan dy='4' font-size='88%'>+</tspan><tspan dy='-4'> gir 0</tspan>");
-      band(-top, "J<tspan dy='4' font-size='88%'>−</tspan><tspan dy='-4'> gir 0</tspan>");
+      band(top, "J_+\\text{ gir }0");
+      band(-top, "J_-\\text{ gir }0");
     }
 
     // Kjeglene når stigen lukker seg.
@@ -127,7 +137,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const r = Math.sqrt(Math.max(0, a - b * b));
       s += line(X(-r), Y(b), X(r), Y(b), "stroke:var(--accent);stroke-width:3;stroke-linecap:round");
       s += `<circle cx="${P(X(-r))}" cy="${P(Y(b))}" r="3.5" style="fill:var(--accent)"/><circle cx="${P(X(r))}" cy="${P(Y(b))}" r="3.5" style="fill:var(--accent)"/>`;
-      s += text(labX, Y(b), closed ? mName(b) : nb(b), "var(--accent)", "end", "font-weight:700");
+      math(labX, Y(b), closed ? mTex(b) : nbTex(b), "var(--accent)", "end");
     }
     // Pilene mellom trinnene (J₋ nedover).
     const arrowDown = (b0, b1, color, dash = "") => {
@@ -138,7 +148,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       s += `<path d="M${P(arrowX)} ${P(y1 + 6)}L${P(arrowX - 4.5)} ${P(y1 - 2)}L${P(arrowX + 4.5)} ${P(y1 - 2)}Z" style="fill:${color}"/>`;
     };
     for (let i = 0; i + 1 < rungs.length; i++) arrowDown(rungs[i], rungs[i + 1], "var(--muted)");
-    if (rungs.length > 1 && !narrow) s += text(arrowX + 8, Y((rungs[0] + rungs[1]) / 2), "J<tspan dy='4' font-size='88%'>−</tspan>", "var(--muted)", "start", "font-style:italic");
+    if (rungs.length > 1 && !narrow) math(arrowX + 8, Y((rungs[0] + rungs[1]) / 2), "J_-", "var(--muted)", "start");
 
     // Trinnet under bunnen.
     if (next !== null) {
@@ -150,17 +160,17 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const yc = Y(next);
       s += line(X(0) - 9, yc - 9, X(0) + 9, yc + 9, "stroke:var(--red);stroke-width:2.5");
       s += line(X(0) - 9, yc + 9, X(0) + 9, yc - 9, "stroke:var(--red);stroke-width:2.5");
-      s += text(labX, Y(next), nb(next), "var(--red)", "end", "font-weight:700");
-      s += text(X(0) + 16, yc + (narrow ? 20 : 0), "normkvadrat &lt; 0", "var(--red)", narrow ? "middle" : "start", "font-weight:600");
+      math(labX, Y(next), nbTex(next), "var(--red)", "end");
+      math(X(0) + 16, yc + (narrow ? 20 : 0), "\\text{normkvadrat} < 0", "var(--red)", narrow ? "middle" : "start");
     }
 
     // Overskrift.
     let head;
     if (closed) {
       const n = rungs.length;
-      head = `j = ${jName(top)}: ${COUNT[n - 1] ?? n} ${n === 1 ? "tilstand" : "tilstander"}`;
-    } else head = "Stigen lukker seg ikke";
-    s += text(10, 16, head, closed ? "var(--accent)" : "var(--red)", "start", "font-weight:700");
+      head = `j = ${jTex(top)}\\text{: ${COUNT[n - 1] ?? n} ${n === 1 ? "tilstand" : "tilstander"}}`;
+      math(10, 16, head, "var(--accent)", "start", 15);
+    } else s += text(10, 16, "Stigen lukker seg ikke", "var(--red)", "start", "font-weight:700");
 
     const aria = closed
       ? `Stigen lukker seg med j lik ${jName(top)} og ${rungs.length} trinn.`

@@ -50,7 +50,9 @@ function rot(axis, a) {
 const apply = (M, v) => [0, 1, 2].map((i) => M[i][0] * v[0] + M[i][1] * v[1] + M[i][2] * v[2]);
 const cols = (M) => [0, 1, 2].map((j) => [M[0][j], M[1][j], M[2][j]]);
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, tex }) {
   const state = { deg: 20, t: 0, playing: false, done: false };
   const total = () => 4 * TURN + 3 * GAP;
 
@@ -80,7 +82,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   sInput.step = "5";
   sInput.value = String(state.deg);
   sInput.setAttribute("aria-label", "Vinkelen alfa i grader");
-  sLabel.append("Vinkel α ", sOut, sInput);
+  // The label is a flex column: the name is one row, so keep its words and
+  // symbol in one span.
+  const sName = document.createElement("span");
+  sName.innerHTML = `Vinkel ${tex("\\alpha")}`;
+  sLabel.append(sName, " ", sOut, sInput);
   sInput.addEventListener("input", () => {
     state.deg = Number(sInput.value);
     state.t = 0;

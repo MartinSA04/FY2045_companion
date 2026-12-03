@@ -34,7 +34,9 @@ const POT = {
   kvart: { V: (x) => (x * x * x * x) / 72, F: (x) => (-1 / 18) * x * x * x },
 };
 
-export default function init({ ctx, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ ctx, controls, getSize, onResize, signal, mathLabels, tex }) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduced;
   let pot = "harm";
@@ -164,12 +166,12 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "sim-btn";
-    b.textContent = text;
+    b.innerHTML = text;
     b.addEventListener("click", onClick, { signal });
     return b;
   }
   const harmBtn = makeBtn("Harmonisk", () => setPot("harm"));
-  const kvartBtn = makeBtn("x⁴", () => setPot("kvart"));
+  const kvartBtn = makeBtn(tex("x^4"), () => setPot("kvart"));
   harmBtn.setAttribute("aria-label", "Harmonisk brønn, V proporsjonal med x i andre");
   kvartBtn.setAttribute("aria-label", "Brønn med V proporsjonal med x i fjerde");
   function setPot(p) {
@@ -183,7 +185,9 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
   kvartBtn.setAttribute("aria-pressed", "false");
 
   const sLabel = document.createElement("label");
-  sLabel.append("Bredde Δx ");
+  const sName = document.createElement("span");
+  sName.innerHTML = `Bredde ${tex("\\Delta x")}`;
+  sLabel.append(sName, " ");
   const sOut = document.createElement("output");
   sOut.textContent = nb(sigma);
   const sInput = document.createElement("input");
@@ -286,6 +290,8 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     const { w, h } = getSize();
     if (w < 80 || h < 80) return;
     ctx.clearRect(0, 0, w, h);
+    mathLabels.clear();
+    const math = (x, y, s, color, anchor = "middle", size = 13) => mathLabels.add(x, y, s, { color, anchor, size, halo: true });
     const accent = cssVar("--accent", "#9b2d6f");
     const orange = cssVar("--orange", "#c2410c");
     const fg = cssVar("--fg", "#111");
@@ -327,8 +333,7 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     // merkelapp på brønnkurven til høyre
     // merkelapp på venstre gren, nær toppen, der kula aldri snur
     const xl = pot === "harm" ? -6.9 : -6.4;
-    ctx.textAlign = "left";
-    ctx.fillText("V(x)", px(xl) + 10, py(V(xl)));
+    math(px(xl) + 10, py(V(xl)), "V(x)", muted, "start");
 
     // gulvet
     ctx.strokeStyle = strong;
@@ -406,8 +411,7 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     ctx.lineTo(mx + 6, yF + 1);
     ctx.closePath();
     ctx.fill();
-    ctx.textAlign = "center";
-    ctx.fillText("⟨x⟩", mx, yF + 14);
+    math(mx, yF + 14, "\\langle x\\rangle", orange);
 
     // kreftene fra ⟨x⟩
     const fScale = (0.42 * (w - 2 * pad)) / 14; // piksler per kraftenhet
@@ -415,26 +419,24 @@ export default function init({ ctx, controls, getSize, onResize, signal }) {
     const yb = yF + 58;
     arrow(mx, mx + m.fMean * fScale, ya, orange, false);
     arrow(mx, mx + m.fAt * fScale, yb, orange, true);
-    const lab = (txt, f, y) => {
+    const lab = (src, f, y) => {
       const xe = mx + f * fScale;
       const right = f >= 0;
-      ctx.textAlign = right ? "left" : "right";
+      let anchor = right ? "start" : "end";
       let tx = right ? xe + 6 : xe - 6;
       // hold merkelappen innenfor lerretet
-      ctx.font = `12px ${mono}`;
-      const tw = ctx.measureText(txt).width;
+      const tw = mathLabels.width(src, 13);
       if (right && tx + tw > w - 2) {
-        ctx.textAlign = "right";
+        anchor = "end";
         tx = Math.min(mx - 6, w - 2);
       } else if (!right && tx - tw < 2) {
-        ctx.textAlign = "left";
+        anchor = "start";
         tx = Math.max(mx + 6, 2);
       }
-      ctx.fillText(txt, tx, y);
+      math(tx, y, src, orange, anchor);
     };
-    ctx.fillStyle = orange;
-    lab("⟨F⟩", m.fMean, ya);
-    lab("F(⟨x⟩)", m.fAt, yb);
+    lab("\\langle F\\rangle", m.fMean, ya);
+    lab("F(\\langle x\\rangle)", m.fAt, yb);
   }
 
   reset();

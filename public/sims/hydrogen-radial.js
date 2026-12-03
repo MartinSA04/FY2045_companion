@@ -20,7 +20,6 @@ const RMAX = 20;
 const EMIN = -15.6; // eV
 const EMAX = 3.2;
 const LETTER = ["s", "p", "d"];
-const SUB = "₀₁₂₃₄₅₆₇₈₉";
 
 const U = {
   "1,0": (r) => 2 * r * Math.exp(-r),
@@ -34,20 +33,22 @@ const En = (n) => (-0.5 / (n * n)) * HARTREE; // eV
 const nb = (v) => v.toFixed(1).replace(".", ",").replace("-", "−");
 const Veff = (r, l) => (-1 / r + (l * (l + 1)) / (2 * r * r)) * HARTREE;
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { l: 0, n: 1 };
 
   function makeBtn(text, onClick, label) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "sim-btn";
-    b.textContent = text;
+    b.innerHTML = text;
     if (label) b.setAttribute("aria-label", label);
     b.addEventListener("click", onClick, { signal });
     return b;
   }
-  const lBtns = [0, 1, 2].map((l) => makeBtn(`l = ${l}`, () => { state.l = l; sync(); render(); }, `Kvantetallet l lik ${l}`));
-  const nBtns = [1, 2, 3].map((n) => makeBtn(`n = ${n}`, () => { state.n = n; sync(); render(); }, `Nivået n lik ${n}`));
+  const lBtns = [0, 1, 2].map((l) => makeBtn(tex(`l = ${l}`), () => { state.l = l; sync(); render(); }, `Kvantetallet l lik ${l}`));
+  const nBtns = [1, 2, 3].map((n) => makeBtn(tex(`n = ${n}`), () => { state.n = n; sync(); render(); }, `Nivået n lik ${n}`));
   const row1 = document.createElement("div");
   row1.style.cssText = "display:flex;flex-wrap:wrap;gap:6px";
   row1.append(...lBtns);
@@ -64,6 +65,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    const math = (x, y, t, color, anchor = "middle", size = 14) => mathLabels.add(x, y, t, { color, anchor, size, halo: true });
     const { l, n } = state;
     const left = 54;
     const right = w - 40;
@@ -97,15 +100,17 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     s += line(left, top - 6, left, bot, "stroke:var(--border-strong);stroke-width:1");
     for (const r of [0, 5, 10, 15, 20]) {
       s += line(X(r), bot, X(r), bot + 4, "stroke:var(--border-strong);stroke-width:1");
-      s += text(X(r), bot + 14, r === 20 ? "20 a₀" : String(r), "var(--muted)");
+      s += text(X(r), bot + 14, String(r), "var(--muted)");
+      // Enheten i KaTeX rett etter tallet (to tegn i IBM Plex Mono, 0,6 em hver).
+      if (r === 20) math(X(r) + 10, bot + 14, "a_0", "var(--muted)", "start", 13);
     }
     s += text(left - 6, Y(0), "0", "var(--muted)", "end");
-    s += text(left - 6, top - 10, "E", "var(--muted)", "end", "font-style:italic");
+    math(left - 6, top - 10, "E", "var(--muted)", "end");
 
     // Coulombpotensialet alene (stiplet) og med sentrifugalleddet (heltrukket).
     s += path((r) => Veff(r, 0), 0.02, RMAX, "stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4");
     s += path((r) => Veff(r, l), 0.02, RMAX, "stroke:var(--fg);stroke-width:2.2");
-    s += text(X(2.15), Y(-15.0), "V(r)", "var(--muted)", "start", "font-style:italic");
+    math(X(2.15), Y(-15.0), "V(r)", "var(--muted)", "start");
     // Bunnen av brønnen for l > 0, med verdien.
     if (l > 0) {
       const rm = l * (l + 1);
@@ -126,7 +131,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       let style = "stroke:var(--border-strong);stroke-width:1;stroke-dasharray:3 4";
       if (sel) style = bad ? "stroke:var(--red);stroke-width:2;stroke-dasharray:6 4" : "stroke:var(--muted);stroke-width:1.4";
       s += line(left, Y(E), right, Y(E), style);
-      s += text(right + 4, Y(E), `E${SUB[k]}`, sel ? (bad ? "var(--red)" : "var(--accent)") : "var(--muted)", "start", sel ? "font-weight:700" : "");
+      math(right + 4, Y(E), `E_{${k}}`, sel ? (bad ? "var(--red)" : "var(--accent)") : "var(--muted)", "start", 13);
       s += text(left - 6, Y(E), nb(E), sel ? (bad ? "var(--red)" : "var(--accent)") : "var(--muted)", "end", sel ? "font-weight:700" : "");
     }
 
@@ -143,12 +148,12 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // Overskrift.
     let head;
     let col = "var(--accent)";
-    if (allowed) head = `${n}${LETTER[l]}: n = ${n}, l = ${l}`;
+    if (allowed) head = `\\mathrm{${n}${LETTER[l]}}\\text{: }n = ${n},\\; l = ${l}`;
     else {
-      head = `Ingen tilstand med n = ${n}, l = ${l}`;
+      head = `\\text{Ingen tilstand med }n = ${n},\\; l = ${l}`;
       col = "var(--red)";
     }
-    s += text(10, 16, head, col, "start", "font-weight:700");
+    math(10, 16, head, col, "start", 15);
 
     const aria = allowed
       ? `Tilstanden ${n}${LETTER[l]}: radialfunksjonen u tegnet på nivået E ${n}.`
