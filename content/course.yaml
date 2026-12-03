@@ -35,11 +35,22 @@ exam:
         text: "nytt pensum i år, så ingen tidligere eksamen har oppgaver om det. Øv med oppgavene i modulen og med øving 13."
 
 # ── Tidligere eksamener → Eksamen-siden ──────────────────────────────────────
-# Lenker rett til PDF-ene hos NTNU; guiden hoster dem ikke selv. Datoene er lest
-# av forsiden på hvert sett, ikke gjettet fra filnavnet — IFY navngir flere av
+# Lenker til PDF-ene hos NTNU der de er de samme som i Canvas («Previous exams»).
+# Sett og løsninger NTNU ikke har (august 2026, august 2023, løsningen for 2022),
+# og de foreleseren har rettet i Canvas (desember 2023: 1 g–h, med rettearket bak
+# løsningen; desember 2024: likning (9) og 1 j; august 2025: 1 i), er vendret i
+# public/exams/ fra eksporten 2026-12-03 (AUTHORING §7). Datoene er lest av
+# forsiden på hvert sett, ikke gjettet fra filnavnet — IFY navngir flere av
 # filene etter semesteret (…_251200) og ikke etter eksamensdagen.
 # Et utvalg, nyeste først; resten ligger i arkivet som lenkes nederst.
 exams:
+  - {
+      label: "Kontinuasjonseksamen, august 2026",
+      id: "2026-aug-kont",
+      date: 2026-08-06,
+      url: "/exams/2026-aug-kont.pdf",
+      solutionUrl: "/exams/2026-aug-kont-lf.pdf",
+    }
   - {
       label: "Ordinær eksamen, desember 2025",
       id: "2025-des",
@@ -51,15 +62,15 @@ exams:
       label: "Kontinuasjonseksamen, august 2025",
       id: "2025-aug-kont",
       date: 2025-08-07,
-      url: "https://www.ntnu.no/documents/10422/1269547939/E_FY2045_250800.pdf/ea9cf2fb-301a-8fd8-3a22-99be4eddf277",
-      solutionUrl: "https://www.ntnu.no/documents/10422/1269547939/L_FY2045_250800.pdf/b87719aa-c490-ab76-53f4-e255b0c45fc1",
+      url: "/exams/2025-aug-kont.pdf",
+      solutionUrl: "/exams/2025-aug-kont-lf.pdf",
     }
   - {
       label: "Ordinær eksamen, desember 2024",
       id: "2024-des",
       date: 2024-12-14,
-      url: "https://www.ntnu.no/documents/10422/1269547939/E_FY2045_241214.pdf/6c0f83d2-1f30-c025-43cc-346d261048ae",
-      solutionUrl: "https://www.ntnu.no/documents/10422/1269547939/L_FY2045_241214.pdf/7ee843e6-5f1a-f1b8-9b93-649cfb67c0e3",
+      url: "/exams/2024-des.pdf",
+      solutionUrl: "/exams/2024-des-lf.pdf",
     }
   - {
       label: "Kontinuasjonseksamen, august 2024",
@@ -72,14 +83,22 @@ exams:
       label: "Ordinær eksamen, desember 2023",
       id: "2023-des",
       date: 2023-12-21,
-      url: "https://www.ntnu.no/documents/10422/1269547939/E_FY2045_231221.pdf/d7075cca-84b7-82bf-2cd9-8b5c5c9539d0",
-      solutionUrl: "https://www.ntnu.no/documents/10422/1269547939/L_FY2045_231221.pdf/e8cb8a3d-2967-e5d3-8410-a903844b3059",
+      url: "/exams/2023-des.pdf",
+      solutionUrl: "/exams/2023-des-lf.pdf",
+    }
+  - {
+      label: "Kontinuasjonseksamen, august 2023",
+      id: "2023-aug-kont",
+      date: 2023-08-11,
+      url: "/exams/2023-aug-kont.pdf",
+      solutionUrl: "/exams/2023-aug-kont-lf.pdf",
     }
   - {
       label: "Ordinær eksamen, desember 2022",
       id: "2022-des",
       date: 2022-12-03,
       url: "https://www.ntnu.no/documents/10422/1269547939/E_FY2045_221203.pdf/68b3cafc-f2ad-6b7d-bccc-0a0fd70d1f59",
+      solutionUrl: "/exams/2022-des-lf.pdf",
     }
   - {
       label: "Ordinær eksamen, november 2021",
