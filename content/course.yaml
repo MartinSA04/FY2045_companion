@@ -88,6 +88,11 @@ examArchive:
   url: "https://www.ntnu.no/fysikk/eksamen/landing/-/asset_publisher/uwSAlUJoweyy/content/fy2045-kvantemekanikk-i"
   label: "Hele eksamensarkivet hos Institutt for fysikk"
 
+# Merknaden over eksamenslista: standardteksten, pluss at sammenfiltring er nytt
+# pensum i år. Ingen sett fra 2003 til sommeren 2026 har oppgaver om det.
+ui:
+  examArchiveNote: "Utvalget under er de mest relevante settene. Eldre eksamener finnes i det fullstendige arkivet. Sammenfiltring er nytt pensum i år, så ingen tidligere eksamen har oppgaver om det. Øv med oppgavene i modulen Sammenfiltring og med øving 13."
+
 # ── Formelsamling ────────────────────────────────────────────────────────────
 # Hvilke formler som står på årets vedlegg til eksamen er ikke verifisert, så
 # ingen rader gjør onSheet-krav.
@@ -499,6 +504,34 @@ formulas:
     tex: "\\psi = A\\bigl[\\psi_0(r) + \\psi_0(r')\\bigr], \\allowbreak\\quad |A|^2 = \\frac{1}{2(1 + I)}, \\allowbreak\\quad I = e^{-R/a_0}\\Bigl[1 + \\frac{R}{a_0} + \\frac13\\Bigl(\\frac{R}{a_0}\\Bigr)^2\\Bigr]"
     label: "Prøvefunksjonen for $\\mathrm{H}_2^+$, summen av en 1s-tilstand rundt hvert proton, og overlappintegralet $I$. Minimumet av energien ligger 1,8 eV under $-13{,}6$ eV, ved $R = 1{,}32$ Å."
     section: "Variasjonsmetoden"
+  - id: singlett-korrelasjon
+    tex: "P(a^+, b^+) = \\frac12\\sin^2\\frac{\\theta_{ab}}{2}"
+    label: "Sannsynligheten for at Alice finner $+\\hbar/2$ langs $\\hat a$ og Bob $+\\hbar/2$ langs $\\hat b$ når paret er i singletten. Svarene er like med sannsynligheten $\\sin^2(\\theta_{ab}/2)$."
+    section: "Sammenfiltring"
+  - id: bells-ulikhet
+    tex: "P(a^+, b^+) \\le P(a^+, c^+) + P(c^+, b^+)"
+    label: "Bells ulikhet, for par med ferdige svar langs tre akser når svarene langs samme akse alltid er motsatte og svaret hos den ene ikke avhenger av aksen hos den andre. Singletten bryter den for aksene $0$, $\\theta$ og $2\\theta$ når $\\theta < 90^\\circ$."
+    section: "Sammenfiltring"
+  - id: tetthetsmatrise
+    tex: "\\rho = \\sum_k p_k\\,|\\psi_k\\rangle\\langle\\psi_k|, \\allowbreak\\qquad \\langle A\\rangle = \\operatorname{Tr}(\\rho\\hat A)"
+    label: "Tetthetsmatrisen for et system i tilstanden $|\\psi_k\\rangle$ med sannsynligheten $p_k$, og forventningsverdien. Sporet er $\\operatorname{Tr}\\hat X = \\sum_j\\langle j|\\hat X|j\\rangle$ i en hvilken som helst ortonormert basis."
+    section: "Sammenfiltring"
+  - id: ren-eller-blandet
+    tex: "\\operatorname{Tr}\\rho^2 \\le 1"
+    label: "Likhet bare for en ren tilstand $\\rho = |\\psi\\rangle\\langle\\psi|$, der $\\rho^2 = \\rho$. En blandet tilstand har $\\operatorname{Tr}\\rho^2 < 1$, ned til $1/d$ i $d$ dimensjoner."
+    section: "Sammenfiltring"
+  - id: blochkula
+    tex: "\\rho = \\tfrac12\\bigl(\\mathbb{1} + \\vec r\\cdot\\vec\\sigma\\bigr), \\allowbreak\\quad \\vec r = \\langle\\vec\\sigma\\rangle, \\allowbreak\\quad \\operatorname{Tr}\\rho^2 = \\tfrac12\\bigl(1 + |\\vec r|^2\\bigr)"
+    label: "Tetthetsmatrisen for ett spinn ½ med Blochvektoren $\\vec r$, der $|\\vec r| \\le 1$. Rene tilstander har $|\\vec r| = 1$ og ligger på overflaten av Blochkula."
+    section: "Sammenfiltring"
+  - id: maling-blochvektor
+    tex: "P(+) = \\tfrac12\\bigl(1 + \\vec r\\cdot\\hat n\\bigr)"
+    label: "Sannsynligheten for $+\\hbar/2$ når spinnet måles langs $\\hat n$, for en tilstand med Blochvektoren $\\vec r$."
+    section: "Sammenfiltring"
+  - id: partielt-spor
+    tex: "\\rho_A = \\operatorname{Tr}_B\\,\\rho_{AB} = \\sum_j\\langle j|_B\\,\\rho_{AB}\\,|j\\rangle_B, \\allowbreak\\qquad \\operatorname{Tr}_B\\bigl(|a\\rangle\\langle a'|\\otimes|b\\rangle\\langle b'|\\bigr) = |a\\rangle\\langle a'|\\,\\langle b'|b\\rangle"
+    label: "Den reduserte tetthetsmatrisen til Alices partikkel, og det partielle sporet av ett ledd. $\\rho_A$ gir $\\langle\\hat A\\otimes\\mathbb{1}\\rangle = \\operatorname{Tr}(\\rho_A\\hat A)$."
+    section: "Sammenfiltring"
 
 # ── Symboler ─────────────────────────────────────────────────────────────────
 # Én rad per betydning. Der en bokstav betyr to ting (m, n, α, θ, F, a), sier
@@ -567,7 +600,7 @@ symbols:
   - { tex: "|{\\uparrow}\\rangle,\\allowbreak\\ |{\\downarrow}\\rangle", meaning: "Spinn opp og spinn ned langs $z$-aksen", section: "Spinn", formula: spinor, note: "Som spinorer $\\chi_+ = (1, 0)^T$ og $\\chi_- = (0, 1)^T$." }
   - { tex: "\\chi,\\allowbreak\\ a_\\pm", meaning: "Spinoren og komponentene av den, amplitudene for $S_z = \\pm\\hbar/2$", section: "Spinn", term: "Spinor", formula: spinor, note: "Ikke senkeoperatoren $a$. I Stern–Gerlach-feltet er $a$ feltgradienten." }
   - { tex: "a", meaning: "Hvor raskt feltet i Stern–Gerlach-magneten blir sterkere oppover, $-\\partial B_z/\\partial z$", unit: "T/m", section: "Spinn", formula: stern-gerlach-kraft, note: "10 T/cm i eksperimentet fra 1922. Ikke komponentene $a_\\pm$ av spinoren." }
-  - { tex: "\\chi_\\pm^{(x)},\\allowbreak\\ \\chi_\\pm^{(y)}", meaning: "Egenspinorene til $S_x$ og $S_y$", section: "Spinn", formula: egenspinorer-x-y, note: "Eksamensoppgaver skriver også $\\chi_\\pm^x$." }
+  - { tex: "\\chi_\\pm^{(x)},\\allowbreak\\ \\chi_\\pm^{(y)}", meaning: "Egenspinorene til $S_x$ og $S_y$", section: "Spinn", formula: egenspinorer-x-y, note: "Eksamensoppgaver skriver også $\\chi_\\pm^x$. Som ket skrives de også $|{\\pm x}\\rangle$." }
   - { tex: "\\vec\\sigma", meaning: "Paulimatrisene $(\\sigma_x, \\sigma_y, \\sigma_z)$", section: "Spinn", term: "Paulimatrisene", formula: paulimatrisene, note: "Dimensjonsløse, med $\\vec S = (\\hbar/2)\\vec\\sigma$. Eksamensoppgaver bruker også $\\sigma_A$ for standardavviket til $A$." }
   - { tex: "\\vec\\mu", meaning: "Magnetisk moment", unit: "J/T", section: "Spinn", term: "Magnetisk moment", formula: magnetisk-moment, note: "$\\vec\\mu_L$ for banebevegelsen, $\\vec\\mu_s$ for spinnet." }
   - { tex: "\\gamma,\\allowbreak\\ \\gamma_e", meaning: "Det gyromagnetiske forholdet", unit: "C/kg", section: "Spinn", term: "Gyromagnetisk forhold", formula: magnetisk-moment, note: "$\\gamma = q/2m$ for banebevegelse, $\\gamma_e = -g_ee/2m_e$ for elektronspinnet." }
@@ -591,7 +624,7 @@ symbols:
   - { tex: "N(E)", meaning: "Antall romtilstander med energi under $E$", section: "Tredimensjonal boks", formula: tilstandstetthet, note: "Regnet for én spinnretning. Ikke partikkeltallet $N$." }
   - { tex: "g(E)", meaning: "Tilstandstettheten, antall tilstander per energienhet", unit: "J⁻¹", section: "Tredimensjonal boks", term: "Tilstandstetthet", formula: tilstandstetthet, note: "Regnet for én spinnretning, så for spinn ½ er antallet $2g(E)\\,dE$. Ikke degenerasjonsgraden $g_n$ eller g-faktoren $g_e$." }
   - { tex: "N", meaning: "Antall partikler", section: "Tredimensjonal boks", formula: fermi-energi, id: partikkeltall, note: "Ikke antall tilstander $N(E)$." }
-  - { tex: "\\rho", meaning: "Partikkeltettheten $N/V$", unit: "m⁻³", section: "Tredimensjonal boks", formula: fermi-energi, note: "$8{,}5\\cdot10^{28}\\ \\text{m}^{-3}$ for ledningselektronene i kobber." }
+  - { tex: "\\rho", meaning: "Partikkeltettheten $N/V$", unit: "m⁻³", section: "Tredimensjonal boks", formula: fermi-energi, note: "$8{,}5\\cdot10^{28}\\ \\text{m}^{-3}$ for ledningselektronene i kobber. Ikke tetthetsmatrisen $\\rho$." }
   - { tex: "k_F,\\allowbreak\\ p_F", meaning: "Fermi-bølgetallet og Fermi-impulsen $\\hbar k_F$", unit: "m⁻¹ og kg·m/s", section: "Tredimensjonal boks", term: "Fermi-bølgetall", formula: fermi-energi }
   - { tex: "E_F", meaning: "Fermi-energien, den høyeste fylte énpartikkelenergien i grunntilstanden", unit: "J", section: "Tredimensjonal boks", term: "Fermi-energi", formula: fermi-energi, note: "$7{,}0$ eV for kobber." }
   - { tex: "E_\\text{tot}", meaning: "Den totale energien til alle partiklene", unit: "J", section: "Tredimensjonal boks", formula: degenerasjonstrykk, note: "$\\tfrac35NE_F$ i grunntilstanden for fermioner med spinn ½." }
@@ -629,6 +662,19 @@ symbols:
   - { tex: "Z", meaning: "Ladningen i 1s-funksjonene i prøvefunksjonen for helium, en variasjonsparameter", section: "Variasjonsmetoden", formula: variasjon-helium, id: z-variasjon, note: "Ikke atomnummeret $Z = 2$. Minimumet er ved $Z = 27/16 \\approx 1{,}69$." }
   - { tex: "R", meaning: "Avstanden mellom protonene i $\\mathrm{H}_2^+$", unit: "Å", section: "Variasjonsmetoden", formula: lcao-h2-ion, id: protonavstand, note: "Ikke radialfunksjonen $R(r)$." }
   - { tex: "I", meaning: "Overlappintegralet $\\langle\\psi_0(r)|\\psi_0(r')\\rangle$ mellom 1s-tilstandene rundt de to protonene", section: "Variasjonsmetoden", formula: lcao-h2-ion, id: overlappintegralet, note: "1 når protonene ligger oppå hverandre, 0 langt fra hverandre." }
+  # ── Sammenfiltring ──
+  - { tex: "\\hat a,\\allowbreak\\ \\hat b,\\allowbreak\\ \\hat c", meaning: "Aksene Alice og Bob måler spinnet langs", section: "Sammenfiltring", formula: bells-ulikhet, id: maleakser, note: "Enhetsvektorer. Ikke senkeoperatoren $a$." }
+  - { tex: "\\theta_{ab}", meaning: "Vinkelen mellom aksene $\\hat a$ og $\\hat b$", section: "Sammenfiltring", formula: singlett-korrelasjon, id: vinkel-ab }
+  - { tex: "\\theta", meaning: "Vinkelen mellom naboaksene i Bells ulikhet, med aksene ved $0$, $\\theta$ og $2\\theta$", section: "Sammenfiltring", formula: bells-ulikhet, id: vinkel-bell, note: "Ikke polarvinkelen $\\theta$ til $\\hat n$." }
+  - { tex: "\\lambda", meaning: "De skjulte variablene et par har med seg", section: "Sammenfiltring", term: "Skjulte variabler", id: skjulte-variabler, note: "Svarene er $A(\\hat a, \\lambda) = \\pm\\hbar/2$ og $B(\\hat b, \\lambda)$. Ikke egenverdiene $\\lambda_i$ til $\\rho$ eller bølgelengden $\\lambda$." }
+  - { tex: "P(a^+, b^+)", meaning: "Sannsynligheten for at Alice finner $+\\hbar/2$ langs $\\hat a$ og Bob $+\\hbar/2$ langs $\\hat b$", section: "Sammenfiltring", formula: singlett-korrelasjon, id: p-a-b }
+  - { tex: "\\rho", meaning: "Tetthetsmatrisen", section: "Sammenfiltring", term: "Tetthetsmatrise", formula: tetthetsmatrise, id: tetthetsmatrisen, note: "Ikke partikkeltettheten $\\rho = N/V$." }
+  - { tex: "p_k", meaning: "Sannsynligheten for tilstanden $|\\psi_k\\rangle$ i en blanding", section: "Sammenfiltring", formula: tetthetsmatrise, id: p-k, note: "Ikke impulsen $p$." }
+  - { tex: "\\operatorname{Tr}", meaning: "Sporet, summen av diagonalelementene", section: "Sammenfiltring", term: "Spor", formula: tetthetsmatrise, id: spor, note: "$\\operatorname{Tr}_B$ er sporet over Bobs partikkel alene." }
+  - { tex: "\\vec r", meaning: "Blochvektoren $\\langle\\vec\\sigma\\rangle$", section: "Sammenfiltring", term: "Blochkula", formula: blochkula, id: blochvektor, note: "Lengde 1 for en ren tilstand og mindre for en blandet. Kalles også spinnpolarisasjonen. Ikke posisjonen $\\vec r$." }
+  - { tex: "\\rho_{AB},\\allowbreak\\ \\rho_A", meaning: "Tetthetsmatrisen til paret og den reduserte tetthetsmatrisen til Alices partikkel", section: "Sammenfiltring", term: "Redusert tetthetsmatrise", formula: partielt-spor, id: rho-ab }
+  - { tex: "|0\\rangle,\\allowbreak\\ |1\\rangle", meaning: "Basistilstandene til en qubit", section: "Sammenfiltring", term: "Qubit", id: qubit-basis, note: "For spinnet er $|0\\rangle = |{\\uparrow}\\rangle$ og $|1\\rangle = |{\\downarrow}\\rangle$." }
+  - { tex: "\\otimes", meaning: "Produkt av tilstander eller operatorer for to partikler", section: "Sammenfiltring", formula: partielt-spor, id: tensorprodukt, note: "$|{\\uparrow}\\rangle\\otimes|{\\downarrow}\\rangle = |{\\uparrow\\downarrow}\\rangle$. $\\hat A\\otimes\\mathbb{1}$ virker med $\\hat A$ på den første partikkelen." }
   # ── Konstanter ──
   - { tex: "h,\\ \\hbar", meaning: "Plancks konstant og $\\hbar = h/2\\pi$", unit: "J·s", section: "Konstanter", id: hbar }
   - { tex: "e", meaning: "Elementærladningen", unit: "C", section: "Konstanter", note: "Hydrogenpotensialet er $V(r) = -e^2/4\\pi\\varepsilon_0 r$." }
@@ -814,7 +860,7 @@ glossary:
     definition: "Tilstand for én partikkel, som $\\psi_a$. For partikler uten vekselvirkning er egenfunksjonene produkter av énpartikkeltilstander. For et elektron hører spinntilstanden med."
     section: "Identiske partikler"
   - term: "Sammenfiltret tilstand"
-    definition: "Tilstand for to partikler som ikke kan skrives som ett produkt av énpartikkeltilstander. En måling på den ene partikkelen bestemmer da tilstanden til den andre."
+    definition: "Tilstand for to partikler som ikke kan skrives som ett produkt av énpartikkeltilstander. En måling på den ene partikkelen bestemmer da tilstanden til den andre. For en ren tilstand er dette det samme som at den reduserte tetthetsmatrisen $\\rho_A$ er blandet."
     section: "Identiske partikler"
   - term: "Boson"
     definition: "Partikkel med heltallig spinn. Bølgefunksjonen for identiske bosoner er symmetrisk når to partikler bytter plass, og et hvilket som helst antall kan være i samme énpartikkeltilstand."
@@ -909,6 +955,42 @@ glossary:
   - term: "Kovalent binding"
     definition: "En binding der elektroner deles av to atomkjerner. I $\\mathrm{H}_2^+$ holder ett delt elektron de to protonene sammen."
     section: "Variasjonsmetoden"
+  - term: "EPR-paradokset"
+    definition: "Argumentet til Einstein, Podolsky og Rosen fra 1935, med posisjon og impuls, og i Bohms form med spinn i singletten. Med realitet og lokalitet gjør de motsatte svarene at Bobs partikkel har bestemte verdier for spinnet langs enhver akse samtidig. Ingen kvantetilstand har bestemte verdier for to spinnkomponenter som ikke kommuterer, så de konkluderte med at kvantemekanikken er ufullstendig."
+    section: "Sammenfiltring"
+  - term: "Skjulte variabler"
+    definition: "Informasjon et system har med seg i tillegg til tilstanden, og som bestemmer utfallet av hver måling på forhånd. Bells ulikhet viser at lokale skjulte variabler ikke kan gi korrelasjonene i singletten."
+    section: "Sammenfiltring"
+  - term: "Bells ulikhet"
+    definition: "$P(a^+, b^+) \\le P(a^+, c^+) + P(c^+, b^+)$, som gjelder for par med ferdige svar langs tre akser når svarene langs samme akse alltid er motsatte og svaret hos den ene ikke avhenger av aksen hos den andre. Singletten bryter den, og forsøk følger singletten."
+    section: "Sammenfiltring"
+  - term: "Tetthetsmatrise"
+    definition: "Operatoren $\\rho = \\sum_k p_k|\\psi_k\\rangle\\langle\\psi_k|$ for et system i tilstanden $|\\psi_k\\rangle$ med sannsynligheten $p_k$. Den gir alle forventningsverdier, $\\langle A\\rangle = \\operatorname{Tr}(\\rho\\hat A)$."
+    section: "Sammenfiltring"
+  - term: "Spor"
+    definition: "Summen av diagonalelementene til en operator, $\\operatorname{Tr}\\hat X = \\sum_j\\langle j|\\hat X|j\\rangle$. Sporet er det samme i enhver ortonormert basis."
+    section: "Sammenfiltring"
+  - term: "Ren tilstand"
+    definition: "Tilstand som kan skrives som én ket, $\\rho = |\\psi\\rangle\\langle\\psi|$. Da er $\\rho^2 = \\rho$ og $\\operatorname{Tr}\\rho^2 = 1$."
+    section: "Sammenfiltring"
+  - term: "Blandet tilstand"
+    definition: "Tilstand med $\\operatorname{Tr}\\rho^2 < 1$, som ikke kan skrives som én ket. Den kan komme av at du ikke vet hvilken tilstand systemet er i, eller av at systemet er en del av et sammenfiltret par."
+    section: "Sammenfiltring"
+  - term: "Qubit"
+    definition: "Et system der hver tilstand er en superposisjon av to basistilstander, som spinnet til ett elektron. Basistilstandene skrives ofte $|0\\rangle$ og $|1\\rangle$."
+    section: "Sammenfiltring"
+  - term: "Blochkula"
+    definition: "Kula med radius 1 der hver tilstand for ett spinn ½ er et punkt, Blochvektoren $\\vec r = \\langle\\vec\\sigma\\rangle$. Rene tilstander ligger på overflaten, blandinger inni og $\\tfrac12\\mathbb{1}$ i sentrum."
+    section: "Sammenfiltring"
+  - term: "Koherens"
+    definition: "Et element utenfor diagonalen i tetthetsmatrisen. Koherensene skiller en superposisjon fra en blanding med de samme sannsynlighetene for basistilstandene."
+    section: "Sammenfiltring"
+  - term: "Partielt spor"
+    definition: "Sporet over den ene av to partikler, $\\operatorname{Tr}_B\\rho_{AB} = \\sum_j\\langle j|_B\\,\\rho_{AB}\\,|j\\rangle_B$. Det gir den reduserte tetthetsmatrisen til den andre."
+    section: "Sammenfiltring"
+  - term: "Redusert tetthetsmatrise"
+    definition: "Tetthetsmatrisen $\\rho_A = \\operatorname{Tr}_B\\rho_{AB}$ til én partikkel i et par. Den gir alle forventningsverdier for målinger på den partikkelen alene. For hver partikkel i singletten er den $\\tfrac12\\mathbb{1}$."
+    section: "Sammenfiltring"
 features:
   progress: true
   search: true

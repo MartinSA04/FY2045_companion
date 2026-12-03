@@ -1,0 +1,843 @@
+---
+order: 13
+title: "Sammenfiltring"
+summary: "To spinn i singletten gir korrelasjoner som ingen ferdige svar fra kilden kan gi: EPR-paradokset, Bells ulikhet og bruddet på den. Tetthetsmatrisen beskriver blandinger og én partikkel i et par, med Blochkula for ett spinn og partielt spor som test på sammenfiltring."
+importance: core
+updated: 2026-12-03
+---
+
+To elektroner i singletten flyr hver sin vei, det ene til Alice og det andre til Bob. Alice og Bob måler spinnet til
+sitt elektron langs hver sin akse. Når aksene er like, får de alltid motsatte svar. Når Bobs akse står 120° fra
+Alices, finner begge $+\hbar/2$ i 37,5 % av parene, og når den står 60° fra Alices, i 12,5 %.
+
+Disse tallene kan ikke komme fra ferdige svar som hvert elektron har med seg fra kilden. Tenk deg en tredje akse
+midt mellom, 60° fra begge. Med ferdige svar for de tre aksene kan andelen for de to aksene 120° fra hverandre ikke
+være større enn summen av andelene for de to stegene på 60°, altså 12,5 % + 12,5 % = 25 %. Kvantemekanikken gir
+37,5 %, og forsøk siden 1972 følger kvantemekanikken. <Term name="Bells ulikhet">Bells ulikhet</Term> gjør
+regnestykket presist.
+
+Se så på Bobs elektron alene. Langs enhver akse gir det $+\hbar/2$ og $-\hbar/2$ med ½ hver. Enhver spinntilstand
+for ett elektron er spinn opp langs en akse og gir $+\hbar/2$ hver gang langs den aksen, så Bobs elektron er ikke i
+noen tilstand $|\psi\rangle$. Det beskrives med en <Term name="Tetthetsmatrise">tetthetsmatrise</Term>, den samme
+beskrivelsen som en stråle der hvert elektron har en tilfeldig spinntilstand.
+
+<LearningGoals>
+
+- Forklare hvorfor hver side alene gir ½ og ½ i singletten og svarene langs samme akse alltid er motsatte, og regne ut
+  sannsynligheten for at Alice og Bob begge finner $+\hbar/2$ langs to akser.
+- Gjengi EPR-paradokset med de tre antakelsene, og forklare hvorfor det fører til skjulte variabler.
+- Utlede Bells ulikhet ved å telle par med ferdige svar, og vise at singletten bryter den.
+- Skrive tetthetsmatrisen for en blanding, regne ut forventningsverdier med ${\operatorname{Tr}(\rho\hat A)}$ og
+  avgjøre om en tilstand er ren.
+- Plassere en tilstand for ett spinn i Blochkula, og forklare hva som skiller en superposisjon fra en blanding.
+- Finne den reduserte tetthetsmatrisen med partielt spor, og avgjøre om en ren tilstand for to partikler er
+  sammenfiltret.
+
+</LearningGoals>
+
+<ExamText>
+
+Et par i singletten gir korrelasjoner som ingen ferdige svar fra kilden kan gi: Bells ulikhet holder for alle slike
+svar, og singletten bryter den. Hver partikkel i paret har ingen ket for seg selv. Den beskrives med en
+tetthetsmatrise, den samme beskrivelsen som en blanding av tilstander. For et par i en ren tilstand er partiklene
+sammenfiltret hvis og bare hvis tetthetsmatrisen til den ene er blandet.
+
+</ExamText>
+
+## Singletten
+
+<ExamText>
+
+Paret er i ${\chi_\text{singlett} = (|{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle)/\sqrt2}$, med
+Alices pil først. Svarene langs en felles akse er motsatte fordi singletten har totalspinn null og er egentilstand
+med egenverdien null for komponenten av ${\vec S_1 + \vec S_2}$ langs enhver akse. For to akser med vinkelen $\theta_{ab}$ mellom seg,
+legg $z$ langs Alices akse. Alice finner $+\hbar/2$ med ½, og da er Bobs elektron i $|{\downarrow}\rangle$, som gir
+$+\hbar/2$ langs Bobs akse med sannsynligheten ${\sin^2(\theta_{ab}/2)}$, fordi spinn opp langs en akse $\theta_{ab}$ fra $z$
+har komponenten ${\sin(\theta_{ab}/2)}$ langs $|{\downarrow}\rangle$. Bob alene finner $+\hbar/2$ med
+${\tfrac12\sin^2(\theta_{ab}/2) + \tfrac12\cos^2(\theta_{ab}/2) = \tfrac12}$. Bare vinkelen mellom aksene betyr noe,
+fordi singletten ikke har noen retning som er spesiell.
+
+</ExamText>
+
+Et par elektroner er laget i singletten,
+
+$$
+\chi_\text{singlett} = \frac{|{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle}{\sqrt2} ,
+$$
+
+og elektronene flyr hver sin vei. Den første pila er spinnet til elektronet som går til Alice, den andre spinnet til
+elektronet som går til Bob. Alice og Bob er langt fra hverandre. Hver av dem måler spinnet til sitt elektron med en
+Stern–Gerlach-magnet, langs en akse de velger selv: $\hat a$ hos Alice og $\hat b$ hos Bob.
+
+Hvis begge måler langs $z$, kan du lese svarene av tilstanden. Amplitudene er $\pm1/\sqrt2$, så Alice finner spinn
+opp eller spinn ned med sannsynligheten ½ hver. Finner hun spinn opp, er paret etter målingen i
+$|{\uparrow\downarrow}\rangle$, og Bob finner spinn ned. Finner hun spinn ned, finner Bob spinn opp.
+
+Simuleringen nedenfor sender par gjennom de to magnetene. Når en akse endres, tømmes listene og rutene.
+
+<Simulation
+  src="/sims/singlett-par.js"
+  title="Alice og Bob"
+  host="dom"
+  height={420}
+  caption="Elektronpar i singletten, tegnet skjematisk og ikke i skala. Aksen hver magnet måler langs, er tegnet i ringen ved den, sett langs strålen med $z$ opp og $x$ mot høyre. En pil opp i listene er $+\hbar/2$ langs aksen til den som målte, en pil ned $-\hbar/2$, og en prikk under et par betyr samme svar. Hver rute viser hvor stor andel av parene som har det utfallet, og en full rute er 50 % eller mer."
+/>
+
+Trykk «Spill av» og «Samme akse». Ingen par har samme svar hos Alice og Bob. Dra Alices pil til 90°, så hun måler
+langs $x$, og trykk «Samme akse» igjen. Svarene er fortsatt motsatte i hvert eneste par. Hver liste for seg ser likevel ut som en rekke
+myntkast, med pil opp og pil ned omtrent like ofte.
+
+De motsatte svarene langs enhver felles akse kommer av at singletten har totalspinn ${s = 0}$. Da er den
+egentilstand med egenverdien null for komponenten av ${\vec S_1 + \vec S_2}$ langs enhver akse $\hat n$. Måler Alice
+og Bob begge langs $\hat n$, må summen av svarene være null: finner Alice $+\hbar/2$, finner Bob $-\hbar/2$.
+
+<Derivation title="Singletten skrevet langs $x$">
+
+Spinn opp og spinn ned langs $x$ er ${|{\pm x}\rangle = (|{\uparrow}\rangle \pm |{\downarrow}\rangle)/\sqrt2}$. Gang ut
+produktene for de to elektronene:
+
+$$
+|{+x}\rangle|{-x}\rangle = \tfrac12\bigl(|{\uparrow\uparrow}\rangle - |{\uparrow\downarrow}\rangle + |{\downarrow\uparrow}\rangle - |{\downarrow\downarrow}\rangle\bigr) , \allowbreak\qquad
+|{-x}\rangle|{+x}\rangle = \tfrac12\bigl(|{\uparrow\uparrow}\rangle + |{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle - |{\downarrow\downarrow}\rangle\bigr) .
+$$
+
+Differansen er
+
+$$
+\frac{|{+x}\rangle|{-x}\rangle - |{-x}\rangle|{+x}\rangle}{\sqrt2} = -\,\frac{|{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle}{\sqrt2} = -\chi_\text{singlett} .
+$$
+
+Langs $x$ har singletten altså samme form, med en felles fase $-1$ som ikke endrer noen sannsynlighet. Finner Alice
+$+\hbar/2$ langs $x$, er Bobs elektron i $|{-x}\rangle$.
+
+</Derivation>
+
+Drei Bobs akse bort fra Alices. Buen i Bobs ring viser vinkelen $\theta_{ab}$ mellom de to aksene. Trykk «90°», og la
+simuleringen gå et minutt. Omtrent halvparten av parene har samme svar, og de fire rutene er omtrent like fulle.
+Trykk «180°». Da har hvert par samme svar, fordi Bobs $+$ peker samme vei som Alices $-$. Trykk «60°» og la
+simuleringen gå. Omtrent ett av fire par har samme svar, og ruta for $(+, +)$ nærmer seg 12,5 %. Med «120°» nærmer
+den seg 37,5 %, tallet fra innledningen.
+
+Skriv $P(a^+, b^+)$ for sannsynligheten for at Alice finner $+\hbar/2$ langs $\hat a$ og Bob $+\hbar/2$ langs
+$\hat b$. Singletten har ingen retning som er spesiell, så bare vinkelen mellom aksene betyr noe. Legg derfor
+$z$-aksen langs Alices akse og Bobs akse i $xz$-planet, vinkelen $\theta_{ab}$ fra $z$. Alice finner $+\hbar/2$ med
+sannsynligheten ½, og da er Bobs elektron i $|{\downarrow}\rangle$. Spinn opp langs Bobs akse er
+<FormulaRef id="spinn-langs-n">spinoren med halve vinkler</FormulaRef> med ${\varphi = 0}$,
+
+$$
+|b^+\rangle = \cos\frac{\theta_{ab}}{2}\,|{\uparrow}\rangle + \sin\frac{\theta_{ab}}{2}\,|{\downarrow}\rangle ,
+$$
+
+så Bob finner $+\hbar/2$ med sannsynligheten ${|\langle b^+|{\downarrow}\rangle|^2 = \sin^2(\theta_{ab}/2)}$.
+Sannsynligheten for at begge finner $+\hbar/2$, er produktet:
+
+<Formula tex={"P(a^+, b^+) = \\frac12\\sin^2\\frac{\\theta_{ab}}{2}"} caption={"Sannsynligheten for at Alice finner $+\\hbar/2$ langs $\\hat a$ og Bob $+\\hbar/2$ langs $\\hat b$ når paret er i singletten. $\\theta_{ab}$ er vinkelen mellom aksene."} />
+
+Med ${\theta_{ab} = 0}$ er sannsynligheten null, som de motsatte svarene langs samme akse krever. Med
+${\theta_{ab} = 90^\circ}$ er den ${\tfrac14 = \tfrac12\cdot\tfrac12}$, som for to myntkast som ikke henger sammen.
+Med 180° er den ½. Finner Alice $-\hbar/2$, er Bobs elektron i $|{\uparrow}\rangle$, og spinn ned langs Bobs akse,
+${|b^-\rangle = -\sin\frac{\theta_{ab}}2|{\uparrow}\rangle + \cos\frac{\theta_{ab}}2|{\downarrow}\rangle}$, gir $(-, -)$
+sannsynligheten ${\tfrac12\sin^2(\theta_{ab}/2)}$, den samme som $(+, +)$. De to ulike utfallene har
+${\tfrac12\cos^2(\theta_{ab}/2)}$ hver, så svarene er like med sannsynligheten ${\sin^2(\theta_{ab}/2)}$, ¼ ved 60°.
+
+Bob alene finner $+\hbar/2$ med ${\tfrac12\sin^2(\theta_{ab}/2) + \tfrac12\cos^2(\theta_{ab}/2) = \tfrac12}$, uansett
+vinkel. Listen hans er en rekke myntkast som ikke sier noe om aksen Alice valgte. Korrelasjonen synes først når de
+to listene legges ved siden av hverandre.
+
+<Callout title="Singletten">
+
+Hver side alene gir $+\hbar/2$ og $-\hbar/2$ med ½ hver. Langs samme akse er svarene alltid motsatte, og med
+vinkelen $\theta_{ab}$ mellom aksene er svarene like med sannsynligheten ${\sin^2(\theta_{ab}/2)}$.
+
+</Callout>
+
+<Quiz
+  question={"Alice måler langs $z$, og Bob måler langs en akse som danner vinkelen 120° med $z$. Alice har funnet $-\\hbar/2$. Hva er sannsynligheten for at Bob finner $-\\hbar/2$?"}
+  options={[
+    "$\\tfrac14$",
+    "$\\tfrac38$",
+    "$\\tfrac12$",
+    "$\\tfrac34$"
+  ]}
+  answer={3}
+  explanation={"Etter Alices måling er Bobs elektron i $|{\\uparrow}\\rangle$, spinn opp langs $z$. Bobs $-$ er spinn opp langs motsatt retning av aksen hans, og den retningen danner 60° med $+z$, så sannsynligheten er ${\\cos^2 30^\\circ = \\tfrac34}$. Det er sannsynligheten for like svar, ${\\sin^2(\\theta_{ab}/2) = \\sin^2 60^\\circ}$. $\\tfrac14$ er sannsynligheten for motsatte svar, og $\\tfrac38$ er sannsynligheten for at begge finner $-\\hbar/2$, før Alices svar er kjent. $\\tfrac12$ er det Bob finner når han ikke vet hva Alice fant."}
+/>
+
+## EPR-paradokset
+
+<ExamText>
+
+Einstein, Podolsky og Rosen (1935), her i Bohms form med spinn, bygde på tre antakelser. Realitet: en størrelse du kan forutsi med sikkerhet uten
+å forstyrre systemet, har en bestemt verdi. Lokalitet: ingenting Alice gjør, påvirker Bobs partikkel raskere enn
+lyset. Fullstendighet: en fullstendig teori har noe som svarer til hver slik verdi. Alice kan forutsi både $S_z$ og
+$S_x$ for Bobs elektron ved å måle det samme selv, så etter de to første har begge bestemte verdier samtidig. $S_z$ og
+$S_x$ kommuterer ikke, og ingen tilstand har skarpe verdier for begge. De skjulte variablene $\lambda$ skulle
+bestemme svarene, ${A(\hat a, \lambda) = \pm\hbar/2}$ hos Alice og ${B(\hat b, \lambda)}$ hos Bob, med
+${B(\hat a, \lambda) = -A(\hat a, \lambda)}$ for motsatte svar langs samme akse.
+
+</ExamText>
+
+Motsatte svar er ikke rart i seg selv. Legg en venstrehanske og en høyrehanske i hver sin eske, og send eskene til
+hver sin side av jorda. Den som åpner den ene esken, vet straks hvilken hanske som ligger i den andre. Ingen tror at
+åpningen påvirket den andre esken. Hvilken hanske som lå hvor, ble bestemt da eskene ble pakket. Hanskene er
+elektronene, venstre og høyre er de to svarene, og pakkingen er kilden.
+
+Einstein, Podolsky og Rosen mente at korrelasjoner som disse må forstås på samme måte. Argumentet deres fra 1935
+brukte posisjon og impuls for to partikler. Her er det skrevet med spinn i singletten, slik David Bohm gjorde i 1951.
+Argumentet kalles <Term name="EPR-paradokset">EPR-paradokset</Term> og bygger på tre antakelser:
+
+- Realitet: Kan du forutsi verdien av en størrelse med sikkerhet uten å forstyrre systemet, har størrelsen en bestemt
+  verdi.
+- Lokalitet: Ingenting Alice gjør, kan påvirke Bobs elektron raskere enn lyset.
+- Fullstendighet: En fullstendig teori har noe som svarer til hver slik verdi.
+
+Alice måler $S_z$ og finner spinn opp. Da vet hun at Bob vil finne spinn ned langs $z$. Etter lokaliteten forstyrret
+ikke målingen hennes Bobs elektron, så etter realiteten hadde Bobs $S_z$ en bestemt verdi før Alice målte. Alice
+kunne like gjerne ha målt $S_x$, og da hadde hun forutsagt Bobs $S_x$ på samme måte. Hun velger akse i siste
+øyeblikk, og valget kan ikke påvirke Bobs elektron, så både $S_z$ og $S_x$ har bestemte verdier samtidig. Men $S_z$ og
+$S_x$ kommuterer ikke, og ingen tilstand har skarpe verdier for begge. Etter fullstendigheten mangler
+kvantemekanikken noe, og EPR konkluderte med at den er ufullstendig.
+
+Det som mangler, kalles <Term name="Skjulte variabler">skjulte variabler</Term>: informasjon som paret har med seg fra
+kilden, og som bestemmer svaret langs enhver akse. I dette bildet gir kvantemekanikken bare sannsynligheter fordi
+du ikke kjenner de skjulte variablene, slik du ikke vet hvilken hanske som ligger i esken før du åpner den.
+
+Skriv de skjulte variablene som $\lambda$. Alices svar langs $\hat a$ er da en funksjon ${A(\hat a, \lambda) = \pm\hbar/2}$,
+og Bobs svar langs $\hat b$ er ${B(\hat b, \lambda) = \pm\hbar/2}$. Lokaliteten sier at $A$ ikke avhenger av $\hat b$ og
+$B$ ikke av $\hat a$, og de motsatte svarene langs samme akse sier at ${B(\hat a, \lambda) = -A(\hat a, \lambda)}$.
+
+Sammenligningen med hansker holder bare for én akse. En hanske har én egenskap, venstre eller høyre, mens singletten
+gir motsatte svar langs enhver akse Alice og Bob velger. Etter EPR må hvert elektron derfor ha med seg et ferdig svar for hver akse. I
+1964 viste John Bell at ferdige svar for bare tre akser setter et krav til målingene, og at singletten ikke
+oppfyller det.
+
+<Callout title="EPR-paradokset">
+
+Med realitet og lokalitet gjør de motsatte svarene langs enhver akse at hvert elektron har et ferdig svar for hver
+akse. Ingen tilstand har skarpe verdier for spinnkomponentene langs to ulike akser, fordi de ikke kommuterer, så
+EPR mente at kvantemekanikken er ufullstendig.
+
+</Callout>
+
+## Bells ulikhet
+
+<ExamText>
+
+Anta at hvert par har med seg ferdige svar for tre akser $\hat a$, $\hat b$ og $\hat c$, og at svarene langs samme
+akse alltid er motsatte. Alices elektron har da ett av ${2^3 = 8}$ kort med tre fortegn, og Bobs har motsatte
+fortegn. Alice finner $+$ langs $\hat a$ og Bob $+$ langs
+$\hat b$ for kortene med ${a = +}$ og ${b = -}$. Hvert slikt kort har ${c = -}$ og gir også $(a^+, c^+)$, eller
+${c = +}$ og gir også $(c^+, b^+)$, så alt som telles på venstre side, telles på høyre. Med aksene ved $0$, $\theta$
+og $2\theta$ gir singletten ${\tfrac12\sin^2\theta}$ mot ${\sin^2(\theta/2)}$, og ulikheten krever
+${\cos^2(\theta/2) \le \tfrac12}$. Sannsynligheten for like svar vokser som ${\sin^2(\theta/2) \approx \theta^2/4}$,
+så dobbel vinkel gir fire ganger så mye, mens ferdige svar gir høyst summen av de to stegene.
+
+</ExamText>
+
+Gi hvert elektron ferdige svar for tre akser, $\hat a$, $\hat b$ og $\hat c$. Svaret langs en akse er $+$ eller $-$, så
+Alices elektron har med seg ett av ${2^3 = 8}$ mulige kort med tre fortegn. Bobs elektron har motsatte fortegn på
+alle tre, fordi svarene langs samme akse alltid er motsatte. La $N$ være antall par og $N_i$ antall par med kort $i$:
+
+<Table
+  columns={["Kort", "$\\hat a$", "$\\hat b$", "$\\hat c$", "Kort", "$\\hat a$", "$\\hat b$", "$\\hat c$"]}
+  rows={[
+    ["$N_1$", "$+$", "$+$", "$+$", "$N_5$", "$-$", "$+$", "$+$"],
+    ["$N_2$", "$+$", "$+$", "$-$", "$N_6$", "$-$", "$+$", "$-$"],
+    ["$N_3$", "$+$", "$-$", "$+$", "$N_7$", "$-$", "$-$", "$+$"],
+    ["$N_4$", "$+$", "$-$", "$-$", "$N_8$", "$-$", "$-$", "$-$"],
+  ]}
+  rowHeader={false}
+  caption="De åtte typene kort, med svarene til Alices elektron. Bobs elektron har motsatte fortegn."
+/>
+
+Alice finner $+$ langs $\hat a$ når kortet har ${a = +}$. Bob finner $+$ langs $\hat b$ når hans elektron har
+${b = +}$, altså når Alices kort har ${b = -}$. Svaret langs $\hat c$ spiller ingen rolle, så det er kort 3 og 4 som
+gir $+$ hos begge. De to andre parene av akser leses av på samme måte: $(a^+, c^+)$ trenger ${a = +}$ og ${c = -}$,
+og $(c^+, b^+)$ trenger ${c = +}$ og ${b = -}$. Det gir
+
+$$
+P(a^+, b^+) = \frac{N_3 + N_4}{N} , \allowbreak\qquad P(a^+, c^+) = \frac{N_2 + N_4}{N} , \allowbreak\qquad P(c^+, b^+) = \frac{N_3 + N_7}{N} .
+$$
+
+Hvert kort som gir $(a^+, b^+)$, har ${a = +}$ og ${b = -}$. Har det ${c = -}$, gir det også $(a^+, c^+)$, og har det
+${c = +}$, gir det også $(c^+, b^+)$. Alle parene som gir $(a^+, b^+)$, telles altså også i $(a^+, c^+)$ eller i
+$(c^+, b^+)$:
+
+$$
+P(a^+, b^+) = \frac{N_3 + N_4}{N} \le \frac{N_2 + N_4}{N} + \frac{N_3 + N_7}{N} = P(a^+, c^+) + P(c^+, b^+) .
+$$
+
+Høyre side er større med ${(N_2 + N_7)/N}$, og det tallet er aldri negativt.
+
+<Statement kind="theorem" name="Bells ulikhet" id="bells-ulikhet-teorem">
+
+Hvis hvert par har med seg ferdige svar for aksene $\hat a$, $\hat b$ og $\hat c$, svarene langs samme akse alltid er
+motsatte, og svaret hos den ene ikke avhenger av aksen hos den andre, er
+
+$$
+P(a^+, b^+) \le P(a^+, c^+) + P(c^+, b^+) .
+$$
+
+</Statement>
+
+Ulikheten gjelder uansett hvor mange kort av hver type kilden deler ut, og den bruker bare at svarene er ferdige,
+lokale og motsatte langs samme akse. I simuleringen nedenfor er du kilden og bestemmer hvor mange kort av hver type
+den deler ut.
+
+<Simulation
+  src="/sims/bell-kort.js"
+  title="Ferdige svar"
+  host="dom"
+  height={420}
+  caption="En kilde der hvert par har med seg et kort med ferdige svar for de tre aksene. Kortet viser svarene til Alices elektron, og Bobs elektron har motsatte svar. Merkene under en bunke sier hvilke målinger kortet gir $+$ på begge sider i, og trekantene er singlettens verdier."
+/>
+
+Kilden starter med tre kort av hver type. Da er ${P(a^+, b^+) = 25}$ %, og summen på høyre side er 50 %. Dra prikkene på
+bunkene $N_3$ og $N_4$ opp. Måleren for $P(a^+, b^+)$ stiger, og måleren for summen stiger med,
+fordi hvert kort med merket $a^+b^+$ også har ett av de andre merkene. Prøv å få måleren for $P(a^+, b^+)$ forbi
+måleren for summen. Det går ikke. Avstanden mellom
+dem er ${(N_2 + N_7)/N}$, så de blir like når $N_2$ og $N_7$ er null.
+
+Singletten gir noe annet. Legg aksene i ett plan, med $\hat c$ vinkelen $\theta$ fra $\hat a$ og $\hat b$ vinkelen
+$\theta$ videre, ${2\theta}$ fra $\hat a$. <FormulaRef id="singlett-korrelasjon">Sannsynligheten for to $+$</FormulaRef>
+gir
+
+$$
+P(a^+, b^+) = \tfrac12\sin^2\theta , \allowbreak\qquad P(a^+, c^+) = P(c^+, b^+) = \tfrac12\sin^2\frac\theta2 .
+$$
+
+Bells ulikhet ville kreve ${\tfrac12\sin^2\theta \le \sin^2(\theta/2)}$. Med ${\sin\theta = 2\sin(\theta/2)\cos(\theta/2)}$
+er venstre side ${2\sin^2(\theta/2)\cos^2(\theta/2)}$, og for ${0 < \theta < 180^\circ}$ kan du dele på
+${2\sin^2(\theta/2)}$:
+
+$$
+\cos^2\frac\theta2 \le \frac12 \quad\Longleftrightarrow\quad \theta \ge 90^\circ .
+$$
+
+For enhver vinkel mellom 0 og 90° bryter singletten ulikheten. Med ${\theta = 60^\circ}$ er venstre side
+${\tfrac12\cdot\tfrac34 = \tfrac38}$ og høyre side ${2\cdot\tfrac12\cdot\tfrac14 = \tfrac14}$, tallene fra
+innledningen. Trekantene i simuleringen står på 37,5 % og 25 %, og ingen fordeling av kort får begge målerne til trekantene
+samtidig. Sett vinkelen
+til 90°. Da står begge trekantene på 50 %, og ulikheten holder.
+
+Sannsynligheten for like svar viser hvorfor ulikheten brytes. Alice og Bob får like svar når Alices kort har ulike
+fortegn langs de to aksene. Har kortet ulike fortegn langs $\hat a$ og $\hat b$, er fortegnet langs $\hat c$
+ulikt fortegnet langs nøyaktig én av dem. Med ferdige svar er andelen like svar for $\hat a$ og $\hat b$ derfor høyst summen av andelene for
+de to stegene. Hos singletten er sannsynligheten for like svar ${\sin^2(\theta/2)}$, omtrent ${\theta^2/4}$ for små vinkler. Dobbel vinkel gir fire ganger så mye, og det er mer
+enn summen av to steg.
+
+Freedman og Clauser målte et brudd på en ulikhet av denne typen for første gang i 1972, med fotoner. I 1982 byttet
+Aspect og medarbeidere aksene mens fotonene var underveis, og i 2015 ble en slik ulikhet brutt med to elektronspinn
+1,3 km fra hverandre i Delft. Forsøkene følger kvantemekanikken, og Aspect, Clauser og Zeilinger fikk
+Nobelprisen i fysikk for 2022 for forsøk med sammenfiltrede fotoner. EPR sluttet fra realitet og lokalitet at hvert
+elektron har ferdige svar for alle akser. Ulikheten er brutt, så realitet og lokalitet kan ikke begge gjelde.
+
+<Callout title="Bruddet">
+
+For aksene ved 0, $\theta$ og ${2\theta}$ bryter singletten Bells ulikhet når ${\theta < 90^\circ}$, ved 60° med
+37,5 % mot 25 %. Forsøk gir kvantemekanikkens tall, så det finnes ingen ferdige, lokale svar.
+
+</Callout>
+
+<SelfCheck question={"Aksene står ved 0° ($\\hat a$), 30° ($\\hat c$) og 60° ($\\hat b$). Regn ut begge sidene av Bells ulikhet for singletten. Er ulikheten brutt?"}>
+
+Med ${\theta = 30^\circ}$ er venstre side ${P(a^+, b^+) = \tfrac12\sin^2 30^\circ = \tfrac18 = 0{,}125}$. Høyre side er
+${2\cdot\tfrac12\sin^2 15^\circ = \sin^2 15^\circ = 0{,}067}$. Venstre side er nesten dobbelt så stor, så ulikheten
+er brutt, som den er for alle vinkler under 90°.
+
+</SelfCheck>
+
+## Tetthetsmatrisen
+
+<ExamText>
+
+En blanding er et system i tilstanden $|\psi_k\rangle$ med sannsynligheten $p_k$, uten at du vet hvilken.
+Forventningsverdien er gjennomsnittet ${\sum_k p_k\langle\psi_k|\hat A|\psi_k\rangle}$, og med
+fullstendighetsrelasjonen blir den ${\operatorname{Tr}(\rho\hat A)}$, der
+${\rho = \sum_k p_k|\psi_k\rangle\langle\psi_k|}$. Sporet er summen av diagonalelementene i en hvilken som helst
+ortonormert basis. $\rho$ er hermitesk, har ${\operatorname{Tr}\rho = 1}$ og ${\langle\phi|\rho|\phi\rangle \ge 0}$, så
+egenverdiene $\lambda_i$ ligger mellom 0 og 1 og har summen 1. Da er ${\operatorname{Tr}\rho^2 = \sum_i\lambda_i^2 \le 1}$, og summen
+er 1 bare når én egenverdi er 1, altså for en ren tilstand ${\rho = |\psi\rangle\langle\psi|}$, der ${\rho^2 = \rho}$.
+Den minste verdien er $1/d$ i $d$ dimensjoner, når alle egenverdiene er like.
+
+</ExamText>
+
+Sølvatomene fra ovnen i Stern–Gerlach-eksperimentet deler seg i to like striper langs enhver akse, akkurat som Bobs
+elektron gir ½ og ½ langs enhver akse. Hvert atom har en spinntilstand, men den er tilfeldig, og du vet ikke hvilken.
+
+Se på to stråler med elektroner. I den første har hvert elektron spinn opp eller spinn ned langs $z$, med ½ hver. I
+den andre har alle elektronene spinn opp langs $x$, ${|{+x}\rangle = \chi_+^{(x)} = (|{\uparrow}\rangle + |{\downarrow}\rangle)/\sqrt2}$.
+Figur 1 viser de to strålene.
+Langs $z$ gir begge strålene $+\hbar/2$ og $-\hbar/2$ med ½ hver. Langs $x$ gir den andre strålen $+\hbar/2$ hver
+gang, mens den første gir ½ og ½, fordi både $|{\uparrow}\rangle$ og $|{\downarrow}\rangle$ har sannsynligheten ½ for
+$+\hbar/2$ langs $x$. Langs en akse som danner vinkelen $\Theta$ med $z$, gir $|{\uparrow}\rangle$ $+\hbar/2$ med
+${\cos^2(\Theta/2)}$ og $|{\downarrow}\rangle$ med ${\sin^2(\Theta/2)}$, så den første strålen gir ½ langs alle akser.
+Ingen ket gjør det, fordi hver ket er spinn opp langs en akse og gir $+\hbar/2$ hver gang langs den. Den første
+strålen er en blanding av tilstander.
+
+<Figure
+  src="/figures/fy13-to-straler.svg"
+  alt="To stråler med åtte elektroner hver. I den første peker spinnpilene tilfeldig opp eller ned, i den andre peker alle mot høyre, langs x. Søylene viser at begge gir 50 prosent pluss og 50 prosent minus langs z, mens langs x gir den første 50 og 50 og den andre 100 prosent pluss."
+  caption="To stråler med elektroner. Pilene er spinnretningen til hvert elektron, tegnet med $z$ opp og $x$ mot høyre. Søylene er andelen som gir $+\hbar/2$ og $-\hbar/2$ når spinnet måles langs $z$ og langs $x$."
+  number={1}
+  width={620}
+  height={252}
+/>
+
+Forventningsverdien av en observabel $A$ i en blanding er gjennomsnittet av forventningsverdiene i tilstandene
+$|\psi_k\rangle$, der hver teller med sannsynligheten $p_k$ sin:
+
+$$
+\langle A\rangle = \sum_k p_k\,\langle\psi_k|\hat A|\psi_k\rangle , \qquad \sum_k p_k = 1 .
+$$
+
+Gjennomsnittet kan skrives med én operator for hele blandingen. Sett inn fullstendighetsrelasjonen
+${\sum_j|j\rangle\langle j| = \mathbb{1}}$ for en ortonormert basis $|j\rangle$, og bytt om de to tallene i hvert ledd:
+
+$$
+\langle\psi_k|\hat A|\psi_k\rangle = \sum_j\langle\psi_k|\hat A|j\rangle\langle j|\psi_k\rangle = \sum_j\langle j|\psi_k\rangle\langle\psi_k|\hat A|j\rangle .
+$$
+
+Summen over $k$ med vektene $p_k$ samler ${\sum_k p_k|\psi_k\rangle\langle\psi_k|}$ mellom $\langle j|$ og $\hat A$:
+
+$$
+\langle A\rangle = \sum_j\langle j|\Bigl(\sum_k p_k|\psi_k\rangle\langle\psi_k|\Bigr)\hat A|j\rangle = \operatorname{Tr}(\rho\hat A) .
+$$
+
+Summen av diagonalelementene er <Term name="Spor">sporet</Term>, ${\operatorname{Tr}\hat X = \sum_j\langle j|\hat X|j\rangle}$,
+og den er den samme i enhver ortonormert basis.
+
+<Statement kind="definition" name="Tetthetsmatrisen" id="tetthetsmatrisen-definisjon">
+
+Et system som er i tilstanden $|\psi_k\rangle$ med sannsynligheten $p_k$, har tetthetsmatrisen
+
+$$
+\rho = \sum_k p_k\,|\psi_k\rangle\langle\psi_k| ,
+$$
+
+og forventningsverdien av en observabel $A$ er ${\langle A\rangle = \operatorname{Tr}(\rho\hat A)}$. Tilstandene
+$|\psi_k\rangle$ trenger ikke være ortogonale.
+
+</Statement>
+
+For ett spinn er $\rho$ en 2×2-matrise i basisen $|{\uparrow}\rangle$, $|{\downarrow}\rangle$. En tilstand med spinoren
+${\chi = (a, b)^T}$ gir
+
+$$
+|\psi\rangle\langle\psi| = \chi\chi^\dagger = \begin{pmatrix} a \\ b \end{pmatrix}\begin{pmatrix} a^* & b^* \end{pmatrix} = \begin{pmatrix} |a|^2 & ab^* \\ a^*b & |b|^2 \end{pmatrix} .
+$$
+
+De to strålene har dermed
+
+$$
+\rho_{+x} = \frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} , \allowbreak\qquad
+\rho_\text{blanding} = \frac12\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + \frac12\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \frac12\,\mathbb{1} .
+$$
+
+Diagonalelementene er sannsynlighetene for spinn opp og spinn ned langs $z$, og de er like i de to strålene.
+Elementene utenfor diagonalen skiller dem. Med ${S_x = (\hbar/2)\sigma_x}$ gir ${\operatorname{Tr}(\rho S_x)}$ verdien
+$\hbar/2$ for den andre strålen og 0 for blandingen, som målingene langs $x$ sa.
+
+Tre egenskaper følger av definisjonen. $\rho$ er hermitesk, fordi hvert ledd ${|\psi_k\rangle\langle\psi_k|}$ er det.
+Sporet er ${\operatorname{Tr}\rho = \sum_k p_k\langle\psi_k|\psi_k\rangle = 1}$. Og for enhver tilstand $|\phi\rangle$
+er ${\langle\phi|\rho|\phi\rangle = \sum_k p_k|\langle\phi|\psi_k\rangle|^2 \ge 0}$. Egenverdiene $\lambda_i$ er
+derfor reelle, ikke negative og har summen 1, så hver av dem ligger mellom 0 og 1. Da er ${\lambda_i^2 \le \lambda_i}$,
+og
+
+<Formula tex={"\\operatorname{Tr}\\rho^2 = \\sum_i \\lambda_i^2 \\le \\sum_i \\lambda_i = 1"} caption={"Likhet gjelder bare når én egenverdi er 1 og resten er null, altså for en ren tilstand $\\rho = |\\psi\\rangle\\langle\\psi|$."} />
+
+Summen ${\sum_i\lambda_i^2}$ er 1 bare når én egenverdi er 1 og resten er null. Da er ${\rho = |\psi\rangle\langle\psi|}$
+for egenvektoren $|\psi\rangle$, og tilstanden kan skrives som én ket. En slik tilstand er en
+<Term name="Ren tilstand">ren tilstand</Term>, og den har ${\rho^2 = |\psi\rangle\langle\psi|\psi\rangle\langle\psi| = \rho}$.
+En tilstand som ikke kan skrives som én ket, er en <Term name="Blandet tilstand">blandet tilstand</Term>, og den har
+${\operatorname{Tr}\rho^2 < 1}$. Den minste verdien er $1/d$ i $d$ dimensjoner, for ${\rho = \mathbb{1}/d}$, der alle
+egenverdiene er like. De to strålene har ${\operatorname{Tr}\rho_{+x}^2 = 1}$ og
+${\operatorname{Tr}\rho_\text{blanding}^2 = \tfrac12}$, den minste verdien for ett spinn.
+
+<Callout title="Ren eller blandet">
+
+${\operatorname{Tr}\rho^2}$ avgjør om en tilstand er ren: 1 for en ren tilstand, mindre enn 1 for en blandet.
+
+</Callout>
+
+## Blochkula
+
+<ExamText>
+
+For ett spinn er ${\rho = \tfrac12(\mathbb{1} + \vec r\cdot\vec\sigma)}$, fordi $\mathbb{1}$ og de tre Paulimatrisene er
+en basis for hermiteske 2×2-matriser og sporet må være 1. Med ${\operatorname{Tr}(\sigma_i\sigma_j) = 2\delta_{ij}}$
+er Blochvektoren ${\vec r = \langle\vec\sigma\rangle}$, spinnretningen i enheter av $\hbar/2$, og
+${\operatorname{Tr}\rho^2 = \tfrac12(1 + |\vec r|^2)}$. Egenverdiene ${\tfrac12(1 \pm |\vec r|)}$ kan ikke være
+negative, så ${|\vec r| \le 1}$, og ${|\vec r| = 1}$ bare for en ket. En blanding ligger i det vektede gjennomsnittet
+av punktene til tilstandene i den, fordi $\rho$ er en vektet sum av ${|\psi_k\rangle\langle\psi_k|}$. Langs $\hat n$ gir
+en måling $+\hbar/2$ med sannsynligheten ${\tfrac12(1 + \vec r\cdot\hat n)}$, fordi
+${\langle\hat n\cdot\vec\sigma\rangle = \vec r\cdot\hat n = P(+) - P(-)}$. Diagonalelementene gir sannsynlighetene
+langs $z$, og koherensene ${\tfrac12(r_x \mp ir_y)}$ gir svarene langs $x$ og $y$. Ulike blandinger med samme $\rho$ kan
+ikke skilles ved noen måling.
+
+</ExamText>
+
+Et system der hver tilstand er en superposisjon av to basistilstander, som spinnet til ett elektron, kalles en
+<Term name="Qubit">qubit</Term>. Basistilstandene skrives ofte $|0\rangle$ og $|1\rangle$, for spinnet
+${|0\rangle = |{\uparrow}\rangle}$ og ${|1\rangle = |{\downarrow}\rangle}$. Tetthetsmatrisen til en qubit er en hermitesk 2×2-matrise med spor 1. Enhetsmatrisen og de tre Paulimatrisene er en basis for
+hermiteske 2×2-matriser, og bare $\mathbb{1}$ har spor forskjellig fra null, så
+
+<Formula tex={"\\rho = \\frac12\\bigl(\\mathbb{1} + \\vec r\\cdot\\vec\\sigma\\bigr) = \\frac12\\begin{pmatrix} 1 + r_z & r_x - ir_y \\\\ r_x + ir_y & 1 - r_z \\end{pmatrix}"} caption={"Tetthetsmatrisen for ett spinn ½, med Blochvektoren $\\vec r$ og Paulimatrisene $\\vec\\sigma$."} />
+
+Vektoren $\vec r$ er Blochvektoren. Produktet av to Paulimatriser har spor ${\operatorname{Tr}(\sigma_i\sigma_j) = 2\delta_{ij}}$,
+fordi <FormulaRef id="pauli-produkt">produktet</FormulaRef> er $\delta_{ij}\mathbb{1}$ pluss en Paulimatrise uten spor.
+Da er ${\langle\sigma_i\rangle = \operatorname{Tr}(\rho\sigma_i) = r_i}$. Blochvektoren er altså
+${\vec r = \langle\vec\sigma\rangle = \langle\vec S\rangle/(\hbar/2)}$, <Term name="Spinnretning">spinnretningen</Term> i
+enheter av $\hbar/2$.
+
+For en ket har spinnretningen lengden $\hbar/2$, så ${|\vec r| = 1}$. $\rho$ er en sum av ${|\psi_k\rangle\langle\psi_k|}$
+med vektene $p_k$, så Blochvektoren til en blanding er gjennomsnittet ${\vec r = \sum_k p_k\vec r_k}$ av vektorene til
+tilstandene i den. Vektorer som peker forskjellige veier, gir et kortere gjennomsnitt. Sporet av $\rho^2$ og egenverdiene
+er
+
+$$
+\operatorname{Tr}\rho^2 = \tfrac12\bigl(1 + |\vec r|^2\bigr) , \allowbreak\qquad \lambda = \tfrac12\bigl(1 \pm |\vec r|\bigr) .
+$$
+
+Ingen egenverdi kan være negativ, så ${|\vec r| \le 1}$. Alle tilstandene til ett spinn ligger altså i en kule med
+radius 1, <Term name="Blochkula">Blochkula</Term>. De rene tilstandene ligger på overflaten, blandingene inni, og
+${\tfrac12\mathbb{1}}$ ligger i sentrum. Overflaten er kula spinnretningen tegnes i for en ket.
+
+<Derivation title="Sporet av $\rho^2$ og egenverdiene">
+
+Med <FormulaRef id="pauli-produkt">produktet av to Paulimatriser</FormulaRef> er
+${(\vec r\cdot\vec\sigma)^2 = \sum_{i,j}r_ir_j\sigma_i\sigma_j = |\vec r|^2\,\mathbb{1}}$, fordi leddene med
+$\varepsilon_{ijk}$ er antisymmetriske i $i$ og $j$ og faller bort i summen. Da er
+
+$$
+\rho^2 = \tfrac14\bigl(\mathbb{1} + 2\,\vec r\cdot\vec\sigma + |\vec r|^2\,\mathbb{1}\bigr) , \allowbreak\qquad
+\operatorname{Tr}\rho^2 = \tfrac14\bigl(2 + 0 + 2|\vec r|^2\bigr) = \tfrac12\bigl(1 + |\vec r|^2\bigr) .
+$$
+
+Matrisen ${\vec r\cdot\vec\sigma}$ har kvadrat ${|\vec r|^2\,\mathbb{1}}$ og spor null, så egenverdiene er
+${+|\vec r|}$ og ${-|\vec r|}$. Egenverdiene til ${\rho = \tfrac12(\mathbb{1} + \vec r\cdot\vec\sigma)}$ er dermed
+${\tfrac12(1 \pm |\vec r|)}$.
+
+</Derivation>
+
+Simuleringen viser snittet ${y = 0}$ av kula, der ${r_y = 0}$. Du velger to rene tilstander på randen og hvor stor
+vekt hver har i blandingen.
+
+<Simulation
+  src="/sims/blochkula.js"
+  title="Blochkula"
+  host="dom"
+  height={410}
+  caption="Snittet $y = 0$ av Blochkula for ett spinn ½. Ringene på randen er to rene tilstander $|\psi_1\rangle$ og $|\psi_2\rangle$, og prikken på linjen mellom dem er blandingen med vekten $p$ på $|\psi_1\rangle$. Diameteren med firkanten er aksen $\hat n$ det måles langs. Den prikkede linjen står vinkelrett på $\hat n$, og $P(+)$ står ved foten."
+/>
+
+Simuleringen starter med strålen der hvert elektron har spinn opp eller spinn ned, med ½ hver. Punktet er i sentrum, og
+${\rho = \tfrac12\mathbb{1}}$. Dra firkanten for $\hat n$ rundt. Sannsynligheten for $+\hbar/2$ er 50 % langs alle akser,
+som for Bobs elektron. Trykk «Bare $|{+x}\rangle$». Punktet ligger på randen ved $|{+x}\rangle$, alle fire elementene i
+$\rho$ er 0,50, og ${\operatorname{Tr}\rho^2 = 1}$. Med $\hat n$ langs $z$ er sannsynligheten 50 %, og med $\hat n$ langs
+$x$ er den 100 %.
+
+Sannsynligheten leses av projeksjonen av punktet på aksen. Forventningsverdien
+${\langle\hat n\cdot\vec\sigma\rangle = \vec r\cdot\hat n}$, projeksjonen, er ${P(+) - P(-)}$, og ${P(+) + P(-) = 1}$, så
+
+<Formula tex={"P(+) = \\tfrac12\\bigl(1 + \\vec r\\cdot\\hat n\\bigr)"} caption={"Sannsynligheten for $+\\hbar/2$ når spinnet måles langs $\\hat n$, for en tilstand med Blochvektoren $\\vec r$."} />
+
+For en ren tilstand er ${\vec r\cdot\hat n = \cos\Theta}$, der $\Theta$ er vinkelen mellom spinnretningen og
+måleaksen, og ${\tfrac12(1 + \cos\Theta) = \cos^2(\Theta/2)}$, regelen for en ket. For blandingen i sentrum er
+${\vec r = 0}$ og sannsynligheten ½ langs alle akser. I simuleringen går den prikkede linjen fra punktet vinkelrett
+inn på aksen, og foten står like langt fra $-$-enden som $P(+)$ sier, fra 0 ved $-$-enden til 1 ved $+$-enden.
+
+Strålen med $|{+x}\rangle$ og blandingen av spinn opp og spinn ned gir de samme sannsynlighetene langs $z$, fordi
+diagonalelementene er like. Det som skiller dem, er elementene utenfor diagonalen,
+<Term name="Koherens">koherensene</Term>. I formelen over er de ${\tfrac12(r_x \mp ir_y)}$. En superposisjon av spinn
+opp og spinn ned har koherenser, og en blanding av spinn opp og spinn ned har ingen.
+
+Trykk «$|{+x}\rangle$ og $|{-x}\rangle$». Punktet er i sentrum igjen, og $\rho$ er den samme som for spinn opp og spinn ned med ½ hver. Alle
+sannsynligheter regnes ut fra $\rho$, så ingen måling kan skille de to blandingene. Det er $\rho$ som beskriver strålen, og
+hvilke tilstander den er satt sammen av, kan ikke måles.
+
+<Example title="Halvparten spinn opp, halvparten $+x$">
+
+En stråle har halvparten av elektronene i $|{\uparrow}\rangle$ og halvparten i $|{+x}\rangle$. Finn $\rho$, Blochvektoren og
+${\operatorname{Tr}\rho^2}$, og finn aksen der flest elektroner gir $+\hbar/2$.
+
+<Solution>
+
+Tetthetsmatrisen er
+
+$$
+\rho = \frac12\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + \frac12\cdot\frac12\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} \tfrac34 & \tfrac14 \\ \tfrac14 & \tfrac14 \end{pmatrix} .
+$$
+
+Sammenlign med ${\rho = \tfrac12(\mathbb{1} + \vec r\cdot\vec\sigma)}$: ${r_z = \rho_{11} - \rho_{22} = \tfrac12}$ og
+${r_x = 2\rho_{12} = \tfrac12}$. Det samme gir gjennomsnittet av vektorene,
+${\tfrac12(0, 0, 1) + \tfrac12(1, 0, 0) = (\tfrac12, 0, \tfrac12)}$. Da er ${|\vec r|^2 = \tfrac12}$ og
+
+$$
+\operatorname{Tr}\rho^2 = \tfrac12\bigl(1 + \tfrac12\bigr) = \tfrac34 ,
+$$
+
+som du også får fra matrisen: ${\tfrac{9}{16} + \tfrac{1}{16} + \tfrac{1}{16} + \tfrac{1}{16} = \tfrac34}$. Strålen er
+blandet, og ${\langle S_z\rangle = \langle S_x\rangle = \hbar/4}$.
+
+$P(+)$ er størst langs $\vec r$, midt mellom $z$ og $x$, der ${\vec r\cdot\hat n = |\vec r| = 1/\sqrt2}$:
+
+$$
+P(+) = \tfrac12\bigl(1 + 1/\sqrt2\bigr) = 0{,}85 .
+$$
+
+<Answer>${\rho = \begin{pmatrix} 3/4 & 1/4 \\ 1/4 & 1/4 \end{pmatrix}}$, ${\vec r = (\tfrac12, 0, \tfrac12)}$, ${\operatorname{Tr}\rho^2 = \tfrac34}$, og 85 % gir $+\hbar/2$ langs aksen midt mellom $z$ og $x$.</Answer>
+
+</Solution>
+
+</Example>
+
+Trykk «$|{\uparrow}\rangle$ og $|{+x}\rangle$» i simuleringen og drei $\hat n$ til aksen går gjennom punktet, ved 45°. Punktet, $\rho$ og sannsynligheten er tallene i
+eksempelet.
+
+<Callout title="Blochkula">
+
+Rene tilstander for ett spinn ligger på overflaten av Blochkula, og en blanding ligger i gjennomsnittet av punktene
+sine, inni kula. Koherensene, elementene utenfor diagonalen i $\rho$, skiller en superposisjon fra en blanding med de
+samme sannsynlighetene langs $z$.
+
+</Callout>
+
+<SelfCheck question={"En stråle har $\\tfrac23$ av elektronene i $|{\\downarrow}\\rangle$ og $\\tfrac13$ i $|{-x}\\rangle$. Finn $\\rho$, Blochvektoren og ${\\operatorname{Tr}\\rho^2}$. Kan strålen beskrives med én ket? Hva er ${\\langle S_x\\rangle}$?"}>
+
+Med ${|{-x}\rangle\langle{-x}| = \tfrac12\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}}$ er
+
+$$
+\rho = \frac23\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} + \frac13\cdot\frac12\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} \tfrac16 & -\tfrac16 \\ -\tfrac16 & \tfrac56 \end{pmatrix} .
+$$
+
+Blochvektoren er ${\tfrac23(0, 0, -1) + \tfrac13(-1, 0, 0) = (-\tfrac13, 0, -\tfrac23)}$, med
+${|\vec r|^2 = \tfrac59}$. Da er ${\operatorname{Tr}\rho^2 = \tfrac12(1 + \tfrac59) = \tfrac79 < 1}$, så strålen er
+blandet og kan ikke beskrives med én ket. ${\langle S_x\rangle = (\hbar/2)\,r_x = -\hbar/6}$.
+
+</SelfCheck>
+
+## Delsystemer
+
+<ExamText>
+
+To partikler har en felles tetthetsmatrise $\rho_{AB}$. Alice kan bare måle på sin partikkel, med operatorer
+${\hat A\otimes\mathbb{1}}$, og alt hun kan finne, står i den reduserte tetthetsmatrisen
+${\rho_A = \operatorname{Tr}_B\rho_{AB} = \sum_j\langle j|_B\,\rho_{AB}\,|j\rangle_B}$, med
+${\langle\hat A\otimes\mathbb{1}\rangle = \operatorname{Tr}(\rho_A\hat A)}$. Regn ledd for ledd: Alices del står
+igjen, og Bobs del blir tallet ${\sum_j\langle j|b\rangle\langle b'|j\rangle = \langle b'|b\rangle}$. En produkttilstand
+gir en ren $\rho_A$. I singletten forsvinner leddene med ulike tilstander for Alice, fordi de to tilstandene for
+Alice hører sammen med ortogonale tilstander for Bobs partikkel. For
+${\alpha|{\uparrow\uparrow}\rangle + \beta|{\downarrow\downarrow}\rangle}$ er
+${\operatorname{Tr}\rho_A^2 = 1 - 2|\alpha|^2|\beta|^2}$. Skrevet som
+${|{\uparrow}\rangle\otimes|b_\uparrow\rangle + |{\downarrow}\rangle\otimes|b_\downarrow\rangle}$ har $\rho_A$
+normkvadratene av Bobs to tilstander på diagonalen og overlappet mellom dem utenfor, og den er ren bare når de to
+er parallelle, altså for en produkttilstand. En slik blanding kommer ikke av at du ikke vet hvilken tilstand partikkelen er i;
+partikkelen har ingen tilstand for seg selv.
+
+</ExamText>
+
+Bobs elektron i singletten gir $+\hbar/2$ med ½ langs enhver akse, akkurat som blandingen i sentrum av Blochkula. Du
+får tetthetsmatrisen til én partikkel i et par ved å summere over den andre partikkelen.
+
+Tilstanden $|{\uparrow\downarrow}\rangle$ er produktet ${|{\uparrow}\rangle\otimes|{\downarrow}\rangle}$ av en tilstand
+for Alices partikkel og en for Bobs. Paret har en tetthetsmatrise $\rho_{AB}$, som for to spinn er en 4×4-matrise, og
+for en ren tilstand er ${\rho_{AB} = |\Psi\rangle\langle\Psi|}$. Alice kan bare måle på sin egen partikkel. En slik
+måling er en operator ${\hat A\otimes\mathbb{1}}$, som virker med $\hat A$ på Alices partikkel og ikke gjør noe med
+Bobs.
+
+Alice trenger en 2×2-matrise $\rho_A$ som gir hennes forventningsverdier,
+${\langle\hat A\otimes\mathbb{1}\rangle = \operatorname{Tr}(\rho_A\hat A)}$ for enhver $\hat A$. Den får du ved å ta
+sporet over Bobs partikkel alene, det <Term name="Partielt spor">partielle sporet</Term>:
+
+<Formula tex={"\\rho_A = \\operatorname{Tr}_B\\,\\rho_{AB} = \\sum_j \\langle j|_B\\,\\rho_{AB}\\,|j\\rangle_B"} caption={"Den reduserte tetthetsmatrisen til Alices partikkel. $|j\\rangle_B$ er en ortonormert basis for Bobs partikkel, for eksempel $|{\\uparrow}\\rangle$ og $|{\\downarrow}\\rangle$."} />
+
+Klassisk får du fordelingen for én av to variabler ved å summere den felles fordelingen over den andre,
+${P(a) = \sum_b P(a, b)}$. Det partielle sporet gjør det samme med Bobs partikkel og summerer over en basis for den.
+Forskjellen er at $\rho$ også har koherenser, og de kan forsvinne i summen, som i singletten nedenfor. $\rho_A$ er
+den <Term name="Redusert tetthetsmatrise">reduserte tetthetsmatrisen</Term> til Alices partikkel. Den
+gir alt Alice kan finne ved målinger på sin partikkel alene.
+
+<Derivation title="Forventningsverdiene til Alice">
+
+Ta sporet over paret i produktbasisen ${|i\rangle_A|j\rangle_B}$. Operatoren ${\hat A\otimes\mathbb{1}}$ virker bare på
+$i$, så summen over $j$ kan tas først:
+
+$$
+\langle\hat A\otimes\mathbb{1}\rangle = \sum_{i,j}\langle i|\langle j|\,\rho_{AB}\,(\hat A\otimes\mathbb{1})\,|i\rangle|j\rangle = \sum_i\langle i|\Bigl(\sum_j\langle j|_B\,\rho_{AB}\,|j\rangle_B\Bigr)\hat A\,|i\rangle = \operatorname{Tr}(\rho_A\hat A) .
+$$
+
+</Derivation>
+
+I praksis regner du ledd for ledd. Et ledd som er et produkt av en operator for Alice og en for Bob, gir
+
+<Formula tex={"\\operatorname{Tr}_B\\bigl(|a\\rangle\\langle a'|\\otimes|b\\rangle\\langle b'|\\bigr) = |a\\rangle\\langle a'|\\;\\langle b'|b\\rangle"} caption={"Det partielle sporet av ett ledd. Alices del står igjen, og Bobs del blir et tall."} />
+
+Bobs del blir tallet ${\sum_j\langle j|b\rangle\langle b'|j\rangle = \langle b'|b\rangle}$, som er 1 når $|b\rangle$ og
+$|b'\rangle$ er den samme normerte tilstanden, og 0 når de er ortogonale. For en produkttilstand ${|\Psi\rangle = |\phi_A\rangle\otimes|\chi_B\rangle}$
+er ${\rho_{AB} = |\phi_A\rangle\langle\phi_A|\otimes|\chi_B\rangle\langle\chi_B|}$, og regelen gir
+${\rho_A = |\phi_A\rangle\langle\phi_A|}$, en ren tilstand. Alices partikkel har da sin egen tilstand, og de to
+partiklene er ukorrelerte.
+
+En tilstand for to partikler som ikke kan skrives som ett produkt, er
+<Term name="Sammenfiltret tilstand">sammenfiltret</Term>. Singletten er sammenfiltret. Ganget ut er
+
+$$
+|\chi_\text{singlett}\rangle\langle\chi_\text{singlett}| = \tfrac12\bigl(|{\uparrow\downarrow}\rangle\langle{\uparrow\downarrow}| - |{\uparrow\downarrow}\rangle\langle{\downarrow\uparrow}| - |{\downarrow\uparrow}\rangle\langle{\uparrow\downarrow}| + |{\downarrow\uparrow}\rangle\langle{\downarrow\uparrow}|\bigr) .
+$$
+
+Det første og det siste leddet er diagonalledd, og de to i midten er kryssledd. Ta sporet over Bob ledd for ledd.
+Det første leddet er ${|{\uparrow}\rangle\langle{\uparrow}|\otimes|{\downarrow}\rangle\langle{\downarrow}|}$ og gir
+${|{\uparrow}\rangle\langle{\uparrow}|\,\langle{\downarrow}|{\downarrow}\rangle = |{\uparrow}\rangle\langle{\uparrow}|}$,
+og det siste gir på samme måte ${|{\downarrow}\rangle\langle{\downarrow}|}$. Det første kryssleddet er
+${|{\uparrow}\rangle\langle{\downarrow}|\otimes|{\downarrow}\rangle\langle{\uparrow}|}$ og gir
+${|{\uparrow}\rangle\langle{\downarrow}|\,\langle{\uparrow}|{\downarrow}\rangle = 0}$, og det andre kryssleddet blir
+også null. Altså er
+
+$$
+\rho_A = \tfrac12\bigl(|{\uparrow}\rangle\langle{\uparrow}| + |{\downarrow}\rangle\langle{\downarrow}|\bigr) = \tfrac12\,\mathbb{1} , \allowbreak\qquad \operatorname{Tr}\rho_A^2 = \tfrac12 .
+$$
+
+Figur 2 viser den samme regningen med matrisene. Elementene i $\rho_{AB}$ er ordnet etter Alices pil i fire blokker,
+og hvert element i $\rho_A$ er sporet av én blokk. Kryssleddene står i blokkene utenfor diagonalen, men ikke på
+diagonalen i blokken sin, og kommer derfor ikke med.
+
+<Figure
+  src="/figures/fy13-partielt-spor.svg"
+  alt="Tetthetsmatrisen til singletten som en 4×4-matrise delt i fire 2×2-blokker etter Alices pil. Elementene på diagonalen i hver blokk er ringet inn, og sporet av hver blokk står i den reduserte matrisen til høyre, som er en halv ganger enhetsmatrisen."
+  caption="Tetthetsmatrisen til singletten i basisen $|{\uparrow\uparrow}\rangle$, $|{\uparrow\downarrow}\rangle$, $|{\downarrow\uparrow}\rangle$, $|{\downarrow\downarrow}\rangle$, med Alices pil først, delt i fire blokker etter Alices pil. Ringene er elementene som summeres i sporet av hver blokk, og de tonede blokkene gir diagonalen i $\rho_A$, som står til høyre."
+  number={2}
+  width={620}
+  height={304}
+/>
+
+Kryssleddene forsvinner fordi hver av Alices to muligheter hører sammen med en ortogonal tilstand for Bobs partikkel:
+spinn opp hos Alice med spinn ned hos Bob, og spinn ned hos Alice med spinn opp hos Bob. Bobs partikkel har altså med
+seg hvilken av de to Alice har, og da er det ingen koherens igjen mellom dem i Alices partikkel alene.
+
+Paret er i en ren tilstand, og likevel er hver partikkel i sentrum av Blochkula, så blandet som en qubit kan være.
+Klassisk er dette umulig. Vet du alt om et klassisk system, vet du også alt om hver del av det. Bobs partikkel får
+på samme måte ${\rho_B = \tfrac12\mathbb{1}}$, og det er derfor han finner $+\hbar/2$ med ½ langs enhver akse.
+
+<Callout title="Helheten er ren, delene er blandet">
+
+Singletten er en ren tilstand, men hver partikkel har ${\rho_A = \rho_B = \tfrac12\mathbb{1}}$, i sentrum av
+Blochkula. Hver partikkel gir derfor $+\hbar/2$ og $-\hbar/2$ med ½ hver langs enhver akse.
+
+</Callout>
+
+Tilstanden ${|\Psi\rangle = \alpha|{\uparrow\uparrow}\rangle + \beta|{\downarrow\downarrow}\rangle}$, med
+${|\alpha|^2 + |\beta|^2 = 1}$, har også ortogonale tilstander hos Bob i de to leddene, så kryssleddene forsvinner
+igjen, og
+
+$$
+\rho_A = |\alpha|^2\,|{\uparrow}\rangle\langle{\uparrow}| + |\beta|^2\,|{\downarrow}\rangle\langle{\downarrow}| , \allowbreak\qquad \operatorname{Tr}\rho_A^2 = |\alpha|^4 + |\beta|^4 = 1 - 2|\alpha|^2|\beta|^2 .
+$$
+
+Med ${\beta = 0}$ er ${|\Psi\rangle = |{\uparrow}\rangle\otimes|{\uparrow}\rangle}$, en produkttilstand, og
+${\operatorname{Tr}\rho_A^2 = 1}$. Så snart både $\alpha$ og $\beta$ er forskjellige fra null, er
+${\operatorname{Tr}\rho_A^2 < 1}$. Blochvektoren til Alices partikkel er ${(0, 0, |\alpha|^2 - |\beta|^2)}$, så
+punktet glir fra overflaten til sentrum av kula når $|\alpha|^2$ går fra 1 til ½:
+
+<Table
+  columns={["$|\\Psi\\rangle$", "$\\rho_A$", "$\\operatorname{Tr}\\rho_A^2$"]}
+  rows={[
+    ["$|{\\uparrow\\uparrow}\\rangle$", "$|{\\uparrow}\\rangle\\langle{\\uparrow}|$", "$1$"],
+    ["$\\tfrac{\\sqrt3}{2}|{\\uparrow\\uparrow}\\rangle + \\tfrac12|{\\downarrow\\downarrow}\\rangle$", "$\\tfrac34|{\\uparrow}\\rangle\\langle{\\uparrow}| + \\tfrac14|{\\downarrow}\\rangle\\langle{\\downarrow}|$", "$\\tfrac58$"],
+    ["$\\tfrac{1}{\\sqrt2}\\bigl(|{\\uparrow\\uparrow}\\rangle + |{\\downarrow\\downarrow}\\rangle\\bigr)$", "$\\tfrac12\\mathbb{1}$", "$\\tfrac12$"],
+  ]}
+  rowHeader={false}
+  caption="Alices partikkel i tre tilstander for paret: en produkttilstand, en sammenfiltret tilstand og en tilstand som er så sammenfiltret som mulig."
+/>
+
+<Statement kind="theorem" name="Sammenfiltring i en ren tilstand" id="sammenfiltring-kriterium">
+
+En ren tilstand $|\Psi\rangle$ for to partikler er sammenfiltret hvis og bare hvis den reduserte tetthetsmatrisen
+$\rho_A$ er blandet, altså ${\operatorname{Tr}\rho_A^2 < 1}$.
+
+</Statement>
+
+<Derivation title="Hvorfor kriteriet holder">
+
+Skriv tilstanden etter Alices spinn, ${|\Psi\rangle = |{\uparrow}\rangle\otimes|b_\uparrow\rangle + |{\downarrow}\rangle\otimes|b_\downarrow\rangle}$,
+der $|b_\uparrow\rangle$ og $|b_\downarrow\rangle$ er tilstander for Bobs partikkel som ikke trenger være normerte.
+Regelen for det partielle sporet gir
+
+$$
+\rho_A = \begin{pmatrix} \langle b_\uparrow|b_\uparrow\rangle & \langle b_\downarrow|b_\uparrow\rangle \\ \langle b_\uparrow|b_\downarrow\rangle & \langle b_\downarrow|b_\downarrow\rangle \end{pmatrix} .
+$$
+
+Diagonalen er normkvadratene til Bobs to tilstander, og koherensen er overlappet mellom dem. For en 2×2-matrise med
+spor 1 er ${\operatorname{Tr}\rho_A^2 = 1 - 2\det\rho_A}$, fordi egenverdiene har summen ${\lambda_1 + \lambda_2 = 1}$ og
+produktet ${\lambda_1\lambda_2 = \det\rho_A}$, så ${\lambda_1^2 + \lambda_2^2 = 1 - 2\lambda_1\lambda_2}$. Videre er
+
+$$
+\det\rho_A = \langle b_\uparrow|b_\uparrow\rangle\langle b_\downarrow|b_\downarrow\rangle - |\langle b_\uparrow|b_\downarrow\rangle|^2 \ge 0
+$$
+
+etter Cauchy–Schwarz' ulikhet. Den er null bare når $|b_\uparrow\rangle$ og $|b_\downarrow\rangle$ er parallelle,
+${|b_\uparrow\rangle = c_\uparrow|b\rangle}$ og ${|b_\downarrow\rangle = c_\downarrow|b\rangle}$. Da er
+${|\Psi\rangle = (c_\uparrow|{\uparrow}\rangle + c_\downarrow|{\downarrow}\rangle)\otimes|b\rangle}$, en
+produkttilstand. Altså er ${\operatorname{Tr}\rho_A^2 = 1}$ nøyaktig for produkttilstandene, og
+${\operatorname{Tr}\rho_A^2 < 1}$ nøyaktig for de sammenfiltrede.
+
+</Derivation>
+
+Blandingen ${\tfrac34|{\uparrow}\rangle\langle{\uparrow}| + \tfrac14|{\downarrow}\rangle\langle{\downarrow}|}$ i tabellen
+er den samme matrisen som en stråle med tre av fire elektroner i spinn opp og ett av fire i spinn ned. Trykk
+«$|{\uparrow}\rangle$ og $|{\downarrow}\rangle$» i simuleringen «Blochkula» og sett ${p = 0{,}75}$. Punktet står halvveis fra
+sentrum mot $|{\uparrow}\rangle$, og $\rho$ har 0,75 og 0,25 på diagonalen. Ingen måling kan skille
+Alices partikkel fra et elektron i den strålen, men opphavet er forskjellig. I strålen er hvert elektron i spinn opp eller spinn ned, og
+du vet bare ikke hvilken. Alices partikkel er ikke i noen av dem. Paret er i en ren tilstand, og partikkelen har
+ingen tilstand for seg selv. Den første blandingen kalles på engelsk en *proper mixture*, den andre en
+*improper mixture*.
+
+<Quiz
+  question={"Hvilken av disse tilstandene for to spinn er sammenfiltret?"}
+  options={[
+    "$\\tfrac{1}{\\sqrt2}\\bigl(|{\\uparrow\\uparrow}\\rangle + |{\\uparrow\\downarrow}\\rangle\\bigr)$",
+    "$\\tfrac12\\bigl(|{\\uparrow\\uparrow}\\rangle + |{\\uparrow\\downarrow}\\rangle + |{\\downarrow\\uparrow}\\rangle + |{\\downarrow\\downarrow}\\rangle\\bigr)$",
+    "$\\tfrac{1}{\\sqrt2}\\bigl(|{\\uparrow\\uparrow}\\rangle + |{\\downarrow\\downarrow}\\rangle\\bigr)$",
+    "$\\tfrac12\\bigl(|{\\uparrow\\uparrow}\\rangle - |{\\uparrow\\downarrow}\\rangle + |{\\downarrow\\uparrow}\\rangle - |{\\downarrow\\downarrow}\\rangle\\bigr)$"
+  ]}
+  answer={2}
+  explanation={"De tre andre er produkter: ${|{\\uparrow}\\rangle\\otimes|{+x}\\rangle}$, ${|{+x}\\rangle\\otimes|{+x}\\rangle}$ og ${|{+x}\\rangle\\otimes|{-x}\\rangle}$. I hver av dem har Bobs partikkel den samme tilstanden uansett Alices spinn, så $\\rho_A$ er ren. I ${(|{\\uparrow\\uparrow}\\rangle + |{\\downarrow\\downarrow}\\rangle)/\\sqrt2}$ hører Alices spinn opp sammen med spinn opp hos Bob og spinn ned med spinn ned, to ortogonale tilstander, så ${\\rho_A = \\tfrac12\\mathbb{1}}$. En sum av flere ledd er ikke nok til å gjøre en tilstand sammenfiltret."}
+/>
+
+<SelfCheck question={"Paret er i ${|\\Psi\\rangle = \\tfrac{1}{\\sqrt3}\\bigl(|{\\uparrow\\uparrow}\\rangle + |{\\uparrow\\downarrow}\\rangle + |{\\downarrow\\uparrow}\\rangle\\bigr)}$. Finn $\\rho_A$ og ${\\operatorname{Tr}\\rho_A^2}$. Er tilstanden sammenfiltret?"}>
+
+Gang ut ${|\Psi\rangle\langle\Psi|}$ og ta sporet over Bob ledd for ledd. Diagonalleddene gir
+${\tfrac13|{\uparrow}\rangle\langle{\uparrow}|}$ to ganger og ${\tfrac13|{\downarrow}\rangle\langle{\downarrow}|}$ én
+gang. Kryssleddene ${|{\uparrow\uparrow}\rangle\langle{\downarrow\uparrow}|}$ og ${|{\downarrow\uparrow}\rangle\langle{\uparrow\uparrow}|}$
+har samme tilstand $|{\uparrow}\rangle$ hos Bob, og gir ${\tfrac13|{\uparrow}\rangle\langle{\downarrow}|}$ og
+${\tfrac13|{\downarrow}\rangle\langle{\uparrow}|}$. De andre kryssleddene har ortogonale tilstander hos Bob og blir
+null. Altså er
+
+$$
+\rho_A = \frac13\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} , \allowbreak\qquad \operatorname{Tr}\rho_A^2 = \frac{4 + 1 + 1 + 1}{9} = \frac79 < 1 .
+$$
+
+Tilstanden er sammenfiltret. Koherensen er ikke null, fordi Bobs tilstander i de to grenene,
+${(|{\uparrow}\rangle + |{\downarrow}\rangle)/\sqrt3}$ med Alices spinn opp og ${|{\uparrow}\rangle/\sqrt3}$ med Alices
+spinn ned, overlapper. De er heller ikke parallelle, så Bobs partikkel har med seg en del av informasjonen om Alices
+spinn.
+
+</SelfCheck>
+
+<KeyTakeaways>
+
+- I singletten gir hver side alene ½ og ½, og langs samme akse er svarene alltid motsatte. Med vinkelen
+  $\theta_{ab}$ mellom aksene er ${P(a^+, b^+) = \tfrac12\sin^2(\theta_{ab}/2)}$.
+- EPR-paradokset: med realitet og lokalitet må hvert elektron ha ferdige svar for alle akser, og da er kvantemekanikken
+  ufullstendig.
+- Ferdige, lokale svar for tre akser, motsatte langs samme akse, gir ${P(a^+, b^+) \le P(a^+, c^+) + P(c^+, b^+)}$, fordi hvert kort som teller på
+  venstre side, teller på høyre. Singletten bryter ulikheten for aksene 0, $\theta$, $2\theta$ når ${\theta < 90^\circ}$,
+  og forsøk følger singletten.
+- En blanding har ${\rho = \sum_k p_k|\psi_k\rangle\langle\psi_k|}$ og ${\langle A\rangle = \operatorname{Tr}(\rho\hat A)}$.
+  ${\operatorname{Tr}\rho^2 = 1}$ for en ren tilstand og mindre for en blandet.
+- For ett spinn er ${\rho = \tfrac12(\mathbb{1} + \vec r\cdot\vec\sigma)}$ med ${\vec r = \langle\vec\sigma\rangle}$: rene
+  tilstander på overflaten av Blochkula, blandinger inni. Koherensene skiller en superposisjon fra en blanding.
+- ${\rho_A = \operatorname{Tr}_B\rho_{AB}}$ gir alt Alice kan måle. Singletten gir ${\rho_A = \tfrac12\mathbb{1}}$, og en
+  ren tilstand for to partikler er sammenfiltret hvis og bare hvis $\rho_A$ er blandet.
+
+</KeyTakeaways>
